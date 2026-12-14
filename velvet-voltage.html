@@ -1029,7 +1029,7 @@
     </div>
 
     <div class="top-right">
-      <button type="button" class="glass-pill" id="btn-new-seed" title="Generate Fresh Musical + Visual Seed (PHSE)">&#8635; <span>New Seed</span></button>
+      <button type="button" class="glass-pill" id="btn-new-seed" title="Generate Fresh VEXORA™ Musical + Visual Seed">&#8635; <span>New Seed</span></button>
       <button type="button" class="glass-pill" id="btn-tropical" title="Tropical Dusk Sanctuary">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V10"/><path d="M12 10C12 5 7 3 3 5c2 3 5 5 9 5Z"/><path d="M12 10c0-5 5-7 9-5-2 3-5 5-9 5Z"/><path d="M12 14c-4 0-7 2-8 5 3-1 6-1 8-5Z"/></svg>
         <span>Tropical</span>
@@ -1115,7 +1115,7 @@
 
       <div>
         <h1 class="splash-title">VELVET VOLTAGE</h1>
-        <p class="splash-subtitle">Binaural Cello &amp; Organic Electronic Sanctuary</p>
+        <p class="splash-subtitle">Binaural Cello &amp; Organic Electronic Sanctuary</p><div style="margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;"><span class="vexora-badge-pill" data-vexora-info role="button" tabindex="0"><span class="vx-kicker">AUDIO</span><span class="vx-name">VEXORA&trade;</span><span class="vexora-q-btn" aria-hidden="true">?</span></span><span class="lumavex-badge-pill" data-lumavex-info role="button" tabindex="0"><span class="lx-kicker">VISUALS</span><span class="lx-name">LUMAVEX&trade;</span><span class="lumavex-q-btn" aria-hidden="true">?</span></span></div>
       </div>
 
       <div class="entry-presets">
@@ -1150,7 +1150,8 @@
     </div>
     <div class="drawer-body">
       <div class="sec-card">
-        <div class="sec-title"><span>Art Installations</span><span id="lbl-viz-cur">Silk Resonance</span></div>
+        <div class="sec-title"><span>LUMAVEX&trade; &amp; Art Installations</span><span id="lbl-viz-cur">LUMAVEX&trade; Algorithmic</span></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;"><button type="button" class="ctrl-btn primary" id="btn-mutate-lumavex" style="flex:1;min-height:32px;">&#8635; Mutate LUMAVEX&trade; Visual</button><span id="lbl-lumavex-dna" class="mono" style="font-size:10px;color:#c084fc;"></span></div>
         <div class="grid-2" id="viz-grid"></div>
       </div>
 
@@ -1435,6 +1436,7 @@
     </div>
   </aside>
 
+  <script src="./priovex-core.js" data-pvx-app="velvet-voltage"></script>
   <script>
     (function () {
       'use strict';
@@ -1445,6 +1447,7 @@
          1. ART INSTALLATIONS, COLOR WORLDS, KITS, SCALES, ROOMS & STEMS
          ======================================================================= */
       const VISUALIZERS = [
+        { id: 'lumavex',   name: 'LUMAVEX™ Algorithmic' },
         { id: 'silk',      name: 'Silk Resonance' },
         { id: 'cove',      name: 'Bioluminescent Cove' },
         { id: 'nebula',    name: 'Fluid Nebula' },
@@ -2295,11 +2298,11 @@
          ======================================================================= */
       
       /* =======================================================================
-         PRIOVEX HARMONIC SEED ENGINE (PHSE)
+         PRIOVEX VEXORA™ ENGINE
          Music-theory Markov voice-leading + graceful melodic intro + unique
          randomized Audio/Visual Seed on every startup!
          ======================================================================= */
-      const PHSE_SEEDS = [
+      const VEXORA_SEEDS = [
         {
           id: 'lydian-horizon', name: 'Lydian Horizon', scale: 'ftrop', kit: 'tropical', bpm: 108,
           vizIdx: 1, worldIdx: 1, room: 'cove',
@@ -2344,14 +2347,14 @@
         }
       ];
 
-      let activeSeed = PHSE_SEEDS[0];
+      let activeSeed = VEXORA_SEEDS[0];
 
       function generateHarmonicSeed(forceDifferent = false, silent = false) {
-        let pool = PHSE_SEEDS;
+        let pool = VEXORA_SEEDS;
         if (forceDifferent && activeSeed) {
-          pool = PHSE_SEEDS.filter(s => s.id !== activeSeed.id);
+          pool = VEXORA_SEEDS.filter(s => s.id !== activeSeed.id);
         }
-        const pick = pool[Math.floor(Math.random() * pool.length)] || PHSE_SEEDS[0];
+        const pick = pool[Math.floor(Math.random() * pool.length)] || VEXORA_SEEDS[0];
         // Slight musical humanization of tempo & motif rotation per session
         const bpmDrift = Math.floor(Math.random() * 7) - 3;
         const rot = Math.floor(Math.random() * pick.motif.length);
@@ -2363,7 +2366,7 @@
         };
         state.barCount = 0;
         state.stepIdx = 0;
-        state.tropicalOn = activeSeed.vizIdx === 1;
+        state.tropicalOn = activeSeed.id === 'lydian-horizon';
         if ($('btn-tropical')) $('btn-tropical').classList.toggle('tropical-on', state.tropicalOn);
         setVisualizer(activeSeed.vizIdx, false);
         setWorld(activeSeed.worldIdx);
@@ -2373,8 +2376,30 @@
         if ($('val-bpm')) $('val-bpm').textContent = state.bpm + ' BPM';
         setScale(activeSeed.scale);
         setRoom(activeSeed.room);
+        // Roll a fresh LUMAVEX™ Algorithmic Visual Genome alongside VEXORA™ Audio!
+        mutateLumavexVisual(true);
+        setVisualizer(0, false);
         updateTelemetry();
-        if (!silent) showToast('PHSE Seed: ' + activeSeed.name + ' · ' + state.bpm + ' BPM');
+        const lxTag = activeLumavexSeed ? (' · ' + activeLumavexSeed.geometry + ' [' + activeLumavexSeed.hash + ']') : '';
+        if (!silent) showToast('VEXORA™ ' + activeSeed.name + ' (' + state.bpm + ' BPM)' + lxTag);
+      }
+
+      let activeLumavexSeed = null;
+      function ensureLumavexSeed() {
+        if (!activeLumavexSeed && window.PRIOVEX_LUMAVEX) {
+          activeLumavexSeed = window.PRIOVEX_LUMAVEX.createSeed();
+          const dna = $('lbl-lumavex-dna');
+          if (dna) dna.textContent = activeLumavexSeed.hash + ' · ' + activeLumavexSeed.harmony;
+        }
+        return activeLumavexSeed;
+      }
+      function mutateLumavexVisual(silent = false) {
+        if (!window.PRIOVEX_LUMAVEX) return;
+        activeLumavexSeed = window.PRIOVEX_LUMAVEX.createSeed();
+        const dna = $('lbl-lumavex-dna');
+        if (dna) dna.textContent = activeLumavexSeed.hash + ' · ' + activeLumavexSeed.harmony;
+        if (VISUALIZERS[state.vizIdx]?.id !== 'lumavex') setVisualizer(0, false);
+        if (!silent) showToast('LUMAVEX™ ' + activeLumavexSeed.geometry + ' · ' + activeLumavexSeed.harmony + ' [' + activeLumavexSeed.hash + ']');
       }
 
       let visualKickImpact = 0;
@@ -2456,7 +2481,7 @@
           }
         }
 
-        // 5. EXPRESSIVE VELVET SOLO CELLO (PHSE Markov Melodic Motif — warm singing register)
+        // 5. EXPRESSIVE VELVET SOLO CELLO (VEXORA™ Markov Melodic Motif — warm singing register)
         const motifIdx = activeSeed && activeSeed.motif ? activeSeed.motif[state.barCount % activeSeed.motif.length] : (state.barCount % sc.cello.length);
         if (step === 0) {
           const f = sc.cello[motifIdx % sc.cello.length] * (state.barCount === 0 ? 2 : 1);
@@ -3198,7 +3223,7 @@
       }
 
       function getPalette() {
-        const w = WORLDS[state.worldIdx] || WORLDS[0];
+        const w = (VISUALIZERS[state.vizIdx]?.id === 'lumavex' && activeLumavexSeed) ? activeLumavexSeed.palette : (WORLDS[state.worldIdx] || WORLDS[0]);
         const s = state.visuals.hueCycle ? hueShift : 0;
         return {
           bg1: w.bg1, bg2: w.bg2,
@@ -3777,7 +3802,7 @@
         ctx.fillText('PRIOVEX LABS', W - pad, H - pad - 11);
         ctx.font = '500 9px ui-monospace, monospace';
         ctx.fillStyle = 'rgba(243,245,248,0.72)';
-        ctx.fillText('VELVET VOLTAGE', W - pad, H - pad);
+        ctx.fillText('VELVET VOLTAGE · VEXORA™ + LUMAVEX™', W - pad, H - pad);
         ctx.restore();
       }
 
@@ -3791,8 +3816,10 @@
             hueShift = (hueShift + (state.tripOn ? 1.15 : 0.48) * state.visuals.speed) % 360;
           }
           sampleAudio();
-          const pal = getPalette();
           const vizId = VISUALIZERS[state.vizIdx].id;
+          const lxSeed = vizId === 'lumavex' ? ensureLumavexSeed() : null;
+          const basePal = getPalette();
+          const pal = (lxSeed && !state.visuals.hueCycle) ? lxSeed.palette : (lxSeed ? { bg1: lxSeed.palette.bg1, bg2: lxSeed.palette.bg2, p1: shiftHex(lxSeed.palette.p1, hueShift), p2: shiftHex(lxSeed.palette.p2, hueShift + 40), p3: shiftHex(lxSeed.palette.p3, hueShift + 85) } : basePal);
 
           // Classic Enhanced Trip Mode: Crisp zoom-twist vortex feedback + chromatic prism ghosting
           if ((state.visuals.echoTrails || state.tripOn) && echoCanvas.width > 0 && echoCanvas.height > 0) {
@@ -3834,7 +3861,8 @@
             ctx.globalAlpha = 1;
           }
 
-          if (vizId === 'silk') drawSilkResonance(pal);
+          if (vizId === 'lumavex' && lxSeed && window.PRIOVEX_LUMAVEX) { window.PRIOVEX_LUMAVEX.render(ctx, W, H, animT, lxSeed, { sub: envSub, bass: envBass, mid: envMid, air: envAir, bins: smoothBins, pointer: pointerPos }, { palette: pal, bloom: state.visuals.bloom, particles: state.visuals.particles }); }
+          else if (vizId === 'silk') drawSilkResonance(pal);
           else if (vizId === 'cove') drawBioluminescentCove(pal);
           else if (vizId === 'nebula') drawFluidNebula(pal);
           else if (vizId === 'cathedral') drawSunkenCathedral(pal);
@@ -4121,7 +4149,7 @@
         state.tropicalOn = next;
         $('btn-tropical').classList.toggle('tropical-on', next);
         if (next) {
-          setVisualizer(1, false); // Bioluminescent Cove
+          setVisualizer(2, false); // Bioluminescent Cove
           setWorld(1);             // Tropical Dusk
           setKit('tropical');      // Tropical Dusk 108 BPM
           setScale('ftrop');       // F Tropical Major
@@ -4129,6 +4157,7 @@
           showToast('Tropical Dusk Sanctuary');
         } else {
           setVisualizer(0, false);
+          mutateLumavexVisual(true);
           setWorld(0);
           setKit('velvet');
           setScale('dmin');
@@ -4260,6 +4289,8 @@
 
         // Top Bar & Bottom Dock
         $('btn-new-seed').addEventListener('click', () => generateHarmonicSeed(true, false));
+        if ($('btn-mutate-lumavex')) $('btn-mutate-lumavex').addEventListener('click', () => mutateLumavexVisual(false));
+        document.addEventListener('priovex:ready', () => { ensureLumavexSeed(); });
         $('btn-tropical').addEventListener('click', () => toggleTropical());
         $('btn-trip').addEventListener('click', toggleTrip);
         $('btn-rec-top').addEventListener('click', () => openDrawer('drawer-rec'));
@@ -4520,7 +4551,6 @@
       if (document.readyState === 'complete' || document.readyState === 'interactive') setTimeout(boot, 0);
     })();
   </script>
-<script src="./priovex-core.js" data-pvx-app="velvet-voltage"></script>
 </body>
 </html>
 ```

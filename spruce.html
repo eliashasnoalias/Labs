@@ -161,7 +161,7 @@
 <div id="toast">Ready</div>
 
 <div id="unlock-overlay">
-  <div class="unlock-badge">&#127911; PUT ON HEADPHONES &middot; 3D HRTF BINAURAL ACOUSTICS</div>
+  <div style="display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:16px;"><div class="unlock-badge" style="margin-bottom:0;">&#127911; PUT ON HEADPHONES &middot; 3D HRTF ACOUSTICS</div><span class="vexora-badge-pill" data-vexora-info role="button" tabindex="0"><span class="vx-kicker">AUDIO</span><span class="vx-name">VEXORA&trade;</span><span class="vexora-q-btn" aria-hidden="true">?</span></span><span class="lumavex-badge-pill" data-lumavex-info role="button" tabindex="0"><span class="lx-kicker">VISUALS</span><span class="lx-name">LUMAVEX&trade;</span><span class="lumavex-q-btn" aria-hidden="true">?</span></span></div>
   <h1 class="unlock-title">INSIDE THE SPRUCE</h1>
   <p class="unlock-sub">
     Step inside the resonant amber soundbox of a concert cello. Touch or swipe directly across the 4 glowing strings to bow live harmonics, explore 4 procedural stereo wood chambers, and record Dual A+V or Lossless 24-bit WAV.
@@ -179,6 +179,7 @@
     <button id="btn-play" class="pill-btn">&#9654; Play</button>
     <button id="recStudioDrawerBtn" type="button" class="pill-btn" style="border-color:rgba(251,113,133,0.55);color:#fecdd3;">&#9679; Rec Studio</button>
     <button id="exportPngBtn" type="button" class="pill-btn">PNG</button>
+    <button id="lxMutateStudioBtn" type="button" class="pill-btn" title="Roll New LUMAVEX™ Visual Mood">&#8635; Visual</button>
     <select id="kit-select" class="select-styled" aria-label="Groove Kit">
       <option value="0">Deep Organic House (120)</option>
       <option value="1">Warm Afro-House (122)</option>
@@ -310,6 +311,7 @@
   </div>
 </section>
 
+<script src="./priovex-core.js" data-pvx-app="inside-the-spruce"></script>
 <script>
 (() => {
   'use strict';
@@ -789,6 +791,7 @@
   const xyCanvas = document.getElementById('xy-pad'), xy2d = xyCanvas.getContext('2d');
 
   let W = 0, H = 0, DPR = 1, activeTab = 'mixer', rafId = null;
+  let lxVar = (window.PRIOVEX_LUMAVEX && window.PRIOVEX_LUMAVEX.createStudioVariation("inside-the-spruce")) || { hash: "LMX-SPR", label: "Cremona Amber", c1: {r:245,g:166,b:66}, c2: {r:73,g:182,b:168}, ribCount: 10, swayAmp: 22, ringCount: 3 };
   const dustMotes = [], xyTrails = [];
   for (let i = 0; i < 65; i++) {
     dustMotes.push({ x: Math.random(), y: Math.random(), z: 0.25 + Math.random() * 0.75, r: 0.9 + Math.random() * 2.1, vx: (Math.random() - 0.5) * 0.00025, vy: -0.00012 - Math.random() * 0.00032, phase: Math.random() * Math.PI * 2 });
@@ -850,19 +853,19 @@
 
     // Curved Spruce Ribs
     for (let side = -1; side <= 1; side += 2) {
-      for (let r = 0; r < 10; r++) {
-        const depth = r / 10;
+      for (let r = 0; r < lxVar.ribCount; r++) {
+        const depth = r / lxVar.ribCount;
         const xBase = W * 0.5 + side * (W * (0.24 + depth * 0.34)) + px * (1 - depth);
         g2d.beginPath(); g2d.moveTo(xBase, -20);
         g2d.bezierCurveTo(xBase - side * (65 + subPulse * 22), H * 0.32, xBase + side * (45 + midEnergy * 18), H * 0.68, xBase - side * 20, H + 20);
-        g2d.strokeStyle = `rgba(245, 166, 66, ${(0.045 + (1 - depth) * 0.09 + subPulse * 0.05).toFixed(3)})`;
+        g2d.strokeStyle = `rgba(${lxVar.c1.r}, ${lxVar.c1.g}, ${lxVar.c1.b}, ${(0.045 + (1 - depth) * 0.09 + subPulse * 0.05).toFixed(3)})`;
         g2d.lineWidth = 1.5 + (1 - depth) * 2.2; g2d.stroke();
       }
     }
 
     // F-Holes & Volumetric Amber Light Shafts
     g2d.save(); g2d.globalCompositeOperation = 'lighter';
-    const sway = Math.sin(t * 0.45) * 22 + px * 0.6;
+    const sway = Math.sin(t * 0.45) * lxVar.swayAmp + px * 0.6;
     [-1, 1].forEach(side => {
       const fx = W * 0.5 + side * Math.min(W * 0.22, 190) + px * 0.4, fy = H * 0.24 + py * 0.3;
       const rayGrad = g2d.createLinearGradient(fx, fy, fx - side * 90 + sway, H * 0.85);
@@ -884,8 +887,8 @@
     spGrad.addColorStop(1, 'rgba(80, 38, 12, 0.32)');
     g2d.fillStyle = spGrad; g2d.fillRect(spX - 6, H * 0.1, 12, H * 0.74);
 
-    for (let k = 0; k < 3; k++) {
-      const rPhase = ((t * 0.65 + k * 0.33) % 1), rad = 20 + rPhase * (135 + subPulse * 85);
+    for (let k = 0; k < lxVar.ringCount; k++) {
+      const rPhase = ((t * 0.65 + k / lxVar.ringCount) % 1), rad = 20 + rPhase * (135 + subPulse * 85);
       g2d.beginPath(); g2d.ellipse(spX, spY, rad, rad * 0.36, 0, 0, Math.PI * 2);
       g2d.strokeStyle = `rgba(255, 196, 108, ${((1 - rPhase) * (0.28 + state.celloExcitation * 0.35)).toFixed(3)})`;
       g2d.lineWidth = 1.5; g2d.stroke();
@@ -903,7 +906,7 @@
         const yn = y / H, disp = Math.sin(yn * Math.PI * freqMode + t * (26 + s * 6)) * amp * Math.sin(yn * Math.PI);
         if (y === 0) g2d.moveTo(sx + disp, y); else g2d.lineTo(sx + disp, y);
       }
-      g2d.strokeStyle = `rgba(245, 166, 66, ${(0.22 + state.stringEnergy[s] * 0.34).toFixed(3)})`;
+      g2d.strokeStyle = `rgba(${lxVar.c1.r}, ${lxVar.c1.g}, ${lxVar.c1.b}, ${(0.22 + state.stringEnergy[s] * 0.34).toFixed(3)})`;
       g2d.lineWidth = 7.5 - s * 0.7; g2d.stroke();
       g2d.strokeStyle = `rgba(255, 236, 196, ${(0.52 + state.stringEnergy[s] * 0.48).toFixed(3)})`;
       g2d.lineWidth = 2.4 - s * 0.38; g2d.stroke();
@@ -1048,6 +1051,8 @@
       showToast('Inside the Spruce Active — Swipe the 4 Strings');
     });
     document.getElementById('btn-play').addEventListener('click', togglePlay);
+    const lxB = document.getElementById('lxMutateStudioBtn');
+    if (lxB) lxB.addEventListener('click', () => { if (window.PRIOVEX_LUMAVEX) { lxVar = window.PRIOVEX_LUMAVEX.createStudioVariation('inside-the-spruce'); showToast('LUMAVEX™ ' + lxVar.label); } });
     document.getElementById('recStudioDrawerBtn').addEventListener('click', () => {
       if (!window.PRIOVEX_REC_STUDIO) return;
       window.PRIOVEX_REC_STUDIO.register({
@@ -1179,6 +1184,5 @@
   });
 })();
 </script>
-<script src="./priovex-core.js" data-pvx-app="inside-the-spruce"></script>
 </body>
 </html>

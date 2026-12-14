@@ -951,7 +951,7 @@
           <strong id="topWidthVal">125%</strong>
         </div>
 
-        <span class="badge-binaural">&#127911; HEADPHONES · 3D DOPPLER</span>
+        <span class="badge-binaural">&#127911; HEADPHONES &middot; 3D DOPPLER</span><span class="vexora-badge-pill" data-vexora-info role="button" tabindex="0" style="padding:3px 5px 3px 9px;font-size:10px;"><span class="vx-name">VEXORA&trade;</span><span class="vexora-q-btn" style="width:17px;height:17px;font-size:10px;" aria-hidden="true">?</span></span><span class="lumavex-badge-pill" data-lumavex-info role="button" tabindex="0" style="padding:3px 5px 3px 9px;font-size:10px;"><span class="lx-name">LUMAVEX&trade;</span><span class="lumavex-q-btn" style="width:17px;height:17px;font-size:10px;" aria-hidden="true">?</span></span><button id="lxMutateStudioBtn" type="button" class="btn" style="padding:4px 8px;font-size:0.68rem;" title="Roll New LUMAVEX™ Visual Mood">&#8635; Visual</button>
         <button id="zenBtn" type="button" class="btn">Zen</button>
         <div id="priovexCoreSlot"></div>
       </div>
@@ -1098,6 +1098,7 @@
   </div>
 </div>
 
+<script src="./priovex-core.js" data-pvx-app="night-current"></script>
 <script>
 
 (function () {
@@ -2546,6 +2547,9 @@
   }
 
   let animTime = 0, rafId = null, ncCachedDockH = 220, ncDockOpen = true, ncCachedMeters = [];
+  let lxVar = (window.PRIOVEX_LUMAVEX && window.PRIOVEX_LUMAVEX.createStudioVariation("night-current")) || { hash: "LMX-HWY", label: "Sodium Cyan", c1: {r:34,g:230,b:255}, c2: {r:255,g:146,b:43}, skyBot: "#0b223c", rainTilt: 3.0, beaconOrbit: 0.26 };
+  const lxBtn = document.getElementById("lxMutateStudioBtn");
+  if (lxBtn) lxBtn.addEventListener("click", function () { if (window.PRIOVEX_LUMAVEX) { lxVar = window.PRIOVEX_LUMAVEX.createStudioVariation("night-current"); showToast("LUMAVEX™ " + lxVar.label); } });
   function refreshNcLayoutCache() {
     const dk = document.getElementById("consoleDock");
     ncDockOpen = !!(dk && !dk.classList.contains("collapsed") && !overlay.classList.contains("zen-mode"));
@@ -2616,15 +2620,15 @@
     const skyGrad = roadCtx.createLinearGradient(0, 0, 0, horizonY);
     skyGrad.addColorStop(0, "#02040a");
     skyGrad.addColorStop(0.65, "#061022");
-    skyGrad.addColorStop(1, ncState.sirenFlash > 0.1 ? "#2b1320" : "#0b223c");
+    skyGrad.addColorStop(1, ncState.sirenFlash > 0.1 ? "#2b1320" : lxVar.skyBot);
     roadCtx.fillStyle = skyGrad;
     roadCtx.fillRect(0, 0, vw, horizonY);
 
     // Horizon Glow
     const glowR = Math.max(vw, vh) * (0.34 + ncState.kickFlash * 0.08);
     const hGlow = roadCtx.createRadialGradient(vanishX, horizonY, 4, vanishX, horizonY, glowR);
-    hGlow.addColorStop(0, `rgba(34, 230, 255, ${(0.28 + ncState.kickFlash * 0.22).toFixed(3)})`);
-    hGlow.addColorStop(0.45, `rgba(255, 146, 43, ${(0.14 + ncState.snareFlash * 0.14).toFixed(3)})`);
+    hGlow.addColorStop(0, `rgba(${lxVar.c1.r}, ${lxVar.c1.g}, ${lxVar.c1.b}, ${(0.28 + ncState.kickFlash * 0.22).toFixed(3)})`);
+    hGlow.addColorStop(0.45, `rgba(${lxVar.c2.r}, ${lxVar.c2.g}, ${lxVar.c2.b}, ${(0.14 + ncState.snareFlash * 0.14).toFixed(3)})`);
     hGlow.addColorStop(1, "rgba(3, 5, 10, 0)");
     roadCtx.fillStyle = hGlow;
     roadCtx.fillRect(0, 0, vw, vh);
@@ -2643,8 +2647,8 @@
       roadCtx.moveTo(vanishX + off * 8, horizonY);
       roadCtx.lineTo(vanishX + off * vw * 0.44, vh);
       roadCtx.strokeStyle = i === 0 || i === 4
-        ? "rgba(255, 146, 43, 0.45)"
-        : "rgba(34, 230, 255, 0.34)";
+        ? `rgba(${lxVar.c2.r}, ${lxVar.c2.g}, ${lxVar.c2.b}, 0.45)`
+        : `rgba(${lxVar.c1.r}, ${lxVar.c1.g}, ${lxVar.c1.b}, 0.34)`;
       roadCtx.lineWidth = i === 2 ? 2.2 : 1.5;
       roadCtx.stroke();
     });
@@ -2660,7 +2664,7 @@
       const spread = 18 + persp * vw * 0.72;
 
       // Center road reflection pulse
-      roadCtx.fillStyle = `rgba(34, 230, 255, ${(0.12 + persp * 0.45).toFixed(3)})`;
+      roadCtx.fillStyle = `rgba(${lxVar.c1.r}, ${lxVar.c1.g}, ${lxVar.c1.b}, ${(0.12 + persp * 0.45).toFixed(3)})`;
       roadCtx.fillRect(vanishX - 2 - persp * 4, y, 4 + persp * 8, 2 + persp * 12);
 
       // Left & Right Overhead Sodium Highway Lights
@@ -2670,7 +2674,7 @@
         const lx = vanishX + side * spread;
         const lg = roadCtx.createRadialGradient(lx, lampY, 0.5, lx, lampY, lampR * 3.2);
         lg.addColorStop(0, "rgba(255, 200, 110, 0.92)");
-        lg.addColorStop(0.4, "rgba(255, 146, 43, 0.35)");
+        lg.addColorStop(0.4, `rgba(${lxVar.c2.r}, ${lxVar.c2.g}, ${lxVar.c2.b}, 0.38)`);
         lg.addColorStop(1, "rgba(255, 146, 43, 0)");
         roadCtx.fillStyle = lg;
         roadCtx.beginPath();
@@ -2678,7 +2682,7 @@
         roadCtx.fill();
 
         // Wet reflection on asphalt
-        roadCtx.fillStyle = `rgba(255, 146, 43, ${(0.08 + persp * 0.25).toFixed(3)})`;
+        roadCtx.fillStyle = `rgba(${lxVar.c2.r}, ${lxVar.c2.g}, ${lxVar.c2.b}, ${(0.08 + persp * 0.25).toFixed(3)})`;
         roadCtx.fillRect(lx - lampR, y, lampR * 2, 2 + persp * 18);
       });
     }
@@ -2708,7 +2712,7 @@
       const rx = r.x * vw;
       const ry = r.y * vh;
       roadCtx.moveTo(rx, ry);
-      roadCtx.lineTo(rx - 3 * dopplerVel, ry + r.len);
+      roadCtx.lineTo(rx - lxVar.rainTilt * dopplerVel, ry + r.len);
     }
     roadCtx.stroke();
 
@@ -3003,6 +3007,5 @@
 })();
 
 </script>
-<script src="./priovex-core.js" data-pvx-app="night-current"></script>
 </body>
 </html>

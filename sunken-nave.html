@@ -517,7 +517,7 @@
         <strong id="topWidthVal">130%</strong>
       </div>
 
-      <span class="badge-binaural">&#127911; HEADPHONES · 3D HRTF</span>
+      <span class="badge-binaural">&#127911; HEADPHONES &middot; 3D HRTF</span><span class="vexora-badge-pill" data-vexora-info role="button" tabindex="0" style="padding:3px 5px 3px 9px;font-size:10px;"><span class="vx-name">VEXORA&trade;</span><span class="vexora-q-btn" style="width:17px;height:17px;font-size:10px;" aria-hidden="true">?</span></span><span class="lumavex-badge-pill" data-lumavex-info role="button" tabindex="0" style="padding:3px 5px 3px 9px;font-size:10px;"><span class="lx-name">LUMAVEX&trade;</span><span class="lumavex-q-btn" style="width:17px;height:17px;font-size:10px;" aria-hidden="true">?</span></span><button id="lxMutateStudioBtn" type="button" class="btn" style="padding:4px 8px;font-size:0.68rem;" title="Roll New LUMAVEX™ Visual Mood">&#8635; Visual</button>
       <button id="zenBtn" type="button" class="btn">Zen</button>
       <div id="priovexCoreSlot"></div>
     </div>
@@ -661,6 +661,7 @@
   </section>
 </div>
 
+<script src="./priovex-core.js" data-pvx-app="sunken-nave"></script>
 <script>
 (function () {
   "use strict";
@@ -1896,6 +1897,9 @@
   }
 
   let tAnim = 0, rafId = null, cachedDockH = 220, dockIsOpen = true, cachedMeterEls = [];
+  let lxVar = (window.PRIOVEX_LUMAVEX && window.PRIOVEX_LUMAVEX.createStudioVariation("sunken-nave")) || { hash: "LMX-NAVE", label: "Abyssal Cyan", c1: {r:34,g:211,b:238}, c2: {r:129,g:140,b:248}, c3: {r:52,g:211,b:153}, rayCount: 5, roseSpokes: 12, raySway: 28, spinSign: 1 };
+  const lxBtn = document.getElementById("lxMutateStudioBtn");
+  if (lxBtn) lxBtn.addEventListener("click", function () { if (window.PRIOVEX_LUMAVEX) { lxVar = window.PRIOVEX_LUMAVEX.createStudioVariation("sunken-nave"); showToast("LUMAVEX™ " + lxVar.label + " [" + lxVar.hash + "]"); } });
   function refreshLayoutCache() {
     const dk = document.getElementById("consoleDock");
     dockIsOpen = !!(dk && !dk.classList.contains("collapsed") && !document.body.classList.contains("zen-mode"));
@@ -1965,12 +1969,12 @@
     naveCtx.fillRect(0, 0, vw, vh);
 
     // Volumetric Underwater God Rays from Vaulted Ceiling
-    for (let r = 0; r < 5; r++) {
-      const rx = vw * (0.18 + r * 0.16) + Math.sin(tAnim * 0.5 + r) * 28;
+    for (let r = 0; r < lxVar.rayCount; r++) {
+      const rx = vw * (0.14 + (r / Math.max(1, lxVar.rayCount - 1)) * 0.72) + Math.sin(tAnim * 0.5 + r) * lxVar.raySway;
       const rayGrad = naveCtx.createLinearGradient(rx, 0, rx + 40, vh * 0.85);
-      const alpha = (0.045 + state.organFlash * 0.04 + state.kickFlash * 0.03).toFixed(3);
-      rayGrad.addColorStop(0, `rgba(34, 211, 238, ${alpha})`);
-      rayGrad.addColorStop(0.6, `rgba(129, 140, 248, ${(alpha * 0.5).toFixed(3)})`);
+      const alpha = (0.048 + state.organFlash * 0.04 + state.kickFlash * 0.03).toFixed(3);
+      rayGrad.addColorStop(0, `rgba(${lxVar.c1.r}, ${lxVar.c1.g}, ${lxVar.c1.b}, ${alpha})`);
+      rayGrad.addColorStop(0.6, `rgba(${lxVar.c2.r}, ${lxVar.c2.g}, ${lxVar.c2.b}, ${(alpha * 0.5).toFixed(3)})`);
       rayGrad.addColorStop(1, "rgba(2, 6, 15, 0)");
       naveCtx.fillStyle = rayGrad;
       naveCtx.beginPath();
@@ -1985,8 +1989,8 @@
     // Distant Glowing Gothic Rose Window
     const roseR = Math.min(vw, vh) * (0.11 + state.kickFlash * 0.015);
     const roseGrad = naveCtx.createRadialGradient(vx, vy - roseR * 0.55, 2, vx, vy - roseR * 0.55, roseR * 2.2);
-    roseGrad.addColorStop(0, `rgba(129, 140, 248, ${(0.45 + state.organFlash * 0.35).toFixed(3)})`);
-    roseGrad.addColorStop(0.45, `rgba(34, 211, 238, ${(0.22 + state.sonarFlash * 0.2).toFixed(3)})`);
+    roseGrad.addColorStop(0, `rgba(${lxVar.c2.r}, ${lxVar.c2.g}, ${lxVar.c2.b}, ${(0.45 + state.organFlash * 0.35).toFixed(3)})`);
+    roseGrad.addColorStop(0.45, `rgba(${lxVar.c1.r}, ${lxVar.c1.g}, ${lxVar.c1.b}, ${(0.22 + state.sonarFlash * 0.2).toFixed(3)})`);
     roseGrad.addColorStop(1, "rgba(2, 6, 15, 0)");
     naveCtx.fillStyle = roseGrad;
     naveCtx.beginPath();
@@ -1996,14 +2000,14 @@
     // Rose Window Tracery Spokes
     naveCtx.save();
     naveCtx.translate(vx, vy - roseR * 0.55);
-    naveCtx.rotate(tAnim * 0.06);
+    naveCtx.rotate(tAnim * 0.06 * lxVar.spinSign);
     naveCtx.strokeStyle = `rgba(186, 230, 253, ${(0.25 + state.organFlash * 0.3).toFixed(3)})`;
     naveCtx.lineWidth = 1.2;
     naveCtx.beginPath();
     naveCtx.arc(0, 0, roseR * 0.72, 0, Math.PI * 2);
     naveCtx.stroke();
-    for (let s = 0; s < 12; s++) {
-      const a = (s / 12) * Math.PI * 2;
+    for (let s = 0; s < lxVar.roseSpokes; s++) {
+      const a = (s / lxVar.roseSpokes) * Math.PI * 2;
       naveCtx.beginPath();
       naveCtx.moveTo(0, 0);
       naveCtx.lineTo(Math.cos(a) * roseR * 0.72, Math.sin(a) * roseR * 0.72);
@@ -2026,7 +2030,7 @@
       const alpha = Math.min(0.85, 0.08 + persp * 0.65);
 
       // Pointed Gothic Ribbed Arch
-      naveCtx.strokeStyle = `rgba(56, 189, 248, ${alpha.toFixed(3)})`;
+      naveCtx.strokeStyle = `rgba(${lxVar.c1.r}, ${lxVar.c1.g}, ${lxVar.c1.b}, ${alpha.toFixed(3)})`;
       naveCtx.lineWidth = 1.2 + persp * 3.2;
       naveCtx.beginPath();
       naveCtx.moveTo(vx - halfW, floorY);
@@ -2037,7 +2041,7 @@
       naveCtx.stroke();
 
       // Underwater Floor Ripple Line
-      naveCtx.strokeStyle = `rgba(52, 211, 153, ${(alpha * 0.35).toFixed(3)})`;
+      naveCtx.strokeStyle = `rgba(${lxVar.c3.r}, ${lxVar.c3.g}, ${lxVar.c3.b}, ${(alpha * 0.35).toFixed(3)})`;
       naveCtx.lineWidth = 1;
       naveCtx.beginPath();
       naveCtx.moveTo(vx - halfW, floorY);
@@ -2252,6 +2256,5 @@
   });
 })();
 </script>
-<script src="./priovex-core.js" data-pvx-app="sunken-nave"></script>
 </body>
 </html>

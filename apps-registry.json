@@ -1,12 +1,12 @@
 {
-  "hubVersion": "0.03",
+  "hubVersion": "0.05",
   "brand": {
     "name": "PRIOVEX | LABS",
     "url": "./index.html",
     "canonicalOrigin": "https://labs.priovex.app",
     "socialHandle": "@priovexofficial",
     "socialUrl": "https://x.com/priovexofficial",
-    "tagline": "Headphones \u00b7 Touch \u00b7 3D Binaural Sound"
+    "tagline": "Headphones · Touch · 3D Binaural Sound"
   },
   "ecosystem": [
     {
@@ -23,27 +23,27 @@
       "id": "velvet-voltage",
       "num": "01",
       "title": "VELVET VOLTAGE",
-      "subtitle": "PHSE Generative Cello & Organic Sanctuary \u00b7 8 Art Worlds",
+      "subtitle": "VEXORA™ Audio + LUMAVEX™ Algorithmic Visuals · 8 Classic Worlds",
       "category": "Flagship 3D Studio",
       "file": "velvet-voltage.html",
       "visualTheme": "velvet",
       "standalone": true,
       "featured": true,
-      "badge": "PHSE Seed Engine \u00b7 8 Worlds",
-      "bpm": "92\u2013126 BPM",
+      "badge": "VEXORA™ + LUMAVEX™",
+      "bpm": "92–126 BPM",
       "accent": "#e8b86d",
       "accentSecondary": "#58c9ec",
-      "description": "Powered by the PRIOVEX Harmonic Seed Engine (PHSE): every launch generates a fresh, musical, ear-pleasing harmonic progression, visual world, and lyrical cello/marimba intro. Includes 8 art installations, Tropical & Trip modes, consolidated 3-drawer controls, and Dual A+V / 24-bit WAV recording.",
+      "description": "Powered by VEXORA™ Audio & LUMAVEX™ Algorithmic Visuals: every launch composes a fresh, ear-pleasing musical progression AND a brand-new multi-layer algorithmic visual world using color harmony theory, Lissajous/Chladni/phyllotaxis geometry, and 8 classic gallery installations.",
       "tags": [
-        "PHSE Seed Engine",
+        "VEXORA™ Audio",
+        "LUMAVEX™ Visuals",
         "8 Art Worlds",
-        "Tropical & Trip",
         "Dual A+V + WAV"
       ],
       "tutorial": [
         {
-          "title": "Put On Headphones \u2014 Unique Seed Every Startup",
-          "body": "Velvet Voltage's PRIOVEX Harmonic Seed Engine (PHSE) composes a fresh, ear-pleasing musical mode, chord progression, melodic motif, and art world every time you open it. Tap '\u21bb New Seed' anytime to roll a new sonic landscape."
+          "title": "Put On Headphones — Unique Seed Every Startup",
+          "body": "Every startup rolls a unique VEXORA™ musical seed AND a unique LUMAVEX™ algorithmic visual genome (color harmony, atmospheric field, and harmonic geometry). Tap '↻ New Seed' anytime to generate a brand-new world."
         },
         {
           "title": "Touch & Bow Directly on the Canvas",
@@ -59,22 +59,22 @@
       "id": "sunken-nave",
       "num": "02",
       "title": "THE SUNKEN NAVE",
-      "subtitle": "Submerged Gothic Cathedral \u00b7 Octobass-Cello & Hydro-Organ",
+      "subtitle": "Submerged Gothic Cathedral · Octobass-Cello & Hydro-Organ",
       "category": "Flagship 3D Studio",
       "file": "sunken-nave.html",
       "visualTheme": "cathedral",
       "standalone": true,
       "featured": true,
-      "badge": "3D Cathedral \u00b7 Clean Hydro FX",
-      "bpm": "118\u2013132 BPM",
+      "badge": "LUMAVEX™ Cathedral · VEXORA™",
+      "bpm": "118–132 BPM",
       "accent": "#22d3ee",
       "accentSecondary": "#818cf8",
       "description": "3D submerged gothic cathedral powered by an Octobass-Cello hybrid & Hydro-Organ engine, 10 HRTF stems, distortion-free Butterworth Hydro Pressure filtering with Hold/Latch ON by default, 120 Hz LR4 mono sub, and Universal Rec Studio.",
       "tags": [
         "Octobass-Cello",
         "Hydro-Organ",
-        "Latched XY",
-        "Zero Distortion"
+        "LUMAVEX™ Seeds",
+        "Latched XY"
       ],
       "tutorial": [
         {
@@ -95,26 +95,26 @@
       "id": "night-current",
       "num": "03",
       "title": "NIGHT CURRENT",
-      "subtitle": "3D Binaural Doppler Velocity Studio \u00b7 Liquid DnB & UKG",
+      "subtitle": "3D Binaural Doppler Velocity Studio · Liquid DnB & UKG",
       "category": "Flagship 3D Studio",
       "file": "night-current.html",
       "visualTheme": "highway",
       "standalone": true,
       "featured": true,
-      "badge": "3D Doppler \u00b7 HRTF",
-      "bpm": "134\u2013174 BPM",
+      "badge": "LUMAVEX™ Doppler · VEXORA™",
+      "bpm": "134–174 BPM",
       "accent": "#22e6ff",
       "accentSecondary": "#ff922b",
       "description": "3D nocturnal wet-asphalt highway engine with 10-stem HRTF mixer, Cello legato lead, 4 DnB / UKG / Breakbeat kits, Latched Touch XY Doppler velocity & smooth slicer, zero-distortion M/S mastering, and Universal Rec Studio.",
       "tags": [
         "Liquid DnB",
         "Doppler HRTF",
-        "Cello Legato",
+        "LUMAVEX™ Seeds",
         "60fps HD Rec"
       ],
       "tutorial": [
         {
-          "title": "Headphones Recommended \u2014 Nocturnal Doppler",
+          "title": "Headphones Recommended — Nocturnal Doppler",
           "body": "Tap PLAY to ignite the wet-asphalt highway engine across Liquid DnB (174), Deep Roller (172), Nocturnal UKG (134), and Cinematic Breakbeat (140)."
         },
         {
@@ -131,21 +131,21 @@
       "id": "inside-the-spruce",
       "num": "04",
       "title": "INSIDE THE SPRUCE",
-      "subtitle": "3D Concert Cello Soundbox \u00b7 4 Procedural Wood Chambers",
+      "subtitle": "3D Concert Cello Soundbox · 4 Procedural Wood Chambers",
       "category": "Flagship 3D Studio",
       "file": "spruce.html",
       "visualTheme": "spruce",
       "standalone": true,
       "featured": true,
-      "badge": "New \u00b7 Concert Cello Chamber",
-      "bpm": "96\u2013126 BPM",
+      "badge": "LUMAVEX™ Spruce · VEXORA™",
+      "bpm": "96–126 BPM",
       "accent": "#f5a642",
       "accentSecondary": "#49b6a8",
       "description": "Step inside the resonant amber soundbox of a concert cello. Swipe directly across the 4 glowing strings to bow live harmonics, switch 4 procedural stereo wood convolver rooms, shape 10 HRTF stems, and capture Dual A+V or 24-bit WAV.",
       "tags": [
         "Touch Strings",
         "4 Wood Rooms",
-        "10 HRTF Stems",
+        "LUMAVEX™ Seeds",
         "Rec Studio"
       ],
       "tutorial": [
@@ -163,5 +163,15 @@
         }
       ]
     }
-  ]
+  ],
+  "engine": {
+    "name": "VEXORA™",
+    "fullName": "PRIOVEX VEXORA™ Audio Engine",
+    "tagline": "Generative 3D HRTF Binaural Audio Engine"
+  },
+  "visualEngine": {
+    "name": "LUMAVEX™",
+    "fullName": "PRIOVEX LUMAVEX™ Visual Engine",
+    "tagline": "Algorithmic 60fps Audio-Reactive Visual Engine"
+  }
 }

@@ -1,11 +1,11 @@
 /* ============================================================================
- * PRIOVEX | LABS — Fast Global Core, Universal Rec Studio & Signature Previews (v0.03)
+ * PRIOVEX | LABS — Fast Global Core, Universal Rec Studio & Signature Previews (v0.05)
  * Zero inline base64 bloat · Zero layout thrashing · Relative Labs routing
  * ============================================================================ */
 (function () {
   "use strict";
 
-  const FALLBACK_REGISTRY = {"hubVersion": "0.03", "brand": {"name": "PRIOVEX | LABS", "url": "./index.html", "canonicalOrigin": "https://labs.priovex.app", "socialHandle": "@priovexofficial", "socialUrl": "https://x.com/priovexofficial", "tagline": "Headphones · Touch · 3D Binaural Sound"}, "ecosystem": [{"id": "quant-intel", "division": "QUANT & INTELLIGENCE", "label": "PRIOVEX Markets & Global Intelligence", "shortLabel": "Markets & Intel Terminal", "url": "https://markets.priovex.app", "description": "Live equity & options screening, technical charts, GDELT conflict radar, and real-time market intelligence."}], "apps": [{"id": "velvet-voltage", "num": "01", "title": "VELVET VOLTAGE", "subtitle": "PHSE Generative Cello & Organic Sanctuary · 8 Art Worlds", "category": "Flagship 3D Studio", "file": "velvet-voltage.html", "visualTheme": "velvet", "standalone": true, "featured": true, "badge": "PHSE Seed Engine · 8 Worlds", "bpm": "92–126 BPM", "accent": "#e8b86d", "accentSecondary": "#58c9ec", "description": "Powered by the PRIOVEX Harmonic Seed Engine (PHSE): every launch generates a fresh, musical, ear-pleasing harmonic progression, visual world, and lyrical cello/marimba intro. Includes 8 art installations, Tropical & Trip modes, consolidated 3-drawer controls, and Dual A+V / 24-bit WAV recording.", "tags": ["PHSE Seed Engine", "8 Art Worlds", "Tropical & Trip", "Dual A+V + WAV"], "tutorial": [{"title": "Put On Headphones — Unique Seed Every Startup", "body": "Velvet Voltage's PRIOVEX Harmonic Seed Engine (PHSE) composes a fresh, ear-pleasing musical mode, chord progression, melodic motif, and art world every time you open it. Tap '↻ New Seed' anytime to roll a new sonic landscape."}, {"title": "Touch & Bow Directly on the Canvas", "body": "Tap or glide across the full-screen canvas to bow luminous cello harmonics and spark ribbons with ultra-responsive zero-lag touch."}, {"title": "Consolidated 3-Tab Studio Dock", "body": "All studio controls are streamlined into 3 focused hubs right on the bottom dock: Visuals (8 Art Worlds & Trip FX), Sound & FX (Groove/Stems + Master LPF/XY Pad), and Rec & Vault (Dual A+V, 24-bit WAV, Visual Only & 6 Hot-Cues)."}]}, {"id": "sunken-nave", "num": "02", "title": "THE SUNKEN NAVE", "subtitle": "Submerged Gothic Cathedral · Octobass-Cello & Hydro-Organ", "category": "Flagship 3D Studio", "file": "sunken-nave.html", "visualTheme": "cathedral", "standalone": true, "featured": true, "badge": "3D Cathedral · Clean Hydro FX", "bpm": "118–132 BPM", "accent": "#22d3ee", "accentSecondary": "#818cf8", "description": "3D submerged gothic cathedral powered by an Octobass-Cello hybrid & Hydro-Organ engine, 10 HRTF stems, distortion-free Butterworth Hydro Pressure filtering with Hold/Latch ON by default, 120 Hz LR4 mono sub, and Universal Rec Studio.", "tags": ["Octobass-Cello", "Hydro-Organ", "Latched XY", "Zero Distortion"], "tutorial": [{"title": "Put On Headphones for 3D Cathedral Depth", "body": "Tap PLAY to awaken the submerged gothic cathedral and its 10 mixable HRTF spatial stems. Drag across the canvas to steer through the flooded arches."}, {"title": "Clean Hydro Pressure & Latched XY Pad", "body": "Open FX & Touch XY to sweep the distortion-free Hydro Pressure filter and smooth beat-synced cathedral gate. Hold / Latch is ON by default so your sculpted tone locks in place when you lift your finger."}, {"title": "Universal Rec Studio & Sample Vault", "body": "Tap Rec Studio to capture Dual A+V (60fps HD), Silent Video Only, or Lossless 24/32-bit WAV, preview your take, download it, or save directly to your shared Sample Vault."}]}, {"id": "night-current", "num": "03", "title": "NIGHT CURRENT", "subtitle": "3D Binaural Doppler Velocity Studio · Liquid DnB & UKG", "category": "Flagship 3D Studio", "file": "night-current.html", "visualTheme": "highway", "standalone": true, "featured": true, "badge": "3D Doppler · HRTF", "bpm": "134–174 BPM", "accent": "#22e6ff", "accentSecondary": "#ff922b", "description": "3D nocturnal wet-asphalt highway engine with 10-stem HRTF mixer, Cello legato lead, 4 DnB / UKG / Breakbeat kits, Latched Touch XY Doppler velocity & smooth slicer, zero-distortion M/S mastering, and Universal Rec Studio.", "tags": ["Liquid DnB", "Doppler HRTF", "Cello Legato", "60fps HD Rec"], "tutorial": [{"title": "Headphones Recommended — Nocturnal Doppler", "body": "Tap PLAY to ignite the wet-asphalt highway engine across Liquid DnB (174), Deep Roller (172), Nocturnal UKG (134), and Cinematic Breakbeat (140)."}, {"title": "3D Highway & Latched Doppler XY", "body": "Drag the canvas to steer camera yaw/pitch. Open FX & Touch XY to lock Doppler fly-by speed and smooth beat slicing (Hold / Latch enabled by default)."}, {"title": "Universal Rec Studio", "body": "Capture Dual A+V, Silent Video, or Lossless 24/32-bit WAV with instant preview and shared Vault saving."}]}, {"id": "inside-the-spruce", "num": "04", "title": "INSIDE THE SPRUCE", "subtitle": "3D Concert Cello Soundbox · 4 Procedural Wood Chambers", "category": "Flagship 3D Studio", "file": "spruce.html", "visualTheme": "spruce", "standalone": true, "featured": true, "badge": "New · Concert Cello Chamber", "bpm": "96–126 BPM", "accent": "#f5a642", "accentSecondary": "#49b6a8", "description": "Step inside the resonant amber soundbox of a concert cello. Swipe directly across the 4 glowing strings to bow live harmonics, switch 4 procedural stereo wood convolver rooms, shape 10 HRTF stems, and capture Dual A+V or 24-bit WAV.", "tags": ["Touch Strings", "4 Wood Rooms", "10 HRTF Stems", "Rec Studio"], "tutorial": [{"title": "Step Inside the Cello Soundbox", "body": "Put on headphones and tap Enter the Soundbox. Swipe or tap directly across the 4 illuminated cello strings on the canvas to bow live harmonic phrases."}, {"title": "4 Procedural Acoustic Wood Rooms", "body": "Open Rooms & Master to morph between Inside the Soundbox (0.45s), Luthier's Cedar Workshop (1.1s), Stradivari Recital Hall (2.4s), and Alpine Spruce Forest (4.2s)."}, {"title": "Universal Rec Studio & Shared Vault", "body": "Tap Rec Studio in the top bar for Dual A+V (60fps HD), Lossless 24/32-bit WAV, or Visual Only capture, or import samples into Stem 10."}]}]};
+  const FALLBACK_REGISTRY = {"hubVersion": "0.05", "brand": {"name": "PRIOVEX | LABS", "url": "./index.html", "canonicalOrigin": "https://labs.priovex.app", "socialHandle": "@priovexofficial", "socialUrl": "https://x.com/priovexofficial", "tagline": "Headphones · Touch · 3D Binaural Sound"}, "ecosystem": [{"id": "quant-intel", "division": "QUANT & INTELLIGENCE", "label": "PRIOVEX Markets & Global Intelligence", "shortLabel": "Markets & Intel Terminal", "url": "https://markets.priovex.app", "description": "Live equity & options screening, technical charts, GDELT conflict radar, and real-time market intelligence."}], "apps": [{"id": "velvet-voltage", "num": "01", "title": "VELVET VOLTAGE", "subtitle": "VEXORA™ Audio + LUMAVEX™ Algorithmic Visuals · 8 Classic Worlds", "category": "Flagship 3D Studio", "file": "velvet-voltage.html", "visualTheme": "velvet", "standalone": true, "featured": true, "badge": "VEXORA™ + LUMAVEX™", "bpm": "92–126 BPM", "accent": "#e8b86d", "accentSecondary": "#58c9ec", "description": "Powered by VEXORA™ Audio & LUMAVEX™ Algorithmic Visuals: every launch composes a fresh, ear-pleasing musical progression AND a brand-new multi-layer algorithmic visual world using color harmony theory, Lissajous/Chladni/phyllotaxis geometry, and 8 classic gallery installations.", "tags": ["VEXORA™ Audio", "LUMAVEX™ Visuals", "8 Art Worlds", "Dual A+V + WAV"], "tutorial": [{"title": "Put On Headphones — Unique Seed Every Startup", "body": "Every startup rolls a unique VEXORA™ musical seed AND a unique LUMAVEX™ algorithmic visual genome (color harmony, atmospheric field, and harmonic geometry). Tap '↻ New Seed' anytime to generate a brand-new world."}, {"title": "Touch & Bow Directly on the Canvas", "body": "Tap or glide across the full-screen canvas to bow luminous cello harmonics and spark ribbons with ultra-responsive zero-lag touch."}, {"title": "Consolidated 3-Tab Studio Dock", "body": "All studio controls are streamlined into 3 focused hubs right on the bottom dock: Visuals (8 Art Worlds & Trip FX), Sound & FX (Groove/Stems + Master LPF/XY Pad), and Rec & Vault (Dual A+V, 24-bit WAV, Visual Only & 6 Hot-Cues)."}]}, {"id": "sunken-nave", "num": "02", "title": "THE SUNKEN NAVE", "subtitle": "Submerged Gothic Cathedral · Octobass-Cello & Hydro-Organ", "category": "Flagship 3D Studio", "file": "sunken-nave.html", "visualTheme": "cathedral", "standalone": true, "featured": true, "badge": "LUMAVEX™ Cathedral · VEXORA™", "bpm": "118–132 BPM", "accent": "#22d3ee", "accentSecondary": "#818cf8", "description": "3D submerged gothic cathedral powered by an Octobass-Cello hybrid & Hydro-Organ engine, 10 HRTF stems, distortion-free Butterworth Hydro Pressure filtering with Hold/Latch ON by default, 120 Hz LR4 mono sub, and Universal Rec Studio.", "tags": ["Octobass-Cello", "Hydro-Organ", "LUMAVEX™ Seeds", "Latched XY"], "tutorial": [{"title": "Put On Headphones for 3D Cathedral Depth", "body": "Tap PLAY to awaken the submerged gothic cathedral and its 10 mixable HRTF spatial stems. Drag across the canvas to steer through the flooded arches."}, {"title": "Clean Hydro Pressure & Latched XY Pad", "body": "Open FX & Touch XY to sweep the distortion-free Hydro Pressure filter and smooth beat-synced cathedral gate. Hold / Latch is ON by default so your sculpted tone locks in place when you lift your finger."}, {"title": "Universal Rec Studio & Sample Vault", "body": "Tap Rec Studio to capture Dual A+V (60fps HD), Silent Video Only, or Lossless 24/32-bit WAV, preview your take, download it, or save directly to your shared Sample Vault."}]}, {"id": "night-current", "num": "03", "title": "NIGHT CURRENT", "subtitle": "3D Binaural Doppler Velocity Studio · Liquid DnB & UKG", "category": "Flagship 3D Studio", "file": "night-current.html", "visualTheme": "highway", "standalone": true, "featured": true, "badge": "LUMAVEX™ Doppler · VEXORA™", "bpm": "134–174 BPM", "accent": "#22e6ff", "accentSecondary": "#ff922b", "description": "3D nocturnal wet-asphalt highway engine with 10-stem HRTF mixer, Cello legato lead, 4 DnB / UKG / Breakbeat kits, Latched Touch XY Doppler velocity & smooth slicer, zero-distortion M/S mastering, and Universal Rec Studio.", "tags": ["Liquid DnB", "Doppler HRTF", "LUMAVEX™ Seeds", "60fps HD Rec"], "tutorial": [{"title": "Headphones Recommended — Nocturnal Doppler", "body": "Tap PLAY to ignite the wet-asphalt highway engine across Liquid DnB (174), Deep Roller (172), Nocturnal UKG (134), and Cinematic Breakbeat (140)."}, {"title": "3D Highway & Latched Doppler XY", "body": "Drag the canvas to steer camera yaw/pitch. Open FX & Touch XY to lock Doppler fly-by speed and smooth beat slicing (Hold / Latch enabled by default)."}, {"title": "Universal Rec Studio", "body": "Capture Dual A+V, Silent Video, or Lossless 24/32-bit WAV with instant preview and shared Vault saving."}]}, {"id": "inside-the-spruce", "num": "04", "title": "INSIDE THE SPRUCE", "subtitle": "3D Concert Cello Soundbox · 4 Procedural Wood Chambers", "category": "Flagship 3D Studio", "file": "spruce.html", "visualTheme": "spruce", "standalone": true, "featured": true, "badge": "LUMAVEX™ Spruce · VEXORA™", "bpm": "96–126 BPM", "accent": "#f5a642", "accentSecondary": "#49b6a8", "description": "Step inside the resonant amber soundbox of a concert cello. Swipe directly across the 4 glowing strings to bow live harmonics, switch 4 procedural stereo wood convolver rooms, shape 10 HRTF stems, and capture Dual A+V or 24-bit WAV.", "tags": ["Touch Strings", "4 Wood Rooms", "LUMAVEX™ Seeds", "Rec Studio"], "tutorial": [{"title": "Step Inside the Cello Soundbox", "body": "Put on headphones and tap Enter the Soundbox. Swipe or tap directly across the 4 illuminated cello strings on the canvas to bow live harmonic phrases."}, {"title": "4 Procedural Acoustic Wood Rooms", "body": "Open Rooms & Master to morph between Inside the Soundbox (0.45s), Luthier's Cedar Workshop (1.1s), Stradivari Recital Hall (2.4s), and Alpine Spruce Forest (4.2s)."}, {"title": "Universal Rec Studio & Shared Vault", "body": "Tap Rec Studio in the top bar for Dual A+V (60fps HD), Lossless 24/32-bit WAV, or Visual Only capture, or import samples into Stem 10."}]}], "engine": {"name": "VEXORA™", "fullName": "PRIOVEX VEXORA™ Audio Engine", "tagline": "Generative 3D HRTF Binaural Audio Engine"}, "visualEngine": {"name": "LUMAVEX™", "fullName": "PRIOVEX LUMAVEX™ Visual Engine", "tagline": "Algorithmic 60fps Audio-Reactive Visual Engine"}};
 
   // Detect whether current page is inside /playground/ subdirectory
   const IS_SUBDIR = /\/playground\//i.test(window.location.pathname || "");
@@ -92,6 +92,172 @@
       }
       .pvx-tut-btn.primary { background: linear-gradient(135deg, #1d9bf0, #0ea5e9); border-color: #38bdf8; color: #fff; }
       .pvx-tut-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+      /* VEXORA™ Branded Pill & (?) Trigger */
+      .vexora-badge-pill {
+        display: inline-flex; align-items: center; gap: 7px; padding: 5px 7px 5px 12px;
+        border-radius: 999px; background: linear-gradient(135deg, rgba(16, 26, 46, 0.94), rgba(12, 18, 34, 0.96));
+        border: 1px solid rgba(56, 189, 248, 0.44); color: #e2f3ff;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-size: 11px; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase;
+        cursor: pointer; transition: border-color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
+        user-select: none; white-space: nowrap;
+      }
+      .vexora-badge-pill:hover {
+        border-color: #7dd3fc; transform: translateY(-1px);
+        box-shadow: 0 6px 20px rgba(56, 189, 248, 0.22);
+      }
+      .vexora-badge-pill .vx-kicker { color: #8ea6bf; font-weight: 700; font-size: 9.5px; letter-spacing: 0.12em; }
+      .vexora-badge-pill .vx-name {
+        background: linear-gradient(90deg, #e8b86d 0%, #38bdf8 60%, #a855f7 100%);
+        -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 900;
+      }
+      .vexora-q-btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 20px; height: 20px; border-radius: 50%; border: 1px solid rgba(56, 189, 248, 0.6);
+        background: rgba(56, 189, 248, 0.18); color: #7dd3fc; font-family: ui-monospace, monospace;
+        font-size: 11.5px; font-weight: 900; line-height: 1; cursor: pointer; flex-shrink: 0;
+        transition: background 0.14s ease, color 0.14s ease, transform 0.14s ease;
+      }
+      .vexora-badge-pill:hover .vexora-q-btn, .vexora-q-btn:hover {
+        background: #38bdf8; color: #04101d; transform: scale(1.08);
+      }
+
+      /* Dynamic VEXORA™ Pop-Up Informational Card */
+      #pvxVexoraBackdrop {
+        position: fixed; inset: 0; z-index: 100005; background: rgba(2, 6, 14, 0.84);
+        display: none; align-items: center; justify-content: center; padding: 16px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+      #pvxVexoraBackdrop.open { display: flex; }
+      .vx-card {
+        width: min(540px, 100%); max-height: 90dvh; overflow-y: auto;
+        background: linear-gradient(160deg, #0d1629 0%, #060a14 100%);
+        border: 1px solid rgba(56, 189, 248, 0.42); border-radius: 20px;
+        box-shadow: 0 28px 72px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(232, 184, 109, 0.12);
+        color: #eef6ff; overflow: hidden; display: flex; flex-direction: column;
+        animation: vxPopIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      @keyframes vxPopIn {
+        from { opacity: 0; transform: translateY(10px) scale(0.97); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+      .vx-stage-wrap {
+        position: relative; height: 116px; background: #040710;
+        border-bottom: 1px solid rgba(56, 189, 248, 0.22); overflow: hidden; flex-shrink: 0;
+      }
+      .vx-stage-wrap canvas { width: 100%; height: 100%; display: block; }
+      .vx-stage-hud {
+        position: absolute; inset: 0; padding: 12px 16px;
+        display: flex; flex-direction: column; justify-content: space-between;
+        background: linear-gradient(180deg, rgba(4, 7, 16, 0.35), rgba(6, 10, 20, 0.86));
+      }
+      .vx-top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+      .vx-chip {
+        display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px;
+        background: rgba(5, 10, 20, 0.84); border: 1px solid rgba(56, 189, 248, 0.42);
+        font-family: ui-monospace, monospace; font-size: 10px; font-weight: 800; color: #7dd3fc; letter-spacing: 0.08em;
+      }
+      .vx-close {
+        appearance: none; border: 1px solid rgba(148, 163, 184, 0.3); background: rgba(10, 16, 30, 0.9);
+        color: #e2e8f0; border-radius: 999px; padding: 4px 12px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+      }
+      .vx-close:hover { border-color: #38bdf8; color: #fff; }
+      .vx-title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+      .vx-title-row h3 {
+        margin: 0; font-size: 21px; font-weight: 900; letter-spacing: 0.12em;
+        background: linear-gradient(90deg, #fff5e6 0%, #e8b86d 42%, #38bdf8 100%);
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+      }
+      .vx-seed-readout { font-family: ui-monospace, monospace; font-size: 10.5px; color: #e8b86d; font-weight: 700; }
+      .vx-body { padding: 15px 18px 18px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; }
+      .vx-lead { font-size: 13px; line-height: 1.54; color: #cbd5e1; margin: 0; }
+      .vx-pillars-bar { display: flex; gap: 5px; flex-wrap: wrap; }
+      .vx-p-btn {
+        appearance: none; border: 1px solid rgba(148, 163, 184, 0.22); background: rgba(255, 255, 255, 0.03);
+        color: #94a3b8; border-radius: 999px; padding: 5px 10px; font-size: 11px; font-weight: 700; cursor: pointer;
+        transition: all 0.14s ease;
+      }
+      .vx-p-btn:hover { border-color: rgba(56, 189, 248, 0.5); color: #fff; }
+      .vx-p-btn.active { background: rgba(56, 189, 248, 0.18); border-color: #38bdf8; color: #fff; }
+      .vx-detail-box {
+        padding: 12px 13px; border-radius: 13px; background: rgba(255, 255, 255, 0.035);
+        border: 1px solid rgba(56, 189, 248, 0.22);
+      }
+      .vx-detail-box strong { display: block; font-size: 13px; color: #f8fafc; margin-bottom: 4px; }
+      .vx-detail-box p { margin: 0; font-size: 12.2px; line-height: 1.52; color: #b7c7d9; }
+      .vx-spec-tag {
+        display: inline-block; margin-top: 7px; font-family: ui-monospace, monospace; font-size: 10px;
+        color: #38bdf8; background: rgba(56, 189, 248, 0.10); border: 1px solid rgba(56, 189, 248, 0.28);
+        padding: 2px 8px; border-radius: 6px;
+      }
+      .vx-caps {
+        display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+        font-family: ui-monospace, monospace; font-size: 9.5px; text-align: center;
+      }
+      @media (max-width: 480px) { .vx-caps { grid-template-columns: repeat(2, 1fr); } }
+      .vx-cap-cell {
+        padding: 6px 5px; border-radius: 9px; background: rgba(4, 9, 18, 0.85);
+        border: 1px solid rgba(148, 163, 184, 0.15); color: #94a3b8;
+      }
+      .vx-cap-cell b { display: block; color: #34d399; font-size: 10px; margin-top: 2px; }
+      .vx-foot-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+      .vx-roll-btn {
+        appearance: none; border: 1px solid rgba(232, 184, 109, 0.55); background: rgba(232, 184, 109, 0.14);
+        color: #fce5b8; border-radius: 999px; padding: 8px 14px; font-size: 12px; font-weight: 700; cursor: pointer;
+      }
+      .vx-roll-btn:hover { background: rgba(232, 184, 109, 0.26); color: #fff; }
+      .vx-launch-btn {
+        display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 999px;
+        background: linear-gradient(135deg, #38bdf8, #0ea5e9); color: #04101d; text-decoration: none;
+        font-size: 12px; font-weight: 800;
+      }
+      
+      /* LUMAVEX™ Visual Engine Pill & (?) Trigger */
+      .lumavex-badge-pill {
+        display: inline-flex; align-items: center; gap: 7px; padding: 5px 7px 5px 12px;
+        border-radius: 999px; background: linear-gradient(135deg, rgba(22, 16, 40, 0.94), rgba(10, 18, 32, 0.96));
+        border: 1px solid rgba(192, 132, 252, 0.48); color: #f3e8ff;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-size: 11px; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase;
+        cursor: pointer; transition: border-color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
+        user-select: none; white-space: nowrap;
+      }
+      .lumavex-badge-pill:hover {
+        border-color: #d8b4fe; transform: translateY(-1px);
+        box-shadow: 0 6px 20px rgba(192, 132, 252, 0.24);
+      }
+      .lumavex-badge-pill .lx-kicker { color: #a5b4fc; font-weight: 700; font-size: 9.5px; letter-spacing: 0.12em; }
+      .lumavex-badge-pill .lx-name {
+        background: linear-gradient(90deg, #f472b6 0%, #c084fc 48%, #38bdf8 100%);
+        -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 900;
+      }
+      .lumavex-q-btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 20px; height: 20px; border-radius: 50%; border: 1px solid rgba(192, 132, 252, 0.65);
+        background: rgba(192, 132, 252, 0.20); color: #e9d5ff; font-family: ui-monospace, monospace;
+        font-size: 11.5px; font-weight: 900; line-height: 1; cursor: pointer; flex-shrink: 0;
+        transition: background 0.14s ease, color 0.14s ease, transform 0.14s ease;
+      }
+      .lumavex-badge-pill:hover .lumavex-q-btn, .lumavex-q-btn:hover {
+        background: #c084fc; color: #090514; transform: scale(1.08);
+      }
+      #pvxLumavexBackdrop {
+        position: fixed; inset: 0; z-index: 100006; background: rgba(2, 6, 14, 0.84);
+        display: none; align-items: center; justify-content: center; padding: 16px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+      #pvxLumavexBackdrop.open { display: flex; }
+      .lx-dna-strip {
+        display: flex; flex-wrap: wrap; gap: 5px; font-family: ui-monospace, monospace; font-size: 9.5px;
+      }
+      .lx-dna-chip {
+        padding: 3px 8px; border-radius: 6px; background: rgba(192, 132, 252, 0.12);
+        border: 1px solid rgba(192, 132, 252, 0.30); color: #e9d5ff; font-weight: 700;
+      }
+
+      .vx-ip-line { font-size: 10px; color: #64748b; border-top: 1px solid rgba(148, 163, 184, 0.12); padding-top: 9px; }
+
     `;
     document.head.appendChild(style);
   }
@@ -695,7 +861,7 @@
       modal = document.createElement("div"); modal.id = "pvxLegalBackdrop";
       modal.setAttribute("role", "dialog"); modal.setAttribute("aria-modal", "true");
       modal.style.cssText = "position:fixed;inset:0;z-index:100001;background:rgba(2,6,14,0.88);display:flex;align-items:center;justify-content:center;padding:18px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;";
-      modal.innerHTML = `<div style="width:min(540px,100%);max-height:85vh;overflow-y:auto;background:linear-gradient(155deg,#0d1628 0%,#060b16 100%);border:1px solid rgba(56,189,248,0.34);border-radius:18px;padding:22px;color:#e6f3ff;box-shadow:0 24px 64px rgba(0,0,0,0.75);"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;"><strong style="font-size:0.95rem;letter-spacing:0.08em;text-transform:uppercase;color:#38bdf8;">Legal, Intellectual Property &amp; Disclaimers</strong><button type="button" id="pvxLegalClose" style="background:rgba(15,23,42,0.9);border:1px solid rgba(148,163,184,0.28);color:#e2e8f0;border-radius:999px;padding:5px 12px;font-size:0.78rem;font-weight:700;cursor:pointer;">Close</button></div><div style="font-size:0.83rem;line-height:1.62;color:#cbd5e1;display:flex;flex-direction:column;gap:11px;"><p><strong style="color:#f8fafc;">1. Ownership, Copyright &amp; DMCA Notice:</strong> &copy; 2026 PRIOVEX&trade; / PRIOVEX | LABS&trade;. All rights reserved worldwide. All software architecture, Web Audio synthesis engines, PRIOVEX Harmonic Seed Engine (PHSE), procedural visualizers, UI designs, and assets are protected under U.S. and international copyright law (17 U.S.C. &sect; 101 et seq.). Unauthorized copying, scraping, cloning, reverse-engineering, or redistribution will be enforced via DMCA takedown notices and legal remedies.</p><p><strong style="color:#f8fafc;">2. Trademarks &amp; Trade Dress:</strong> PRIOVEX&trade;, PRIOVEX | LABS&trade;, Velvet Voltage&trade;, The Sunken Nave&trade;, Night Current&trade;, Inside the Spruce&trade;, the metallic hexagonal V-wave emblem, and official brand graphics are protected trademarks and trade dress.</p><p><strong style="color:#f8fafc;">3. Financial &amp; Global Intelligence Non-Advisory Disclaimer:</strong> All equity/options screeners, charting, GDELT conflict radar, and prediction feeds under PRIOVEX Markets &amp; Global Intelligence (markets.priovex.app) are strictly informational and never constitute financial, trading, tax, or legal advice.</p><p><strong style="color:#f8fafc;">4. Audio &amp; Photosensitivity Notice:</strong> 3D HRTF binaural studios generate spatial audio and 60fps reactive visuals. Use comfortable headphone volume and stop immediately if you experience discomfort or light sensitivity. Provided &ldquo;AS IS&rdquo;. See <a href="${BASE}/privacy.html" style="color:#38bdf8;text-decoration:underline;">Privacy Policy</a>.</p></div></div>`;
+      modal.innerHTML = `<div style="width:min(540px,100%);max-height:85vh;overflow-y:auto;background:linear-gradient(155deg,#0d1628 0%,#060b16 100%);border:1px solid rgba(56,189,248,0.34);border-radius:18px;padding:22px;color:#e6f3ff;box-shadow:0 24px 64px rgba(0,0,0,0.75);"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;"><strong style="font-size:0.95rem;letter-spacing:0.08em;text-transform:uppercase;color:#38bdf8;">Legal, Intellectual Property &amp; Disclaimers</strong><button type="button" id="pvxLegalClose" style="background:rgba(15,23,42,0.9);border:1px solid rgba(148,163,184,0.28);color:#e2e8f0;border-radius:999px;padding:5px 12px;font-size:0.78rem;font-weight:700;cursor:pointer;">Close</button></div><div style="font-size:0.83rem;line-height:1.62;color:#cbd5e1;display:flex;flex-direction:column;gap:11px;"><p><strong style="color:#f8fafc;">1. Ownership, Copyright &amp; DMCA Notice:</strong> &copy; 2026 PRIOVEX&trade; / PRIOVEX | LABS&trade;. All rights reserved worldwide. All software architecture, Web Audio synthesis engines, VEXORA&trade; Audio Engine, LUMAVEX&trade; Algorithmic Visual Engine, UI designs, and assets are protected under U.S. and international copyright law (17 U.S.C. &sect; 101 et seq.). Unauthorized copying, scraping, cloning, reverse-engineering, or redistribution will be enforced via DMCA takedown notices and legal remedies.</p><p><strong style="color:#f8fafc;">2. Trademarks &amp; Trade Dress:</strong> PRIOVEX&trade;, PRIOVEX | LABS&trade;, Velvet Voltage&trade;, The Sunken Nave&trade;, Night Current&trade;, Inside the Spruce&trade;, VEXORA&trade;, LUMAVEX&trade;, the metallic hexagonal V-wave emblem, and official brand graphics are protected trademarks and trade dress.</p><p><strong style="color:#f8fafc;">3. Financial &amp; Global Intelligence Non-Advisory Disclaimer:</strong> All equity/options screeners, charting, GDELT conflict radar, and prediction feeds under PRIOVEX Markets &amp; Global Intelligence (markets.priovex.app) are strictly informational and never constitute financial, trading, tax, or legal advice.</p><p><strong style="color:#f8fafc;">4. Audio &amp; Photosensitivity Notice:</strong> 3D HRTF binaural studios generate spatial audio and 60fps reactive visuals. Use comfortable headphone volume and stop immediately if you experience discomfort or light sensitivity. Provided &ldquo;AS IS&rdquo;. See <a href="${BASE}/privacy.html" style="color:#38bdf8;text-decoration:underline;">Privacy Policy</a>.</p></div></div>`;
       document.body.appendChild(modal);
       modal.querySelector("#pvxLegalClose").addEventListener("click", () => { modal.style.display = "none"; });
       modal.addEventListener("click", (e) => { if (e.target === modal) modal.style.display = "none"; });
@@ -721,7 +887,7 @@
           _fps = Math.round((_frames * 1000) / (now - _lastTick)); _frames = 0; _lastTick = now;
           const mem = (performance && performance.memory) ? Math.round(performance.memory.usedJSHeapSize / 1048576) + " MB" : "N/A";
           const body = document.getElementById("pvxTelBody");
-          if (body) body.innerHTML = `<div>FPS: <strong style="color:#22d3ee;">${_fps}</strong></div><div>DPR: <strong>${(window.devicePixelRatio||1).toFixed(2)}x</strong></div><div>VIEW: <strong>${window.innerWidth}×${window.innerHeight}</strong></div><div>CORE: <strong style="color:#34d399;">v0.03</strong></div><div>HEAP: <strong>${mem}</strong></div><div>HOST: <strong>${location.hostname||"local"}</strong></div>`;
+          if (body) body.innerHTML = `<div>FPS: <strong style="color:#22d3ee;">${_fps}</strong></div><div>DPR: <strong>${(window.devicePixelRatio||1).toFixed(2)}x</strong></div><div>VIEW: <strong>${window.innerWidth}×${window.innerHeight}</strong></div><div>CORE: <strong style="color:#34d399;">v0.05</strong></div><div>HEAP: <strong>${mem}</strong></div><div>HOST: <strong>${location.hostname||"local"}</strong></div>`;
         }
         _telRaf = requestAnimationFrame(step);
       };
@@ -729,18 +895,776 @@
     } else if (_telRaf) { cancelAnimationFrame(_telRaf); _telRaf = null; }
   }
 
+  
+  // ==========================================================================
+  // VEXORA™ PROPRIETARY ENGINE — DYNAMIC POP-UP INFORMATIONAL CARD (?)
+  // ==========================================================================
+  window.PRIOVEX_VEXORA = (function () {
+    const PILLARS = [
+      {
+        id: "seed", label: "01 Entry Seeding",
+        title: "Unique Musical & Visual Seed Every Startup",
+        body: "Every launch composes a fresh, music-theory-grounded combination of scale, Markov chord progression, melodic motif, tempo, color palette, and 60fps visual installation — opening smoothly on the ears with zero jarring low-end rumble.",
+        spec: "Markov Voice-Leading · 6 Curated Modes · ↻ Instant Seed Reroll"
+      },
+      {
+        id: "hrtf", label: "02 3D HRTF Audio",
+        title: "True 3D HRTF Headphone Spatialization",
+        body: "Individual instrument stems orbit dynamically around the listener in 360° binaural space paired with 4 procedural stereo convolver rooms — engineered specifically for over-ear and in-ear stereo headphones.",
+        spec: "Web Audio HRTF Panner · 4 Procedural Stereo Convolver Rooms"
+      },
+      {
+        id: "master", label: "03 Clean Mastering",
+        title: "Zero-Distortion Studio Mastering Bus",
+        body: "Every VEXORA™ studio enforces generous pre-bus headroom, 28–38 Hz sub-rumble filtering, 120 Hz LR4 mono-sub phase integrity, Butterworth filter gain compensation, click-free modulation ramps, and transparent brickwall limiting.",
+        spec: "120 Hz Mono-Sub Crossover · Butterworth Q=0.707 · -1.8 dBFS Limiter"
+      },
+      {
+        id: "tactile", label: "04 Tactile Stage",
+        title: "Ultra-Responsive Direct-Canvas Play",
+        body: "Coalesced pointer tracking and touch-action: none stages turn the entire viewport into a live musical instrument — strum cello strings, bow harmonic ribbons, or lock tone on default-latched XY pads with zero lag.",
+        spec: "Coalesced Pointer Events · Default Latched XY · 60fps Capped DPR"
+      },
+      {
+        id: "capture", label: "05 HD Capture",
+        title: "Universal Studio Rec & Shared Sample Vault",
+        body: "Capture Dual Audio + Video (60fps 16Mbps HD), Silent Visual Only, Lossless 24-bit / 32-bit Float Stereo WAV, or watermarked HD PNG frames locally with zero uploads — and share takes across studios via IndexedDB.",
+        spec: "60fps HD Dual A+V · 24/32-bit WAV · Shared VelvetVoltageSampleVault"
+      }
+    ];
+
+    const DEMO_SEEDS = [
+      { name: "Lydian Horizon", mode: "F Lydian · 108 BPM", c1: "#f6d696", c2: "#38b29b", c3: "#e38b5b", spd: 1.0 },
+      { name: "Amber Velvet",   mode: "D Minor · 114 BPM",  c1: "#e8b86d", c2: "#58c9ec", c3: "#c97a4b", spd: 1.15 },
+      { name: "Aurora Drift",   mode: "C Dorian · 100 BPM", c1: "#38bdf8", c2: "#818cf8", c3: "#34d399", spd: 0.9 },
+      { name: "Amethyst Bloom", mode: "A Minor · 116 BPM",  c1: "#c084fc", c2: "#f472b6", c3: "#38bdf8", spd: 1.25 },
+      { name: "Spruce Chamber", mode: "D Dorian · 120 BPM", c1: "#f5a642", c2: "#ffd085", c3: "#49b6a8", spd: 1.1 }
+    ];
+
+    let backdrop = null, rafId = null, lastMs = 0, t = 0, activePillar = 0, seedIdx = 0;
+
+    function detectCaps() {
+      const hasAudio = !!(window.AudioContext || window.webkitAudioContext);
+      const hasRec = typeof window.MediaRecorder !== "undefined";
+      const hasVault = !!window.indexedDB;
+      return [
+        { k: "WEB AUDIO", v: hasAudio ? "READY" : "N/A" },
+        { k: "3D HRTF", v: hasAudio ? "360° READY" : "N/A" },
+        { k: "60FPS REC", v: hasRec ? "READY" : "WAV ONLY" },
+        { k: "SAMPLE VAULT", v: hasVault ? "LOCAL IDB" : "TEMP" }
+      ];
+    }
+
+    function renderPillar() {
+      if (!backdrop) return;
+      const p = PILLARS[activePillar];
+      backdrop.querySelectorAll(".vx-p-btn").forEach((b, i) => b.classList.toggle("active", i === activePillar));
+      const box = backdrop.querySelector("#vxDetailBox");
+      if (box) {
+        box.innerHTML = `<strong>${p.title}</strong><p>${p.body}</p><span class="vx-spec-tag">${p.spec}</span>`;
+      }
+    }
+
+    function rollSeed() {
+      seedIdx = (seedIdx + 1) % DEMO_SEEDS.length;
+      const s = DEMO_SEEDS[seedIdx];
+      const sr = backdrop && backdrop.querySelector("#vxSeedReadout");
+      if (sr) sr.textContent = `Seed: ${s.name} · ${s.mode}`;
+      if (window.PRIOVEX_TACTILE) window.PRIOVEX_TACTILE.pulse("light");
+    }
+
+    function drawBanner(now) {
+      if (!backdrop || !backdrop.classList.contains("open") || document.hidden) { rafId = null; return; }
+      rafId = requestAnimationFrame(drawBanner);
+      if (now - lastMs < 33) return;
+      lastMs = now;
+      const cv = backdrop.querySelector("#vxBannerCanvas");
+      if (!cv) return;
+      const rect = cv.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const tw = Math.floor(rect.width * dpr), th = Math.floor(rect.height * dpr);
+      if (cv.width !== tw || cv.height !== th) { cv.width = tw; cv.height = th; }
+      const c = cv.getContext("2d", { alpha: false });
+      c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const w = rect.width, h = rect.height, sd = DEMO_SEEDS[seedIdx];
+      t += 0.032 * sd.spd;
+
+      const bg = c.createRadialGradient(w * 0.5, h * 0.5, 6, w * 0.5, h * 0.5, w * 0.68);
+      bg.addColorStop(0, "#121d35"); bg.addColorStop(1, "#040710");
+      c.fillStyle = bg; c.fillRect(0, 0, w, h);
+
+      c.save(); c.globalCompositeOperation = "lighter";
+      const cols = [sd.c1, sd.c2, sd.c3];
+      for (let l = 0; l < 4; l++) {
+        c.beginPath();
+        for (let x = 0; x <= w; x += 8) {
+          const nx = x / w, env = Math.sin(nx * Math.PI);
+          const y = h * (0.36 + l * 0.09) + Math.sin(nx * (6 + l * 2.2) + t * (1.2 + l * 0.25)) * 18 * env + Math.cos(nx * 11 - t * 1.4) * 5 * env;
+          if (x === 0) c.moveTo(x, y); else c.lineTo(x, y);
+        }
+        c.strokeStyle = cols[l % 3]; c.globalAlpha = 0.65 - l * 0.1; c.lineWidth = l === 0 ? 2.2 : 1.4; c.stroke();
+      }
+      for (let k = 0; k < 5; k++) {
+        const a = t * (0.9 + k * 0.2) + k * 1.3;
+        const ox = w * 0.5 + Math.cos(a) * (w * 0.28), oy = h * 0.48 + Math.sin(a * 1.4) * (h * 0.22);
+        c.fillStyle = cols[k % 3]; c.globalAlpha = 0.85;
+        c.beginPath(); c.arc(ox, oy, 2.4 + (k % 2), 0, Math.PI * 2); c.fill();
+      }
+      c.restore();
+    }
+
+    function ensureModal() {
+      if (backdrop) return;
+      backdrop = document.createElement("div");
+      backdrop.id = "pvxVexoraBackdrop";
+      backdrop.setAttribute("role", "dialog");
+      backdrop.setAttribute("aria-modal", "true");
+      backdrop.setAttribute("aria-label", "About PRIOVEX VEXORA Engine");
+      const capsHtml = detectCaps().map(c => `<div class="vx-cap-cell">${c.k}<b>${c.v}</b></div>`).join("");
+      const pillsHtml = PILLARS.map((p, i) => `<button type="button" class="vx-p-btn${i === 0 ? " active" : ""}" data-vxp="${i}">${p.label}</button>`).join("");
+      const sd0 = DEMO_SEEDS[0];
+      backdrop.innerHTML = `
+        <div class="vx-card">
+          <div class="vx-stage-wrap">
+            <canvas id="vxBannerCanvas"></canvas>
+            <div class="vx-stage-hud">
+              <div class="vx-top-row">
+                <span class="vx-chip">&#127911; PRIOVEX PROPRIETARY ENGINE &middot; v0.05</span>
+                <button type="button" class="vx-close" id="vxCloseBtn">Done</button>
+              </div>
+              <div class="vx-title-row">
+                <h3>VEXORA&trade;</h3>
+                <span class="vx-seed-readout" id="vxSeedReadout">Seed: ${sd0.name} &middot; ${sd0.mode}</span>
+              </div>
+            </div>
+          </div>
+          <div class="vx-body">
+            <p class="vx-lead"><strong style="color:#fff;">PRIOVEX VEXORA&trade;</strong> is our unified generative 3D audio-visual engine — fusing music-theory harmonic startup seeding, 360&deg; HRTF headphone binaural synthesis, zero-distortion mastering, and live touch-reactive art worlds into every PRIOVEX | LABS studio.</p>
+            <div class="vx-pillars-bar">${pillsHtml}</div>
+            <div class="vx-detail-box" id="vxDetailBox"></div>
+            <div class="vx-caps">${capsHtml}</div>
+            <div class="vx-foot-actions">
+              <button type="button" class="vx-roll-btn" id="vxRollSeedBtn">&#8635; Roll Sample VEXORA&trade; Seed</button>
+              <a href="${BASE}/velvet-voltage.html" class="vx-launch-btn">Experience Velvet Voltage &rarr;</a>
+            </div>
+            <div class="vx-ip-line">VEXORA&trade; and its generative audio-visual seeding, synthesis, and spatial rendering architecture are proprietary technologies of PRIOVEX&trade; / PRIOVEX | LABS&trade;.</div>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(backdrop);
+
+      const close = () => {
+        backdrop.classList.remove("open");
+        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+      };
+      backdrop.querySelector("#vxCloseBtn").addEventListener("click", close);
+      backdrop.addEventListener("click", (e) => { if (e.target === backdrop) close(); });
+      backdrop.querySelector("#vxRollSeedBtn").addEventListener("click", rollSeed);
+      backdrop.querySelectorAll(".vx-p-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activePillar = Number(btn.getAttribute("data-vxp")) || 0;
+          renderPillar();
+        });
+      });
+      window.addEventListener("keydown", (e) => { if (e.key === "Escape" && backdrop.classList.contains("open")) close(); });
+    }
+
+    function openInfo(startPillar) {
+      ensureModal();
+      if (typeof startPillar === "number") activePillar = startPillar;
+      seedIdx = Math.floor(Math.random() * DEMO_SEEDS.length);
+      const sd = DEMO_SEEDS[seedIdx];
+      const sr = backdrop.querySelector("#vxSeedReadout");
+      if (sr) sr.textContent = `Seed: ${sd.name} · ${sd.mode}`;
+      renderPillar();
+      backdrop.classList.add("open");
+      if (!rafId) rafId = requestAnimationFrame(drawBanner);
+    }
+
+    return { openInfo };
+  })();
+
+  
+  // ==========================================================================
+  // LUMAVEX™ ALGORITHMIC VISUAL ENGINE & DYNAMIC POP-UP INFO CARD (?)
+  // Deterministic PRNG + Color Harmony Theory + 3-Layer Procedural Geometry
+  // ==========================================================================
+  window.PRIOVEX_LUMAVEX = (function () {
+    const HARMONIES = [
+      { id: "analogous",   name: "Analogous Nocturne",  offsets: [0, 28, -24] },
+      { id: "splitcomp",   name: "Split-Comp Twilight", offsets: [0, 150, 210] },
+      { id: "golden",      name: "Golden-Angle Prism",  offsets: [0, 137.5, 275] },
+      { id: "triadic",     name: "Triadic Studio",      offsets: [0, 115, 235] },
+      { id: "monolux",     name: "Obsidian Mono-Lux",   offsets: [0, 12, -10] }
+    ];
+    const ATMOSPHERES = [
+      { id: "godrays", name: "Volumetric Shafts" },
+      { id: "caustics", name: "Acoustic Caustics" },
+      { id: "nebula", name: "Harmonic Nebula" },
+      { id: "horizon", name: "Twilight Horizon" }
+    ];
+    const GEOMETRIES = [
+      { id: "lissajous",   name: "3D Lissajous Knot" },
+      { id: "phyllotaxis", name: "Golden Phyllotaxis" },
+      { id: "chladni",     name: "Chladni Nodal Plate" },
+      { id: "catenary",    name: "Catenary Silk Harp" },
+      { id: "mandala",     name: "Sacred Symmetry" },
+      { id: "orbital",     name: "Gyroscopic Rings" }
+    ];
+
+    function mulberry32(a) {
+      let t = a >>> 0;
+      return function () {
+        t = (t + 0x6D2B79F5) >>> 0;
+        let r = Math.imul(t ^ (t >>> 15), 1 | t);
+        r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r;
+        return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function hslToHex(h, s, l) {
+      const hh = ((h % 360) + 360) % 360;
+      const ss = Math.max(0, Math.min(100, s)) / 100;
+      const ll = Math.max(0, Math.min(100, l)) / 100;
+      const c = (1 - Math.abs(2 * ll - 1)) * ss;
+      const x = c * (1 - Math.abs(((hh / 60) % 2) - 1));
+      const m = ll - c / 2;
+      let r = 0, g = 0, b = 0;
+      if (hh < 60) { r = c; g = x; }
+      else if (hh < 120) { r = x; g = c; }
+      else if (hh < 180) { g = c; b = x; }
+      else if (hh < 240) { g = x; b = c; }
+      else if (hh < 300) { r = x; b = c; }
+      else { r = c; b = x; }
+      const toH = (v) => Math.round((v + m) * 255).toString(16).padStart(2, "0");
+      return "#" + toH(r) + toH(g) + toH(b);
+    }
+
+    function hexRgb(hex) {
+      const cl = String(hex || "#38bdf8").replace("#", "");
+      const n = parseInt(cl.length === 3 ? cl.split("").map((c) => c + c).join("") : cl, 16) || 0x38bdf8;
+      return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+    }
+
+    function rgbaHex(hex, a) {
+      const { r, g, b } = hexRgb(hex);
+      return `rgba(${r},${g},${b},${Math.max(0, Math.min(1, a)).toFixed(3)})`;
+    }
+
+    function createSeed(seedInt) {
+      const num = (typeof seedInt === "number" && Number.isFinite(seedInt))
+        ? (seedInt >>> 0)
+        : ((Date.now() ^ Math.floor(Math.random() * 0xFFFFFFFF)) >>> 0);
+      const rand = mulberry32(num);
+      const harmony = HARMONIES[Math.floor(rand() * HARMONIES.length)];
+      const atmosphere = ATMOSPHERES[Math.floor(rand() * ATMOSPHERES.length)];
+      const geometry = GEOMETRIES[Math.floor(rand() * GEOMETRIES.length)];
+
+      // Curated dark-luxury base hue ranges (avoids muddy yellow-greens)
+      const luxuryHues = [28, 38, 178, 198, 215, 258, 282, 332];
+      const baseHue = (luxuryHues[Math.floor(rand() * luxuryHues.length)] + (rand() * 24 - 12) + 360) % 360;
+      const sat = harmony.id === "monolux" ? (54 + rand() * 18) : (68 + rand() * 18);
+
+      const h1 = (baseHue + harmony.offsets[0] + 360) % 360;
+      const h2 = (baseHue + harmony.offsets[1] + 360) % 360;
+      const h3 = (baseHue + harmony.offsets[2] + 360) % 360;
+
+      const palette = {
+        bg1: hslToHex(h1, 34, 11),
+        bg2: hslToHex(h1, 42, 4),
+        p1:  hslToHex(h1, sat, 66),
+        p2:  hslToHex(h2, Math.min(86, sat + 4), 62),
+        p3:  hslToHex(h3, Math.min(90, sat + 8), 72)
+      };
+
+      const symChoices = [6, 8, 10, 12, 14];
+      const symmetry = symChoices[Math.floor(rand() * symChoices.length)];
+      const ratioPairs = [[2, 3], [3, 4], [3, 5], [4, 5], [5, 6]];
+      const ratio = ratioPairs[Math.floor(rand() * ratioPairs.length)];
+      const hash = "LMX-" + (num & 0xFFFF).toString(16).toUpperCase().padStart(4, "0");
+
+      // Pre-allocate lightweight particle bank (zero per-frame allocations)
+      const particles = [];
+      for (let i = 0; i < 64; i++) {
+        particles.push({
+          x: rand(), y: rand(),
+          r: 1.0 + rand() * 2.2,
+          ph: rand() * Math.PI * 2,
+          vx: (rand() - 0.5) * 0.0005,
+          vy: -0.0002 - rand() * 0.0005,
+          ci: i % 3
+        });
+      }
+
+      return {
+        num, hash,
+        harmony: harmony.name, harmonyId: harmony.id,
+        atmosphere: atmosphere.name, atmosphereId: atmosphere.id,
+        geometry: geometry.name, geometryId: geometry.id,
+        symmetry, ratioA: ratio[0], ratioB: ratio[1],
+        chladniN: 2 + Math.floor(rand() * 4),
+        chladniM: 3 + Math.floor(rand() * 4),
+        rayTilt: (rand() - 0.5) * 0.42,
+        ringCount: 4 + Math.floor(rand() * 4),
+        spinDir: rand() > 0.5 ? 1 : -1,
+        flowFreq: 0.75 + rand() * 0.55,
+        palette,
+        particles
+      };
+    }
+
+    // Studio-tailored algorithmic variation (preserves each studio's iconic theme while randomizing mood/geometry!)
+    function createStudioVariation(studioId) {
+      const seed = createSeed();
+      const rand = mulberry32(seed.num ^ 0x9E3779B9);
+      if (studioId === "sunken-nave") {
+        const hues = [188, 198, 212, 232, 168];
+        const hA = hues[Math.floor(rand() * hues.length)] + (rand() * 14 - 7);
+        const hB = (hA + 44 + rand() * 30) % 360;
+        const c1 = hexRgb(hslToHex(hA, 78, 56));
+        const c2 = hexRgb(hslToHex(hB, 74, 68));
+        const c3 = hexRgb(hslToHex((hA - 28 + 360) % 360, 72, 54));
+        return {
+          hash: seed.hash,
+          label: seed.harmony + " · " + seed.atmosphere,
+          c1, c2, c3,
+          rayCount: 4 + Math.floor(rand() * 4),
+          roseSpokes: [8, 10, 12, 16][Math.floor(rand() * 4)],
+          raySway: 18 + rand() * 26,
+          spinSign: rand() > 0.5 ? 1 : -1
+        };
+      }
+      if (studioId === "night-current") {
+        const pairIdx = Math.floor(rand() * 4);
+        const pairs = [
+          { h1: 188, h2: 28,  name: "Sodium Cyan" },
+          { h1: 204, h2: 334, name: "Neon Dusk" },
+          { h1: 168, h2: 42,  name: "Emerald Amber" },
+          { h1: 266, h2: 190, name: "Ultraviolet Mist" }
+        ];
+        const p = pairs[pairIdx];
+        const c1 = hexRgb(hslToHex(p.h1 + (rand() * 12 - 6), 86, 58));
+        const c2 = hexRgb(hslToHex(p.h2 + (rand() * 12 - 6), 88, 60));
+        return {
+          hash: seed.hash,
+          label: p.name + " · " + seed.hash,
+          c1, c2,
+          skyBot: hslToHex(p.h1, 56, 13),
+          rainTilt: 2.0 + rand() * 2.6,
+          beaconOrbit: 0.22 + rand() * 0.1
+        };
+      }
+      // Inside the Spruce
+      const spruceModes = [
+        { h1: 34, h2: 172, name: "Cremona Amber" },
+        { h1: 24, h2: 44,  name: "Cedar Honey" },
+        { h1: 38, h2: 194, name: "Alpine Gold" },
+        { h1: 16, h2: 36,  name: "Rosewood Flame" }
+      ];
+      const sm = spruceModes[Math.floor(rand() * spruceModes.length)];
+      const c1 = hexRgb(hslToHex(sm.h1, 86, 58));
+      const c2 = hexRgb(hslToHex(sm.h2, 62, 54));
+      return {
+        hash: seed.hash,
+        label: sm.name + " · " + seed.hash,
+        c1, c2,
+        ribCount: 8 + Math.floor(rand() * 5),
+        swayAmp: 16 + rand() * 18,
+        ringCount: 3 + Math.floor(rand() * 2)
+      };
+    }
+
+    // Main 3-Layer Algorithmic Renderer (Zero ctx.filter, Zero shadowBlur, 60fps GPU-clean!)
+    function render(ctx, W, H, t, seed, audio, opts) {
+      if (!ctx || !seed) return;
+      const a = audio || {};
+      const sub = a.sub || 0.16, bass = a.bass || 0.16, mid = a.mid || 0.14, air = a.air || 0.10;
+      const bins = a.bins || null;
+      const ptr = a.pointer || { x: 0.5, y: 0.5, active: false };
+      const pal = (opts && opts.palette) || seed.palette;
+      const bloom = (opts && typeof opts.bloom === "number") ? opts.bloom : 1.0;
+      const partScale = (opts && typeof opts.particles === "number") ? opts.particles : 0.85;
+      const cx = W * 0.5, cy = H * 0.5;
+      const minD = Math.min(W, H);
+      const cols = [pal.p1, pal.p2, pal.p3];
+
+      const strokeGlow = (col, lw, alpha) => {
+        if (bloom > 0.15) {
+          ctx.save();
+          ctx.globalCompositeOperation = "lighter";
+          ctx.globalAlpha = Math.min(0.36, 0.17 * bloom);
+          ctx.strokeStyle = col;
+          ctx.lineWidth = lw * (2.6 + bloom * 1.2);
+          ctx.stroke();
+          ctx.restore();
+        }
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.strokeStyle = col;
+        ctx.lineWidth = lw;
+        ctx.stroke();
+        ctx.restore();
+      };
+
+      // LAYER 1: ATMOSPHERIC FIELD
+      ctx.save();
+      ctx.globalCompositeOperation = "lighter";
+      if (seed.atmosphereId === "godrays") {
+        for (let i = 0; i < 4; i++) {
+          const ang = seed.rayTilt + (i - 1.5) * 0.24 + Math.sin(t * 0.22 + i) * 0.08;
+          const bw = W * (0.10 + mid * 0.05);
+          const g = ctx.createLinearGradient(cx, 0, cx + Math.sin(ang) * H, H);
+          g.addColorStop(0, rgbaHex(cols[i % 2], 0.12 + bass * 0.07));
+          g.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.moveTo(cx + (i - 1.5) * W * 0.17 - bw * 0.4, 0);
+          ctx.lineTo(cx + (i - 1.5) * W * 0.17 + bw * 0.4, 0);
+          ctx.lineTo(cx + Math.sin(ang) * H + bw * 1.1, H);
+          ctx.lineTo(cx + Math.sin(ang) * H - bw * 1.1, H);
+          ctx.closePath(); ctx.fill();
+        }
+      } else if (seed.atmosphereId === "caustics") {
+        for (let l = 0; l < 4; l++) {
+          const y0 = H * (0.22 + l * 0.19);
+          ctx.beginPath();
+          for (let x = 0; x <= W; x += 14) {
+            const nx = x / W;
+            const y = y0 + Math.sin(nx * 7.5 + t * (0.8 + l * 0.18)) * (16 + mid * 28) + Math.cos(nx * 13 - t * 1.1) * (8 + bass * 16);
+            if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = rgbaHex(cols[l % 3], 0.14 + mid * 0.12);
+          ctx.lineWidth = 3.2; ctx.stroke();
+        }
+      } else if (seed.atmosphereId === "horizon") {
+        const hy = H * 0.54;
+        const hg = ctx.createRadialGradient(cx, hy, 4, cx, hy, W * 0.56);
+        hg.addColorStop(0, rgbaHex(pal.p1, 0.28 + sub * 0.18));
+        hg.addColorStop(0.5, rgbaHex(pal.p2, 0.10 + mid * 0.08));
+        hg.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = hg; ctx.fillRect(0, 0, W, H);
+      } else {
+        for (let b = 0; b < 3; b++) {
+          const bx = cx + Math.cos(t * 0.28 + b * 2.1) * W * 0.22;
+          const by = cy + Math.sin(t * 0.22 + b * 1.7) * H * 0.18;
+          const br = minD * (0.34 + sub * 0.14);
+          const ng = ctx.createRadialGradient(bx, by, 4, bx, by, br);
+          ng.addColorStop(0, rgbaHex(cols[b], 0.20 + bass * 0.12));
+          ng.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.fillStyle = ng; ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      ctx.restore();
+
+      // LAYER 2: HARMONIC GEOMETRY CORE
+      const rad = minD * (0.30 + sub * 0.09);
+      if (seed.geometryId === "lissajous") {
+        for (let k = 0; k < 3; k++) {
+          ctx.beginPath();
+          const phase = t * (0.65 + k * 0.14) * seed.spinDir + k * 0.8;
+          const rScale = rad * (0.76 + k * 0.14);
+          for (let i = 0; i <= 140; i++) {
+            const u = (i / 140) * Math.PI * 2;
+            const bVal = bins ? bins[i % bins.length] : (0.12 + 0.08 * Math.sin(u * 4 + t));
+            const rr = rScale * (1 + bVal * 0.28);
+            const x = cx + Math.sin(u * seed.ratioA + phase) * rr * 1.15;
+            const y = cy + Math.sin(u * seed.ratioB - phase * 0.7) * rr * 0.82;
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          strokeGlow(cols[k], 1.8 - k * 0.25, 0.84 - k * 0.14);
+        }
+      } else if (seed.geometryId === "phyllotaxis") {
+        const goldenAngle = 2.399963229728653;
+        const count = Math.min(180, Math.max(70, Math.round(130 * Math.max(0.45, partScale))));
+        ctx.save(); ctx.globalCompositeOperation = "lighter";
+        for (let i = 1; i <= count; i++) {
+          const frac = i / count;
+          const ang = i * goldenAngle + t * 0.35 * seed.spinDir;
+          const bVal = bins ? bins[i % bins.length] : 0.15;
+          const r = Math.sqrt(frac) * rad * (1.28 + sub * 0.22 + bVal * 0.18);
+          const x = cx + Math.cos(ang) * r, y = cy + Math.sin(ang) * r;
+          ctx.fillStyle = cols[i % 3];
+          ctx.globalAlpha = (1 - frac * 0.55) * (0.55 + mid * 0.45);
+          ctx.beginPath(); ctx.arc(x, y, 2.0 + (1 - frac) * 3.4 + bVal * 3.2, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
+      } else if (seed.geometryId === "chladni") {
+        for (let r = 0; r < seed.ringCount; r++) {
+          const baseR = minD * (0.09 + r * 0.062) * (1 + sub * 0.16);
+          ctx.beginPath();
+          for (let i = 0; i <= 96; i++) {
+            const a = (i / 96) * Math.PI * 2;
+            const bVal = bins ? bins[(i + r * 7) % bins.length] : 0.14;
+            const nodal = Math.cos(a * seed.chladniN + t * 0.6 * seed.spinDir) * Math.cos(a * seed.chladniM - t * 0.45);
+            const rr = baseR + nodal * (14 + mid * 34) + bVal * 26;
+            const x = cx + Math.cos(a) * rr, y = cy + Math.sin(a) * rr;
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.closePath();
+          strokeGlow(cols[r % 3], 1.5, 0.78 - r * 0.08);
+        }
+      } else if (seed.geometryId === "catenary") {
+        const strands = 7;
+        for (let s = 0; s < strands; s++) {
+          const u = s / (strands - 1);
+          const y0 = H * (0.20 + u * 0.60);
+          ctx.beginPath();
+          for (let x = 0; x <= W; x += 12) {
+            const nx = x / W, env = Math.sin(nx * Math.PI);
+            const bVal = bins ? bins[Math.floor(nx * (bins.length - 1))] : 0.14;
+            const y = y0 + Math.sin(nx * Math.PI * (2 + (s % 3)) + t * (1.0 + s * 0.18)) * (16 + mid * 44) * env
+              + Math.cos(nx * 9 - t * 1.4 + s) * (8 + bVal * 42) * env;
+            if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          strokeGlow(cols[s % 3], 1.6 - (s % 2) * 0.3, 0.78 - u * 0.14);
+        }
+      } else if (seed.geometryId === "mandala") {
+        const folds = seed.symmetry;
+        ctx.save(); ctx.translate(cx, cy); ctx.rotate(t * 0.16 * seed.spinDir);
+        for (let f = 0; f < folds; f++) {
+          ctx.save(); ctx.rotate((f / folds) * Math.PI * 2);
+          if (f % 2 === 1) ctx.scale(1, -1);
+          ctx.beginPath(); ctx.moveTo(0, 0);
+          for (let i = 1; i <= 16; i++) {
+            const frac = i / 16;
+            const bVal = bins ? bins[(i * 3) % bins.length] : 0.15;
+            ctx.lineTo(frac * rad * 1.25 * (0.9 + sub * 0.2), Math.sin(frac * 6.2 + t * 1.6) * (14 + bVal * 48));
+          }
+          strokeGlow(cols[f % 3], 1.45, 0.76);
+          ctx.restore();
+        }
+        ctx.restore();
+      } else {
+        // Gyroscopic 3D Orbital Rings
+        for (let r = 0; r < seed.ringCount; r++) {
+          const rr = minD * (0.14 + r * 0.068) * (1 + sub * 0.12);
+          const tilt = 0.32 + 0.38 * Math.sin(t * 0.55 + r * 0.9);
+          const rot = t * (0.24 + r * 0.07) * (r % 2 === 0 ? 1 : -1) * seed.spinDir;
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, rr * 1.32, rr * tilt, rot, 0, Math.PI * 2);
+          strokeGlow(cols[r % 3], 1.55, 0.76 - r * 0.07);
+          const orbA = t * (1.1 + r * 0.25) * seed.spinDir + r * 1.2;
+          const ox = cx + Math.cos(orbA) * rr * 1.32 * Math.cos(rot) - Math.sin(orbA) * rr * tilt * Math.sin(rot);
+          const oy = cy + Math.cos(orbA) * rr * 1.32 * Math.sin(rot) + Math.sin(orbA) * rr * tilt * Math.cos(rot);
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath(); ctx.arc(ox, oy, 2.6 + bass * 2.4, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      // LAYER 3: AUDIO-COUPLED KINETIC PARTICLES + TOUCH GRAVITY
+      const pN = Math.floor(seed.particles.length * Math.max(0.25, partScale));
+      ctx.save(); ctx.globalCompositeOperation = "lighter";
+      for (let i = 0; i < pN; i++) {
+        const pt = seed.particles[i];
+        if (ptr.active) {
+          const dx = ptr.x - pt.x, dy = ptr.y - pt.y, d2 = dx * dx + dy * dy + 0.005;
+          if (d2 < 0.08) { pt.x += (dx * 0.002 - dy * 0.0015) / (d2 * 18); pt.y += (dy * 0.002 + dx * 0.0015) / (d2 * 18); }
+        }
+        pt.x = (pt.x + pt.vx * seed.flowFreq + Math.sin(t * 0.6 + pt.ph) * 0.00025 + 1) % 1;
+        pt.y = (pt.y + pt.vy * (1 + bass * 1.3) + 1) % 1;
+        const glow = 0.28 + 0.62 * Math.abs(Math.sin(t * 1.9 + pt.ph)) + air * 0.45;
+        ctx.fillStyle = cols[pt.ci];
+        ctx.globalAlpha = Math.min(0.95, glow * 0.75);
+        ctx.beginPath(); ctx.arc(pt.x * W, pt.y * H, pt.r * (1 + sub * 0.5), 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // Dynamic LUMAVEX™ Pop-Up Informational Card (?)
+    const PILLARS = [
+      {
+        id: "harmony", label: "01 Color Harmony",
+        title: "Algorithmic Color Harmony Grammar",
+        body: "Just as VEXORA™ obeys musical scales so notes never clash, LUMAVEX™ synthesizes every startup palette using studio-calibrated color harmony theory (Analogous Nocturne, Split-Complementary Twilight, Golden-Angle Prism, Triadic, and Obsidian Mono-Lux).",
+        spec: "Mulberry32 PRNG · Dark-Obsidian Calibrated · Zero Muddy Clash"
+      },
+      {
+        id: "layers", label: "02 3-Layer Grammar",
+        title: "Multi-Layer Procedural Art Composer",
+        body: "Each visual seed independently composes an Atmospheric Field (volumetric shafts, caustics, nebula, twilight horizon), a Harmonic Geometry Core (Lissajous knots, golden phyllotaxis, Chladni nodal plates, catenary harp, mandala, gyroscopic rings), and Kinetic Particles.",
+        spec: "4 Atmospheric Fields × 6 Harmonic Geometries × N-Fold Symmetry"
+      },
+      {
+        id: "coupling", label: "03 Audio Coupling",
+        title: "Real-Time Band-Split Audio Reactivity",
+        body: "Sub-bass drives radial breathing and bloom, midrange frequencies sculpt harmonic curvature and velocity, and high-frequency air illuminates micro-particles — tightly locked to VEXORA™ arrangement phases (Pulse → Bloom → Euphoria → Drift).",
+        spec: "Sub / Bass / Mid / Air Band Envelope Followers · Zero Jitter"
+      },
+      {
+        id: "tactile", label: "04 Tactile Physics",
+        title: "Zero-Latency Interactive Touch Swirl",
+        body: "Drag or tap directly on any studio stage to inject gravitational particle vortices, harmonic ripples, and coalesced silk trails without stealing frame time from audio synthesis.",
+        spec: "Coalesced Pointer Events · touch-action: none · Instant Feedback"
+      },
+      {
+        id: "perf", label: "05 60fps Clean GPU",
+        title: "Blazing-Fast, Lag-Free Rendering Architecture",
+        body: "Built strictly without CPU software filters, without heavy backdrop-filter blur over 60fps canvases, without per-frame layout reflows, and with DPR capped cleanly at 1.5x + IntersectionObserver idle pausing.",
+        spec: "60fps Capped DPR · Zero ctx.filter · 0% Idle CPU Off-Screen"
+      }
+    ];
+
+    let modal = null, rafId = null, lastMs = 0, animT = 0, activePillar = 0, previewSeed = null;
+
+    function syncDnaUI() {
+      if (!modal || !previewSeed) return;
+      const dnaEl = modal.querySelector("#lxDnaStrip");
+      const hashEl = modal.querySelector("#lxSeedHash");
+      if (hashEl) hashEl.textContent = previewSeed.hash;
+      if (dnaEl) {
+        dnaEl.innerHTML =
+          `<span class="lx-dna-chip">Harmony: ${previewSeed.harmony}</span>` +
+          `<span class="lx-dna-chip">Field: ${previewSeed.atmosphere}</span>` +
+          `<span class="lx-dna-chip">Core: ${previewSeed.geometry}</span>` +
+          `<span class="lx-dna-chip">${previewSeed.symmetry}-Fold</span>`;
+      }
+    }
+
+    function renderPillar() {
+      if (!modal) return;
+      const p = PILLARS[activePillar];
+      modal.querySelectorAll(".vx-p-btn").forEach((b, i) => b.classList.toggle("active", i === activePillar));
+      const box = modal.querySelector("#lxDetailBox");
+      if (box) box.innerHTML = `<strong>${p.title}</strong><p>${p.body}</p><span class="vx-spec-tag">${p.spec}</span>`;
+    }
+
+    function drawPreview(now) {
+      if (!modal || !modal.classList.contains("open") || document.hidden) { rafId = null; return; }
+      rafId = requestAnimationFrame(drawPreview);
+      if (now - lastMs < 33) return;
+      lastMs = now;
+      const cv = modal.querySelector("#lxPreviewCanvas");
+      if (!cv || !previewSeed) return;
+      const rect = cv.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const tw = Math.floor(rect.width * dpr), th = Math.floor(rect.height * dpr);
+      if (cv.width !== tw || cv.height !== th) { cv.width = tw; cv.height = th; }
+      const c = cv.getContext("2d", { alpha: false });
+      c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      animT += 0.028;
+      const w = rect.width, h = rect.height;
+      const bg = c.createRadialGradient(w * 0.5, h * 0.5, 4, w * 0.5, h * 0.5, w * 0.72);
+      bg.addColorStop(0, previewSeed.palette.bg1); bg.addColorStop(1, previewSeed.palette.bg2);
+      c.fillStyle = bg; c.fillRect(0, 0, w, h);
+      render(c, w, h, animT, previewSeed, {
+        sub: 0.22 + 0.14 * Math.sin(animT * 1.8),
+        bass: 0.20 + 0.12 * Math.cos(animT * 1.4),
+        mid: 0.24 + 0.14 * Math.sin(animT * 1.1),
+        air: 0.18 + 0.10 * Math.cos(animT * 2.2)
+      }, { bloom: 0.9, particles: 0.75 });
+    }
+
+    function ensureModal() {
+      if (modal) return;
+      modal = document.createElement("div");
+      modal.id = "pvxLumavexBackdrop";
+      modal.setAttribute("role", "dialog");
+      modal.setAttribute("aria-modal", "true");
+      modal.setAttribute("aria-label", "About PRIOVEX LUMAVEX Algorithmic Visual Engine");
+      const pillsHtml = PILLARS.map((p, i) => `<button type="button" class="vx-p-btn${i === 0 ? " active" : ""}" data-lxp="${i}">${p.label}</button>`).join("");
+      modal.innerHTML = `
+        <div class="vx-card" style="border-color:rgba(192,132,252,0.48);">
+          <div class="vx-stage-wrap" style="height:142px;border-bottom-color:rgba(192,132,252,0.28);">
+            <canvas id="lxPreviewCanvas"></canvas>
+            <div class="vx-stage-hud">
+              <div class="vx-top-row">
+                <span class="vx-chip" style="border-color:rgba(192,132,252,0.45);color:#e9d5ff;">ALGORITHMIC VISUAL ENGINE &middot; v0.05</span>
+                <button type="button" class="vx-close" id="lxCloseBtn">Done</button>
+              </div>
+              <div class="vx-title-row">
+                <h3 style="background:linear-gradient(90deg,#fdf2f8 0%,#f472b6 36%,#c084fc 68%,#38bdf8 100%);-webkit-background-clip:text;background-clip:text;color:transparent;">LUMAVEX&trade;</h3>
+                <span class="vx-seed-readout" id="lxSeedHash" style="color:#e9d5ff;">LMX-0000</span>
+              </div>
+            </div>
+          </div>
+          <div class="vx-body">
+            <p class="vx-lead"><strong style="color:#fff;">PRIOVEX LUMAVEX&trade;</strong> is the algorithmic visual twin to VEXORA&trade; — synthesizing a fresh, mathematically harmonious multi-layer 60fps art world on every startup using color harmony theory, harmonic geometry, and real-time audio-band coupling.</p>
+            <div class="lx-dna-strip" id="lxDnaStrip"></div>
+            <div class="vx-pillars-bar">${pillsHtml}</div>
+            <div class="vx-detail-box" id="lxDetailBox" style="border-color:rgba(192,132,252,0.24);"></div>
+            <div class="vx-foot-actions">
+              <button type="button" class="vx-roll-btn" id="lxMutateBtn" style="border-color:rgba(192,132,252,0.6);background:rgba(192,132,252,0.16);color:#f3e8ff;">&#8635; Mutate Live Visual Seed</button>
+              <a href="${BASE}/velvet-voltage.html" class="vx-launch-btn" style="background:linear-gradient(135deg,#c084fc,#38bdf8);">Launch Live Studio &rarr;</a>
+            </div>
+            <div class="vx-ip-line">LUMAVEX&trade; and its procedural color harmony, multi-layer geometric grammar, and audio-coupled rendering pipeline are proprietary technologies of PRIOVEX&trade; / PRIOVEX | LABS&trade;.</div>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+
+      const close = () => {
+        modal.classList.remove("open");
+        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+      };
+      modal.querySelector("#lxCloseBtn").addEventListener("click", close);
+      modal.addEventListener("click", (e) => { if (e.target === modal) close(); });
+      modal.querySelector("#lxMutateBtn").addEventListener("click", () => {
+        previewSeed = createSeed();
+        syncDnaUI();
+        if (window.PRIOVEX_TACTILE) window.PRIOVEX_TACTILE.pulse("light");
+      });
+      modal.querySelectorAll(".vx-p-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activePillar = Number(btn.getAttribute("data-lxp")) || 0;
+          renderPillar();
+        });
+      });
+      window.addEventListener("keydown", (e) => { if (e.key === "Escape" && modal.classList.contains("open")) close(); });
+    }
+
+    function openInfo(startPillar) {
+      ensureModal();
+      if (typeof startPillar === "number") activePillar = startPillar;
+      previewSeed = createSeed();
+      syncDnaUI();
+      renderPillar();
+      modal.classList.add("open");
+      if (!rafId) rafId = requestAnimationFrame(drawPreview);
+    }
+
+    return { createSeed, createStudioVariation, render, openInfo };
+  })();
+
   window.PRIOVEX_TACTILE = { pulse: tactilePulse, setAudio: (on) => { _tacAudioOn = !!on; return _tacAudioOn; }, isAudioOn: () => _tacAudioOn, openLegal: openLegalModal, toggleTelemetry: toggleTelemetryDrawer };
   window.addEventListener("keydown", (e) => { if (e.ctrlKey && e.shiftKey && (e.key === "T" || e.key === "t")) { e.preventDefault(); toggleTelemetryDrawer(); } });
 
   async function bootCore() {
     document.addEventListener("pointerdown", (e) => {
-      if (e.target.closest("button, a, .studio-card, .pg-card")) tactilePulse("light");
+      if (e.target.closest("button, a, .studio-card, .pg-card, [data-vexora-info], [data-lumavex-info]")) tactilePulse("light");
     }, { passive: true });
+    document.addEventListener("click", (e) => {
+      const vxTrigger = e.target.closest("[data-vexora-info]");
+      if (vxTrigger && window.PRIOVEX_VEXORA) {
+        e.preventDefault();
+        e.stopPropagation();
+        window.PRIOVEX_VEXORA.openInfo();
+        return;
+      }
+      const lxTrigger = e.target.closest("[data-lumavex-info]");
+      if (lxTrigger && window.PRIOVEX_LUMAVEX) {
+        e.preventDefault();
+        e.stopPropagation();
+        window.PRIOVEX_LUMAVEX.openInfo();
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if ((e.key === "Enter" || e.key === " ") && document.activeElement) {
+        if (document.activeElement.hasAttribute("data-vexora-info")) {
+          e.preventDefault();
+          if (window.PRIOVEX_VEXORA) window.PRIOVEX_VEXORA.openInfo();
+        } else if (document.activeElement.hasAttribute("data-lumavex-info")) {
+          e.preventDefault();
+          if (window.PRIOVEX_LUMAVEX) window.PRIOVEX_LUMAVEX.openInfo();
+        }
+      }
+    });
     injectCoreStyles();
     hydrateBrandAssets();
     const registry = await loadRegistry();
     window.PRIOVEX_HUB = {
-      version: registry.hubVersion || "0.03",
+      version: registry.hubVersion || "0.05",
       registry, loadRegistry, toggleFullscreen,
       openTutorialFor: (appId) => {
         const found = (registry.apps || []).find((a) => a.id === appId);
