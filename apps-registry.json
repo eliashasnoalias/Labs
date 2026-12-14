@@ -1,5 +1,5 @@
 {
-  "hubVersion": "0.14",
+  "hubVersion": "0.15",
   "brand": {
     "name": "PRIOVEX | LABS",
     "url": "./index.html",
@@ -10,15 +10,15 @@
   },
   "engine": {
     "name": "VEXORA™",
-    "version": "0.051",
-    "fullName": "PRIOVEX VEXORA™ Audio Engine v0.051",
-    "tagline": "Studio-Quality 12-Mode · 10-Rhythm · Natural Vocal Synthesis & Safe-Pitch Audio Engine"
+    "version": "0.061",
+    "fullName": "PRIOVEX VEXORA™ Studio Audio Engine v0.061",
+    "tagline": "Zero-Noise · Studio-Mastered 12-Mode · 10-Rhythm · Natural Vocal Engine"
   },
   "visualEngine": {
     "name": "LUMAVEX™",
-    "version": "0.051",
-    "fullName": "PRIOVEX LUMAVEX™ Visual Engine v0.051",
-    "tagline": "12-World · 10-Geometry · Fixed-Step Physics & Starry Dust 60fps Visual Engine"
+    "version": "0.061",
+    "fullName": "PRIOVEX LUMAVEX™ Visual Engine v0.061",
+    "tagline": "12-World · 10-Geometry · Smooth Physics & Psychedelic 60fps Visual Engine"
   },
   "ecosystem": [
     {
@@ -32,56 +32,22 @@
   ],
   "apps": [
     {
-      "id": "mushroom-kingdom",
-      "num": "N1",
-      "title": "MUSHROOM KINGDOM",
-      "subtitle": "Mushroom Jazz & Chicago House · Interactive 3D World",
-      "category": "New Release · Studio",
-      "isNew": true,
-      "baseHeat": 94,
-      "file": "mushroom-kingdom.html",
-      "visualTheme": "mushroom",
-      "standalone": true,
-      "badge": "New Release · Jazz & House",
-      "bpm": "96–125 BPM",
-      "accent": "#00f5d4",
-      "accentSecondary": "#f59e0b",
-      "description": "Interactive 3D Mushroom World blending warm Mushroom Jazz & Chicago Jackin' House with tappable mushrooms, ? blocks, Trip Mode, soulful vocal ad-libs, and 3D spatial radar.",
-      "tags": [
-        "New Release",
-        "Jazz Vocals",
-        "Trip Mode",
-        "3D World"
-      ],
-      "tutorial": [
-        {
-          "title": "Tap Mushrooms & ? Blocks",
-          "body": "Tap or swipe glowing mushrooms and golden ? blocks directly on the stage to trigger warm woody chimes, spore bursts, and Starman surges."
-        },
-        {
-          "title": "Morph Groove & Vocals",
-          "body": "Open Studio to morph between Mushroom Jazz and Chicago House, toggle natural jazz vocals, or hit Shuffle to randomize rhythm, key, and world harmony."
-        }
-      ]
-    },
-    {
       "id": "guofeng-portal",
       "num": "N2",
       "title": "GUOFENG PORTAL",
       "subtitle": "国风声景 · 15-String Guzheng & Ink-Wash Sanctuary",
-      "category": "New Release · Studio",
-      "isNew": true,
+      "category": "3D Audio-Visual Studio",
+      "isNew": false,
       "baseHeat": 92,
       "file": "guofeng-portal.html",
       "visualTheme": "guofeng",
       "standalone": true,
-      "badge": "New Release · 国风声景",
+      "badge": "国风声景",
       "bpm": "64–112 BPM",
       "accent": "#e5b96f",
       "accentSecondary": "#4fd1a5",
       "description": "Chinese acoustic-visual sanctuary featuring a playable 15-string Guzheng ribbon, Guqin, Dizi, Erhu, ethereal silk falsetto vocals, 6 ink-wash 3D worlds, and 6-stage evolving Song Arcs.",
       "tags": [
-        "New Release",
         "15-String Guzheng",
         "Silk Vocals",
         "6 Sanctuaries"
@@ -101,28 +67,28 @@
       "id": "siam-voltage",
       "num": "N3",
       "title": "SIAM VOLTAGE",
-      "subtitle": "7-11 Lot · Beach Road · 3D Palms · Isaan Phin & Mor Lam",
-      "category": "New Release · Studio",
-      "isNew": true,
+      "subtitle": "Beach Road · 3D Palms · Rot Hae · Isaan Phin & Mor Lam",
+      "category": "3D Audio-Visual Studio",
+      "isNew": false,
       "baseHeat": 95,
       "file": "siam-voltage.html",
       "visualTheme": "siam",
       "standalone": true,
-      "badge": "New Release · Thai Street",
+      "badge": "Thai Street",
       "bpm": "116–154 BPM",
       "accent": "#ffb800",
       "accentSecondary": "#00f0ff",
-      "description": "Midnight Thai street sound-system studio: cruise Beach Road and 7-11 parking lots flanked by 3D swaying palms, shred a 12-fret Isaan Phin, fire 7-11 door chimes & Songkran splashes, with Mor Lam vocal chants.",
+      "description": "Midnight Thai street sound-system studio: cruise Beach Road flanked by 3D swaying palms, shred a 12-fret Isaan Phin, fire Temple Bells & Songkran splashes, with Mor Lam vocal chants.",
       "tags": [
-        "New Release",
-        "7-11 & Beach Road",
+        "Beach Road",
         "Mor Lam Vocals",
-        "12-Fret Phin"
+        "12-Fret Phin",
+        "3D Palms"
       ],
       "tutorial": [
         {
           "title": "Switch Thai Night Scenes",
-          "body": "Jump between 7-11 Parking Lot, Beach Road Palm Cruise, Rot Hae Wall, Kranok Vortex, and Cyber Truck — tap the 7-11 Chime or Songkran Splash pads live."
+          "body": "Jump between Beach Road Palm Cruise, Rot Hae Wall, Kranok Vortex, and Cyber Truck — tap the Temple Bell or Songkran Splash pads live."
         },
         {
           "title": "Play Isaan Phin & Mor Lam Vocals",
@@ -135,19 +101,18 @@
       "num": "N4",
       "title": "PRIOPHONK",
       "subtitle": "10 Phonk Variants · Vocal Chop Sequencer · Warm 808s",
-      "category": "New Release · Studio",
-      "isNew": true,
+      "category": "3D Audio-Visual Studio",
+      "isNew": false,
       "baseHeat": 93,
       "file": "priophonk.html",
       "visualTheme": "phonk",
       "standalone": true,
-      "badge": "New Release · 10 Variants",
+      "badge": "10 Variants",
       "bpm": "72–158 BPM",
       "accent": "#ff2a85",
       "accentSecondary": "#00f0ff",
       "description": "10-variant 3D binaural Phonk studio featuring warm bronze TR-808 cowbells, split-band unclipped 808s, a 16-step Loopable Vocal Chop Sequencer, 8 playable pads, Chopped & Screwed FX, and Phonk Radar.",
       "tags": [
-        "New Release",
         "10 Phonk Styles",
         "Vocal Sequencer",
         "Warm 808s"
@@ -168,13 +133,13 @@
       "num": "01",
       "title": "VELVET VOLTAGE",
       "subtitle": "Generative Organic Sanctuary · 8 Classic Worlds & Soul Vocals",
-      "category": "Flagship Studio",
+      "category": "3D Audio-Visual Studio",
       "isNew": false,
       "baseHeat": 91,
       "file": "velvet-voltage.html",
       "visualTheme": "velvet",
       "standalone": true,
-      "badge": "Flagship · 8 Art Worlds",
+      "badge": "8 Art Worlds",
       "bpm": "84–138 BPM",
       "accent": "#e8b86d",
       "accentSecondary": "#58c9ec",
@@ -201,13 +166,13 @@
       "num": "02",
       "title": "THE SUNKEN NAVE",
       "subtitle": "Submerged Gothic Cathedral · Octobass & Cathedral Choir",
-      "category": "Flagship Studio",
+      "category": "3D Audio-Visual Studio",
       "isNew": false,
       "baseHeat": 87,
       "file": "sunken-nave.html",
       "visualTheme": "cathedral",
       "standalone": true,
-      "badge": "Flagship · Cathedral 3D",
+      "badge": "Cathedral 3D",
       "bpm": "118–132 BPM",
       "accent": "#22d3ee",
       "accentSecondary": "#818cf8",
@@ -234,13 +199,13 @@
       "num": "03",
       "title": "NIGHT CURRENT",
       "subtitle": "Nocturnal Doppler Highway · Liquid DnB & Airy Vocals",
-      "category": "Flagship Studio",
+      "category": "3D Audio-Visual Studio",
       "isNew": false,
       "baseHeat": 89,
       "file": "night-current.html",
       "visualTheme": "highway",
       "standalone": true,
-      "badge": "Flagship · Liquid DnB",
+      "badge": "Liquid DnB",
       "bpm": "134–174 BPM",
       "accent": "#22e6ff",
       "accentSecondary": "#ff922b",
@@ -267,13 +232,13 @@
       "num": "04",
       "title": "INSIDE THE SPRUCE",
       "subtitle": "3D Acoustic Soundbox · 4 Wood Chambers & Chamber Vocals",
-      "category": "Flagship Studio",
+      "category": "3D Audio-Visual Studio",
       "isNew": false,
       "baseHeat": 86,
       "file": "spruce.html",
       "visualTheme": "spruce",
       "standalone": true,
-      "badge": "Flagship · Acoustic 3D",
+      "badge": "Acoustic 3D",
       "bpm": "96–126 BPM",
       "accent": "#f5a642",
       "accentSecondary": "#49b6a8",
@@ -396,5 +361,6 @@
         }
       ]
     }
-  ]
+  ],
+  "betaStatus": "FREE BETA"
 }

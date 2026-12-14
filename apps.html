@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#050811" />
   <title>All Standalone Apps &amp; Games | PRIOVEX | LABS</title>
   <link rel="canonical" href="https://labs.priovex.app/apps.html" />
-    <link rel="preload" href="./priovex-core.js?v=0.14" as="script" />
+    <link rel="preload" href="./priovex-core.js?v=0.15" as="script" />
   <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
   <link rel="icon" type="image/png" href="./favicon.png" />
   <style>
@@ -35,59 +35,42 @@
     .cta { margin-top:auto; display:inline-flex; justify-content:center; align-items:center; height:36px; border-radius:9px; background:rgba(56,189,248,0.16); border:1px solid rgba(56,189,248,0.45); color:#fff; text-decoration:none; font-size:12px; font-weight:800; }
     .cta:hover { background:linear-gradient(135deg,#38bdf8,#0ea5e9); color:#04101d; }
     footer { margin-top:36px; padding-top:14px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12px; color:var(--muted); }
-  
-    @media (max-width: 768px) {
-      .shell { padding: 0 13px 24px; }
-      .pill { height: 32px; padding: 0 11px; font-size: 11.5px; }
-      .hero { padding: 14px 0 8px; }
-      .filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
-      .filters::-webkit-scrollbar { display: none; }
-      .fbtn { flex-shrink: 0; height: 32px; padding: 0 13px; font-size: 11.5px; }
-      .grid { grid-template-columns: 1fr; gap: 11px; }
-      .card { border-radius: 16px; background: linear-gradient(180deg, #0e172a 0%, #09101e 100%); }
-      .prev { height: 122px; }
-      .cta, .card-share { height: 40px !important; border-radius: 10px; }
-      .card-share { width: 40px !important; }
-    }
-
   </style>
 </head>
 <body>
   <div class="shell">
     <header>
-      <a href="./index.html" class="brand"><img data-pvx-logo="wide" src="./priovex-logo-wide.webp" alt="PRIOVEX | LABS" /></a>
+      <div style="display:inline-flex;align-items:center;gap:8px;"><a href="./index.html" class="brand"><img data-pvx-logo="wide" src="./priovex-logo-wide.webp" alt="PRIOVEX | LABS" /></a><span class="pvx-beta-badge"><span class="pvx-beta-dot"></span>FREE BETA</span></div>
       <nav class="nav">
-        <a href="./index.html" class="pill pvx-m-hide" data-i18n="nav_home">Home</a>
-        <a href="./games.html" class="pill pvx-m-hide" data-i18n="nav_games">Games (3)</a>
-        <a href="./playground.html" class="pill pvx-m-hide" data-i18n="nav_pg">Playground (8)</a>
-        <a href="./apps.html" class="pill active pvx-m-hide" data-i18n="nav_all">All (11)</a>
-        <button type="button" class="pill pvx-m-hide" style="border-color:rgba(245,166,66,0.52);color:#fde68a;" data-pvx-scores="heat">&#127942; Rankings</button>
-        <button type="button" class="pill pvx-m-hide" data-pvx-haptics="1" data-compact="1">&#128243; ON</button>
-        <span id="priovexLangSlot" class="pvx-m-hide"></span>
+        <a href="./index.html" class="pill" data-i18n="nav_home">Home</a>
+        <a href="./games.html" class="pill" data-i18n="nav_games">Games (3)</a>
+        <a href="./playground.html" class="pill" data-i18n="nav_pg">Playground (8)</a>
+        <a href="./apps.html" class="pill active" data-i18n="nav_all">All (10)</a>
+        <button type="button" class="pill" style="border-color:rgba(245,166,66,0.52);color:#fde68a;" data-pvx-scores="heat">&#127942; Rankings</button>
+        <button type="button" class="pill" data-pvx-haptics="1" data-compact="1">&#128243; ON</button>
+        <span id="priovexLangSlot"></span>
         <button type="button" class="pill" data-pvx-share="apps" data-share-file="apps.html" data-share-title="PRIOVEX Directory" title="Share Directory">&#8599; Share</button>
-        <button type="button" class="pill pvx-m-hide" data-pvx-fullscreen title="Toggle Fullscreen">&#x26F6; Full</button>
-        <button type="button" class="pill pvx-m-only" data-pvx-menu="1" data-menu-title="Directory Settings">&#9881; Menu</button>
-        <button type="button" class="pill exit pvx-m-hide" data-pvx-exit="./index.html" title="Exit to Home">&#10005; Exit</button>
+        <button type="button" class="pill" data-pvx-fullscreen title="Toggle Fullscreen">&#x26F6; Full</button>
+        <button type="button" class="pill exit" data-pvx-exit="./index.html" title="Exit to Home">&#10005; Exit</button>
       </nav>
     </header>
     <section class="hero">
       <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
-        <span class="vexora-badge-pill" data-vexora-info role="button" tabindex="0"><span class="vx-kicker">AUDIO .051</span><span class="vx-name">VEXORA&trade;</span><span class="vexora-q-btn" aria-hidden="true">?</span></span>
-        <span class="lumavex-badge-pill" data-lumavex-info role="button" tabindex="0"><span class="lx-kicker">VISUALS .051</span><span class="lx-name">LUMAVEX&trade;</span><span class="lumavex-q-btn" aria-hidden="true">?</span></span>
+        <span class="vexora-badge-pill" data-vexora-info role="button" tabindex="0"><span class="vx-kicker">AUDIO .061</span><span class="vx-name">VEXORA&trade;</span><span class="vexora-q-btn" aria-hidden="true">?</span></span>
+        <span class="lumavex-badge-pill" data-lumavex-info role="button" tabindex="0"><span class="lx-kicker">VISUALS .061</span><span class="lx-name">LUMAVEX&trade;</span><span class="lumavex-q-btn" aria-hidden="true">?</span></span>
       </div>
       <h1 style="font-size:clamp(24px,4.5vw,38px);margin:10px 0 6px;">PRIOVEX <span style="color:var(--accent);">Directory</span></h1>
-      <p style="color:var(--muted);font-size:13.5px;">All 4 New Releases, 4 Flagship Studios, and 3 Standalone Games — automatically sorted by live Heat Index.</p>
+      <p style="color:var(--muted);font-size:13.5px;">All 7 3D Audio-Visual Studios and 3 Standalone Games — free during Open Beta and sorted dynamically by live Heat Index.</p>
       <div class="filters" id="catFilters">
-        <button type="button" class="fbtn active" data-cat="all">All (11)</button>
-        <button type="button" class="fbtn" data-cat="new">New Releases (4)</button>
-        <button type="button" class="fbtn" data-cat="studios">Flagship Studios (4)</button>
+        <button type="button" class="fbtn active" data-cat="all">All (10)</button>
+        <button type="button" class="fbtn" data-cat="studios">3D Studios (7)</button>
         <button type="button" class="fbtn" data-cat="games">Games (3)</button>
       </div>
     </section>
     <main id="appsGrid" class="grid"></main>
-    <footer><span>&copy; 2026 PRIOVEX | LABS &middot; v0.14</span><a href="./privacy.html" style="color:var(--muted);text-decoration:none;">Privacy</a></footer>
+    <footer><span>&copy; 2026 PRIOVEX | LABS &middot; FREE BETA &middot; v0.15</span><a href="./privacy.html" style="color:var(--muted);text-decoration:none;">Privacy</a></footer>
   </div>
-  <script src="./priovex-core.js?v=0.14" data-pvx-app="hub"></script>
+  <script src="./priovex-core.js?v=0.15" data-pvx-app="hub"></script>
   <script>
     (function () {
       "use strict";
@@ -96,7 +79,7 @@
         const g = document.getElementById("appsGrid"), esc = window.PRIOVEX_ESC || ((s) => String(s));
         if (!g || !cachedReg) return;
         const apps = cachedReg.apps || [], games = cachedReg.games || [];
-        let list = activeCat === "new" ? apps.filter((a) => a.isNew) : (activeCat === "studios" ? apps.filter((a) => !a.isNew) : (activeCat === "games" ? games : apps.concat(games)));
+        let list = activeCat === "studios" ? apps : (activeCat === "games" ? games : apps.concat(games));
         if (window.PRIOVEX_RANK) list = window.PRIOVEX_RANK.sortByHeat(list);
         g.innerHTML = "";
         list.forEach((a, idx) => {

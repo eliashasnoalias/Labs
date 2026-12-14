@@ -8,7 +8,7 @@
  <title>VELVET VOLTAGE — 3D Binaural Cello &amp; Organic Electronic Sanctuary | PRIOVEX LABS</title>
  <meta name="description" content="Binaural Cello and organic electronic audio-visual sanctuary with 8 gallery art installations, Tropical Dusk mode, Trip mode, Master LPF, Sample Vault, and Dual A+V / 24-bit WAV studio recording." />
  <link rel="canonical" href="https://labs.priovex.app/velvet-voltage.html" />
-   <link rel="preload" href="./priovex-core.js?v=0.14" as="script" />
+   <link rel="preload" href="./priovex-core.js?v=0.15" as="script" />
   <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
   <link rel="icon" type="image/png" href="./favicon.png" />
  <style>
@@ -1008,26 +1008,6 @@
   }
  
  @media (max-width: 680px) { .top-bar, .top-hud, #top-bar { gap: 4px !important; } }
-
-  @media (max-width: 768px) {
-    header, .top-bar, .top-hud, #top-bar {
-      padding-left: 8px !important; padding-right: 8px !important;
-      gap: 5px !important;
-    }
-    #splash, #unlockOverlay, #entryOverlay {
-      align-items: flex-end !important; padding: 0 !important;
-    }
-    .splash-card, .unlock-card {
-      width: 100% !important; max-width: 100% !important;
-      border-radius: 22px 22px 0 0 !important; border-bottom: none !important;
-      padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)) !important;
-    }
-    .console-dock, .studio-drawer, #bottomDock {
-      border-radius: 18px 18px 0 0 !important;
-      padding-bottom: env(safe-area-inset-bottom, 0px) !important;
-    }
-  }
-
 </style>
 </head>
 <body>
@@ -1461,7 +1441,7 @@
   </div>
  </aside>
 
- <script src="./priovex-core.js?v=0.14" data-pvx-app="velvet-voltage"></script>
+ <script src="./priovex-core.js?v=0.15" data-pvx-app="velvet-voltage"></script>
  <script>
     (function () {
       'use strict';
@@ -1787,12 +1767,7 @@
         audioCtx = new AC();
 
         // White noise buffer (2 sec stereo)
-        const nLen = audioCtx.sampleRate * 2;
-        noiseBuffer = audioCtx.createBuffer(2, nLen, audioCtx.sampleRate);
-        for (let ch = 0; ch < 2; ch++) {
-          const data = noiseBuffer.getChannelData(ch);
-          for (let i = 0; i < nLen; i++) data[i] = (Math.random() * 2 - 1) * 0.65;
-        }
+        noiseBuffer = window.PRIOVEX_VEXORA.createHarmonicPercBuffer(audioCtx, 2, 1.5);
 
         // Custom warm acoustic periodic waves (zero harsh aliasing)
         const cImag = new Float32Array([0, 1.0, 0.56, 0.34, 0.20, 0.12, 0.07, 0.035, 0.018]);

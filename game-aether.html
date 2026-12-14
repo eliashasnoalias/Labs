@@ -7,7 +7,7 @@
 <title>AETHER — 3D Hyperspace Flight | PRIOVEX | LABS</title>
 <meta name="description" content="Pilot a 3D Delta Craft through multi-level v0.021 cosmic warp tunnels, ignite Turbo Starry Dust, ride v0.021 rhythms, and climb the PRIOVEX Sitewide High Score Leaderboard." />
 <link rel="canonical" href="https://labs.priovex.app/game-aether.html" />
-  <link rel="preload" href="./priovex-core.js?v=0.14" as="script" />
+  <link rel="preload" href="./priovex-core.js?v=0.15" as="script" />
   <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
   <link rel="icon" type="image/png" href="./favicon.png" />
 <style>
@@ -141,38 +141,6 @@
   .hbtn { height: 26px; padding: 0 7px; font-size: 10px; }
   .bar-track { width: 52px; }
  }
-
-  @media (max-width: 768px) {
-    .top-hud {
-      top: max(6px, env(safe-area-inset-top)); left: 8px; right: 8px;
-      padding: 6px 8px; border-radius: 14px;
-      border-color: rgba(56, 189, 248, 0.34);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.58);
-    }
-    .hud-l img, .brand-a img { height: 20px; }
-    .chip, .stat-chip { padding: 3px 7px; font-size: 9.5px; }
-    .chip strong, .stat-chip strong { font-size: 11.5px; }
-    .hbtn, .hud-btn { height: 28px; padding: 0 9px; font-size: 10.5px; }
-    .hbtn.rec, .hud-btn.rec, #recBtn { display: none !important; }
-    .flight-dock, .bot-bar, .bottom-bar {
-      bottom: max(10px, env(safe-area-inset-bottom));
-      padding: 7px 11px; gap: 7px; border-radius: 999px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
-    }
-    .act-btn, .col-btn, .burst-btn { min-height: 36px; padding: 7px 13px; font-size: 11px; }
-    .overlay { align-items: flex-end; padding: 0; }
-    .panel, .card {
-      width: 100%; max-width: 100%; border-radius: 22px 22px 0 0; border-bottom: none;
-      padding: 20px 18px calc(20px + env(safe-area-inset-bottom, 0px));
-    }
-    #pvxPauseBackdrop { align-items: flex-end !important; padding: 0 !important; }
-    #pvxPauseBackdrop > div {
-      width: 100% !important; max-width: 100% !important;
-      border-radius: 22px 22px 0 0 !important; border-bottom: none !important;
-      padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)) !important;
-    }
-  }
-
 </style>
 </head>
 <body>
@@ -190,7 +158,7 @@
   <span class="chip"><span data-i18n="lbl_score">SCORE</span> <strong id="scVal">0</strong></span>
   <span class="chip lvl"><span data-i18n="lbl_level">LVL</span> <strong id="lvVal">1</strong></span>
   <span class="chip combo"><span data-i18n="lbl_combo">COMBO</span> <strong id="cbVal">x1</strong></span>
-  <span class="chip pvx-m-hide"><span data-i18n="lbl_best">BEST</span> <strong id="bsVal">0</strong></span>
+  <span class="chip"><span data-i18n="lbl_best">BEST</span> <strong id="bsVal">0</strong></span>
   <button type="button" id="pauseBtn" class="hbtn" title="Instant Pause (P)">&#9646;&#9646; Pause</button>
   <button type="button" id="audioBtn" class="hbtn on">Audio: ON</button>
   <button type="button" id="seedBtn" class="hbtn" title="Roll Fresh Audio & Visuals v0.021 Seed">&#127922; Shuffle</button>
@@ -228,7 +196,7 @@
  </div>
 </section>
 
-<script src="./priovex-core.js?v=0.14" data-pvx-app="aether"></script>
+<script src="./priovex-core.js?v=0.15" data-pvx-app="aether"></script>
 <script>
 (() => {
   "use strict";

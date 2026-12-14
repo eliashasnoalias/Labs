@@ -899,17 +899,8 @@ transform: translate(-50%, 0);
 }
 .top-bar, header { top: 44px !important; } #entryOverlay { top: 42px !important; } #studioDrawer { top: 44px !important; }
 @media (max-width: 680px) { .top-bar, header { top: 40px !important; } #entryOverlay { top: 38px !important; } }
-
-  @media (max-width: 768px) {
-    #pvxUnifiedBar { height: 44px !important; padding: 0 9px !important; border-bottom-color: rgba(56, 189, 248, 0.30) !important; }
-    #pvxUnifiedBar .ub-btn { height: 30px !important; padding: 0 10px !important; font-size: 11px !important; }
-    #entryOverlay, #entryVeil { align-items: flex-end !important; padding: 0 !important; }
-    .entry-card, .entry-box { width: 100% !important; max-width: 100% !important; border-radius: 22px 22px 0 0 !important; border-bottom: none !important; padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)) !important; }
-    .sa-dock { width: 100% !important; left: 0 !important; transform: none !important; bottom: 0 !important; border-radius: 20px 20px 0 0 !important; border-bottom: none !important; padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)) !important; }
-  }
-
 </style>
-<link rel="preload" href="./priovex-core.js?v=0.14" as="script" />
+<link rel="preload" href="./priovex-core.js?v=0.15" as="script" />
 <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
 <link rel="icon" type="image/png" href="./favicon.png" />
 </head>
@@ -950,12 +941,11 @@ cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-spac
 </div>
 <div class="ub-r">
 <button type="button" id="pvxQuickAudioBtn" class="ub-btn" aria-pressed="false">Audio: OFF</button>
-<span id="priovexLangSlot" class="pvx-m-hide"></span>
-<button type="button" class="ub-btn pvx-m-hide" data-pvx-haptics="1" data-compact="1" title="Toggle Haptic Feedback">📳 ON</button>
-<button type="button" class="ub-btn pvx-m-hide" style="border-color:rgba(56,189,248,0.5);color:#bae6fd;" data-pvx-share="pg-pendulum-wave" data-share-file="pg-pendulum-wave.html" title="Share">&#8599; Share</button>
-<button type="button" id="pvxUbGuideBtn" class="ub-btn pvx-m-hide" title="Quick Guide">? Guide</button>
-<button type="button" class="ub-btn pvx-m-hide" data-pvx-fullscreen title="Toggle Fullscreen">&#x26F6; Full</button>
-<button type="button" class="ub-btn pvx-m-only" data-pvx-menu="1" title="Quick Menu">&#8943;</button>
+<span id="priovexLangSlot"></span>
+<button type="button" class="ub-btn" data-pvx-haptics="1" data-compact="1" title="Toggle Haptic Feedback">📳 ON</button>
+<button type="button" class="ub-btn" style="border-color:rgba(56,189,248,0.5);color:#bae6fd;" data-pvx-share="pg-pendulum-wave" data-share-file="pg-pendulum-wave.html" title="Share">&#8599; Share</button>
+<button type="button" id="pvxUbGuideBtn" class="ub-btn" title="Quick Guide">? Guide</button>
+<button type="button" class="ub-btn" data-pvx-fullscreen title="Toggle Fullscreen">&#x26F6; Full</button>
 <button type="button" class="ub-btn exit" data-pvx-exit="./playground.html" title="Exit to Playground">&#10005; Exit</button>
 </div>
 </div>
@@ -1213,7 +1203,7 @@ cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-spac
 </div>
 <!-- 7. Non-Intrusive Toast Notification (Zero alert/confirm) -->
 <div id="toast"></div>
-<script src="./priovex-core.js?v=0.14" data-pvx-app="pg-pendulum-wave"></script>
+<script src="./priovex-core.js?v=0.15" data-pvx-app="pg-pendulum-wave"></script>
 <script>
 /**
 * =========================================================================
@@ -1519,16 +1509,7 @@ state.audioStarted = false;
 window.addEventListener('pagehide', stopAudioClean);
 window.addEventListener('beforeunload', stopAudioClean);
 window.addEventListener('message', (e) => { if (e && e.data === 'pvx_stop_audio') stopAudioClean(); });
-function createNoiseBuffer(ctx, dur = 2.0) {
-const sr = ctx.sampleRate || 48000;
-const len = Math.floor(sr * dur);
-const buf = ctx.createBuffer(2, len, sr);
-for (let c = 0; c < 2; c++) {
-const d = buf.getChannelData(c);
-for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
-}
-return buf;
-}
+function createNoiseBuffer(ctx, dur = 1.5) { return window.PRIOVEX_VEXORA.createHarmonicPercBuffer(ctx, 2, dur); }
 function createStereoImpulse(ctx, dur = 2.8, decay = 2.4) {
 const sr = ctx.sampleRate || 48000;
 const len = Math.floor(sr * dur);
@@ -2063,7 +2044,7 @@ state.chordIdx = (state.chordIdx + 1) % BASS_PROG.length;
 }
 }
 // Subtle vinyl dust pop when Lo-Fi kit is selected
-if (state.engines.perc === 'lofi' && Math.random() < 0.16 && audio.noiseBuffer) {
+if (false) {
 try {
 const src = audio.ctx.createBufferSource();
 src.buffer = audio.noiseBuffer;

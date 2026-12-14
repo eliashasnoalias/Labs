@@ -6,7 +6,7 @@
  <meta name="theme-color" content="#070812" />
  <title>SIAM VOLTAGE — Thai Midnight Sound System &amp; Isaan Phin | PRIOVEX | LABS</title>
  <link rel="canonical" href="https://labs.priovex.app/siam-voltage.html" />
-   <link rel="preload" href="./priovex-core.js?v=0.14" as="script" />
+   <link rel="preload" href="./priovex-core.js?v=0.15" as="script" />
   <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
   <link rel="icon" type="image/png" href="./favicon.png" />
  <style>
@@ -86,27 +86,7 @@
   #toast { position:fixed; top:56px; left:50%; transform:translateX(-50%); z-index:95; background:var(--panel); border:1px solid var(--cyan); color:#fff; padding:6px 14px; border-radius:999px; font-family:var(--mono); font-size:11px; opacity:0; pointer-events:none; transition:opacity 0.2s; }
   #toast.show { opacity:1; }
   @media (max-width:720px) { .st-lbl { display:none; } .sfx-row { grid-template-columns:repeat(3,1fr); } .phin-strip { grid-template-columns:repeat(6,1fr); } }
- 
-  @media (max-width: 768px) {
-    .top-bar {
-      top: max(6px, env(safe-area-inset-top)); left: 8px; right: 8px;
-      padding: 6px 8px; border-radius: 14px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.56);
-    }
-    .hbtn { height: 28px; padding: 0 9px; font-size: 10.5px; }
-    #recBtn { display: none !important; }
-    #startupOverlay, #entryOverlay, #startOverlay, #igniteOverlay { align-items: flex-end; padding: 0; }
-    .start-card {
-      max-width: 100%; border-radius: 22px 22px 0 0; border-bottom: none;
-      padding: 22px 18px calc(22px + env(safe-area-inset-bottom, 0px));
-    }
-    .drawer, .dock {
-      border-radius: 20px 20px 0 0 !important;
-      padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
-    }
-  }
-
-</style>
+ </style>
 </head>
 <body>
  <canvas id="stageCanvas"></canvas>
@@ -116,9 +96,9 @@
   <div class="start-card">
    <div style="font-family:var(--mono);font-size:10.5px;color:var(--cyan);letter-spacing:0.14em;">PRIOVEX | LABS · NEW RELEASE</div>
    <h1>SIAM VOLTAGE</h1>
-   <p>7-11 Midnight Parking Lot · Beach Road Palm Cruise · Rot Hae Sound Wall · 12-Fret Isaan Phin · Sai Yor, Sam Cha &amp; Mor Lam Sing with natural Mor Lam vocals.</p>
+   <p>Beach Road Midnight Palm Cruise · Rot Hae Sound Wall · Kranok Vortex · 12-Fret Isaan Phin · Sai Yor, Sam Cha &amp; Mor Lam Sing with natural Mor Lam vocals.</p>
    <button id="igniteBtn" type="button" class="ignite-btn">&#9889; IGNITE SOUND SYSTEM</button>
-   <div style="margin-top:11px;font-size:11px;color:var(--muted);">Best with headphones &middot; Tap 7-11 Chime or Songkran Splash live</div>
+   <div style="margin-top:11px;font-size:11px;color:var(--muted);">Best with headphones &middot; Tap Temple Bell or Songkran Splash live</div>
   </div>
  </div>
 
@@ -139,8 +119,7 @@
 
  <div class="bottom-wrap">
   <div class="scene-bar" id="sceneBar">
-   <button type="button" class="qs active" data-sc="seven11">&#127978; 7-11 Lot</button>
-   <button type="button" class="qs" data-sc="beachroad">&#127796; Beach Road</button>
+<button type="button" class="qs active" data-sc="beachroad">&#127796; Beach Road</button>
    <button type="button" class="qs" data-sc="rohae">&#128266; Rot Hae</button>
    <button type="button" class="qs" data-sc="kranok">&#10022; Kranok</button>
    <button type="button" class="qs" data-sc="truck">&#128666; Truck</button>
@@ -162,7 +141,7 @@
    </div>
 
    <div class="sfx-row">
-    <button type="button" class="sfx-btn" data-sfx="chime">&#128276; 7-11 Chime</button>
+    <button type="button" class="sfx-btn" data-sfx="chime">&#128276; Temple Bell</button>
     <button type="button" class="sfx-btn" data-sfx="horn">&#128227; Truck Horn</button>
     <button type="button" class="sfx-btn" data-sfx="subdrop">&#128165; 808 Drop</button>
     <button type="button" class="sfx-btn" data-sfx="ching">&#10024; Ching Roll</button>
@@ -173,7 +152,7 @@
   </section>
  </div>
 
- <script src="./priovex-core.js?v=0.14" data-pvx-app="siam-voltage"></script>
+ <script src="./priovex-core.js?v=0.15" data-pvx-app="siam-voltage"></script>
  <script>
     (() => {
       "use strict";
@@ -188,9 +167,9 @@
       let ac = null, sumBus, masterOut, analyser, mediaDest, noiseBuf, vocalEng = null;
       const freqData = new Uint8Array(128);
       const st = {
-        started: false, playing: false, vocals: false, genre: "saiyor", scene: "seven11",
+        started: false, playing: false, vocals: false, genre: "saiyor", scene: "beachroad",
         palm: "lush", cruise: true, scaleIdx: 0, bpm: 136, step: 0, bar: 0, nextTime: 0, timer: null,
-        doorAnim: 0, rotY: 0, rotX: 0.14, time: 0, kick: 0,
+        rotY: 0, rotX: 0.14, time: 0, kick: 0,
         seed: LMX.createSeed(), splash: [], stars: LMX.createStarfield(120)
       };
 
@@ -201,8 +180,7 @@
         if (ac) { if (ac.state === "suspended" || ac.state === "interrupted") ac.resume().catch(() => {}); return true; }
         const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
         ac = new AC({ latencyHint: "interactive" }); if (ac.state === "suspended" || ac.state === "interrupted") ac.resume().catch(() => {});
-        noiseBuf = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate);
-        const nd = noiseBuf.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+        noiseBuf = VEX.createHarmonicPercBuffer(ac, 1, 1.5);
 
         sumBus = ac.createGain(); sumBus.gain.value = 0.48;
         const hpf = ac.createBiquadFilter(); hpf.type = "highpass"; hpf.frequency.value = 38; hpf.Q.value = 0.7071;
@@ -246,12 +224,14 @@
             g.gain.setValueAtTime(0.001, t0); g.gain.linearRampToValueAtTime(0.22, t0 + 0.01); g.gain.exponentialRampToValueAtTime(0.0008, t0 + 0.48);
             o.connect(g).connect(sumBus); o.start(t0); o.stop(t0 + 0.52);
           });
-          st.doorAnim = 1.0; showToast("🔔 7-ELEVEN DOOR CHIME");
+          showToast("🔔 THAI TEMPLE BELL");
         } else if (type === "splash") {
-          const n = ac.createBufferSource(); n.buffer = noiseBuf;
-          const bp = ac.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.setValueAtTime(850, now); bp.frequency.exponentialRampToValueAtTime(2800, now + 0.3);
-          const g = ac.createGain(); g.gain.setValueAtTime(0.001, now); g.gain.linearRampToValueAtTime(0.24, now + 0.05); g.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
-          n.connect(bp).connect(g).connect(sumBus); n.start(now); n.stop(now + 0.55);
+          [1174.66, 987.77, 880.0, 783.99, 659.25, 587.33].forEach((f, idx) => {
+            const t0 = now + idx * 0.042, o = ac.createOscillator(), g = ac.createGain();
+            o.type = "sine"; o.frequency.setValueAtTime(f, t0); o.frequency.exponentialRampToValueAtTime(f * 1.12, t0 + 0.14);
+            g.gain.setValueAtTime(0.001, t0); g.gain.linearRampToValueAtTime(0.11, t0 + 0.008); g.gain.exponentialRampToValueAtTime(0.0006, t0 + 0.22);
+            o.connect(g).connect(sumBus); o.start(t0); o.stop(t0 + 0.25);
+          });
           for (let i = 0; i < 36; i++) { const a = Math.random() * 6.28, s = 120 + Math.random() * 240; st.splash.push({ x: W * 0.5 + (Math.random() - 0.5) * 140, y: H * 0.55, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 140, life: 1, sz: 2.5 + Math.random() * 3 }); }
           showToast("💦 SONGKRAN WATER SPLASH");
         } else if (type === "horn") {
@@ -328,14 +308,14 @@
       function shuffleAll(silent) {
         st.scaleIdx = RNG.pickIndex(LAI_SCALES.length, "sv_sc");
         st.genre = RNG.pickItem(["saiyor", "samcha", "morlam"], "sv_gn");
-        st.scene = RNG.pickItem(["seven11", "beachroad", "rohae", "kranok", "truck"], "sv_scene");
+        st.scene = RNG.pickItem(["beachroad", "rohae", "kranok", "truck"], "sv_scene");
         st.bpm = st.genre === "morlam" ? RNG.rangeInt(142, 154) : (st.genre === "samcha" ? RNG.rangeInt(118, 130) : RNG.rangeInt(132, 142));
         st.seed = LMX.createSeed();
         syncUI();
         if (!silent) { window.PRIOVEX_HAPTICS.trigger("shuffle"); showToast(`${st.genre.toUpperCase()} · ${st.bpm} BPM · ${st.scene}`); }
       }
 
-      // 3D Canvas Stage (7-11 Parking Lot, Beach Road, 3D Swaying Palms, Rot Hae, Kranok, Truck)
+      // 3D Canvas Stage (Beach Road, 3D Swaying Palms, Rot Hae, Kranok, Truck)
       const cv = document.getElementById("stageCanvas"), ctx = cv.getContext("2d", { alpha: false, desynchronized: true });
       let W = 900, H = 640, rafId = null, lastTs = 0;
       function resize() { const dpr = Math.min(window.devicePixelRatio || 1, 1.5); W = window.innerWidth; H = window.innerHeight; cv.width = Math.floor(W * dpr); cv.height = Math.floor(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
@@ -379,7 +359,6 @@
         rafId = requestAnimationFrame(render);
         const dt = window.PRIOVEX_PHYSICS.clampDt(lastTs ? (now - lastTs) / 1000 : 0.016);
         lastTs = now; st.time += dt; st.kick *= 0.86;
-        if (st.doorAnim > 0) st.doorAnim = Math.max(0, st.doorAnim - dt * 0.5);
         let sub = st.kick * 0.4;
         if (analyser && st.playing) { analyser.getByteFrequencyData(freqData); let s0=0; for(let i=0;i<8;i++)s0+=freqData[i]; sub=Math.max(sub, s0/(8*255)); }
 
@@ -387,27 +366,7 @@
         ctx.fillStyle = "#060814"; ctx.fillRect(0, 0, W, H);
         LMX.renderStarryDust(ctx, W, H, dt, 0.14 + sub * 0.35, { p1: "#ffb800", p2: "#00f0ff", p3: "#ff2e88" }, st.stars, W * 0.5, H * 0.32);
 
-        if (st.scene === "seven11") {
-          drawPalm(-300, gy, 240, 260, -32, 0.5, "#ff8c00", fov);
-          drawPalm(290, gy, 220, 270, 34, 2.8, "#00f0ff", fov);
-          [-200,-100,0,100,200].forEach((x) => line3D({x,y:gy,z:-40},{x,y:gy,z:150},"rgba(255,255,255,0.38)",1.8,fov));
-          // 7-ELEVEN Storefront & Iconic Glowing Stripes
-          const bz = 205;
-          const bTL = proj(-220,-70,bz,fov), bTR = proj(180,-70,bz,fov), bBR = proj(180,gy,bz,fov), bBL = proj(-220,gy,bz,fov);
-          if (bTL && bTR && bBR && bBL) {
-            ctx.fillStyle = "#0f1524"; ctx.beginPath(); ctx.moveTo(bTL.x,bTL.y); ctx.lineTo(bTR.x,bTR.y); ctx.lineTo(bBR.x,bBR.y); ctx.lineTo(bBL.x,bBL.y); ctx.closePath(); ctx.fill();
-            line3D({x:-226,y:-54,z:bz-6},{x:186,y:-54,z:bz-6},"#ff8c00",5.5,fov);
-            line3D({x:-226,y:-40,z:bz-6},{x:186,y:-40,z:bz-6},"#19e68c",5.8,fov);
-            line3D({x:-226,y:-26,z:bz-6},{x:186,y:-26,z:bz-6},"#ff3b4e",5.5,fov);
-            const sl = Math.sin(st.doorAnim * Math.PI) * 26;
-            line3D({x:-40-sl,y:-12,z:bz-4},{x:-40-sl,y:gy-4,z:bz-4},st.doorAnim>0.05?"#00f0ff":"#ffe8a8",2.4,fov);
-            line3D({x:10+sl,y:-12,z:bz-4},{x:10+sl,y:gy-4,z:bz-4},st.doorAnim>0.05?"#00f0ff":"#ffe8a8",2.4,fov);
-            const sp = proj(-20,-84,bz-6,fov);
-            if (sp) { ctx.fillStyle="#fff5d6"; ctx.font=`900 ${Math.max(11,Math.round(18*sp.sc))}px monospace`; ctx.textAlign="center"; ctx.fillText("7-ELEVEN · 24 HRS", sp.x, sp.y); }
-          }
-          // Parked Sound Truck Subs
-          [-32, 32].forEach((sx) => { const p = proj(-80 + sx, gy - 34 - sub * 10, 20, fov); if (p) { ctx.strokeStyle="#ff2e88"; ctx.lineWidth=2.4; ctx.beginPath(); ctx.arc(p.x,p.y,18*p.sc,0,6.28); ctx.stroke(); } });
-        } else if (st.scene === "beachroad") {
+        if (st.scene === "beachroad") {
           const cr = st.cruise ? (st.time * 120) % 120 : 0;
           for (let w = 0; w < 8; w++) line3D({x:-480,y:gy+6,z:40+w*62},{x:-125+Math.sin(st.time*2+w)*14,y:gy+6,z:40+w*62},"rgba(0,240,255,0.28)",1.5,fov);
           line3D({x:-120,y:gy-14,z:-120},{x:-120,y:gy-14,z:500},"#00f0ff",2,fov);

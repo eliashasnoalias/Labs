@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#03050a">
 <title>NIGHT CURRENT — 3D Binaural Doppler Velocity Studio | PRIOVEX LABS</title>
 <link rel="canonical" href="https://labs.priovex.app/night-current.html" />
-  <link rel="preload" href="./priovex-core.js?v=0.14" as="script" />
+  <link rel="preload" href="./priovex-core.js?v=0.15" as="script" />
   <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
   <link rel="icon" type="image/png" href="./favicon.png" />
 <style>
@@ -889,26 +889,6 @@
 
 
  @media (max-width: 680px) { .top-bar, .top-hud, #top-bar { gap: 4px !important; } }
-
-  @media (max-width: 768px) {
-    header, .top-bar, .top-hud, #top-bar {
-      padding-left: 8px !important; padding-right: 8px !important;
-      gap: 5px !important;
-    }
-    #splash, #unlockOverlay, #entryOverlay {
-      align-items: flex-end !important; padding: 0 !important;
-    }
-    .splash-card, .unlock-card {
-      width: 100% !important; max-width: 100% !important;
-      border-radius: 22px 22px 0 0 !important; border-bottom: none !important;
-      padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)) !important;
-    }
-    .console-dock, .studio-drawer, #bottomDock {
-      border-radius: 18px 18px 0 0 !important;
-      padding-bottom: env(safe-area-inset-bottom, 0px) !important;
-    }
-  }
-
 </style>
 </head>
 <body class="nc-open">
@@ -1122,7 +1102,7 @@
  </div>
 </div>
 
-<script src="./priovex-core.js?v=0.14" data-pvx-app="night-current"></script>
+<script src="./priovex-core.js?v=0.15" data-pvx-app="night-current"></script>
 <script>
 
 (function () {
@@ -1302,17 +1282,7 @@
   let schedulerId = null;
   let nextNoteTime = 0;
 
-  function createNoiseBuffer(audioCtx) {
-    const len = audioCtx.sampleRate * 2;
-    const buf = audioCtx.createBuffer(2, len, audioCtx.sampleRate);
-    for (let ch = 0; ch < 2; ch++) {
-      const data = buf.getChannelData(ch);
-      for (let i = 0; i < len; i++) {
-        data[i] = Math.random() * 2 - 1;
-      }
-    }
-    return buf;
-  }
+  function createNoiseBuffer(audioCtx) { return window.PRIOVEX_VEXORA.createHarmonicPercBuffer(audioCtx, 2, 1.5); }
 
   function buildRoomImpulse(audioCtx, roomIdx) {
     const configs = [

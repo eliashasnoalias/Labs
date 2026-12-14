@@ -6,7 +6,7 @@
  <meta name="theme-color" content="#06070c" />
  <title>PRIOPHONK — 10-Variant Phonk Studio &amp; Vocal Chop Sequencer | PRIOVEX | LABS</title>
  <link rel="canonical" href="https://labs.priovex.app/priophonk.html" />
-   <link rel="preload" href="./priovex-core.js?v=0.14" as="script" />
+   <link rel="preload" href="./priovex-core.js?v=0.15" as="script" />
   <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
   <link rel="icon" type="image/png" href="./favicon.png" />
  <style>
@@ -82,27 +82,7 @@
   #toast { position:fixed; top:56px; left:50%; transform:translateX(-50%); z-index:95; background:var(--panel); border:1px solid var(--cyan); color:#fff; padding:6px 14px; border-radius:999px; font-family:var(--mono); font-size:11px; opacity:0; pointer-events:none; transition:opacity 0.2s; }
   #toast.show { opacity:1; }
   @media (max-width:720px) { .st-lbl { display:none; } .seq-grid { grid-template-columns:repeat(8,1fr); } .pads8 { grid-template-columns:repeat(4,1fr); } }
- 
-  @media (max-width: 768px) {
-    .top-bar {
-      top: max(6px, env(safe-area-inset-top)); left: 8px; right: 8px;
-      padding: 6px 8px; border-radius: 14px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.56);
-    }
-    .hbtn { height: 28px; padding: 0 9px; font-size: 10.5px; }
-    #recBtn { display: none !important; }
-    #startupOverlay, #entryOverlay, #startOverlay, #igniteOverlay { align-items: flex-end; padding: 0; }
-    .start-card {
-      max-width: 100%; border-radius: 22px 22px 0 0; border-bottom: none;
-      padding: 22px 18px calc(22px + env(safe-area-inset-bottom, 0px));
-    }
-    .drawer, .dock {
-      border-radius: 20px 20px 0 0 !important;
-      padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
-    }
-  }
-
-</style>
+ </style>
 </head>
 <body>
  <canvas id="stageCanvas"></canvas>
@@ -168,7 +148,7 @@
   </div>
  </section>
 
- <script src="./priovex-core.js?v=0.14" data-pvx-app="priophonk"></script>
+ <script src="./priovex-core.js?v=0.15" data-pvx-app="priophonk"></script>
  <script>
     (() => {
       "use strict";
@@ -204,8 +184,7 @@
         if (ac) { if (ac.state === "suspended" || ac.state === "interrupted") ac.resume().catch(() => {}); return true; }
         const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
         ac = new AC({ latencyHint: "interactive" }); if (ac.state === "suspended" || ac.state === "interrupted") ac.resume().catch(() => {});
-        noiseBuf = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate);
-        const nd = noiseBuf.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+        noiseBuf = VEX.createHarmonicPercBuffer(ac, 1, 1.5);
 
         sumBus = ac.createGain(); sumBus.gain.value = 0.48;
         const hpf = ac.createBiquadFilter(); hpf.type = "highpass"; hpf.frequency.value = 38; hpf.Q.value = 0.7071;
