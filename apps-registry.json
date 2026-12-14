@@ -1,8 +1,10 @@
 {
-  "hubVersion": "0.01",
+  "hubVersion": "0.02",
   "brand": {
     "name": "PRIOVEX | LABS",
-    "url": "https://labs.priovex.app",
+    "url": "https://priovex.app",
+    "socialHandle": "@priovexofficial",
+    "socialUrl": "https://x.com/priovexofficial",
     "tagline": "Touch \u00b7 Sound \u00b7 Visuals"
   },
   "ecosystem": [
@@ -17,8 +19,49 @@
   ],
   "apps": [
     {
-      "id": "sunken-nave",
+      "id": "velvet-voltage",
       "num": "01",
+      "title": "VELVET VOLTAGE",
+      "subtitle": "Binaural Cello & Organic Electronic Sanctuary \u00b7 8 Gallery Installations",
+      "category": "3D Binaural Studio",
+      "file": "velvet-voltage.html",
+      "visualTheme": "velvet",
+      "standalone": true,
+      "featured": true,
+      "badge": "Flagship \u00b7 8 Art Worlds",
+      "bpm": "96\u2013142 BPM",
+      "accent": "#e8b86d",
+      "accentSecondary": "#58c9ec",
+      "description": "Binaural solo Cello & organic electronic sanctuary featuring 8 interactive 60fps art installations (Silk Resonance, Bioluminescent Cove, Fluid Nebula, Sacred Mandala & more), Tropical Dusk & Trip modes, Master LPF, XY FX pad, Sample Vault, and Dual A+V / Lossless WAV / Visual-Only Rec Studio.",
+      "tags": [
+        "Solo Cello",
+        "8 Art Worlds",
+        "Tropical & Trip",
+        "Master LPF",
+        "Dual A+V + WAV"
+      ],
+      "tutorial": [
+        {
+          "title": "Welcome to Velvet Voltage",
+          "body": "Put on headphones and choose Deep Velvet Groove (118 BPM) or Tropical Dusk Sanctuary (108 BPM). Drag or tap anywhere on the full-screen canvas to bow live acoustic cello harmonics and luminous touch ribbons."
+        },
+        {
+          "title": "8 Gallery Installations & Trip Mode",
+          "body": "Use the bottom performance dock to cycle through all 8 art installations (Silk Resonance, Bioluminescent Cove, Fluid Nebula, Sunken Cathedral, Sacred Mandala, Solar Corona, Aurora Silk, Liquid Mercury), or tap Tropical and Trip in the top bar."
+        },
+        {
+          "title": "Sound, Master LPF, XY Pad & Sample Vault",
+          "body": "Sweep the Master LPF right from the dock, or open the 5 slide-over studio drawers for 8-stem mixing, 4 acoustic rooms, EDM performance FX, and your shared VelvetVoltageSampleVault with waveform & 6 hot-cues."
+        },
+        {
+          "title": "Flexible Rec Studio (Audio, Video, or Both)",
+          "body": "Tap Rec to open the Rec Studio drawer. Capture Dual A+V (60fps HD), Lossless Stereo WAV Audio Only, or Visual Only (60fps silent), toggle the PRIOVEX LABS stamp, preview your take in-app, download it, or save audio straight to the Vault."
+        }
+      ]
+    },
+    {
+      "id": "sunken-nave",
+      "num": "02",
       "title": "THE SUNKEN NAVE",
       "subtitle": "Submerged Gothic Cathedral \u00b7 Octobass-Cello & Hydro-Organ",
       "category": "3D Binaural Studio",
@@ -26,11 +69,11 @@
       "visualTheme": "cathedral",
       "standalone": true,
       "featured": true,
-      "badge": "Flagship \u00b7 3D Cathedral",
+      "badge": "3D Cathedral \u00b7 Octobass",
       "bpm": "118\u2013132 BPM",
       "accent": "#22d3ee",
       "accentSecondary": "#818cf8",
-      "description": "3D submerged gothic cathedral powered by an Octobass-Cello hybrid & Hydro-Organ engine, 4 dark techno kits, 10 HRTF stems, 120 Hz LR4 mono sub + M/S width, 60fps HD Video, 24/32-bit WAV, PNG export & Sample Vault.",
+      "description": "3D submerged gothic cathedral powered by an Octobass-Cello hybrid & Hydro-Organ engine, 4 dark techno kits, 10 HRTF stems, 120 Hz LR4 mono sub + zero-distortion limiter, Audio/Video/Both HD recording, PNG export & Sample Vault.",
       "tags": [
         "Octobass-Cello",
         "Hydro-Organ",
@@ -45,21 +88,21 @@
         },
         {
           "title": "Steer the 3D Flooded Cathedral",
-          "body": "Drag across the cathedral canvas to glide through the gothic arches. Tap any bottom console tab to open the mixer or FX deck, and tap Zen to hide the HUD for pure immersion."
+          "body": "Drag across the cathedral canvas to glide through the gothic arches above the open studio dock. Tap Zen to hide the HUD for pure visual immersion."
         },
         {
           "title": "Shape Sound Across 4 Console Tabs",
           "body": "Use 10-Stem Mixer to solo/mute or orbit stems in 3D space (Octobass Sub, Cello Hybrid, Hydro-Organ). Open FX & Touch XY to sweep hydro-pressure filtering and beat-synced gating, or fire the 6 one-shot pads."
         },
         {
-          "title": "HD Recording, Export & Sample Vault",
-          "body": "Pick HD Video + Audio (60fps / 16Mbps), Lossless 24-bit WAV, or Studio 32-bit Float WAV and hit REC. Tap PNG anytime for a full-resolution watermarked snapshot, or save WAV takes directly into your IndexedDB Sample Vault."
+          "title": "Universal Recording & Sample Vault",
+          "body": "Record Video + Audio (60fps HD), Silent Video Only (60fps), or Audio Only (24-bit / 32-bit Float WAV) and hit REC. Tap PNG anytime for a watermarked snapshot, or save WAV takes into your Sample Vault."
         }
       ]
     },
     {
       "id": "night-current",
-      "num": "02",
+      "num": "03",
       "title": "NIGHT CURRENT",
       "subtitle": "3D Binaural Doppler Velocity Studio",
       "category": "3D Binaural Studio",
@@ -71,7 +114,7 @@
       "bpm": "134\u2013174 BPM",
       "accent": "#22e6ff",
       "accentSecondary": "#ff922b",
-      "description": "3D nocturnal wet-asphalt highway engine with 10-stem mixer, Cello legato lead, 4 DnB / UKG / Breakbeat kits, Touch XY Doppler velocity & slicer, 120 Hz LR4 M/S mastering, 60fps HD Video, 24/32-bit WAV, PNG & Vault.",
+      "description": "3D nocturnal wet-asphalt highway engine with 10-stem mixer, Cello legato lead, 4 DnB / UKG / Breakbeat kits, Touch XY Doppler velocity & slicer, zero-distortion M/S mastering, Audio/Video/Both HD export, PNG & Vault.",
       "tags": [
         "Liquid DnB",
         "Doppler HRTF",
@@ -93,8 +136,8 @@
           "body": "Open FX & Touch XY to sweep Doppler fly-by speed (X) and beat-synced slicing (Y). Toggle Hold/Latch to lock a pattern, or fire the 6 kinetic pads for sirens, Amen rolls, and cello glissandos."
         },
         {
-          "title": "Highest-Definition Recording & Export",
-          "body": "Record 60fps 16Mbps HD Video + Audio, Lossless 24-bit PCM WAV, or 32-bit Float WAV directly from the top bar. Tap PNG for an ultra-HD watermarked frame export, and store takes in IndexedDB."
+          "title": "Universal Audio / Video / Both Recording",
+          "body": "Choose Video + Audio (60fps HD), Video Only (60fps Silent), or Audio Only (24-bit / 32-bit Float WAV) directly from the top bar. Tap PNG for an ultra-HD watermarked frame export."
         }
       ]
     }

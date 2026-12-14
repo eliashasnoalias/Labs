@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#03050a">
 <title>NIGHT CURRENT — 3D Binaural Doppler Velocity Studio | PRIOVEX LABS</title>
+<link rel="canonical" href="https://priovex.app/night-current.html" />
 <link rel="icon" type="image/png" href="./favicon.png" />
 <style>
   html, body {
@@ -20,7 +21,7 @@
   #nightCurrentOverlay {
     --night-0: #03050a;
     --night-1: #070c18;
-    --panel-bg: rgba(7, 12, 24, 0.86);
+    --panel-bg: rgba(7, 12, 24, 0.78);
     --card-bg: rgba(11, 19, 36, 0.8);
     --nc-border: rgba(56, 189, 248, 0.24);
     --border-amber: rgba(255, 146, 43, 0.36);
@@ -272,6 +273,7 @@
     font-weight: 600;
     outline: none;
     cursor: pointer;
+    touch-action: none;
   }
 
   #nightCurrentOverlay select.studio-select:focus {
@@ -304,6 +306,7 @@
     border-radius: 4px;
     outline: none;
     cursor: pointer;
+    touch-action: none;
   }
 
   #nightCurrentOverlay input[type="range"]::-webkit-slider-thumb {
@@ -358,7 +361,7 @@
     border-top: 1px solid var(--nc-border);
     display: flex;
     flex-direction: column;
-    max-height: 52vh;
+    max-height: 39vh;
     transition: transform 0.28s ease, opacity 0.28s ease;
   }
 
@@ -496,6 +499,7 @@
     padding: 4px 0;
     border-radius: 5px;
     cursor: pointer;
+    touch-action: none;
   }
 
   #nightCurrentOverlay .ms-btn.mute.active {
@@ -868,7 +872,7 @@
     }
 
     .console-dock {
-      max-height: 44dvh;
+      max-height: 35dvh;
     }
 
     .console-tabs {
@@ -894,11 +898,11 @@
   <div class="studio-shell">
     <div class="top-bar">
       <div class="nc-brand">
-        <a href="https://labs.priovex.app" target="_top" id="ncBrandHomeLink" class="priovex-official-link" title="PRIOVEX | LABS — labs.priovex.app"><img data-pvx-logo="wide" src="./priovex-logo-wide.webp" alt="PRIOVEX | LABS" class="pvx-official-logo-wide" /></a>
+        <a href="https://priovex.app" data-pvx-brand-url target="_top" id="ncBrandHomeLink" class="priovex-official-link" title="PRIOVEX | LABS — labs.priovex.app"><img data-pvx-logo="wide" src="./priovex-logo-wide.webp" alt="PRIOVEX | LABS" class="pvx-official-logo-wide" /></a>
         <div class="nc-brand-divider"></div>
         <div>
           <div class="brand-title">NIGHT CURRENT</div>
-          <span class="nc-brand-sub">3D Doppler Velocity Studio &middot; <a href="https://labs.priovex.app" target="_blank" rel="noopener noreferrer">labs.priovex.app</a></span>
+          <span class="nc-brand-sub">3D Doppler Velocity Studio &middot; <a href="https://priovex.app" data-pvx-brand-url target="_blank" rel="noopener noreferrer">priovex.app</a></span>
         </div>
       </div>
 
@@ -913,11 +917,13 @@
         </button>
 
         <select id="recFormatSelect" class="studio-select" aria-label="Recording Format">
-          <option value="video">REC: HD Video + Audio (60fps)</option>
-          <option value="wav24">REC: Lossless 24-bit WAV</option>
-          <option value="wav32">REC: Studio 32-bit Float WAV</option>
+          <option value="video">REC: Video + Audio (60fps HD)</option>
+          <option value="videoOnly">REC: Video Only (60fps Silent)</option>
+          <option value="wav24">REC: Audio Only (24-bit WAV)</option>
+          <option value="wav32">REC: Audio Only (32-bit Float WAV)</option>
         </select>
-        <button id="exportPngBtn" type="button" class="btn" title="Export Ultra-HD Branded Visual Snapshot (PNG)">PNG</button>
+        <button id="recStudioDrawerBtn" type="button" class="btn" title="Open Universal Rec Studio Drawer (Audio / Video / Both + Preview)">Rec Studio</button>
+      <button id="exportPngBtn" type="button" class="btn" title="Export Ultra-HD Branded Visual Snapshot (PNG)">PNG</button>
 
         <button id="saveTakeVaultBtn" type="button" class="btn" style="display:none;" title="Save last WAV take into VelvetVoltageSampleVault">+ Save to Vault</button>
 
@@ -1029,7 +1035,7 @@
                 <input id="widthSlider" type="range" min="0" max="180" value="125">
               </div>
               <div class="ctrl-row" style="margin-bottom:0;">
-                <label><span>Master Output (-0.3 dBFS Limiter)</span><strong id="masterVolVal">84%</strong></label>
+                <label><span>Master Output (-0.8 dBFS Clean Limiter)</span><strong id="masterVolVal">84%</strong></label>
                 <input id="masterVolSlider" type="range" min="0" max="100" value="84">
               </div>
             </div>
@@ -1370,7 +1376,7 @@
     }
 
     sumBus = ctx.createGain();
-    sumBus.gain.value = 1.0;
+    sumBus.gain.value = 0.64;
 
     slicerGain = ctx.createGain();
     slicerGain.gain.value = 1.0;
@@ -1450,16 +1456,18 @@
     merger.connect(masterSum);
 
     limiterNode = ctx.createDynamicsCompressor();
-    limiterNode.threshold.value = -0.3;
-    limiterNode.knee.value = 1.5;
+    limiterNode.threshold.value = -0.8;
+    limiterNode.knee.value = 3.0;
     limiterNode.ratio.value = 20;
-    limiterNode.attack.value = 0.002;
+    limiterNode.attack.value = 0.0015;
     limiterNode.release.value = 0.08;
 
     masterGainNode = ctx.createGain();
     masterGainNode.gain.value = ncState.masterVol;
 
-    masterSum.connect(limiterNode).connect(masterGainNode).connect(ctx.destination);
+    const dcBlockNode = ctx.createBiquadFilter(); dcBlockNode.type = "highpass"; dcBlockNode.frequency.value = 28; dcBlockNode.Q.value = 0.7071;
+    const softClipNode = ctx.createWaveShaper(); const _sc = new Float32Array(1024); for (let _i = 0; _i < 1024; _i++) { const _x = (_i * 2) / 1024 - 1; _sc[_i] = Math.tanh(_x * 1.12) / Math.tanh(1.12); } softClipNode.curve = _sc; softClipNode.oversample = "2x";
+    masterSum.connect(dcBlockNode).connect(softClipNode).connect(limiterNode).connect(masterGainNode).connect(ctx.destination);
 
     // Dual-channel metering & recording taps
     const meterSplit = ctx.createChannelSplitter(2);
@@ -2019,14 +2027,17 @@
         }
       } else {
         try {
-          const audioStream = mediaDest && mediaDest.stream ? mediaDest.stream : null;
+          const wantAudio = fmt === "video";
+          const audioStream = (wantAudio && mediaDest && mediaDest.stream) ? mediaDest.stream : null;
           mediaRecorder = window.PRIOVEX_MEDIA.createHdVideoRecorder(
             document.getElementById("currentCanvas"),
             audioStream,
             "night-current",
-            showToast
+            showToast,
+            null,
+            { videoOnly: !wantAudio }
           );
-          showToast("Recording HD 60fps Video + 320kbps Audio...");
+          showToast(wantAudio ? "Recording HD 60fps Video + 320kbps Audio..." : "Recording HD 60fps Silent Video Only...");
         } catch (err) {
           showToast("HD Video capture unsupported — switch to 24-bit WAV");
           ncState.recording = false;
@@ -2359,7 +2370,8 @@
     });
     xyWrap.addEventListener("pointermove", function (e) {
       if (!ncState.xyActive) return;
-      setXYFromEvent(e);
+      const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+      setXYFromEvent(evs[evs.length - 1] || e);
     });
     const endXY = function () {
       ncState.xyActive = false;
@@ -2590,7 +2602,10 @@
     }
 
     // Sky Backdrop
-    const horizonY = vh * (0.44 + ncState.camPitch * 0.35);
+    const dockEl = document.getElementById("consoleDock");
+    const dockH = (overlay.classList.contains("zen-mode") || !dockEl || dockEl.classList.contains("collapsed")) ? 0 : (dockEl.offsetHeight || 0);
+    const visH = Math.max(240, vh - dockH);
+    const horizonY = visH * (0.48 + ncState.camPitch * 0.30);
     const vanishX = vw * (0.5 + ncState.camYaw * 0.5);
 
     const skyGrad = roadCtx.createLinearGradient(0, 0, 0, horizonY);
@@ -2692,7 +2707,7 @@
     }
     roadCtx.stroke();
 
-    if (ncState.recording && ncState.recFormat === "video" && window.PRIOVEX_MEDIA) {
+    if (((ncState.recording && (ncState.recFormat === "video" || ncState.recFormat === "videoOnly")) || (window.PRIOVEX_REC_STUDIO && window.PRIOVEX_REC_STUDIO.shouldStamp())) && window.PRIOVEX_MEDIA) {
       window.PRIOVEX_MEDIA.drawWatermark(roadCtx, vw, vh);
     }
     const dockOpen = !document.getElementById("consoleDock").classList.contains("collapsed");
@@ -2714,6 +2729,23 @@
   });
 
   document.getElementById("recBtn").addEventListener("click", toggleRecording);
+
+  document.getElementById("recStudioDrawerBtn").addEventListener("click", function () {
+    if (!window.PRIOVEX_REC_STUDIO) return;
+    window.PRIOVEX_REC_STUDIO.register({
+      slug: "night-current",
+      getCanvas: function () { return document.getElementById("currentCanvas"); },
+      ensureAudio: initAudio,
+      getAudioCtx: function () { return ctx; },
+      getMasterNode: function () { return masterGainNode; },
+      getAudioStream: function () { return mediaDest ? mediaDest.stream : null; },
+      getAnalyser: function () { return analyserL; },
+      onVaultSaved: loadAllSamples,
+      toast: showToast
+    });
+    window.PRIOVEX_REC_STUDIO.open();
+  });
+
   document.getElementById("exportPngBtn").addEventListener("click", function () {
     if (window.PRIOVEX_MEDIA) window.PRIOVEX_MEDIA.exportHdFrame(document.getElementById("currentCanvas"), "night-current", showToast);
   });
@@ -2800,13 +2832,6 @@
   });
 
 
-  // Auto-collapse bottom dock on mobile viewports so the 3D canvas is immediately clear
-  if (window.innerWidth <= 820) {
-    const _dock = document.getElementById("consoleDock");
-    const _cbtn = document.getElementById("collapseBtn");
-    if (_dock) _dock.classList.add("collapsed");
-    if (_cbtn) _cbtn.innerHTML = "&#9650; Dock";
-  }
 
   document.getElementById("collapseBtn").addEventListener("click", function () {
     const dock = document.getElementById("consoleDock");

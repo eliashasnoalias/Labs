@@ -4,9 +4,84 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#050911" />
-  <title>PRIOVEX | LABS — Tactile Audio-Visual Software &amp; Binaural Studios</title>
-  <meta name="description" content="PRIOVEX | LABS crafts tactile 3D HRTF binaural instruments, standalone audio-visual studios, and quantitative intelligence software." />
+  <title>PRIOVEX | LABS — Tactile 3D Binaural Audio-Visual Studios &amp; Interactive Software</title>
+  <meta name="description" content="PRIOVEX | LABS creates zero-dependency 3D HRTF binaural instruments and tactile audio-visual studios—Velvet Voltage, The Sunken Nave, and Night Current—with 60fps HD video and lossless 24/32-bit WAV export." />
+  <meta name="keywords" content="PRIOVEX LABS, 3D binaural synth, Web Audio studio, Velvet Voltage, The Sunken Nave, Night Current, HRTF spatial audio, interactive audio visualizer, cello violin synthesizer" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://priovex.app/" />
+
+  <!-- Open Graph & X/Twitter Cards -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PRIOVEX | LABS" />
+  <meta property="og:title" content="PRIOVEX | LABS — Tactile 3D Binaural Audio-Visual Studios" />
+  <meta property="og:description" content="Play 3D HRTF binaural Cello, Violin &amp; Synth visual studios directly in your browser with 60fps HD video and 24/32-bit lossless WAV export." />
+  <meta property="og:url" content="https://priovex.app/" />
+  <meta property="og:image" content="https://priovex.app/priovex-banner-merged.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@priovexofficial" />
+  <meta name="twitter:title" content="PRIOVEX | LABS — Tactile 3D Binaural Audio-Visual Studios" />
+  <meta name="twitter:description" content="Zero-dependency 3D HRTF binaural music-visual studios with universal 60fps HD video and lossless WAV export." />
+  <meta name="twitter:image" content="https://priovex.app/priovex-banner-merged.webp" />
+
   <link rel="icon" type="image/png" href="./favicon.png" />
+
+  <!-- Structured Data (Strictly declares MultimediaApplication to separate SEO from markets.priovex.app) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://priovex.app/#organization",
+        "name": "PRIOVEX | LABS",
+        "url": "https://priovex.app/",
+        "logo": "https://priovex.app/priovex-icon.webp",
+        "sameAs": [
+          "https://x.com/priovexofficial"
+        ],
+        "department": [
+          {
+            "@type": "Organization",
+            "name": "PRIOVEX Markets & Global Intelligence",
+            "url": "https://markets.priovex.app/"
+          }
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://priovex.app/#website",
+        "url": "https://priovex.app/",
+        "name": "PRIOVEX | LABS",
+        "publisher": { "@id": "https://priovex.app/#organization" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Velvet Voltage",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web, Android, iOS, Desktop",
+        "url": "https://priovex.app/velvet-voltage.html",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "The Sunken Nave",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web, Android, iOS, Desktop",
+        "url": "https://priovex.app/sunken-nave.html",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Night Current",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web, Android, iOS, Desktop",
+        "url": "https://priovex.app/night-current.html",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    ]
+  }
+  </script>
+
   <style>
     :root {
       --bg: #050911;
@@ -18,7 +93,8 @@
       --muted: #8ea6bf;
       --accent: #1d9bf0;
       --cyan: #38bdf8;
-      --shadow: 0 22px 54px rgba(0, 0, 0, 0.52);
+      --rose: #f472b6;
+      --shadow: 0 22px 54px rgba(0, 0, 0, 0.54);
       --radius: 20px;
       --pill: 9999px;
       --spring: cubic-bezier(0.22, 1, 0.36, 1);
@@ -50,14 +126,13 @@
       min-height: 100vh;
       background:
         radial-gradient(circle at 16% 10%, rgba(34, 211, 238, 0.13), transparent 40%),
-        radial-gradient(circle at 84% 22%, rgba(129, 140, 248, 0.11), transparent 44%),
+        radial-gradient(circle at 84% 22%, rgba(244, 114, 182, 0.09), transparent 42%),
         var(--bg);
       color: var(--text);
       line-height: 1.55;
       overflow-x: hidden;
     }
 
-    /* Subtle Interactive Tactile Ripple Layer */
     #tactileCanvas {
       position: fixed;
       inset: 0;
@@ -72,21 +147,15 @@
       z-index: 1;
       max-width: 1140px;
       margin: 0 auto;
-      padding: 0 18px 84px;
+      padding: 0 18px 72px;
     }
 
-    /* Clean Single-Row Header */
+    /* Crisp Single-Row Header */
     header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      position: sticky; top: 0; z-index: 40;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
       padding: 13px 0;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border-subtle);
     }
 
@@ -105,7 +174,7 @@
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       font-size: 12.5px; font-weight: 700; cursor: pointer; text-decoration: none; white-space: nowrap;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 3px 10px rgba(0, 0, 0, 0.25);
-      transition: transform 0.14s var(--spring), border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+      transition: transform 0.14s var(--spring), border-color 0.16s ease, color 0.16s ease;
     }
     .icon-pill:hover, .icon-pill.active { border-color: var(--cyan); color: var(--cyan); }
     .icon-pill:active { transform: translateY(1px) scale(0.96); }
@@ -127,7 +196,7 @@
     .drawer-tag { font-size: 10px; font-weight: 700; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
 
     /* Hero */
-    .hero { padding: 46px 0 30px; max-width: 720px; }
+    .hero { padding: 44px 0 28px; max-width: 740px; }
     .eyebrow {
       display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: var(--pill);
       border: 1px solid var(--border); background: rgba(56, 189, 248, 0.08); color: var(--cyan);
@@ -137,17 +206,16 @@
 
     h1 { font-size: clamp(2.1rem, 5.4vw, 3.45rem); font-weight: 800; line-height: 1.07; letter-spacing: -0.03em; margin-bottom: 16px; }
     h1 span { color: var(--cyan); }
-    .hero-copy { font-size: 16px; color: var(--muted); max-width: 56ch; margin-bottom: 26px; }
+    .hero-copy { font-size: 16px; color: var(--muted); max-width: 58ch; margin-bottom: 24px; }
 
     .cta-stack { display: flex; flex-wrap: wrap; gap: 12px; }
     .btn-primary, .btn-secondary {
       min-height: 48px; padding: 0 24px; border-radius: var(--pill); font-size: 14px; font-weight: 700;
       border: 1px solid transparent; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      text-decoration: none;
-      transition: transform 0.16s var(--spring), box-shadow 0.2s ease, border-color 0.18s ease;
+      text-decoration: none; transition: transform 0.16s var(--spring), box-shadow 0.2s ease, border-color 0.18s ease;
     }
     .btn-primary {
-      background: linear-gradient(135deg, #1d9bf0, #0ea5e9); color: #fff;
+      background: linear-gradient(135deg, #db2777, #1d9bf0); color: #fff;
       box-shadow: inset 0 1px 0 rgba(255,255,255,0.28), 0 10px 28px rgba(29, 155, 240, 0.34);
     }
     .btn-primary:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.34), 0 16px 36px rgba(56, 189, 248, 0.45); }
@@ -172,65 +240,48 @@
 
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(305px, 1fr));
       gap: 18px;
     }
 
     .studio-card {
-      position: relative;
-      background: var(--surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
+      position: relative; background: var(--surface); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 14px 34px rgba(0, 0, 0, 0.34);
       transition: transform 0.22s var(--spring), border-color 0.2s ease, box-shadow 0.22s ease;
     }
-    /* Tactile pointer-tracking radial sheen */
     .studio-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 30%), rgba(56, 189, 248, 0.13), transparent 60%);
-      opacity: 0;
-      transition: opacity 0.25s ease;
-      pointer-events: none;
-      z-index: 2;
+      content: ""; position: absolute; inset: 0;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 30%), rgba(56, 189, 248, 0.14), transparent 60%);
+      opacity: 0; transition: opacity 0.25s ease; pointer-events: none; z-index: 2;
     }
     .studio-card:hover::before { opacity: 1; }
-    .studio-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--c1, #38bdf8);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 22px 48px rgba(0, 0, 0, 0.48);
-    }
+    .studio-card:hover { transform: translateY(-4px); border-color: var(--c1, #38bdf8); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 22px 48px rgba(0, 0, 0, 0.48); }
     .studio-card:active { transform: translateY(-1px) scale(0.992); }
 
     .card-preview {
-      position: relative; width: 100%; height: 156px; background: #040914;
+      position: relative; width: 100%; height: 152px; background: #040914;
       border-bottom: 1px solid var(--border-subtle); display: block; text-decoration: none;
     }
     .card-preview canvas { width: 100%; height: 100%; display: block; }
     .preview-overlay {
-      position: absolute; inset: 0; padding: 11px 13px;
-      display: flex; align-items: flex-start; justify-content: space-between;
+      position: absolute; inset: 0; padding: 11px 13px; display: flex; align-items: flex-start; justify-content: space-between;
       background: linear-gradient(180deg, rgba(2, 6, 14, 0.55) 0%, transparent 50%, rgba(2, 6, 14, 0.65) 100%);
     }
     .preview-badge {
       font-size: 10px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
-      color: var(--c1, #38bdf8); background: rgba(4, 10, 20, 0.82); border: 1px solid rgba(56, 189, 248, 0.25);
+      color: var(--c1, #38bdf8); background: rgba(4, 10, 20, 0.84); border: 1px solid rgba(56, 189, 248, 0.25);
       padding: 3px 9px; border-radius: var(--pill);
     }
     .preview-bpm {
       font-size: 10.5px; font-family: ui-monospace, monospace; color: #cbd5e1;
-      background: rgba(4, 10, 20, 0.82); padding: 3px 9px; border-radius: var(--pill);
+      background: rgba(4, 10, 20, 0.84); padding: 3px 9px; border-radius: var(--pill);
     }
 
-    .card-body { position: relative; z-index: 3; padding: 18px 20px 20px; display: flex; flex-direction: column; justify-content: space-between; flex: 1; gap: 16px; }
+    .card-body { position: relative; z-index: 3; padding: 18px 20px 20px; display: flex; flex-direction: column; justify-content: space-between; flex: 1; gap: 15px; }
     .card-body h3 { font-size: 18px; font-weight: 800; margin-bottom: 3px; }
-    .card-sub { font-size: 12.5px; font-weight: 600; color: var(--c1, #38bdf8); margin-bottom: 10px; }
+    .card-sub { font-size: 12.5px; font-weight: 600; color: var(--c1, #38bdf8); margin-bottom: 9px; }
     .card-desc { font-size: 13.5px; color: var(--muted); margin-bottom: 12px; }
-
     .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
     .tag { font-size: 11px; font-weight: 600; color: var(--muted); padding: 4px 8px; border-radius: 7px; background: rgba(148, 163, 184, 0.08); border: 1px solid var(--border-subtle); }
 
@@ -248,18 +299,11 @@
     .cbtn:hover { background: var(--accent); color: #ffffff; }
     .cbtn:active { transform: translateY(1px) scale(0.96); }
 
-    /* Subtle Sister Division Strip under PRIOVEX | LABS Umbrella */
+    /* Subtle Sister Division Strip */
     .ecosystem-strip {
-      margin-top: 42px;
-      padding: 15px 18px;
-      border-radius: 16px;
-      border: 1px solid var(--border-subtle);
-      background: rgba(11, 19, 34, 0.56);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      margin-top: 38px; padding: 15px 18px; border-radius: 16px;
+      border: 1px solid var(--border-subtle); background: rgba(11, 19, 34, 0.56);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
       transition: border-color 0.2s ease, background 0.2s ease;
     }
     .ecosystem-strip:hover { border-color: var(--border); background: rgba(11, 19, 34, 0.78); }
@@ -278,35 +322,255 @@
       transition: transform 0.14s var(--spring), border-color 0.16s ease, background 0.16s ease;
     }
     .eco-link:hover { border-color: var(--cyan); background: rgba(56, 189, 248, 0.15); }
-    .eco-link:active { transform: scale(0.96); }
+
+    /* 3D Reactive @priovexofficial Pill & Official Google Play (Coming Soon) Strip */
+    .connect-row {
+      margin-top: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 20px;
+      border-radius: 18px;
+      border: 1px solid var(--border-subtle);
+      background: linear-gradient(145deg, rgba(12, 22, 42, 0.72), rgba(7, 13, 26, 0.82));
+    }
+
+    .connect-copy strong { display: block; font-size: 14px; color: var(--text); }
+    .connect-copy span { font-size: 12.5px; color: var(--muted); }
+
+    .connect-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      perspective: 700px;
+    }
+
+    /* Slightly 3D Reactive Metallic Pill for @priovexofficial */
+    .pill-3d-social {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 20px;
+      border-radius: var(--pill);
+      text-decoration: none;
+      color: #f8fafc;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      background: linear-gradient(145deg, #163354 0%, #0a182d 55%, #102a49 100%);
+      border: 1px solid rgba(56, 189, 248, 0.52);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.34),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.55),
+        0 8px 22px rgba(14, 165, 233, 0.28),
+        0 2px 0 #075985;
+      transform-style: preserve-3d;
+      transition: transform 0.16s var(--spring), box-shadow 0.2s ease, border-color 0.2s ease;
+      overflow: hidden;
+    }
+    .pill-3d-social::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.24) 50%, transparent 75%);
+      transform: translateX(-130%);
+      transition: transform 0.65s ease;
+    }
+    .pill-3d-social:hover::after { transform: translateX(130%); }
+    .pill-3d-social:hover {
+      border-color: #7dd3fc;
+      box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.45),
+        inset 0 -2px 5px rgba(0, 0, 0, 0.5),
+        0 14px 32px rgba(56, 189, 248, 0.42),
+        0 4px 0 #0284c7;
+    }
+    .pill-3d-social:active {
+      transform: translateY(2px) scale(0.97) !important;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.6), 0 2px 10px rgba(56, 189, 248, 0.3);
+    }
+    .social-pulse-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: #38bdf8;
+      box-shadow: 0 0 10px #38bdf8;
+    }
+
+    /* Official-Style Google Play Store (Coming Soon — Inactive) Badge */
+    .gplay-badge-soon {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      border-radius: 12px;
+      background: rgba(6, 10, 18, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.34);
+      color: #e2e8f0;
+      cursor: pointer;
+      opacity: 0.88;
+      text-align: left;
+      transition: border-color 0.18s ease, opacity 0.18s ease, transform 0.14s var(--spring);
+    }
+    .gplay-badge-soon:hover { opacity: 1; border-color: rgba(56, 189, 248, 0.55); transform: translateY(-1px); }
+    .gplay-badge-soon:active { transform: scale(0.97); }
+    .gplay-text { display: flex; flex-direction: column; line-height: 1.12; }
+    .gplay-kicker { font-size: 9px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: #38bdf8; }
+    .gplay-main { font-size: 14px; font-weight: 800; color: #f8fafc; letter-spacing: -0.01em; }
+
+    /* Sleek Contact Section */
+    .contact-section {
+      margin-top: 34px;
+      padding: 24px 22px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 16px 40px rgba(0, 0, 0, 0.34);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 22px;
+      align-items: start;
+    }
+    @media (max-width: 780px) { .contact-grid { grid-template-columns: 1fr; } }
+
+    .contact-form { display: flex; flex-direction: column; gap: 11px; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 520px) { .form-row-2 { grid-template-columns: 1fr; } }
+
+    .field-input, .field-select, .field-textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(5, 10, 20, 0.78);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .field-input:focus, .field-select:focus, .field-textarea:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+    }
+    .field-textarea { min-height: 92px; resize: vertical; }
+    .hp-field { position: absolute; left: -9999px; opacity: 0; pointer-events: none; }
+    .form-status { font-size: 12.5px; color: #34d399; min-height: 18px; font-weight: 600; }
+
+    /* Dynamic Lottie / Rive-Style Interactive Merged Banner Stage */
+    .dynamic-banner-wrap {
+      margin-top: 38px;
+      position: relative;
+      border-radius: 22px;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      background: #0d1016;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.62), 0 0 42px rgba(56, 189, 248, 0.10);
+      perspective: 900px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .banner-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1400 / 600;
+      min-height: 150px;
+      transform-style: preserve-3d;
+      transition: transform 0.22s var(--spring);
+      overflow: hidden;
+    }
+
+    .banner-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: contrast(1.04) saturate(1.06);
+      transform: scale(1.015);
+      transition: transform 0.35s var(--spring);
+    }
+    .dynamic-banner-wrap:hover .banner-img { transform: scale(1.035); }
+
+    #bannerMotionCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+
+    /* Animated Specular Metallic Sweep */
+    .banner-sheen {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(112deg, transparent 32%, rgba(125, 211, 252, 0.14) 48%, rgba(255, 255, 255, 0.22) 50%, rgba(125, 211, 252, 0.12) 52%, transparent 68%);
+      transform: translateX(-120%);
+      animation: metallicSweep 7.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes metallicSweep {
+      0%, 62% { transform: translateX(-120%); }
+      100% { transform: translateX(120%); }
+    }
+
+    .banner-caption {
+      position: absolute;
+      bottom: 10px;
+      right: 14px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(226, 243, 255, 0.72);
+      background: rgba(5, 9, 17, 0.62);
+      backdrop-filter: blur(8px);
+      padding: 4px 10px;
+      border-radius: var(--pill);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      pointer-events: none;
+    }
 
     footer {
-      margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--border-subtle);
+      margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--border-subtle);
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
       font-size: 12px; color: var(--muted);
     }
 
-    .footer-right { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .footer-right { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .footer-action {
       background: none; border: none; color: var(--muted); font-size: 12px; font-weight: 600;
-      cursor: pointer; text-decoration: none; padding: 3px 6px; border-radius: 6px;
+      cursor: pointer; text-decoration: none; padding: 3px 7px; border-radius: 6px;
       transition: color 0.15s ease, background 0.15s ease;
     }
     .footer-action:hover { color: var(--cyan); background: rgba(56, 189, 248, 0.08); }
-    .sys-dot {
-      display: inline-block; width: 6px; height: 6px; border-radius: 50%;
-      background: #34d399; margin-right: 5px; vertical-align: middle; opacity: 0.7;
+    .sys-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #34d399; margin-right: 5px; vertical-align: middle; opacity: 0.72; }
+
+    #homeToast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(16px);
+      background: rgba(6, 13, 26, 0.96); border: 1px solid var(--cyan); color: #f8fafc;
+      padding: 10px 18px; border-radius: var(--pill); font-size: 12.5px; font-weight: 700;
+      z-index: 120; opacity: 0; pointer-events: none; transition: all 0.22s var(--spring);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65); max-width: calc(100vw - 28px); text-align: center;
     }
+    #homeToast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     @media (max-width: 540px) {
       .pvx-header-logo { height: 25px; }
       .cta-stack { flex-direction: column; }
       .btn-primary, .btn-secondary { width: 100%; }
+      .banner-caption { display: none; }
     }
   </style>
 </head>
 <body>
   <canvas id="tactileCanvas" aria-hidden="true"></canvas>
+  <div id="homeToast" role="status" aria-live="polite"></div>
 
   <div class="app-shell">
     <header>
@@ -336,6 +600,7 @@
     <nav id="nav-drawer" class="nav-drawer" aria-label="Primary Navigation">
       <a href="./index.html">Home</a>
       <a href="./apps.html">Featured Apps Hub</a>
+      <a href="#contactSection">Contact &amp; Early Access</a>
       <div class="drawer-divider"></div>
       <div class="drawer-section-label">Audio-Visual Studios</div>
       <div id="drawerAppsList"></div>
@@ -347,13 +612,13 @@
     <main>
       <section class="hero">
         <div class="eyebrow"><span class="dot"></span><span>TOUCH &middot; SOUND &middot; VISUALS</span></div>
-        <h1>Interactive <span>Audio-Visual</span> Software &amp; Binaural Studios.</h1>
+        <h1>Tactile <span>3D Binaural</span> Audio-Visual Studios.</h1>
         <p class="hero-copy">
-          PRIOVEX | LABS&trade; builds zero-dependency 3D HRTF binaural instruments and standalone visual studios with built-in 60fps HD video, 24/32-bit lossless WAV, and PNG export.
+          PRIOVEX | LABS&trade; engineers zero-dependency 3D HRTF acoustic instruments and real-time visual studios with distortion-free studio mastering, universal Audio / Video / Both 60fps HD recording, and instant touch response.
         </p>
         <div class="cta-stack">
-          <a href="./sunken-nave.html" class="btn-primary">Launch The Sunken Nave &rarr;</a>
-          <a href="./apps.html" class="btn-secondary">Browse All Featured Apps</a>
+          <a href="./velvet-voltage.html" class="btn-primary">Launch Velvet Voltage &rarr;</a>
+          <a href="./apps.html" class="btn-secondary">Explore All 3 Standalones</a>
         </div>
       </section>
 
@@ -361,7 +626,7 @@
         <div class="section-header">
           <div>
             <h2 class="section-title">Featured Standalone Studios</h2>
-            <p class="section-sub">Tap any studio to launch full-screen with its built-in guide, 3D audio engine, and HD export suite.</p>
+            <p class="section-sub">Each studio opens full-screen with its full dock ready, touch-reactive 3D visuals, and universal HD capture.</p>
           </div>
           <a href="./apps.html" class="section-link">Open Featured Apps Hub &rarr;</a>
         </div>
@@ -370,13 +635,93 @@
 
       <!-- Subtle Sister Division Strip (PRIOVEX Markets & Global Intelligence) -->
       <section id="ecosystemContainer" aria-label="PRIOVEX Divisions"></section>
+
+      <!-- Reactive 3D @priovexofficial Pill & Official Google Play (Coming Soon) Badge -->
+      <section class="connect-row" aria-label="Connect and Mobile App">
+        <div class="connect-copy">
+          <strong>Follow New Studio Drops &amp; Android Launch</strong>
+          <span>Official releases, live binaural sessions, and upcoming Google Play native access.</span>
+        </div>
+        <div class="connect-actions">
+          <a id="socialPill3d" href="https://x.com/priovexofficial" target="_blank" rel="noopener noreferrer" class="pill-3d-social" aria-label="Follow @priovexofficial">
+            <span class="social-pulse-dot" aria-hidden="true"></span>
+            <span>@priovexofficial</span>
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+
+          <button id="gplaySoonBtn" type="button" class="gplay-badge-soon" aria-disabled="true" title="Google Play Android App — Coming Soon">
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#00d2ff" d="M3.6 2.3c-.3.3-.5.8-.5 1.4v16.6c0 .6.2 1.1.5 1.4l.1.1 9.3-9.3v-.2L3.7 2.2l-.1.1z"/>
+              <path fill="#34d399" d="M16.1 15.6l-3.1-3.1v-.2l3.1-3.1.1.1 3.7 2.1c1.1.6 1.1 1.6 0 2.2l-3.7 2.1-.1-.1z"/>
+              <path fill="#fb7185" d="M16.2 15.5L13 12.3 3.6 21.7c.4.4 1 .4 1.7.1l10.9-6.3z"/>
+              <path fill="#fbbf24" d="M16.2 9.1L5.3 2.8c-.7-.4-1.3-.3-1.7.1L13 12.3l3.2-3.2z"/>
+            </svg>
+            <span class="gplay-text">
+              <span class="gplay-kicker">Coming Soon On</span>
+              <span class="gplay-main">Google Play</span>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Sleek Contact Form -->
+      <section id="contactSection" class="contact-section" aria-label="Contact PRIOVEX LABS">
+        <div class="contact-grid">
+          <div>
+            <div class="eyebrow" style="margin-bottom:10px;"><span class="dot"></span><span>DIRECT STUDIO LINE</span></div>
+            <h2 class="section-title" style="margin-bottom:8px;">Contact PRIOVEX | LABS</h2>
+            <p class="section-sub" style="margin-bottom:12px;">
+              Reach out for Google Play early tester access, custom licensing, press inquiries, or feedback across Labs and Markets &amp; Global Intelligence.
+            </p>
+            <p style="font-size:12px;color:var(--muted);">
+              Zero third-party tracking. Messages are validated locally and delivered directly to the studio inbox.
+            </p>
+          </div>
+
+          <form id="pvxContactForm" class="contact-form" novalidate data-endpoint="">
+            <input type="text" name="website_url" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <div class="form-row-2">
+              <input id="cName" name="name" type="text" class="field-input" placeholder="Your Name" required maxlength="80" />
+              <input id="cEmail" name="email" type="email" class="field-input" placeholder="Email Address" required maxlength="120" />
+            </div>
+            <select id="cTopic" name="topic" class="field-select" aria-label="Inquiry Topic">
+              <option value="Google Play Early Access">Google Play Early Tester Access</option>
+              <option value="Labs Studios & Audio">PRIOVEX | LABS Studios &amp; Audio</option>
+              <option value="Markets & Global Intelligence">PRIOVEX Markets &amp; Global Intelligence</option>
+              <option value="Licensing & Partnerships">Licensing, Press &amp; Partnerships</option>
+            </select>
+            <textarea id="cMessage" name="message" class="field-textarea" placeholder="Write your message..." required maxlength="1500"></textarea>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+              <button type="submit" class="btn-primary" style="min-height:42px;padding:0 22px;font-size:13px;">Send Message &rarr;</button>
+              <div id="contactStatus" class="form-status" role="status" aria-live="polite"></div>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Dynamic Rive / Lottie-Style Interactive Merged Banner at Bottom of Page -->
+      <section id="dynamicBannerWrap" class="dynamic-banner-wrap" aria-label="PRIOVEX | LABS Official Dynamic Emblem">
+        <div id="bannerStage" class="banner-stage">
+          <img
+            src="./priovex-banner-merged.webp"
+            alt="PRIOVEX | LABS official metallic logo banner with white monkey wearing cyan headphones"
+            class="banner-img"
+            loading="lazy"
+            decoding="async"
+          />
+          <canvas id="bannerMotionCanvas" aria-hidden="true"></canvas>
+          <div class="banner-sheen" aria-hidden="true"></div>
+          <span class="banner-caption">Tap or Move to Pulse &middot; PRIOVEX | LABS&trade;</span>
+        </div>
+      </section>
     </main>
 
     <footer>
-      <span>&copy; 2026 PRIOVEX | LABS&trade; &mdash; All Rights Reserved.</span>
+      <span>&copy; 2026 PRIOVEX&trade; / PRIOVEX | LABS&trade; &mdash; All Rights Reserved.</span>
       <div class="footer-right">
-        <button id="legalTriggerBtn" type="button" class="footer-action">Legal &amp; IP Notice</button>
-        <button id="telemetryTriggerBtn" type="button" class="footer-action" title="Developer Telemetry (Ctrl+Shift+T)"><span class="sys-dot"></span><span id="hubVersionFooter">v0.01</span></button>
+        <a href="./privacy.html" class="footer-action">Privacy Policy</a>
+        <button id="legalTriggerBtn" type="button" class="footer-action">Legal &amp; IP Protection</button>
+        <button id="telemetryTriggerBtn" type="button" class="footer-action" title="Developer Telemetry (Ctrl+Shift+T)"><span class="sys-dot"></span><span id="hubVersionFooter">v0.02</span></button>
       </div>
     </footer>
   </div>
@@ -386,12 +731,21 @@
     (function () {
       "use strict";
 
-      // Tactile Touch Ripple Background (0% CPU when idle!)
+      let toastId = null;
+      function notify(msg) {
+        const t = document.getElementById("homeToast");
+        if (!t) return;
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(toastId);
+        toastId = setTimeout(function () { t.classList.remove("show"); }, 3200);
+      }
+
+      // 1. Tactile Touch Ripple Layer (0% idle CPU)
       const tCanvas = document.getElementById("tactileCanvas");
       const tCtx = tCanvas.getContext("2d");
       const ripples = [];
       let tRaf = null;
-
       function sizeTactile() {
         const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
         tCanvas.width = Math.floor(window.innerWidth * dpr);
@@ -400,39 +754,192 @@
       }
       sizeTactile();
       window.addEventListener("resize", sizeTactile, { passive: true });
-
       function drawRipples() {
-        if (!ripples.length) {
-          tCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-          tRaf = null;
-          return;
-        }
+        if (!ripples.length) { tCtx.clearRect(0, 0, window.innerWidth, window.innerHeight); tRaf = null; return; }
         tRaf = requestAnimationFrame(drawRipples);
         tCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
         for (let i = ripples.length - 1; i >= 0; i--) {
-          const r = ripples[i];
-          r.rad += 4.2;
-          r.alpha *= 0.92;
+          const r = ripples[i]; r.rad += 4.5; r.alpha *= 0.91;
           if (r.alpha < 0.015) { ripples.splice(i, 1); continue; }
-          tCtx.beginPath();
-          tCtx.arc(r.x, r.y, r.rad, 0, Math.PI * 2);
+          tCtx.beginPath(); tCtx.arc(r.x, r.y, r.rad, 0, Math.PI * 2);
           tCtx.strokeStyle = `rgba(56, 189, 248, ${r.alpha.toFixed(3)})`;
-          tCtx.lineWidth = 1.6;
-          tCtx.stroke();
+          tCtx.lineWidth = 1.6; tCtx.stroke();
         }
       }
-
       document.addEventListener("pointerdown", function (e) {
-        ripples.push({ x: e.clientX, y: e.clientY, rad: 6, alpha: 0.42 });
+        ripples.push({ x: e.clientX, y: e.clientY, rad: 6, alpha: 0.44 });
         if (!tRaf) tRaf = requestAnimationFrame(drawRipples);
       }, { passive: true });
 
+      // 2. Reactive 3D Tilt on @priovexofficial Pill
+      const pill3d = document.getElementById("socialPill3d");
+      pill3d.addEventListener("pointermove", function (e) {
+        const r = pill3d.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width - 0.5;
+        const ny = (e.clientY - r.top) / r.height - 0.5;
+        pill3d.style.transform = `rotateX(${(-ny * 18).toFixed(1)}deg) rotateY(${(nx * 20).toFixed(1)}deg) translateY(-2px)`;
+      });
+      pill3d.addEventListener("pointerleave", function () { pill3d.style.transform = ""; });
+
+      // 3. Google Play (Coming Soon) Graceful Interaction
+      document.getElementById("gplaySoonBtn").addEventListener("click", function () {
+        notify("PRIOVEX Android App is in Google Play verification — request early tester access below!");
+        const topic = document.getElementById("cTopic");
+        if (topic) topic.value = "Google Play Early Access";
+        document.getElementById("contactSection").scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+
+      // 4. Secure Contact Form (Honeypot + Rate-Limit + Worker Endpoint Ready + Mailto Fallback)
+      let lastSubmit = 0;
+      document.getElementById("pvxContactForm").addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const form = e.currentTarget;
+        const statusEl = document.getElementById("contactStatus");
+        if (form.querySelector('input[name="website_url"]').value) return; // Spam bot trapped
+        if (Date.now() - lastSubmit < 10000) {
+          statusEl.style.color = "#fbbf24";
+          statusEl.textContent = "Please wait a few seconds before sending again.";
+          return;
+        }
+        const name = document.getElementById("cName").value.trim();
+        const email = document.getElementById("cEmail").value.trim();
+        const topic = document.getElementById("cTopic").value;
+        const msg = document.getElementById("cMessage").value.trim();
+        if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || msg.length < 4) {
+          statusEl.style.color = "#fb7185";
+          statusEl.textContent = "Please enter a valid name, email, and message.";
+          return;
+        }
+        lastSubmit = Date.now();
+        const endpoint = form.getAttribute("data-endpoint");
+        if (endpoint) {
+          try {
+            const res = await fetch(endpoint, {
+              method: "POST",
+              headers: { "Content-Type": "application/json", "Accept": "application/json" },
+              body: JSON.stringify({ name: name, email: email, topic: topic, message: msg })
+            });
+            if (res.ok) {
+              statusEl.style.color = "#34d399";
+              statusEl.textContent = "Message received! We'll reply shortly.";
+              form.reset();
+              return;
+            }
+          } catch (err) {}
+        }
+        // Clean mailto fallback (zero broken submissions on static Cloudflare Workers)
+        const subj = encodeURIComponent(`[PRIOVEX | LABS] ${topic} — ${name}`);
+        const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nTopic: ${topic}\n\n${msg}`);
+        window.location.href = `mailto:contact@priovex.app?subject=${subj}&body=${body}`;
+        statusEl.style.color = "#34d399";
+        statusEl.textContent = "Opening your mail app to send to contact@priovex.app.";
+        form.reset();
+      });
+
+      // 5. Dynamic Lottie / Rive-Style Procedural Animation Layer on Merged Bottom Banner
+      const bannerWrap = document.getElementById("dynamicBannerWrap");
+      const bannerStage = document.getElementById("bannerStage");
+      const bCanvas = document.getElementById("bannerMotionCanvas");
+      const bCtx = bCanvas.getContext("2d");
+      let bVisible = false, bRaf = null, bTime = 0;
+      const bPulses = [];
+
+      function fitBannerCanvas() {
+        const rect = bannerStage.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        bCanvas.width = Math.floor(rect.width * dpr);
+        bCanvas.height = Math.floor(rect.height * dpr);
+        bCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function drawBannerMotion() {
+        if (!bVisible || document.hidden) { bRaf = null; return; }
+        bRaf = requestAnimationFrame(drawBannerMotion);
+        bTime += 0.025;
+        const rect = bannerStage.getBoundingClientRect();
+        const w = rect.width, h = rect.height;
+        if (!w || !h) return;
+        bCtx.clearRect(0, 0, w, h);
+
+        // Acoustic breathing rings emanating from the hexagonal V-wave icon (left) & headphones (center)
+        const emitters = [
+          { x: w * 0.165, y: h * 0.56, maxR: h * 0.42, col: "56, 189, 248" },
+          { x: w * 0.515, y: h * 0.22, maxR: h * 0.34, col: "34, 211, 238" }
+        ];
+        emitters.forEach(function (em, eIdx) {
+          for (let ring = 0; ring < 3; ring++) {
+            const p = ((bTime * 0.24 + ring / 3 + eIdx * 0.2) % 1);
+            const r = 10 + p * em.maxR;
+            const alpha = Math.sin(p * Math.PI) * 0.32;
+            bCtx.beginPath();
+            bCtx.arc(em.x, em.y, r, 0, Math.PI * 2);
+            bCtx.strokeStyle = `rgba(${em.col}, ${alpha.toFixed(3)})`;
+            bCtx.lineWidth = 1.6;
+            bCtx.stroke();
+          }
+          // Soft ambient breathing glow
+          const glow = bCtx.createRadialGradient(em.x, em.y, 2, em.x, em.y, em.maxR * 0.9);
+          const ga = 0.12 + Math.sin(bTime * 1.4 + eIdx) * 0.05;
+          glow.addColorStop(0, `rgba(${em.col}, ${ga.toFixed(3)})`);
+          glow.addColorStop(1, "rgba(0,0,0,0)");
+          bCtx.fillStyle = glow;
+          bCtx.beginPath(); bCtx.arc(em.x, em.y, em.maxR * 0.9, 0, Math.PI * 2); bCtx.fill();
+        });
+
+        // Subtle drifting cyan audio dust motes
+        for (let i = 0; i < 14; i++) {
+          const px = ((i * 97 + bTime * (12 + (i % 4) * 4)) % (w + 40)) - 20;
+          const py = h * (0.18 + ((i * 37) % 66) / 100) + Math.sin(bTime + i) * 7;
+          bCtx.fillStyle = "rgba(125, 211, 252, 0.26)";
+          bCtx.beginPath(); bCtx.arc(px, py, 1.3 + (i % 3) * 0.5, 0, Math.PI * 2); bCtx.fill();
+        }
+
+        // Interactive tap bursts
+        for (let i = bPulses.length - 1; i >= 0; i--) {
+          const bp = bPulses[i];
+          bp.r += 5.5; bp.a *= 0.92;
+          if (bp.a < 0.02) { bPulses.splice(i, 1); continue; }
+          bCtx.beginPath(); bCtx.arc(bp.x, bp.y, bp.r, 0, Math.PI * 2);
+          bCtx.strokeStyle = `rgba(125, 211, 252, ${bp.a.toFixed(3)})`;
+          bCtx.lineWidth = 2.2; bCtx.stroke();
+        }
+      }
+
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (entries) {
+          bVisible = entries[0] && entries[0].isIntersecting;
+          if (bVisible) { fitBannerCanvas(); if (!bRaf) drawBannerMotion(); }
+        }, { threshold: 0.05 }).observe(bannerWrap);
+      } else {
+        bVisible = true; fitBannerCanvas(); drawBannerMotion();
+      }
+      window.addEventListener("resize", fitBannerCanvas, { passive: true });
+      document.addEventListener("visibilitychange", function () { if (!document.hidden && bVisible && !bRaf) drawBannerMotion(); });
+
+      bannerWrap.addEventListener("pointermove", function (e) {
+        const r = bannerStage.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width - 0.5;
+        const ny = (e.clientY - r.top) / r.height - 0.5;
+        bannerStage.style.transform = `rotateX(${(-ny * 6).toFixed(2)}deg) rotateY(${(nx * 8).toFixed(2)}deg)`;
+      });
+      bannerWrap.addEventListener("pointerleave", function () { bannerStage.style.transform = ""; });
+      bannerWrap.addEventListener("pointerdown", function (e) {
+        const r = bannerStage.getBoundingClientRect();
+        bPulses.push({ x: e.clientX - r.left, y: e.clientY - r.top, r: 8, a: 0.85 });
+        if (window.PRIOVEX_TACTILE) window.PRIOVEX_TACTILE.pulse("heavy");
+      });
+
+      // 6. Hydrate Registry Data (Studios + Divisions + Drawer)
       function buildHome(registry) {
         const apps = (registry && Array.isArray(registry.apps)) ? registry.apps.filter(function (a) { return a.featured; }) : [];
         const eco = (registry && Array.isArray(registry.ecosystem)) ? registry.ecosystem : [];
-        const ver = (registry && registry.hubVersion) ? registry.hubVersion : "0.01";
-
+        const ver = (registry && registry.hubVersion) ? registry.hubVersion : "0.02";
         document.getElementById("hubVersionFooter").textContent = `v${ver}`;
+
+        if (registry && registry.brand && registry.brand.socialUrl) {
+          pill3d.href = registry.brand.socialUrl;
+        }
 
         const drawerApps = document.getElementById("drawerAppsList");
         drawerApps.innerHTML = "";
@@ -460,9 +967,7 @@
           const card = document.createElement("article");
           card.className = "studio-card";
           card.style.setProperty("--c1", app.accent || "#38bdf8");
-
           const tagsHtml = (app.tags || []).map(function (t) { return `<span class="tag">${t}</span>`; }).join("");
-
           card.innerHTML = `
             <a href="./${app.file}" class="card-preview" title="Launch ${app.title} Standalone">
               <canvas></canvas>
@@ -484,15 +989,12 @@
               </div>
             </div>
           `;
-
           if (window.PRIOVEX_PREVIEW) {
             window.PRIOVEX_PREVIEW.attach(card.querySelector("canvas"), app.visualTheme, app.accent, app.accentSecondary);
           }
-
           card.querySelector(`[data-guide-id="${app.id}"]`).addEventListener("click", function () {
             if (window.PRIOVEX_HUB) window.PRIOVEX_HUB.openTutorialFor(app.id);
           });
-
           grid.appendChild(card);
         });
 
@@ -530,11 +1032,9 @@
       document.getElementById("legalTriggerBtn").addEventListener("click", function () {
         if (window.PRIOVEX_TACTILE) window.PRIOVEX_TACTILE.openLegal();
       });
-
       document.getElementById("telemetryTriggerBtn").addEventListener("click", function () {
         if (window.PRIOVEX_TACTILE) window.PRIOVEX_TACTILE.toggleTelemetry();
       });
-
       document.getElementById("theme-toggle").addEventListener("click", function () {
         const html = document.documentElement;
         html.setAttribute("data-theme", html.getAttribute("data-theme") === "light" ? "dark" : "light");
