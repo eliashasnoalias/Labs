@@ -1,8 +1,8 @@
-/* PRIOVEX | LABS Core v0.15 · VEXORA™ v0.061 · LUMAVEX™ v0.061 */
+/* PRIOVEX | LABS Core v0.17 · VEXORA™ v0.081 · LUMAVEX™ v0.081 */
 (function () {
 "use strict";
-const CORE_VERSION = "0.15";
-const ENGINE_VERSION = "0.061";
+const CORE_VERSION = "0.17";
+const ENGINE_VERSION = "0.081";
 function escHtml(str) {
 return String(str == null ? "" : str)
 .replaceAll("&", "&amp;")
@@ -196,6 +196,502 @@ return true;
 }
 return { share, openShareModal, resolvePayload };
 })();
+
+  // ==========================================================================
+  // UNIVERSAL CUSTOMIZABLE 16-STEP BEAT SEQUENCER (VEXORA™ v0.081)
+  // ==========================================================================
+  
+  // ==========================================================================
+  // PRIOVEX MASTER AUDIO ENGINE (VEXORA™ v0.081 — SITEWIDE STUDIO MASTER BUS)
+  // Auto-intercepts every AudioContext -> Unified Volume, Mute, Tone, Warmth,
+  // De-Harsh Conditioning, Transparent Limiter, Live Meter & Capture Tap!
+  // ==========================================================================
+  window.PRIOVEX_MASTER_AUDIO = (function () {
+    const STORE_KEY = "pvx_master_audio_v1";
+    const state = { vol: 0.84, muted: false, tone: 0.92, warmth: 1.5 };
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+      if (saved && typeof saved === "object") {
+        if (typeof saved.vol === "number" && Number.isFinite(saved.vol)) state.vol = Math.max(0, Math.min(1, saved.vol));
+        if (typeof saved.muted === "boolean") state.muted = saved.muted;
+        if (typeof saved.tone === "number" && Number.isFinite(saved.tone)) state.tone = Math.max(0, Math.min(1, saved.tone));
+        if (typeof saved.warmth === "number" && Number.isFinite(saved.warmth)) state.warmth = Math.max(0, Math.min(4, saved.warmth));
+      }
+    } catch (e) {}
+
+    const trackedCtxs = new Set();
+    let activeAnalyser = null;
+    let meterBuf = null;
+
+    function persist() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function toneToHz(norm) {
+      return 420 * Math.pow(34.5, Math.max(0, Math.min(1, norm)));
+    }
+
+    function applyToCtx(ctx) {
+      if (!ctx || !ctx._pvxMasterOut) return;
+      const now = ctx.currentTime;
+      const targetVol = state.muted ? 0.0001 : Math.max(0.0001, state.vol);
+      const toneHz = toneToHz(state.tone);
+      const toneComp = 0.72 + 0.28 * state.tone;
+      try {
+        ctx._pvxMasterOut.gain.setTargetAtTime(targetVol * toneComp, now, 0.02);
+        if (ctx._pvxToneLpf) ctx._pvxToneLpf.frequency.setTargetAtTime(toneHz, now, 0.02);
+        if (ctx._pvxWarmShelf) ctx._pvxWarmShelf.gain.setTargetAtTime(state.warmth, now, 0.03);
+      } catch (e) {}
+    }
+
+    function applyAll() {
+      trackedCtxs.forEach((ctx) => {
+        if (!ctx || ctx.state === "closed") { trackedCtxs.delete(ctx); return; }
+        applyToCtx(ctx);
+      });
+      syncUI();
+      document.dispatchEvent(new CustomEvent("priovex:master-audio", { detail: { ...state } }));
+    }
+
+    // Install transparent Web Audio master bus hook on AudioNode.prototype.connect
+    let _origConnect = null, _origDisconnect = null;
+    function ensureMasterChain(ctx) {
+      if (!ctx || ctx._pvxMasterIn) return ctx && ctx._pvxMasterIn;
+      try {
+        const mIn = ctx.createGain(); mIn.gain.value = 0.94;
+        const hpf = ctx.createBiquadFilter(); hpf.type = "highpass"; hpf.frequency.value = 36; hpf.Q.value = 0.7071;
+        const warm = ctx.createBiquadFilter(); warm.type = "lowshelf"; warm.frequency.value = 110; warm.gain.value = state.warmth;
+        const deH = ctx.createBiquadFilter(); deH.type = "peaking"; deH.frequency.value = 3100; deH.Q.value = 1.25; deH.gain.value = -2.4;
+        const tone = ctx.createBiquadFilter(); tone.type = "lowpass"; tone.frequency.value = toneToHz(state.tone); tone.Q.value = 0.7071;
+        const lim = ctx.createDynamicsCompressor();
+        lim.threshold.value = -2.0; lim.knee.value = 6.0; lim.ratio.value = 12; lim.attack.value = 0.003; lim.release.value = 0.12;
+        const mOut = ctx.createGain();
+        mOut.gain.value = state.muted ? 0.0001 : Math.max(0.0001, state.vol * (0.72 + 0.28 * state.tone));
+        const an = ctx.createAnalyser(); an.fftSize = 128; an.smoothingTimeConstant = 0.78;
+        let mDest = null;
+        try { if (typeof ctx.createMediaStreamDestination === "function") mDest = ctx.createMediaStreamDestination(); } catch (e) {}
+
+        ctx._pvxMasterIn = mIn;
+        ctx._pvxWarmShelf = warm;
+        ctx._pvxToneLpf = tone;
+        ctx._pvxMasterOut = mOut;
+        ctx._pvxMasterAnalyser = an;
+        ctx._pvxMediaDest = mDest;
+
+        _origConnect.call(mIn, hpf);
+        _origConnect.call(hpf, warm);
+        _origConnect.call(warm, deH);
+        _origConnect.call(deH, tone);
+        _origConnect.call(tone, lim);
+        _origConnect.call(lim, mOut);
+        _origConnect.call(mOut, an);
+        _origConnect.call(an, ctx.destination);
+        if (mDest) _origConnect.call(mOut, mDest);
+
+        trackedCtxs.add(ctx);
+        activeAnalyser = an;
+        meterBuf = new Uint8Array(an.frequencyBinCount);
+        return mIn;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    try {
+      if (typeof AudioNode !== "undefined" && AudioNode.prototype && !AudioNode.prototype._pvxHooked) {
+        _origConnect = AudioNode.prototype.connect;
+        _origDisconnect = AudioNode.prototype.disconnect;
+        AudioNode.prototype._pvxHooked = true;
+        AudioNode.prototype.connect = function (dest, outIdx, inIdx) {
+          try {
+            const ctx = this.context;
+            if (ctx && dest === ctx.destination && this !== ctx._pvxMasterAnalyser && this !== ctx._pvxMasterOut) {
+              const masterIn = ensureMasterChain(ctx);
+              if (masterIn) {
+                if (arguments.length === 1) return _origConnect.call(this, masterIn);
+                if (arguments.length === 2) return _origConnect.call(this, masterIn, outIdx);
+                return _origConnect.call(this, masterIn, outIdx, inIdx);
+              }
+            }
+          } catch (e) {}
+          return _origConnect.apply(this, arguments);
+        };
+        AudioNode.prototype.disconnect = function () {
+          try {
+            const ctx = this.context;
+            if (ctx && arguments.length >= 1 && arguments[0] === ctx.destination && ctx._pvxMasterIn) {
+              try { _origDisconnect.call(this, ctx._pvxMasterIn); } catch (e) {}
+            }
+          } catch (e) {}
+          return _origDisconnect.apply(this, arguments);
+        };
+      }
+    } catch (e) {}
+
+    function setVolume(v01) {
+      state.vol = Math.max(0, Math.min(1, Number(v01)));
+      if (state.vol > 0.01 && state.muted) state.muted = false;
+      persist(); applyAll();
+      return state.vol;
+    }
+    function setMuted(m) {
+      state.muted = !!m;
+      persist(); applyAll();
+      window.PRIOVEX_HAPTICS.trigger("tap");
+      return state.muted;
+    }
+    function toggleMute() { return setMuted(!state.muted); }
+    function setTone(t01) {
+      state.tone = Math.max(0, Math.min(1, Number(t01)));
+      persist(); applyAll();
+      return state.tone;
+    }
+    function setWarmth(db) {
+      state.warmth = Math.max(0, Math.min(4, Number(db)));
+      persist(); applyAll();
+      return state.warmth;
+    }
+
+    function getPrimaryCtx() {
+      let best = null;
+      trackedCtxs.forEach((c) => {
+        if (!c || c.state === "closed") { trackedCtxs.delete(c); return; }
+        if (!best || c.state === "running") best = c;
+      });
+      return best;
+    }
+
+    function getLevelBands() {
+      const ctx = getPrimaryCtx();
+      const an = (ctx && ctx._pvxMasterAnalyser) || activeAnalyser;
+      if (!an || state.muted || (ctx && ctx.state !== "running")) return [0.06, 0.06, 0.06, 0.06];
+      if (!meterBuf || meterBuf.length !== an.frequencyBinCount) meterBuf = new Uint8Array(an.frequencyBinCount);
+      an.getByteFrequencyData(meterBuf);
+      const n = meterBuf.length;
+      const avg = (a, b) => { let s = 0; for (let i = a; i < b; i++) s += meterBuf[i]; return Math.min(1, s / (Math.max(1, b - a) * 210)); };
+      return [avg(1, Math.min(4, n)), avg(4, Math.min(12, n)), avg(12, Math.min(28, n)), avg(28, Math.min(54, n))];
+    }
+
+    function syncUI() {
+      const pct = Math.round(state.vol * 100);
+      const hz = toneToHz(state.tone);
+      const hzTxt = hz >= 1000 ? ((hz / 1000).toFixed(1) + " kHz") : (Math.round(hz) + " Hz");
+      document.querySelectorAll("[data-pvx-master-mute]").forEach((b) => {
+        b.setAttribute("aria-pressed", String(!state.muted));
+        b.classList.toggle("muted", state.muted);
+        b.classList.toggle("on", !state.muted);
+        b.innerHTML = state.muted ? "&#128263;" : "&#128266;";
+        b.title = state.muted ? "Unmute Master Audio (M)" : "Mute Master Audio (M)";
+      });
+      document.querySelectorAll("[data-pvx-master-vol]").forEach((sl) => { if (document.activeElement !== sl) sl.value = String(pct); });
+      document.querySelectorAll("[data-pvx-master-vol-lbl]").forEach((el) => { el.textContent = state.muted ? "MUTE" : (pct + "%"); });
+      document.querySelectorAll("[data-pvx-master-tone]").forEach((sl) => { if (document.activeElement !== sl) sl.value = String(Math.round(state.tone * 100)); });
+      document.querySelectorAll("[data-pvx-master-tone-lbl]").forEach((el) => { el.textContent = hzTxt; });
+      document.querySelectorAll("[data-pvx-master-warm]").forEach((sl) => { if (document.activeElement !== sl) sl.value = String(Math.round(state.warmth * 10)); });
+      document.querySelectorAll("[data-pvx-master-warm-lbl]").forEach((el) => { el.textContent = "+" + state.warmth.toFixed(1) + " dB"; });
+    }
+
+    let meterRaf = null, lastMeterMs = 0;
+    function startMeterLoop() {
+      if (meterRaf) return;
+      const step = (now) => {
+        if (document.hidden) { meterRaf = null; return; }
+        meterRaf = requestAnimationFrame(step);
+        if (now - lastMeterMs < 55) return;
+        lastMeterMs = now;
+        const bars = document.querySelectorAll(".pvx-ma-meter");
+        if (!bars.length) return;
+        const levels = getLevelBands();
+        bars.forEach((wrap) => {
+          const ch = wrap.children;
+          for (let i = 0; i < ch.length && i < levels.length; i++) {
+            ch[i].style.transform = `scaleY(${Math.max(0.16, levels[i]).toFixed(2)})`;
+          }
+        });
+      };
+      meterRaf = requestAnimationFrame(step);
+    }
+    document.addEventListener("visibilitychange", () => { if (!document.hidden && !meterRaf) startMeterLoop(); });
+
+    return {
+      getState: () => ({ ...state }),
+      setVolume, setMuted, toggleMute, setTone, setWarmth,
+      getPrimaryCtx,
+      getPrimaryMasterNode: () => { const c = getPrimaryCtx(); return c && c._pvxMasterOut; },
+      getPrimaryStream: () => { const c = getPrimaryCtx(); return c && c._pvxMediaDest ? c._pvxMediaDest.stream : null; },
+      getPrimaryAnalyser: () => { const c = getPrimaryCtx(); return (c && c._pvxMasterAnalyser) || activeAnalyser; },
+      syncUI, startMeterLoop
+    };
+  })();
+
+  // ==========================================================================
+  // PRIOVEX VIDEO ENGINE (LUMAVEX™ v0.081 — UNIVERSAL 60FPS VIDEO & CAPTURE)
+  // ==========================================================================
+  window.PRIOVEX_VIDEO_ENGINE = (function () {
+    const STORE_KEY = "pvx_video_prefs_v1";
+    const prefs = { fpsCap: 60, brightness: 100, saturation: 100 };
+    try {
+      const s = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+      if (s && typeof s === "object") {
+        if (s.fpsCap === 30 || s.fpsCap === 60) prefs.fpsCap = s.fpsCap;
+        if (typeof s.brightness === "number") prefs.brightness = Math.max(75, Math.min(130, s.brightness));
+        if (typeof s.saturation === "number") prefs.saturation = Math.max(70, Math.min(145, s.saturation));
+      }
+    } catch (e) {}
+
+    function findPrimaryCanvas() {
+      const preferred = ["mainCanvas", "stageCanvas", "aetherCanvas", "voidCanvas", "gameCanvas", "gfCanvas", "saCanvas", "canvas"];
+      for (let i = 0; i < preferred.length; i++) {
+        const el = document.getElementById(preferred[i]);
+        if (el && el.tagName === "CANVAS") return el;
+      }
+      let best = null, bestArea = 0;
+      document.querySelectorAll("canvas").forEach((c) => {
+        if (c.id === "pvxGlobalTouchCanvas" || c.id === "tactileCanvas" || c.id === "monkeyTouchCanvas") return;
+        const r = c.getBoundingClientRect();
+        const area = r.width * r.height;
+        if (area > bestArea) { bestArea = area; best = c; }
+      });
+      return best;
+    }
+
+    function applyVisualGrade() {
+      const cv = findPrimaryCanvas();
+      if (!cv) return;
+      if (prefs.brightness === 100 && prefs.saturation === 100) {
+        cv.style.filter = "";
+      } else {
+        cv.style.filter = `brightness(${(prefs.brightness / 100).toFixed(2)}) saturate(${(prefs.saturation / 100).toFixed(2)})`;
+      }
+      document.querySelectorAll("[data-pvx-vid-bright]").forEach((sl) => { if (document.activeElement !== sl) sl.value = String(prefs.brightness); });
+      document.querySelectorAll("[data-pvx-vid-bright-lbl]").forEach((el) => { el.textContent = prefs.brightness + "%"; });
+      document.querySelectorAll("[data-pvx-vid-sat]").forEach((sl) => { if (document.activeElement !== sl) sl.value = String(prefs.saturation); });
+      document.querySelectorAll("[data-pvx-vid-sat-lbl]").forEach((el) => { el.textContent = prefs.saturation + "%"; });
+      document.querySelectorAll("[data-pvx-vid-fps]").forEach((b) => { b.textContent = prefs.fpsCap === 30 ? "Video: 30fps Eco" : "Video: 60fps HD"; });
+    }
+
+    function persist() { try { localStorage.setItem(STORE_KEY, JSON.stringify(prefs)); } catch (e) {} }
+    function setBrightness(v) { prefs.brightness = Math.max(75, Math.min(130, Number(v) || 100)); persist(); applyVisualGrade(); }
+    function setSaturation(v) { prefs.saturation = Math.max(70, Math.min(145, Number(v) || 100)); persist(); applyVisualGrade(); }
+    function toggleFpsMode() { prefs.fpsCap = prefs.fpsCap === 60 ? 30 : 60; persist(); applyVisualGrade(); window.PRIOVEX_HAPTICS.trigger("tap"); return prefs.fpsCap; }
+
+    function openUniversalRecorder(slug) {
+      const cv = findPrimaryCanvas();
+      if (!cv || !window.PRIOVEX_REC_STUDIO) return;
+      // Ensure PRIOVEX_REC_STUDIO has a valid registration using live PRIOVEX_MASTER_AUDIO fallback!
+      window.PRIOVEX_REC_STUDIO.ensureDefault({
+        slug: slug || ((window.location.pathname || "").split("/").pop().replace(/\.html$/i, "")) || "studio",
+        getCanvas: findPrimaryCanvas,
+        ensureAudio: () => {
+          const c = window.PRIOVEX_MASTER_AUDIO.getPrimaryCtx();
+          if (c && c.state !== "running") c.resume().catch(() => {});
+          return !!c;
+        },
+        getAudioCtx: () => window.PRIOVEX_MASTER_AUDIO.getPrimaryCtx(),
+        getMasterNode: () => window.PRIOVEX_MASTER_AUDIO.getPrimaryMasterNode(),
+        getAudioStream: () => window.PRIOVEX_MASTER_AUDIO.getPrimaryStream(),
+        getAnalyser: () => window.PRIOVEX_MASTER_AUDIO.getPrimaryAnalyser()
+      });
+      window.PRIOVEX_REC_STUDIO.open();
+    }
+
+    return { findPrimaryCanvas, applyVisualGrade, setBrightness, setSaturation, toggleFpsMode, getTargetFps: () => prefs.fpsCap, openUniversalRecorder };
+  })();
+
+window.PRIOVEX_SEQUENCER = (function () {
+    const TRACK_LABELS = ["KICK", "SNARE", "HAT", "BASS"];
+    const PRESETS = {
+      house:  { name: "House 4x4",     rows: [[1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0],[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0],[0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0],[1,0,0,1,0,0,1,0,1,0,0,1,0,0,1,0]] },
+      broken: { name: "Broken Sync",   rows: [[1,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0],[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,1],[1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0],[1,0,0,0,0,0,1,0,0,1,0,0,1,0,0,0]] },
+      ukg:    { name: "UKG 2-Step",    rows: [[1,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0],[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0],[0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,1],[1,0,0,1,0,0,0,1,0,0,1,0,0,1,0,0]] },
+      dub:    { name: "Half-Time Dub", rows: [[1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0],[0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0],[1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0],[1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0]] },
+      euclid: { name: "Euclidean 5/16",rows: [[1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,0],[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0],[1,0,1,1,0,1,0,1,1,0,1,0,1,1,0,1],[1,0,0,1,0,0,0,0,1,0,0,1,0,0,0,0]] },
+      clear:  { name: "Clear All",     rows: [[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]] }
+    };
+    const instances = {};
+    function cloneRows(rows) { return rows.map((r) => r.slice(0, 16)); }
+
+    function createInstance(slug, opts) {
+      const key = "pvx_seq_" + slug + "_v1";
+      const labels = (opts && opts.labels) || TRACK_LABELS;
+      let rows = cloneRows(PRESETS.house.rows), customized = false;
+      try {
+        const saved = JSON.parse(localStorage.getItem(key) || "null");
+        if (saved && Array.isArray(saved.rows) && saved.rows.length === 4) { rows = cloneRows(saved.rows); customized = !!saved.customized; }
+      } catch (e) {}
+
+      const inst = {
+        slug, labels, rows, customized, curStep: -1, cellEls: [],
+        save() { try { localStorage.setItem(key, JSON.stringify({ rows: this.rows, customized: this.customized })); } catch (e) {} },
+        syncFromKit(kArr, sArr, hArr, bArr, force) {
+          if (this.customized && !force) return;
+          const norm = (a) => {
+            const out = new Array(16).fill(0);
+            if (!Array.isArray(a)) return out;
+            if (a.length === 16 && a.every((v) => v === 0 || v === 1 || typeof v === "boolean")) {
+              for (let i = 0; i < 16; i++) out[i] = a[i] ? 1 : 0;
+            } else {
+              for (let i = 0; i < a.length; i++) { const idx = Number(a[i]); if (idx >= 0 && idx < 16) out[idx] = 1; }
+            }
+            return out;
+          };
+          if (kArr) this.rows[0] = norm(kArr);
+          if (sArr) this.rows[1] = norm(sArr);
+          if (hArr) this.rows[2] = norm(hArr);
+          if (bArr) this.rows[3] = norm(bArr);
+          this.refreshUI();
+        },
+        setPreset(pKey) {
+          const p = PRESETS[pKey]; if (!p) return;
+          this.rows = cloneRows(p.rows); this.customized = pKey !== "clear";
+          this.save(); this.refreshUI(); window.PRIOVEX_HAPTICS.trigger("tap");
+        },
+        randomize() {
+          const rng = window.PRIOVEX_RNG;
+          const euc = (pulses, rot) => {
+            const out = new Array(16).fill(0);
+            for (let i = 0; i < pulses; i++) out[(Math.floor((i * 16) / pulses) + rot) % 16] = 1;
+            return out;
+          };
+          this.rows[0] = euc(rng.rangeInt(2, 5), 0);
+          this.rows[1] = euc(rng.rangeInt(1, 3), 4);
+          this.rows[2] = euc(rng.rangeInt(6, 12), rng.rangeInt(0, 2));
+          this.rows[3] = euc(rng.rangeInt(3, 7), rng.rangeInt(0, 3));
+          this.customized = true; this.save(); this.refreshUI(); window.PRIOVEX_HAPTICS.trigger("shuffle");
+        },
+        isHit(trackIdx, step16, fallbackBool) {
+          const s = ((step16 % 16) + 16) % 16;
+          if (trackIdx === 0) this.setPlayhead(s);
+          const row = this.rows[trackIdx];
+          return row ? !!row[s] : !!fallbackBool;
+        },
+        setPlayhead(step16) {
+          if (this.curStep === step16) return;
+          const prev = this.curStep; this.curStep = step16;
+          if (!this.cellEls.length) return;
+          for (let r = 0; r < 4; r++) {
+            if (prev >= 0 && this.cellEls[r] && this.cellEls[r][prev]) this.cellEls[r][prev].classList.remove("now");
+            if (step16 >= 0 && this.cellEls[r] && this.cellEls[r][step16]) this.cellEls[r][step16].classList.add("now");
+          }
+        },
+        refreshUI() {
+          for (let r = 0; r < 4; r++) {
+            if (!this.cellEls[r]) continue;
+            for (let c = 0; c < 16; c++) if (this.cellEls[r][c]) this.cellEls[r][c].classList.toggle("on", !!this.rows[r][c]);
+          }
+        }
+      };
+      instances[slug] = inst;
+      return inst;
+    }
+
+    function get(slug, opts) { return instances[slug] || createInstance(slug, opts); }
+
+    function mount(container, slug, opts) {
+      if (!container) return null;
+      const inst = get(slug, opts);
+      if (container.querySelector(".pvx-seq-box")) return inst;
+      const box = document.createElement("div");
+      box.className = "pvx-seq-box";
+      box.innerHTML =
+        '<div class="pvx-seq-head">' +
+          '<span class="pvx-seq-title">&#127929; 16-STEP BEAT SEQUENCER</span>' +
+          '<div class="pvx-seq-actions">' +
+            '<select class="pvx-seq-sel" aria-label="Beat Preset">' +
+              Object.keys(PRESETS).map((k) => `<option value="${k}">${PRESETS[k].name}</option>`).join("") +
+            '</select>' +
+            '<button type="button" class="pvx-seq-btn" data-sq-rand title="Randomize 16-Step Beat">&#127922; Rand</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="pvx-seq-rows"></div>';
+      const rowsWrap = box.querySelector(".pvx-seq-rows");
+      inst.cellEls = [[], [], [], []];
+      for (let r = 0; r < 4; r++) {
+        const rowEl = document.createElement("div"); rowEl.className = "pvx-seq-row";
+        const lbl = document.createElement("span"); lbl.className = "pvx-seq-lbl"; lbl.textContent = inst.labels[r] || TRACK_LABELS[r];
+        rowEl.appendChild(lbl);
+        const cellsWrap = document.createElement("div"); cellsWrap.className = "pvx-seq-cells";
+        for (let c = 0; c < 16; c++) {
+          const cell = document.createElement("button"); cell.type = "button";
+          cell.className = "pvx-seq-cell" + (c % 4 === 0 ? " beat" : "") + (inst.rows[r][c] ? " on" : "");
+          cell.setAttribute("aria-label", `${inst.labels[r]} step ${c + 1}`);
+          cell.addEventListener("pointerdown", (e) => {
+            e.preventDefault();
+            inst.rows[r][c] = inst.rows[r][c] ? 0 : 1; inst.customized = true;
+            cell.classList.toggle("on", !!inst.rows[r][c]); inst.save(); window.PRIOVEX_HAPTICS.trigger("tap");
+          });
+          cellsWrap.appendChild(cell); inst.cellEls[r][c] = cell;
+        }
+        rowEl.appendChild(cellsWrap); rowsWrap.appendChild(rowEl);
+      }
+      const sel = box.querySelector(".pvx-seq-sel");
+      sel.addEventListener("change", () => inst.setPreset(sel.value));
+      box.querySelector("[data-sq-rand]").addEventListener("click", () => inst.randomize());
+      container.appendChild(box);
+      return inst;
+    }
+    return { get, mount, PRESETS };
+  })();
+
+  // ==========================================================================
+  // FULL-VIEWPORT RESPONSIVE TOUCH & ZERO-BLACK-SCREEN GUARANTEE
+  // ==========================================================================
+  window.PRIOVEX_FULL_TOUCH = (function () {
+    let rippleCv = null, rippleCtx = null, ripples = [], raf = null;
+    function ensureCanvas() {
+      if (rippleCv) return;
+      rippleCv = document.createElement("canvas");
+      rippleCv.id = "pvxGlobalTouchCanvas";
+      rippleCv.setAttribute("aria-hidden", "true");
+      rippleCv.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:99970;";
+      document.body.appendChild(rippleCv);
+      rippleCtx = rippleCv.getContext("2d");
+      const fit = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        rippleCv.width = Math.floor(window.innerWidth * dpr);
+        rippleCv.height = Math.floor(window.innerHeight * dpr);
+        rippleCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+      fit();
+      window.addEventListener("resize", fit, { passive: true });
+    }
+    function loop() {
+      if (!ripples.length || document.hidden) {
+        if (rippleCtx) rippleCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        raf = null; return;
+      }
+      raf = requestAnimationFrame(loop);
+      rippleCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const r = ripples[i]; r.rad += 4.6; r.a *= 0.89;
+        if (r.a < 0.02) { ripples.splice(i, 1); continue; }
+        rippleCtx.beginPath(); rippleCtx.arc(r.x, r.y, r.rad, 0, 6.2831853);
+        rippleCtx.strokeStyle = `rgba(56, 189, 248, ${r.a.toFixed(3)})`; rippleCtx.lineWidth = 1.6; rippleCtx.stroke();
+      }
+    }
+    function spawn(x, y) {
+      ensureCanvas(); ripples.push({ x, y, rad: 5, a: 0.45 });
+      if (!raf) raf = requestAnimationFrame(loop);
+    }
+    function init() {
+      let lastMove = 0;
+      document.addEventListener("pointerdown", (e) => {
+        const pt = window.PRIOVEX_TOUCH ? window.PRIOVEX_TOUCH.getPoint(e) : e;
+        spawn(pt.clientX, pt.clientY);
+        if (!e.target.closest("button, a, input, select")) window.PRIOVEX_HAPTICS.trigger("light");
+      }, { passive: true });
+      document.addEventListener("pointermove", (e) => {
+        if (e.buttons === 0 && e.pointerType !== "touch") return;
+        const now = performance.now(); if (now - lastMove < 55) return; lastMove = now;
+        const pt = window.PRIOVEX_TOUCH ? window.PRIOVEX_TOUCH.getPoint(e) : e;
+        spawn(pt.clientX, pt.clientY);
+      }, { passive: true });
+      requestAnimationFrame(() => window.dispatchEvent(new Event("resize")));
+      setTimeout(() => window.dispatchEvent(new Event("resize")), 180);
+    }
+    return { init, spawn };
+  })();
+
 window.PRIOVEX_PHYSICS = {
 clampDt: (dt) => Math.max(0.001, Math.min(0.033, dt || 0.016)),
 stepSpring(cur, target, vel, stiffness, damping, dt) {
@@ -206,7 +702,7 @@ return { val: cur + nVel * d, vel: nVel };
 },
 expLerp: (a, b, rate, dt) => b + (a - b) * Math.exp(-rate * Math.min(0.05, dt || 0.016))
 };
-const FALLBACK_REGISTRY = {"hubVersion": "0.15", "brand": {"name": "PRIOVEX | LABS", "url": "./index.html", "canonicalOrigin": "https://labs.priovex.app", "socialHandle": "@priovexofficial", "socialUrl": "https://x.com/priovexofficial", "tagline": "Touch · Sound · Visuals · Games"}, "engine": {"name": "VEXORA™", "version": "0.061", "fullName": "PRIOVEX VEXORA™ Studio Audio Engine v0.061", "tagline": "Zero-Noise · Studio-Mastered 12-Mode · 10-Rhythm · Natural Vocal Engine"}, "visualEngine": {"name": "LUMAVEX™", "version": "0.061", "fullName": "PRIOVEX LUMAVEX™ Visual Engine v0.061", "tagline": "12-World · 10-Geometry · Smooth Physics & Psychedelic 60fps Visual Engine"}, "ecosystem": [{"id": "quant-intel", "division": "QUANT & INTELLIGENCE", "label": "PRIOVEX Markets & Global Intelligence", "shortLabel": "Markets & Intel Terminal", "url": "https://markets.priovex.app", "description": "Live equity & options screening, technical charts, GDELT conflict radar, and real-time market intelligence."}], "apps": [{"id": "guofeng-portal", "num": "N2", "title": "GUOFENG PORTAL", "subtitle": "国风声景 · 15-String Guzheng & Ink-Wash Sanctuary", "category": "3D Audio-Visual Studio", "isNew": false, "baseHeat": 92, "file": "guofeng-portal.html", "visualTheme": "guofeng", "standalone": true, "badge": "国风声景", "bpm": "64–112 BPM", "accent": "#e5b96f", "accentSecondary": "#4fd1a5", "description": "Chinese acoustic-visual sanctuary featuring a playable 15-string Guzheng ribbon, Guqin, Dizi, Erhu, ethereal silk falsetto vocals, 6 ink-wash 3D worlds, and 6-stage evolving Song Arcs.", "tags": ["15-String Guzheng", "Silk Vocals", "6 Sanctuaries"], "tutorial": [{"title": "Play the 15-String Guzheng", "body": "Swipe or tap across the bottom 15-string ribbon (or press A–; and Z–B) to strum warm pentatonic phrases with live shockwaves."}, {"title": "Explore 6 Sanctuaries & Vocals", "body": "Switch between Shan Shui, Lotus Mandala, Dragon Silk, Bianzhong, Pagoda, and Taiji worlds, toggle silk vocals, and hit Shuffle for instant new compositions."}]}, {"id": "siam-voltage", "num": "N3", "title": "SIAM VOLTAGE", "subtitle": "Beach Road · 3D Palms · Rot Hae · Isaan Phin & Mor Lam", "category": "3D Audio-Visual Studio", "isNew": false, "baseHeat": 95, "file": "siam-voltage.html", "visualTheme": "siam", "standalone": true, "badge": "Thai Street", "bpm": "116–154 BPM", "accent": "#ffb800", "accentSecondary": "#00f0ff", "description": "Midnight Thai street sound-system studio: cruise Beach Road flanked by 3D swaying palms, shred a 12-fret Isaan Phin, fire Temple Bells & Songkran splashes, with Mor Lam vocal chants.", "tags": ["Beach Road", "Mor Lam Vocals", "12-Fret Phin", "3D Palms"], "tutorial": [{"title": "Switch Thai Night Scenes", "body": "Jump between Beach Road Palm Cruise, Rot Hae Wall, Kranok Vortex, and Cyber Truck — tap the Temple Bell or Songkran Splash pads live."}, {"title": "Play Isaan Phin & Mor Lam Vocals", "body": "Swipe the 12-fret Phin strip or tap the stage to play melodies, switch Sai Yor / Sam Cha / Mor Lam Sing grooves, and toggle natural Mor Lam vocal chants."}]}, {"id": "priophonk", "num": "N4", "title": "PRIOPHONK", "subtitle": "10 Phonk Variants · Vocal Chop Sequencer · Warm 808s", "category": "3D Audio-Visual Studio", "isNew": false, "baseHeat": 93, "file": "priophonk.html", "visualTheme": "phonk", "standalone": true, "badge": "10 Variants", "bpm": "72–158 BPM", "accent": "#ff2a85", "accentSecondary": "#00f0ff", "description": "10-variant 3D binaural Phonk studio featuring warm bronze TR-808 cowbells, split-band unclipped 808s, a 16-step Loopable Vocal Chop Sequencer, 8 playable pads, Chopped & Screwed FX, and Phonk Radar.", "tags": ["10 Phonk Styles", "Vocal Sequencer", "Warm 808s"], "tutorial": [{"title": "10 Phonk Styles & Warm Cowbells", "body": "Switch across OG Memphis, Drift, Rare, Wave, Cosmic, Phonk House, Brazilian, Dirt, G-Phonk, and Jungle — tap keys A–K for warm bronze cowbell melodies."}, {"title": "Loopable Vocal Chop Deck", "body": "Open Vocal Deck to program the 16-step chop sequencer, play 8 formant vocal pads (keys Z–,), switch 6 vocal chains, or hit Shuffle for instant beats."}]}, {"id": "velvet-voltage", "num": "01", "title": "VELVET VOLTAGE", "subtitle": "Generative Organic Sanctuary · 8 Classic Worlds & Soul Vocals", "category": "3D Audio-Visual Studio", "isNew": false, "baseHeat": 91, "file": "velvet-voltage.html", "visualTheme": "velvet", "standalone": true, "badge": "8 Art Worlds", "bpm": "84–138 BPM", "accent": "#e8b86d", "accentSecondary": "#58c9ec", "description": "Every launch composes a fresh musical progression and algorithmic art world alongside 8 classic gallery installations, warm soulful vocal harmonies, 3-tab dock, and Dual A+V / 24-bit WAV recording.", "tags": ["Soul Vocals", "8 Art Worlds", "Touch Stage", "Dual A+V + WAV"], "tutorial": [{"title": "Shuffle Sound & Visuals Anytime", "body": "Tap Shuffle to roll a fresh musical mode, tempo, and visual world on the spot."}, {"title": "Touch & Play + Soul Vocals", "body": "Glide across the canvas to play harmonics and toggle warm soulful vocal harmonies from the top bar."}]}, {"id": "sunken-nave", "num": "02", "title": "THE SUNKEN NAVE", "subtitle": "Submerged Gothic Cathedral · Octobass & Cathedral Choir", "category": "3D Audio-Visual Studio", "isNew": false, "baseHeat": 87, "file": "sunken-nave.html", "visualTheme": "cathedral", "standalone": true, "badge": "Cathedral 3D", "bpm": "118–132 BPM", "accent": "#22d3ee", "accentSecondary": "#818cf8", "description": "3D submerged gothic cathedral with 10 spatial stems, resonant cathedral choir vocals, distortion-free Hydro Pressure filtering with Hold/Latch ON, 120 Hz mono sub, and Universal Rec Studio.", "tags": ["Cathedral Choir", "Hydro-Organ", "Latched XY", "10 Stems"], "tutorial": [{"title": "3D Cathedral Depth", "body": "Tap PLAY to awaken the submerged cathedral and drag the canvas to steer through flooded arches."}, {"title": "Choir Vocals & Latched XY", "body": "Toggle resonant Cathedral Choir vocals in the top bar and sculpt Hydro Pressure on the latched XY pad."}]}, {"id": "night-current", "num": "03", "title": "NIGHT CURRENT", "subtitle": "Nocturnal Doppler Highway · Liquid DnB & Airy Vocals", "category": "3D Audio-Visual Studio", "isNew": false, "baseHeat": 89, "file": "night-current.html", "visualTheme": "highway", "standalone": true, "badge": "Liquid DnB", "bpm": "134–174 BPM", "accent": "#22e6ff", "accentSecondary": "#ff922b", "description": "3D wet-asphalt highway studio with 10-stem spatial mixer, 4 DnB / UKG / Breakbeat kits, airy liquid vocal chops, Latched Touch XY Doppler velocity, and Universal Rec Studio.", "tags": ["Liquid Vocals", "Doppler 3D", "DnB & UKG", "60fps Rec"], "tutorial": [{"title": "Nocturnal Doppler Velocity", "body": "Tap PLAY to ignite the highway engine across Liquid DnB, Deep Roller, UKG, and Breakbeat."}, {"title": "Liquid Vocals & Touch XY", "body": "Toggle airy Liquid vocal chops in the top bar and steer camera yaw/pitch directly on the stage."}]}, {"id": "inside-the-spruce", "num": "04", "title": "INSIDE THE SPRUCE", "subtitle": "3D Acoustic Soundbox · 4 Wood Chambers & Chamber Vocals", "category": "3D Audio-Visual Studio", "isNew": false, "baseHeat": 86, "file": "spruce.html", "visualTheme": "spruce", "standalone": true, "badge": "Acoustic 3D", "bpm": "96–126 BPM", "accent": "#f5a642", "accentSecondary": "#49b6a8", "description": "Step inside a resonant amber acoustic soundbox. Swipe across 4 glowing strings, switch 4 stereo wood convolver rooms, layer intimate chamber vocal hums, and record Dual A+V or 24-bit WAV.", "tags": ["Chamber Vocals", "Touch Strings", "4 Wood Rooms", "Rec Studio"], "tutorial": [{"title": "Step Inside the Soundbox", "body": "Swipe directly across the 4 illuminated strings on the canvas to play warm acoustic harmonics."}, {"title": "Wood Chambers & Vocals", "body": "Toggle intimate chamber vocal hums and switch between 4 procedural stereo wood rooms."}]}], "games": [{"id": "aether", "num": "G1", "title": "AETHER", "subtitle": "3D Hyperspace Tunnel Flight · Multi-Level · Turbo Starry Dust", "category": "3D Flight Game", "isNew": false, "baseHeat": 96, "file": "game-aether.html", "visualTheme": "aether", "standalone": true, "badge": "Multi-Level · Turbo Dust", "bpm": "Adaptive", "accent": "#22d3ee", "accentSecondary": "#a855f7", "description": "Pilot a 3D Delta Craft through 8+ evolving cosmic warp sectors with fixed-step spring physics, hyperspace Starry Dust in Turbo Mode, instant Pause, Shuffle soundtracks, and Sitewide High Scoring.", "tags": ["Multi-Level", "Turbo Dust", "Instant Pause", "High Scores"], "tutorial": [{"title": "Smooth 3D Flight & Pause", "body": "Drag anywhere (or WASD / Arrows) to bank your Delta Craft. Press P or tap Pause anytime for instant freeze and clean audio mute."}, {"title": "Turbo Starry Dust & Phase Drop", "body": "Hold TURBO (or Shift) to ignite Starry Dust and earn 2x points. Tap Drop (Space / double-tap) at 100% to shatter barriers."}]}, {"id": "nullspace", "num": "G2", "title": "NULLSPACE", "subtitle": "3D Vector Void & Gravity-Slingshot Survival", "category": "Void Strategy Game", "isNew": false, "baseHeat": 90, "file": "game-nullspace.html", "visualTheme": "nullspace", "standalone": true, "badge": "Gravity Physics · Multi-Wave", "bpm": "Adaptive", "accent": "#a855f7", "accentSecondary": "#38bdf8", "description": "Place gravitational Singularity Wells inside a living vector void to bend Void Pulses into golden Harmonic Anchors, detonate Collapse Waves, pause instantaneously, and climb the Sitewide Leaderboard.", "tags": ["Gravity Physics", "Instant Pause", "Multi-Wave", "High Scores"], "tutorial": [{"title": "Bend Gravity in the Void", "body": "Hold and drag anywhere to open a Singularity Well that curves Void Pulses away from your Core into golden anchors."}, {"title": "Collapse Waves & Instant Pause", "body": "Fire Collapse (Space) at 100% energy to clear the void. Tap Pause or press P anytime."}]}, {"id": "pulse-drift", "num": "G3", "title": "PULSE DRIFT", "subtitle": "Tactile Harmonic Reflex Arcade · Overdrive Starry Dust", "category": "Reflex Arcade Game", "isNew": false, "baseHeat": 88, "file": "game-pulse-drift.html", "visualTheme": "pulsedrift", "standalone": true, "badge": "Reflex Arcade · Overdrive", "bpm": "Adaptive", "accent": "#38bdf8", "accentSecondary": "#f5a642", "description": "Guide your Resonance Core with silky spring-damper touch physics to chain harmonic orbs, enter Starry Dust Overdrive, weave past Fracture Shards, fire Phase Bursts, and set Sitewide records.", "tags": ["Spring Physics", "Instant Pause", "Overdrive Dust", "High Scores"], "tutorial": [{"title": "Fluid Spring Steering", "body": "Drag anywhere (or WASD / Arrows) to glide smoothly, stack orb combos up to x12, and enter Starry Dust Overdrive."}, {"title": "Phase Bursts & Pause", "body": "Fire Phase Burst (Space / double-tap) at 100% charge to shatter all shards. Tap Pause or press P anytime."}]}], "betaStatus": "FREE BETA"};
+const FALLBACK_REGISTRY = {"hubVersion": "0.17", "brand": {"name": "PRIOVEX | LABS", "url": "./index.html", "canonicalOrigin": "https://labs.priovex.app", "socialHandle": "@priovexofficial", "socialUrl": "https://x.com/priovexofficial", "tagline": "Touch · Sound · Visuals · Games"}, "engine": {"name": "VEXORA™", "version": "0.081", "fullName": "PRIOVEX VEXORA™ Studio Audio Engine v0.081", "tagline": "Unified Master Bus · Zero-Noise · 12-Mode · 10-Rhythm · Natural Vocal Engine"}, "visualEngine": {"name": "LUMAVEX™", "version": "0.081", "fullName": "PRIOVEX LUMAVEX™ Video & Visual Engine v0.081", "tagline": "60fps Video Engine · 12 Worlds · 10 Geometries · Smooth Physics & Universal Capture"}, "ecosystem": [{"id": "quant-intel", "division": "QUANT & INTELLIGENCE", "label": "PRIOVEX Markets & Global Intelligence", "shortLabel": "Markets & Intel Terminal", "url": "https://markets.priovex.app", "description": "Live equity & options screening, technical charts, GDELT conflict radar, and real-time market intelligence."}], "apps": [{"id": "guofeng-portal", "num": "N2", "title": "GUOFENG PORTAL", "subtitle": "国风声景 · 15-String Guzheng & Ink-Wash Sanctuary", "category": "3D Audio-Visual Studio", "isNew": false, "baseHeat": 92, "file": "guofeng-portal.html", "visualTheme": "guofeng", "standalone": true, "badge": "国风声景", "bpm": "64–112 BPM", "accent": "#e5b96f", "accentSecondary": "#4fd1a5", "description": "Chinese acoustic-visual sanctuary featuring a playable 15-string Guzheng ribbon, Guqin, Dizi, Erhu, ethereal silk falsetto vocals, 6 ink-wash 3D worlds, and 6-stage evolving Song Arcs.", "tags": ["15-String Guzheng", "Silk Vocals", "6 Sanctuaries"], "tutorial": [{"title": "Play the 15-String Guzheng", "body": "Swipe or tap across the bottom 15-string ribbon (or press A–; and Z–B) to strum warm pentatonic phrases with live shockwaves."}, {"title": "Explore 6 Sanctuaries & Vocals", "body": "Switch between Shan Shui, Lotus Mandala, Dragon Silk, Bianzhong, Pagoda, and Taiji worlds, toggle silk vocals, and hit Shuffle for instant new compositions."}]}, {"id": "siam-voltage", "num": "N3", "title": "SIAM VOLTAGE", "subtitle": "Beach Road · 3D Palms · Rot Hae · Isaan Phin & Mor Lam", "category": "3D Audio-Visual Studio", "isNew": false, "baseHeat": 95, "file": "siam-voltage.html", "visualTheme": "siam", "standalone": true, "badge": "Thai Street", "bpm": "116–154 BPM", "accent": "#ffb800", "accentSecondary": "#00f0ff", "description": "Midnight Thai street sound-system studio: cruise Beach Road flanked by 3D swaying palms, shred a 12-fret Isaan Phin, fire Temple Bells & Songkran splashes, with Mor Lam vocal chants.", "tags": ["Beach Road", "Mor Lam Vocals", "12-Fret Phin", "3D Palms"], "tutorial": [{"title": "Switch Thai Night Scenes", "body": "Jump between Beach Road Palm Cruise, Rot Hae Wall, Kranok Vortex, and Cyber Truck — tap the Temple Bell or Songkran Splash pads live."}, {"title": "Play Isaan Phin & Mor Lam Vocals", "body": "Swipe the 12-fret Phin strip or tap the stage to play melodies, switch Sai Yor / Sam Cha / Mor Lam Sing grooves, and toggle natural Mor Lam vocal chants."}]}, {"id": "priophonk", "num": "N4", "title": "PRIOPHONK", "subtitle": "10 Phonk Variants · Vocal Chop Sequencer · Warm 808s", "category": "3D Audio-Visual Studio", "isNew": false, "baseHeat": 93, "file": "priophonk.html", "visualTheme": "phonk", "standalone": true, "badge": "10 Variants", "bpm": "72–158 BPM", "accent": "#ff2a85", "accentSecondary": "#00f0ff", "description": "10-variant 3D binaural Phonk studio featuring warm bronze TR-808 cowbells, split-band unclipped 808s, a 16-step Loopable Vocal Chop Sequencer, 8 playable pads, Chopped & Screwed FX, and Phonk Radar.", "tags": ["10 Phonk Styles", "Vocal Sequencer", "Warm 808s"], "tutorial": [{"title": "10 Phonk Styles & Warm Cowbells", "body": "Switch across OG Memphis, Drift, Rare, Wave, Cosmic, Phonk House, Brazilian, Dirt, G-Phonk, and Jungle — tap keys A–K for warm bronze cowbell melodies."}, {"title": "Loopable Vocal Chop Deck", "body": "Open Vocal Deck to program the 16-step chop sequencer, play 8 formant vocal pads (keys Z–,), switch 6 vocal chains, or hit Shuffle for instant beats."}]}, {"id": "velvet-voltage", "num": "01", "title": "VELVET VOLTAGE", "subtitle": "Generative Organic Sanctuary · 8 Classic Worlds & Soul Vocals", "category": "3D Audio-Visual Studio", "isNew": false, "baseHeat": 91, "file": "velvet-voltage.html", "visualTheme": "velvet", "standalone": true, "badge": "8 Art Worlds", "bpm": "84–138 BPM", "accent": "#e8b86d", "accentSecondary": "#58c9ec", "description": "Every launch composes a fresh musical progression and algorithmic art world alongside 8 classic gallery installations, warm soulful vocal harmonies, 3-tab dock, and Dual A+V / 24-bit WAV recording.", "tags": ["Soul Vocals", "8 Art Worlds", "Touch Stage", "Dual A+V + WAV"], "tutorial": [{"title": "Shuffle Sound & Visuals Anytime", "body": "Tap Shuffle to roll a fresh musical mode, tempo, and visual world on the spot."}, {"title": "Touch & Play + Soul Vocals", "body": "Glide across the canvas to play harmonics and toggle warm soulful vocal harmonies from the top bar."}]}, {"id": "sunken-nave", "num": "02", "title": "THE SUNKEN NAVE", "subtitle": "Submerged Gothic Cathedral · Octobass & Cathedral Choir", "category": "3D Audio-Visual Studio", "isNew": false, "baseHeat": 87, "file": "sunken-nave.html", "visualTheme": "cathedral", "standalone": true, "badge": "Cathedral 3D", "bpm": "118–132 BPM", "accent": "#22d3ee", "accentSecondary": "#818cf8", "description": "3D submerged gothic cathedral with 10 spatial stems, resonant cathedral choir vocals, distortion-free Hydro Pressure filtering with Hold/Latch ON, 120 Hz mono sub, and Universal Rec Studio.", "tags": ["Cathedral Choir", "Hydro-Organ", "Latched XY", "10 Stems"], "tutorial": [{"title": "3D Cathedral Depth", "body": "Tap PLAY to awaken the submerged cathedral and drag the canvas to steer through flooded arches."}, {"title": "Choir Vocals & Latched XY", "body": "Toggle resonant Cathedral Choir vocals in the top bar and sculpt Hydro Pressure on the latched XY pad."}]}, {"id": "night-current", "num": "03", "title": "NIGHT CURRENT", "subtitle": "Nocturnal Doppler Highway · Liquid DnB & Airy Vocals", "category": "3D Audio-Visual Studio", "isNew": false, "baseHeat": 89, "file": "night-current.html", "visualTheme": "highway", "standalone": true, "badge": "Liquid DnB", "bpm": "134–174 BPM", "accent": "#22e6ff", "accentSecondary": "#ff922b", "description": "3D wet-asphalt highway studio with 10-stem spatial mixer, 4 DnB / UKG / Breakbeat kits, airy liquid vocal chops, Latched Touch XY Doppler velocity, and Universal Rec Studio.", "tags": ["Liquid Vocals", "Doppler 3D", "DnB & UKG", "60fps Rec"], "tutorial": [{"title": "Nocturnal Doppler Velocity", "body": "Tap PLAY to ignite the highway engine across Liquid DnB, Deep Roller, UKG, and Breakbeat."}, {"title": "Liquid Vocals & Touch XY", "body": "Toggle airy Liquid vocal chops in the top bar and steer camera yaw/pitch directly on the stage."}]}, {"id": "inside-the-spruce", "num": "04", "title": "INSIDE THE SPRUCE", "subtitle": "3D Acoustic Soundbox · 4 Wood Chambers & Chamber Vocals", "category": "3D Audio-Visual Studio", "isNew": false, "baseHeat": 86, "file": "spruce.html", "visualTheme": "spruce", "standalone": true, "badge": "Acoustic 3D", "bpm": "96–126 BPM", "accent": "#f5a642", "accentSecondary": "#49b6a8", "description": "Step inside a resonant amber acoustic soundbox. Swipe across 4 glowing strings, switch 4 stereo wood convolver rooms, layer intimate chamber vocal hums, and record Dual A+V or 24-bit WAV.", "tags": ["Chamber Vocals", "Touch Strings", "4 Wood Rooms", "Rec Studio"], "tutorial": [{"title": "Step Inside the Soundbox", "body": "Swipe directly across the 4 illuminated strings on the canvas to play warm acoustic harmonics."}, {"title": "Wood Chambers & Vocals", "body": "Toggle intimate chamber vocal hums and switch between 4 procedural stereo wood rooms."}]}], "games": [{"id": "aether", "num": "G1", "title": "AETHER", "subtitle": "3D Hyperspace Tunnel Flight · Multi-Level · Turbo Starry Dust", "category": "3D Flight Game", "isNew": false, "baseHeat": 96, "file": "game-aether.html", "visualTheme": "aether", "standalone": true, "badge": "Multi-Level · Turbo Dust", "bpm": "Adaptive", "accent": "#22d3ee", "accentSecondary": "#a855f7", "description": "Pilot a 3D Delta Craft through 8+ evolving cosmic warp sectors with fixed-step spring physics, hyperspace Starry Dust in Turbo Mode, instant Pause, Shuffle soundtracks, and Sitewide High Scoring.", "tags": ["Multi-Level", "Turbo Dust", "Instant Pause", "High Scores"], "tutorial": [{"title": "Smooth 3D Flight & Pause", "body": "Drag anywhere (or WASD / Arrows) to bank your Delta Craft. Press P or tap Pause anytime for instant freeze and clean audio mute."}, {"title": "Turbo Starry Dust & Phase Drop", "body": "Hold TURBO (or Shift) to ignite Starry Dust and earn 2x points. Tap Drop (Space / double-tap) at 100% to shatter barriers."}]}, {"id": "nullspace", "num": "G2", "title": "NULLSPACE", "subtitle": "3D Vector Void & Gravity-Slingshot Survival", "category": "Void Strategy Game", "isNew": false, "baseHeat": 90, "file": "game-nullspace.html", "visualTheme": "nullspace", "standalone": true, "badge": "Gravity Physics · Multi-Wave", "bpm": "Adaptive", "accent": "#a855f7", "accentSecondary": "#38bdf8", "description": "Place gravitational Singularity Wells inside a living vector void to bend Void Pulses into golden Harmonic Anchors, detonate Collapse Waves, pause instantaneously, and climb the Sitewide Leaderboard.", "tags": ["Gravity Physics", "Instant Pause", "Multi-Wave", "High Scores"], "tutorial": [{"title": "Bend Gravity in the Void", "body": "Hold and drag anywhere to open a Singularity Well that curves Void Pulses away from your Core into golden anchors."}, {"title": "Collapse Waves & Instant Pause", "body": "Fire Collapse (Space) at 100% energy to clear the void. Tap Pause or press P anytime."}]}, {"id": "pulse-drift", "num": "G3", "title": "PULSE DRIFT", "subtitle": "Tactile Harmonic Reflex Arcade · Overdrive Starry Dust", "category": "Reflex Arcade Game", "isNew": false, "baseHeat": 88, "file": "game-pulse-drift.html", "visualTheme": "pulsedrift", "standalone": true, "badge": "Reflex Arcade · Overdrive", "bpm": "Adaptive", "accent": "#38bdf8", "accentSecondary": "#f5a642", "description": "Guide your Resonance Core with silky spring-damper touch physics to chain harmonic orbs, enter Starry Dust Overdrive, weave past Fracture Shards, fire Phase Bursts, and set Sitewide records.", "tags": ["Spring Physics", "Instant Pause", "Overdrive Dust", "High Scores"], "tutorial": [{"title": "Fluid Spring Steering", "body": "Drag anywhere (or WASD / Arrows) to glide smoothly, stack orb combos up to x12, and enter Starry Dust Overdrive."}, {"title": "Phase Bursts & Pause", "body": "Fire Phase Burst (Space / double-tap) at 100% charge to shatter all shards. Tap Pause or press P anytime."}]}], "betaStatus": "FREE BETA"};
 const PATHNAME = window.location.pathname || "";
 const IS_GAME_FLAT = /\/game-[a-z0-9-]+\.html$/i.test(PATHNAME) || /pulse-drift\.html$/i.test(PATHNAME);
 const IS_PG_FLAT = /\/pg-[a-z0-9-]+\.html$/i.test(PATHNAME);
@@ -542,6 +1038,97 @@ text-decoration: none; display: inline-flex; align-items: center; gap: 4px; whit
 .pvx-core-btn.pvx-exit-btn { border-color: rgba(251, 113, 133, 0.55); background: rgba(88, 16, 34, 0.88); color: #ffe4e6; }
 .pvx-core-btn.pvx-exit-btn:hover { background: #e11d48; border-color: #fda4af; color: #fff; }
 
+
+
+/* Refined Universal Tactile Slider & Control Ergonomics */
+input[type="range"] { touch-action: none; cursor: pointer; }
+/* Main-Screen Hub Master Audio Strip */
+#pvxHubMasterStrip {
+  margin: 10px 0 4px; padding: 8px 12px; border-radius: 14px;
+  background: linear-gradient(135deg, rgba(12, 20, 38, 0.94), rgba(10, 14, 28, 0.96));
+  border: 1px solid rgba(56, 189, 248, 0.30);
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+}
+.pvx-ma-grp { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pvx-ma-kicker { font-family: ui-monospace, Menlo, monospace; font-size: 9.5px; font-weight: 900; letter-spacing: 0.12em; color: #38bdf8; white-space: nowrap; }
+.pvx-ma-mute {
+  appearance: none; width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(56, 189, 248, 0.48);
+  background: rgba(56, 189, 248, 0.16); color: #e0f2fe; font-size: 13px; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.pvx-ma-mute.muted { border-color: rgba(251, 113, 133, 0.6); background: rgba(136, 19, 55, 0.72); color: #ffe4e6; }
+.pvx-ma-sl-wrap { display: inline-flex; align-items: center; gap: 6px; font-family: ui-monospace, Menlo, monospace; font-size: 10px; color: #94a3b8; }
+.pvx-ma-sl-wrap strong { color: #f8fafc; min-width: 34px; text-align: right; }
+.pvx-ma-sl { width: 84px; height: 22px; accent-color: #38bdf8; }
+.pvx-ma-meter { display: inline-flex; align-items: flex-end; gap: 2px; height: 15px; width: 18px; flex-shrink: 0; }
+.pvx-ma-meter i { display: block; width: 3px; height: 100%; border-radius: 2px; background: linear-gradient(180deg, #34d399, #38bdf8); transform-origin: bottom; transform: scaleY(0.18); transition: transform 0.06s linear; }
+
+/* Standalone App / Game Main-Screen Master Audio & Video Pill */
+#pvxAppMasterBar {
+  position: fixed; top: max(54px, calc(48px + env(safe-area-inset-top))); left: 10px; z-index: 99984;
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px 4px 5px; border-radius: 999px;
+  background: rgba(7, 12, 24, 0.92); border: 1px solid rgba(56, 189, 248, 0.36);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.52); max-width: calc(100vw - 20px);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+#pvxAppMasterBar.folded .pvx-ma-foldable { display: none !important; }
+#pvxAppMasterBar .pvx-ma-mute { width: 26px; height: 26px; font-size: 12px; }
+#pvxAppMasterBar .pvx-ma-sl { width: 64px; height: 20px; }
+.pvx-ma-pill-btn {
+  appearance: none; height: 24px; padding: 0 8px; border-radius: 999px; cursor: pointer;
+  border: 1px solid rgba(148, 163, 184, 0.28); background: rgba(15, 23, 42, 0.92);
+  color: #e2f3ff; font-family: ui-monospace, Menlo, monospace; font-size: 10px; font-weight: 800; white-space: nowrap;
+}
+.pvx-ma-pill-btn.on { border-color: #38bdf8; background: rgba(56, 189, 248, 0.22); color: #fff; }
+.pvx-ma-fold-btn {
+  appearance: none; width: 20px; height: 24px; border: none; background: none; color: #94a3b8;
+  font-size: 12px; font-weight: 900; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+}
+
+/* Master Audio & Video Refined Popover */
+#pvxMasterAvPop {
+  position: fixed; top: max(92px, calc(86px + env(safe-area-inset-top))); left: 10px; z-index: 100004;
+  width: min(290px, calc(100vw - 20px)); background: rgba(7, 12, 24, 0.98);
+  border: 1px solid rgba(56, 189, 248, 0.46); border-radius: 16px; padding: 12px 13px;
+  box-shadow: 0 22px 58px rgba(0, 0, 0, 0.82); color: #f1f5f9;
+  display: none; flex-direction: column; gap: 9px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+#pvxMasterAvPop.open { display: flex; }
+.pvx-mav-row { display: flex; flex-direction: column; gap: 2px; }
+.pvx-mav-top { display: flex; justify-content: space-between; font-family: ui-monospace, Menlo, monospace; font-size: 10px; color: #94a3b8; }
+.pvx-mav-top strong { color: #7dd3fc; }
+.pvx-mav-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 2px; }
+@media (max-width: 680px) {
+  #pvxHubMasterStrip { padding: 7px 10px; gap: 7px; }
+  .pvx-ma-sl { width: 72px; }
+  #pvxAppMasterBar { top: max(50px, calc(44px + env(safe-area-inset-top))); padding: 3px 6px 3px 4px; gap: 4px; }
+  #pvxAppMasterBar .pvx-ma-sl { width: 52px; }
+}
+
+.pvx-seq-box { background: rgba(8, 13, 25, 0.94); border: 1px solid rgba(56, 189, 248, 0.28); border-radius: 12px; padding: 9px 10px; margin: 6px 0; display: flex; flex-direction: column; gap: 6px; }
+.pvx-seq-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+.pvx-seq-title { font-family: ui-monospace, Menlo, monospace; font-size: 9.5px; font-weight: 800; letter-spacing: 0.10em; color: #38bdf8; }
+.pvx-seq-actions { display: flex; align-items: center; gap: 5px; }
+.pvx-seq-sel, .pvx-seq-btn { appearance: none; height: 24px; padding: 0 8px; border-radius: 7px; border: 1px solid rgba(148, 163, 184, 0.28); background: rgba(15, 23, 42, 0.95); color: #e2f3ff; font-family: ui-monospace, Menlo, monospace; font-size: 9.5px; font-weight: 700; cursor: pointer; }
+.pvx-seq-rows { display: flex; flex-direction: column; gap: 4px; }
+.pvx-seq-row { display: grid; grid-template-columns: 42px 1fr; align-items: center; gap: 5px; }
+.pvx-seq-lbl { font-family: ui-monospace, Menlo, monospace; font-size: 8.5px; font-weight: 800; color: #94a3b8; letter-spacing: 0.05em; }
+.pvx-seq-cells { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 2px; touch-action: manipulation; }
+.pvx-seq-cell { appearance: none; height: 22px; min-width: 0; border-radius: 4px; cursor: pointer; border: 1px solid rgba(148, 163, 184, 0.18); background: rgba(15, 23, 42, 0.85); transition: background 0.08s ease, transform 0.08s ease; }
+.pvx-seq-cell.beat { border-color: rgba(56, 189, 248, 0.34); }
+.pvx-seq-cell.on { background: linear-gradient(180deg, #38bdf8, #0284c7); border-color: #bae6fd; }
+.pvx-seq-cell.now { box-shadow: 0 0 0 1.5px #f5a642; transform: scaleY(1.12); }
+.pvx-menu-pop { position: fixed; top: 48px; right: 10px; z-index: 100002; width: min(240px, calc(100vw - 20px)); background: rgba(8, 13, 26, 0.98); border: 1px solid rgba(56, 189, 248, 0.44); border-radius: 16px; padding: 10px; box-shadow: 0 20px 54px rgba(0, 0, 0, 0.82); display: none; flex-direction: column; gap: 7px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+.pvx-menu-pop.open { display: flex; }
+.pvx-menu-pop .pvx-core-btn, .pvx-menu-pop .pvx-lang-sel { width: 100%; max-width: none; height: 34px; justify-content: flex-start; padding: 0 12px; font-size: 12px; border-radius: 10px; }
+@media (max-width: 780px) {
+  .pvx-mob-hide { display: none !important; }
+  header, .top-bar, .top-hud, #top-bar { flex-wrap: nowrap !important; gap: 5px !important; padding: 6px 8px !important; }
+  .brand-sub, .brand-divider, .ver-pill, .headphone-cue, .hp-pill { display: none !important; }
+}
+
 .pvx-beta-badge {
   display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 9px;
   border-radius: 999px; font-family: ui-monospace, Menlo, monospace; font-size: 9.5px; font-weight: 900;
@@ -747,7 +1334,7 @@ if (wavNode) { try { cfg.getMasterNode().disconnect(wavNode); wavNode.disconnect
 if (mediaRec && mediaRec.state !== "inactive") { try { mediaRec.stop(); } catch (e) {} mediaRec = null; }
 }
 }
-return { register: (o) => { cfg = o; }, open: () => { ensureDrawer(); backdrop.style.display = "block"; drawer.style.display = "flex"; }, shouldStamp };
+return { register: (o) => { cfg = o; }, ensureDefault: (o) => { if (!cfg) cfg = o; }, open: () => { ensureDrawer(); backdrop.style.display = "block"; drawer.style.display = "flex"; }, shouldStamp };
 })();
 window.PRIOVEX_VEXORA = (function () {
 const NOTE_NAMES = ["C","C#","D","Eb","E","F","F#","G","Ab","A","Bb","B"];
@@ -1126,7 +1713,7 @@ return { sub: s / (8 * 255), mid: m / (32 * 255), air: a / (56 * 255) };
 };
 }
 const PILLARS = [
-{ label:"01 Safe Acoustics", title:"Zero-Noise Studio Acoustics & Warm Mastering (v0.061)", body:"Zero white-noise hiss across the entire platform. Pure harmonic metallic percussion, 36 Hz sub-rumble HPF, +1.5 dB warm low-shelf @ 110 Hz, -2.8 dB de-harsh notch @ 3.1 kHz, 10.8 kHz analog air LPF, and -2.0 dBFS studio limiter.", spec:"38 Hz HPF · De-Harsh 3.1kHz · Safe Pitch Clamp" },
+{ label:"01 Safe Acoustics", title:"Zero-Noise Studio Acoustics & Warm Mastering (v0.081)", body:"Zero white-noise hiss across the entire platform. Pure harmonic metallic percussion, 36 Hz sub-rumble HPF, +1.5 dB warm low-shelf @ 110 Hz, -2.8 dB de-harsh notch @ 3.1 kHz, 10.8 kHz analog air LPF, and -2.0 dBFS studio limiter.", spec:"38 Hz HPF · De-Harsh 3.1kHz · Safe Pitch Clamp" },
 { label:"02 Natural Vocals", title:"Genre-Adaptive 4-Formant Vocal Synthesis", body:"Synthesizes natural genre-relative vocal phrasing (Soul, Cathedral Choir, Liquid DnB, Chamber Hum, Jazz, Guofeng Falsetto, Mor Lam Chant, Memphis Phonk) with parallel F1–F4 formants, soft breath, and organic vibrato.", spec:"4-Formant Tract · Breath Aspiration · Delayed Vibrato" },
 { label:"03 12×10 Variety", title:"Zero-Bias 12 Modes × 10 Rhythms (78–174 BPM)", body:"3-step anti-repeat cryptographic memory across 12 musical modes, 12 chromatic keys, 10 Euclidean rhythm archetypes, and 6 warm timbres.", spec:"12 Modes · 10 Rhythms · PRIOVEX_RNG" },
 { label:"04 Instant Pause", title:"Click-Free Pause, Shuffle & Mobile Auto-Resume", body:"Zero-click setTargetAtTime audio pausing, instant shuffle randomization, and automatic Safari/Chrome 'interrupted' AudioContext recovery.", spec:"Click-Free Pause · Mobile Auto-Resume" }
@@ -1324,7 +1911,7 @@ ctx.beginPath(); ctx.arc(pt.x * W, pt.y * H, pt.r * (1 + sub * 0.45), 0, Math.PI
 ctx.restore();
 }
 const PILLARS = [
-{ label:"01 12 Worlds", title:"Zero-Bias 12-World Color Grammar (v0.061)", body:"Full 360° dark-luxury spectrum across 12 curated palettes with 3-step anti-repeat cryptographic memory.", spec:"12 Color Worlds · PRIOVEX_RNG Anti-Repeat" },
+{ label:"01 12 Worlds", title:"Zero-Bias 12-World Color Grammar (v0.081)", body:"Full 360° dark-luxury spectrum across 12 curated palettes with 3-step anti-repeat cryptographic memory.", spec:"12 Color Worlds · PRIOVEX_RNG Anti-Repeat" },
 { label:"02 10 Geometries", title:"10 Procedural 60fps Visual Engines", body:"Composes 3D Warp Tunnels, Lissajous Knots, Phyllotaxis Galaxies, Chladni Plates, Catenary Harps, Sacred Mandalas, Gyroscopic Rings, Hyperbolic Grids, Flow Ribbons, and Prism Lattices.", spec:"10 Geometries × 4 Atmospheres" },
 { label:"03 Smooth Physics", title:"Fixed-Step Spring Physics & Starry Dust", body:"Silky spring-damper motion, coalesced max-sensitivity touch input, haptic pulse integration, and 3D Starry Dust acceleration.", spec:"Fixed-Step Springs · Max Touch · Haptics" },
 { label:"04 60fps Clean GPU", title:"Zero-Lag Rendering Discipline", body:"Zero ctx.filter, zero backdrop-filter blur over canvases, zero per-frame shadowBlur, capped 1.5x DPR, and off-screen IntersectionObserver throttling.", spec:"60fps Capped DPR · 0% Idle CPU" }
@@ -1546,6 +2133,7 @@ else if (document.activeElement.hasAttribute("data-lumavex-info")) { e.preventDe
 });
 injectCoreStyles();
 hydrateBrandAssets();
+window.PRIOVEX_FULL_TOUCH.init();
 const langSlot = document.getElementById("priovexLangSlot");
 if (langSlot && !langSlot.querySelector(".pvx-lang-sel")) langSlot.appendChild(window.PRIOVEX_I18N.buildLangSelect());
 let reg = FALLBACK_REGISTRY;
@@ -1569,16 +2157,24 @@ if (!hasUnifiedBar && !appId.startsWith("pg-")) {
 const slot = document.getElementById("priovexCoreSlot");
 const group = document.createElement("div");
 group.className = slot ? "pvx-core-slot-group" : "pvx-core-floating-bar";
-group.appendChild(window.PRIOVEX_I18N.buildLangSelect());
+const pop = document.createElement("div");
+pop.className = "pvx-menu-pop";
+pop.setAttribute("role", "menu");
+pop.appendChild(window.PRIOVEX_I18N.buildLangSelect());
 const hapBtn = document.createElement("button"); hapBtn.type = "button"; hapBtn.className = "pvx-core-btn";
-hapBtn.setAttribute("data-pvx-haptics", "1"); hapBtn.setAttribute("data-compact", "1"); hapBtn.title = "Toggle Haptic Feedback";
-group.appendChild(hapBtn);
+hapBtn.setAttribute("data-pvx-haptics", "1"); hapBtn.title = "Toggle Haptic Feedback";
+pop.appendChild(hapBtn);
 if (IS_GAME_FLAT) {
-const sBtn = document.createElement("button"); sBtn.type = "button"; sBtn.className = "pvx-core-btn pvx-score-btn"; sBtn.innerHTML = "&#127942; Scores"; sBtn.setAttribute("data-pvx-scores", appId); group.appendChild(sBtn);
+const sBtn = document.createElement("button"); sBtn.type = "button"; sBtn.className = "pvx-core-btn pvx-score-btn"; sBtn.innerHTML = "&#127942; High Scores"; sBtn.setAttribute("data-pvx-scores", appId); pop.appendChild(sBtn);
 }
-const shBtn = document.createElement("button"); shBtn.type = "button"; shBtn.className = "pvx-core-btn pvx-share-btn"; shBtn.innerHTML = "&#8599; Share"; shBtn.setAttribute("data-pvx-share", appId); shBtn.title = "Share this experience"; group.appendChild(shBtn);
-const gBtn = document.createElement("button"); gBtn.type = "button"; gBtn.className = "pvx-core-btn"; gBtn.textContent = "? Guide"; gBtn.onclick = () => tut.open(0); group.appendChild(gBtn);
-const fBtn = document.createElement("button"); fBtn.type = "button"; fBtn.className = "pvx-core-btn"; fBtn.innerHTML = "&#x26F6; Full"; fBtn.onclick = () => toggleFullscreen(null); group.appendChild(fBtn);
+const shBtn = document.createElement("button"); shBtn.type = "button"; shBtn.className = "pvx-core-btn pvx-share-btn"; shBtn.innerHTML = "&#8599; Share"; shBtn.setAttribute("data-pvx-share", appId); pop.appendChild(shBtn);
+const gBtn = document.createElement("button"); gBtn.type = "button"; gBtn.className = "pvx-core-btn"; gBtn.textContent = "? Guide"; gBtn.onclick = () => { pop.classList.remove("open"); tut.open(0); }; pop.appendChild(gBtn);
+const fBtn = document.createElement("button"); fBtn.type = "button"; fBtn.className = "pvx-core-btn"; fBtn.innerHTML = "&#x26F6; Fullscreen"; fBtn.onclick = () => { pop.classList.remove("open"); toggleFullscreen(null); }; pop.appendChild(fBtn);
+document.body.appendChild(pop);
+const mBtn = document.createElement("button"); mBtn.type = "button"; mBtn.className = "pvx-core-btn"; mBtn.innerHTML = "&#9776; Menu"; mBtn.title = "Language, Share, Haptics, Guide & Fullscreen";
+mBtn.onclick = (ev) => { ev.stopPropagation(); pop.classList.toggle("open"); window.PRIOVEX_HAPTICS.trigger("tap"); };
+document.addEventListener("click", (ev) => { if (!pop.contains(ev.target) && ev.target !== mBtn) pop.classList.remove("open"); });
+group.appendChild(mBtn);
 const xBtn = document.createElement("button"); xBtn.type = "button"; xBtn.className = "pvx-core-btn pvx-exit-btn"; xBtn.innerHTML = "&#10005; Exit"; xBtn.title = "Quick Exit (Alt+X)"; xBtn.onclick = () => { window.PRIOVEX_HAPTICS.trigger("tap"); exitToHub(EXIT_HREF); }; group.appendChild(xBtn);
 if (slot) slot.appendChild(group); else document.body.appendChild(group);
 }
@@ -1590,6 +2186,133 @@ pin.innerHTML = `<button type="button" class="pvx-qe-share" data-pvx-share="${es
 splashEl.appendChild(pin);
 }
 }
+
+    // Mount Refined Master Audio & Video Control Popover (shared by Apps, Games & Playground)
+    function ensureMasterAvPop(appSlug) {
+      let pop = document.getElementById("pvxMasterAvPop");
+      if (pop) return pop;
+      pop = document.createElement("div");
+      pop.id = "pvxMasterAvPop";
+      pop.setAttribute("role", "dialog");
+      pop.setAttribute("aria-label", "Master Audio and Video Controls");
+      pop.innerHTML =
+        '<div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(56,189,248,0.18);padding-bottom:7px;">' +
+          '<span style="font-family:ui-monospace,monospace;font-size:10px;font-weight:900;letter-spacing:0.12em;color:#38bdf8;">MASTER AUDIO &amp; VIDEO</span>' +
+          '<button type="button" id="pvxMavClose" style="background:none;border:none;color:#94a3b8;font-size:13px;font-weight:800;cursor:pointer;">&#10005;</button>' +
+        '</div>' +
+        '<div class="pvx-mav-row"><div class="pvx-mav-top"><span>MASTER VOLUME</span><strong data-pvx-master-vol-lbl>84%</strong></div><input type="range" min="0" max="100" value="84" data-pvx-master-vol /></div>' +
+        '<div class="pvx-mav-row"><div class="pvx-mav-top"><span>WARM TONE FILTER</span><strong data-pvx-master-tone-lbl>11.0 kHz</strong></div><input type="range" min="0" max="100" value="92" data-pvx-master-tone /></div>' +
+        '<div class="pvx-mav-row"><div class="pvx-mav-top"><span>ANALOG BASS WARMTH</span><strong data-pvx-master-warm-lbl>+1.5 dB</strong></div><input type="range" min="0" max="40" value="15" data-pvx-master-warm /></div>' +
+        '<div class="pvx-mav-row"><div class="pvx-mav-top"><span>STAGE BRIGHTNESS</span><strong data-pvx-vid-bright-lbl>100%</strong></div><input type="range" min="75" max="130" value="100" data-pvx-vid-bright /></div>' +
+        '<div class="pvx-mav-row"><div class="pvx-mav-top"><span>COLOR RICHNESS</span><strong data-pvx-vid-sat-lbl>100%</strong></div><input type="range" min="70" max="145" value="100" data-pvx-vid-sat /></div>' +
+        '<div class="pvx-mav-grid">' +
+          '<button type="button" class="pvx-core-btn" data-pvx-vid-fps style="justify-content:center;">Video: 60fps HD</button>' +
+          '<button type="button" class="pvx-core-btn" id="pvxMavRecBtn" style="justify-content:center;border-color:rgba(251,113,133,0.58);color:#fecdd3;">&#9679; Rec Studio</button>' +
+        '</div>';
+      document.body.appendChild(pop);
+      pop.querySelector("#pvxMavClose").addEventListener("click", () => pop.classList.remove("open"));
+      pop.querySelector("#pvxMavRecBtn").addEventListener("click", () => { pop.classList.remove("open"); window.PRIOVEX_VIDEO_ENGINE.openUniversalRecorder(appSlug); });
+      document.addEventListener("click", (ev) => {
+        if (!pop.contains(ev.target) && !ev.target.closest("[data-pvx-mav-toggle]")) pop.classList.remove("open");
+      });
+      return pop;
+    }
+
+    // Bind global master audio & video input events cleanly via delegation
+    document.addEventListener("click", (e) => {
+      if (e.target.closest("[data-pvx-master-mute]")) { e.preventDefault(); e.stopPropagation(); window.PRIOVEX_MASTER_AUDIO.toggleMute(); return; }
+      if (e.target.closest("[data-pvx-vid-fps]")) { e.preventDefault(); e.stopPropagation(); window.PRIOVEX_VIDEO_ENGINE.toggleFpsMode(); return; }
+      const mav = e.target.closest("[data-pvx-mav-toggle]");
+      if (mav) { e.preventDefault(); e.stopPropagation(); const p = ensureMasterAvPop(appId || "studio"); p.classList.toggle("open"); window.PRIOVEX_MASTER_AUDIO.syncUI(); window.PRIOVEX_VIDEO_ENGINE.applyVisualGrade(); }
+    });
+    document.addEventListener("input", (e) => {
+      const t = e.target;
+      if (t.hasAttribute("data-pvx-master-vol")) window.PRIOVEX_MASTER_AUDIO.setVolume(Number(t.value) / 100);
+      else if (t.hasAttribute("data-pvx-master-tone")) window.PRIOVEX_MASTER_AUDIO.setTone(Number(t.value) / 100);
+      else if (t.hasAttribute("data-pvx-master-warm")) window.PRIOVEX_MASTER_AUDIO.setWarmth(Number(t.value) / 10);
+      else if (t.hasAttribute("data-pvx-vid-bright")) window.PRIOVEX_VIDEO_ENGINE.setBrightness(Number(t.value));
+      else if (t.hasAttribute("data-pvx-vid-sat")) window.PRIOVEX_VIDEO_ENGINE.setSaturation(Number(t.value));
+    });
+    window.addEventListener("keydown", (e) => {
+      if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || e.target.tagName === "TEXTAREA")) return;
+      if ((e.key === "m" || e.key === "M") && !e.ctrlKey && !e.metaKey && !e.altKey) window.PRIOVEX_MASTER_AUDIO.toggleMute();
+    });
+
+    // Mount Main-Screen Master Audio Strip on Hub pages (#pvxHubMasterMount) OR Floating Master Pill inside Apps/Games/PG!
+    const hubMasterMount = document.getElementById("pvxHubMasterMount");
+    if (hubMasterMount && !document.getElementById("pvxHubMasterStrip")) {
+      hubMasterMount.innerHTML =
+        '<div id="pvxHubMasterStrip" role="region" aria-label="Main Screen Master Audio Controls">' +
+          '<div class="pvx-ma-grp">' +
+            '<span class="pvx-ma-kicker">MASTER AUDIO</span>' +
+            '<button type="button" class="pvx-ma-mute on" data-pvx-master-mute aria-pressed="true">&#128266;</button>' +
+            '<span class="pvx-ma-meter" aria-hidden="true"><i></i><i></i><i></i><i></i></span>' +
+            '<label class="pvx-ma-sl-wrap"><span>VOL</span><input type="range" class="pvx-ma-sl" min="0" max="100" value="84" data-pvx-master-vol aria-label="Master Volume" /><strong data-pvx-master-vol-lbl>84%</strong></label>' +
+            '<label class="pvx-ma-sl-wrap"><span>TONE</span><input type="range" class="pvx-ma-sl" min="0" max="100" value="92" data-pvx-master-tone aria-label="Master Tone Filter" /><strong data-pvx-master-tone-lbl>11.0 kHz</strong></label>' +
+          '</div>' +
+          '<div class="pvx-ma-grp">' +
+            '<button type="button" class="pvx-core-btn" data-pvx-haptics="1" title="Toggle Haptic Feedback">&#128243; Haptics: ON</button>' +
+            '<button type="button" class="pvx-core-btn" id="pvxHubSfxBtn" aria-pressed="false" title="Toggle Tactile Click Sound">SFX: OFF</button>' +
+          '</div>' +
+        '</div>';
+      const sfxB = document.getElementById("pvxHubSfxBtn");
+      if (sfxB) sfxB.addEventListener("click", () => {
+        const on = window.PRIOVEX_TACTILE.setAudio(!window.PRIOVEX_TACTILE.isAudioOn());
+        sfxB.setAttribute("aria-pressed", String(on)); sfxB.classList.toggle("on", on); sfxB.textContent = on ? "SFX: ON" : "SFX: OFF";
+      });
+    } else if (appId && appId !== "hub") {
+      if (hasUnifiedBar) {
+        // Sound Playground: integrate compact Master Volume + 🎚 Audio/Video/Rec cleanly inside #pvxUnifiedBar!
+        const ubR = document.querySelector("#pvxUnifiedBar .ub-r");
+        const qAudio = document.getElementById("pvxQuickAudioBtn");
+        if (ubR && !ubR.querySelector("[data-pvx-master-vol]")) {
+          const slWrap = document.createElement("span");
+          slWrap.style.cssText = "display:inline-flex;align-items:center;gap:4px;";
+          slWrap.innerHTML =
+            '<button type="button" class="pvx-ma-mute on" style="width:24px;height:24px;font-size:11px;" data-pvx-master-mute aria-pressed="true">&#128266;</button>' +
+            '<input type="range" class="pvx-ma-sl" style="width:52px;height:18px;" min="0" max="100" value="84" data-pvx-master-vol aria-label="Master Volume" />' +
+            '<button type="button" class="ub-btn" data-pvx-mav-toggle="1" title="Master Audio, Tone &amp; 60fps Video Controls">&#127898; Mix</button>';
+          ubR.insertBefore(slWrap, qAudio ? qAudio.nextSibling : ubR.firstChild);
+        }
+        // Absorb floating #pvxStudioVocalBtn cleanly into #pvxUnifiedBar so it never overlaps bottom docks!
+        const floatVoc = document.getElementById("pvxStudioVocalBtn");
+        if (floatVoc && ubR) {
+          floatVoc.style.cssText = "position:static;height:26px;padding:0 8px;font-size:10px;border-radius:999px;box-shadow:none;";
+          ubR.insertBefore(floatVoc, ubR.querySelector("#pvxUbMoreBtn") || null);
+        }
+      } else if (!document.getElementById("pvxAppMasterBar")) {
+        // Studios & Games: sleek collapsible top-left Master Audio & Video Pill (below header, zero bottom overlap!)
+        const bar = document.createElement("div");
+        bar.id = "pvxAppMasterBar";
+        bar.setAttribute("role", "region");
+        bar.setAttribute("aria-label", "Master Audio Controls");
+        bar.innerHTML =
+          '<button type="button" class="pvx-ma-mute on" data-pvx-master-mute aria-pressed="true">&#128266;</button>' +
+          '<span class="pvx-ma-meter pvx-ma-foldable" aria-hidden="true"><i></i><i></i><i></i><i></i></span>' +
+          '<input type="range" class="pvx-ma-sl pvx-ma-foldable" min="0" max="100" value="84" data-pvx-master-vol aria-label="Master Volume" />' +
+          '<strong class="pvx-ma-foldable" data-pvx-master-vol-lbl style="font-family:ui-monospace,monospace;font-size:10px;color:#7dd3fc;min-width:28px;">84%</strong>' +
+          '<button type="button" class="pvx-ma-pill-btn pvx-ma-foldable" data-pvx-mav-toggle="1" title="Master Audio, Tone, Video Quality &amp; Rec Studio">&#127898; Mix</button>' +
+          '<button type="button" class="pvx-ma-fold-btn" id="pvxMaFoldBtn" title="Minimize Master Audio Bar">&#8249;</button>';
+        document.body.appendChild(bar);
+        // Absorb floating #pvxStudioVocalBtn cleanly into #pvxAppMasterBar!
+        const floatVoc = document.getElementById("pvxStudioVocalBtn");
+        if (floatVoc) {
+          floatVoc.classList.add("pvx-ma-pill-btn", "pvx-ma-foldable");
+          floatVoc.style.cssText = "position:static;height:24px;padding:0 8px;font-size:10px;border-radius:999px;box-shadow:none;";
+          bar.insertBefore(floatVoc, bar.querySelector("#pvxMaFoldBtn"));
+        }
+        const fBtn = bar.querySelector("#pvxMaFoldBtn");
+        fBtn.addEventListener("click", () => {
+          const folded = bar.classList.toggle("folded");
+          fBtn.innerHTML = folded ? "&#8250;" : "&#8249;";
+        });
+      }
+    }
+
+    window.PRIOVEX_MASTER_AUDIO.syncUI();
+    window.PRIOVEX_MASTER_AUDIO.startMeterLoop();
+    window.PRIOVEX_VIDEO_ENGINE.applyVisualGrade();
+
 window.PRIOVEX_HAPTICS.syncButtons();
 document.dispatchEvent(new CustomEvent("priovex:ready", { detail: reg }));
 const runIdle = window.requestIdleCallback || ((fn) => setTimeout(fn, 60));

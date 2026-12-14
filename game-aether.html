@@ -7,7 +7,7 @@
 <title>AETHER — 3D Hyperspace Flight | PRIOVEX | LABS</title>
 <meta name="description" content="Pilot a 3D Delta Craft through multi-level v0.021 cosmic warp tunnels, ignite Turbo Starry Dust, ride v0.021 rhythms, and climb the PRIOVEX Sitewide High Score Leaderboard." />
 <link rel="canonical" href="https://labs.priovex.app/game-aether.html" />
-  <link rel="preload" href="./priovex-core.js?v=0.15" as="script" />
+  <link rel="preload" href="./priovex-core.js?v=0.17" as="script" />
   <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
   <link rel="icon" type="image/png" href="./favicon.png" />
 <style>
@@ -129,7 +129,7 @@
  .end-grid strong { font-size: 14px; color: #fff; }
 
  #toast {
-  position: fixed; top: 54px; left: 50%; transform: translateX(-50%) translateY(-8px); z-index: 60;
+  position: fixed; top: 92px; left: 50%; transform: translateX(-50%) translateY(-8px); z-index: 60;
   background: var(--panel); border: 1px solid var(--cyan); color: #fff; padding: 6px 14px; border-radius: 999px;
   font-size: 11px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s;
  }
@@ -162,7 +162,7 @@
   <button type="button" id="pauseBtn" class="hbtn" title="Instant Pause (P)">&#9646;&#9646; Pause</button>
   <button type="button" id="audioBtn" class="hbtn on">Audio: ON</button>
   <button type="button" id="seedBtn" class="hbtn" title="Roll Fresh Audio & Visuals v0.021 Seed">&#127922; Shuffle</button>
-  <button type="button" id="recBtn" class="hbtn rec">&#9679; Rec</button>
+  <button type="button" id="recBtn" class="hbtn rec pvx-mob-hide">&#9679; Rec</button>
   <div id="priovexCoreSlot"></div>
  </div>
 </header>
@@ -196,7 +196,7 @@
  </div>
 </section>
 
-<script src="./priovex-core.js?v=0.15" data-pvx-app="aether"></script>
+<script src="./priovex-core.js?v=0.17" data-pvx-app="aether"></script>
 <script>
 (() => {
   "use strict";
@@ -388,7 +388,7 @@
   // =========================================================================
   // 3D PERSPECTIVE RENDERER (INSTANT FRAME-0 COSMIC BEAUTY + STARRY DUST)
   // =========================================================================
-  const cv = document.getElementById("aetherCanvas"), ctx = cv.getContext("2d", { alpha: false, desynchronized: true });
+  const cv = document.getElementById("aetherCanvas"), ctx = cv.getContext("2d", { alpha: false });
   let W = 900, H = 640, DPR = 1, rafId = null, lastTs = 0, ringCD = 0, barCD = 0;
 
   function resize() {

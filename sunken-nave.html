@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#030710">
 <title>THE SUNKEN NAVE — 3D Submerged Cathedral &amp; Octobass-Cello Studio | PRIOVEX LABS</title>
 <link rel="canonical" href="https://labs.priovex.app/sunken-nave.html" />
-  <link rel="preload" href="./priovex-core.js?v=0.15" as="script" />
+  <link rel="preload" href="./priovex-core.js?v=0.17" as="script" />
   <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
   <link rel="icon" type="image/png" href="./favicon.png" />
 <style>
@@ -486,14 +486,14 @@
     <span id="recTimer" class="rec-timer"></span>
    </button>
 
-   <select id="recFormatSelect" class="studio-select" aria-label="Recording Format">
+   <select id="recFormatSelect" class="studio-select pvx-mob-hide" aria-label="Recording Format">
     <option value="video">REC: Video + Audio (60fps HD)</option>
     <option value="videoOnly">REC: Video Only (60fps Silent)</option>
     <option value="wav24">REC: Audio Only (24-bit WAV)</option>
     <option value="wav32">REC: Audio Only (32-bit Float WAV)</option>
    </select>
    <button id="recStudioDrawerBtn" type="button" class="btn" title="Open Universal Rec Studio Drawer (Audio / Video / Both + Preview)">Rec Studio</button>
-   <button id="exportPngBtn" type="button" class="btn" title="Export Ultra-HD Branded Visual Snapshot (PNG)">PNG</button>
+   <button id="exportPngBtn" type="button" class="btn pvx-mob-hide" title="Export Ultra-HD Branded Visual Snapshot (PNG)">PNG</button>
 
    <button id="saveTakeVaultBtn" type="button" class="btn" style="display:none;">+ Save to Vault</button>
 
@@ -509,7 +509,7 @@
     <option value="3">4. Sunken Choir Doom (118)</option>
    </select>
 
-   <select id="topRoomSelect" class="studio-select" aria-label="Convolver Room">
+   <select id="topRoomSelect" class="studio-select pvx-mob-hide" aria-label="Convolver Room">
     <option value="0">Room: Flooded Crypt (2.4s)</option>
     <option value="1" selected>Room: Sunken Nave Vault (4.8s)</option>
     <option value="2">Room: Abyssal Trench (6.5s)</option>
@@ -522,7 +522,7 @@
    </div>
 
    <span class="badge-binaural">3D HRTF &middot; Headphones</span><button id="lxMutateStudioBtn" type="button" class="btn" style="padding:4px 8px;font-size:0.68rem;" title="Roll Fresh Audio + Visual Seed">&#127922; Shuffle</button>
-   <button id="zenBtn" type="button" class="btn">Zen</button>
+   <button id="zenBtn" type="button" class="btn pvx-mob-hide">Zen</button>
    <div id="priovexCoreSlot"></div>
   </div>
  </header>
@@ -541,6 +541,7 @@
   <div class="console-body">
    <!-- TAB 1: 10-STEM MIXER -->
    <div id="tab-mixer" class="tab-pane active">
+   <div id="pvxDockSeqMount"></div>
     <div id="mixerGrid" class="mixer-grid"></div>
    </div>
 
@@ -665,7 +666,7 @@
  </section>
 </div>
 
-<script src="./priovex-core.js?v=0.15" data-pvx-app="sunken-nave"></script>
+<script src="./priovex-core.js?v=0.17" data-pvx-app="sunken-nave"></script>
 <script>
 (function () {
   "use strict";
@@ -1380,9 +1381,10 @@
       if (step === 8) trigCavernClap(time, 0.95);
       if (step % 4 === 0) trigSubmergedHat(time, 0.55, step === 12);
     } else {
-      if (state.bar >= 1 && kit.kick[step]) trigRumbleKick(time, state.bar === 1 ? 0.72 : 1.0);
-      if (kit.snare[step]) trigCavernClap(time, 0.9);
-      if (kit.hat[step]) trigSubmergedHat(time, step % 4 === 2 ? 0.72 : 0.45, step === 14);
+      const _snSeq = window.PRIOVEX_SEQUENCER ? window.PRIOVEX_SEQUENCER.mount(document.getElementById('pvxDockSeqMount'), 'sunken-nave') : null;
+      if (state.bar >= 1 && (_snSeq ? _snSeq.isHit(0, step, kit.kick[step]) : kit.kick[step])) trigRumbleKick(time, state.bar === 1 ? 0.72 : 1.0);
+      if (_snSeq ? _snSeq.isHit(1, step, kit.snare[step]) : kit.snare[step]) trigCavernClap(time, 0.9);
+      if (_snSeq ? _snSeq.isHit(2, step, kit.hat[step]) : kit.hat[step]) trigSubmergedHat(time, step % 4 === 2 ? 0.72 : 0.45, step === 14);
     }
 
     const octoDeg = kit.octo[step];

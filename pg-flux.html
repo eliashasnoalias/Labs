@@ -151,7 +151,7 @@ animation: pulseWhisper 5s ease-in-out infinite;
 #hudLayer { top: 44px !important; } #entryVeil { top: 42px !important; }
 @media (max-width: 680px) { #hudLayer { top: 40px !important; } #entryVeil { top: 38px !important; } }
 </style>
-<link rel="preload" href="./priovex-core.js?v=0.15" as="script" />
+<link rel="preload" href="./priovex-core.js?v=0.17" as="script" />
 <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
 <link rel="icon" type="image/png" href="./favicon.png" />
 </head>
@@ -192,14 +192,27 @@ cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-spac
 </div>
 <div class="ub-r">
 <button type="button" id="pvxQuickAudioBtn" class="ub-btn" aria-pressed="false">Audio: OFF</button>
-<span id="priovexLangSlot"></span>
-<button type="button" class="ub-btn" data-pvx-haptics="1" data-compact="1" title="Toggle Haptic Feedback">📳 ON</button>
-<button type="button" class="ub-btn" style="border-color:rgba(56,189,248,0.5);color:#bae6fd;" data-pvx-share="pg-flux" data-share-file="pg-flux.html" title="Share">&#8599; Share</button>
-<button type="button" id="pvxUbGuideBtn" class="ub-btn" title="Quick Guide">? Guide</button>
-<button type="button" class="ub-btn" data-pvx-fullscreen title="Toggle Fullscreen">&#x26F6; Full</button>
+<button type="button" id="pvxUbMoreBtn" class="ub-btn" title="Language, Haptics, Share, Guide &amp; Fullscreen">&#9776; More</button>
 <button type="button" class="ub-btn exit" data-pvx-exit="./playground.html" title="Exit to Playground">&#10005; Exit</button>
 </div>
 </div>
+<div id="pvxUbPop" class="pvx-menu-pop" role="menu">
+<span id="priovexLangSlot"></span>
+<button type="button" class="pvx-core-btn" data-pvx-haptics="1" title="Toggle Haptic Feedback">&#128243; Haptics: ON</button>
+<button type="button" class="pvx-core-btn pvx-share-btn" data-pvx-share="pg-flux" data-share-file="pg-flux.html" title="Share">&#8599; Share</button>
+<button type="button" class="pvx-core-btn" data-pvx-mav-toggle="1" title="Master Audio, Tone &amp; 60fps Video Controls">&#127898; Master Audio &amp; Video</button>
+<button type="button" id="pvxUbGuideBtn" class="pvx-core-btn" title="Quick Guide">? Guide</button>
+<button type="button" class="pvx-core-btn" data-pvx-fullscreen title="Toggle Fullscreen">&#x26F6; Fullscreen</button>
+</div>
+<script>
+(() => {
+  const mb = document.getElementById("pvxUbMoreBtn"), pop = document.getElementById("pvxUbPop");
+  if (mb && pop) {
+    mb.addEventListener("click", (e) => { e.stopPropagation(); pop.classList.toggle("open"); if (window.PRIOVEX_HAPTICS) window.PRIOVEX_HAPTICS.trigger("tap"); });
+    document.addEventListener("click", (e) => { if (!pop.contains(e.target) && e.target !== mb) pop.classList.remove("open"); });
+  }
+})();
+</script>
 <canvas id="fluxCanvas"></canvas>
 <div id="entryVeil" role="button" tabindex="0" aria-label="Enter FLUX">
 <div class="entry-box">
@@ -265,7 +278,7 @@ cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-spac
 <div id="blackoutVeil" role="button" tabindex="0" aria-label="Tap to wake visuals">
 <div class="blackout-txt">BLACKOUT · PURE AMBIENT &amp; BINAURAL FIELD<br>Tap anywhere to return</div>
 </div>
-<script src="./priovex-core.js?v=0.15" data-pvx-app="pg-flux"></script>
+<script src="./priovex-core.js?v=0.17" data-pvx-app="pg-flux"></script>
 <script>
 (function () {
 'use strict';
@@ -424,7 +437,7 @@ osc.start(now); osc.stop(now + dur + 0.05);
 } catch {}
 }
 const cv = document.getElementById('fluxCanvas');
-const ctx = cv.getContext('2d', { alpha: false, desynchronized: true });
+const ctx = cv.getContext('2d', { alpha: false });
 let W = 0, H = 0;
 const GX = 28, GY = 20;
 const vxField = new Float32Array(GX * GY);

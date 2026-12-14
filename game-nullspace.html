@@ -7,7 +7,7 @@
 <title>NULLSPACE — 3D Vector Void &amp; Gravity-Slingshot Game | PRIOVEX | LABS</title>
 <meta name="description" content="Bend gravity wells inside an algorithmic vector void to slingshot incoming Void Pulses into golden Harmonic Anchors with neutral-entry adaptive audio." />
 <link rel="canonical" href="https://labs.priovex.app/game-nullspace.html" />
-  <link rel="preload" href="./priovex-core.js?v=0.15" as="script" />
+  <link rel="preload" href="./priovex-core.js?v=0.17" as="script" />
   <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
   <link rel="icon" type="image/png" href="./favicon.png" />
 <style>
@@ -90,7 +90,7 @@
  .stats-end span { display: block; font-size: 9px; color: var(--muted); }
  .stats-end strong { font-size: 16px; color: #fff; }
  #toast {
-  position: fixed; top: 56px; left: 50%; transform: translateX(-50%) translateY(-8px); z-index: 60;
+  position: fixed; top: 92px; left: 50%; transform: translateX(-50%) translateY(-8px); z-index: 60;
   background: var(--panel); border: 1px solid var(--violet); color: #fff; padding: 6px 14px; border-radius: 999px;
   font-size: 11px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s;
  }
@@ -119,7 +119,7 @@
   <button type="button" id="pauseBtn" class="hbtn" title="Instant Pause (P)">&#9646;&#9646; Pause</button>
   <button type="button" id="audioBtn" class="hbtn on">Audio: ON</button>
   <button type="button" id="seedBtn" class="hbtn">&#127922; Shuffle</button>
-  <button type="button" id="recBtn" class="hbtn">&#9679; Rec</button>
+  <button type="button" id="recBtn" class="hbtn pvx-mob-hide">&#9679; Rec</button>
   <div id="priovexCoreSlot"></div>
  </div>
 </header>
@@ -146,7 +146,7 @@
  </div>
 </section>
 
-<script src="./priovex-core.js?v=0.15" data-pvx-app="nullspace"></script>
+<script src="./priovex-core.js?v=0.17" data-pvx-app="nullspace"></script>
 <script>
 (() => {
   "use strict";
@@ -339,7 +339,7 @@
     syncHud();
   }
 
-  const cv = document.getElementById("voidCanvas"), ctx = cv.getContext("2d", { alpha: false, desynchronized: true });
+  const cv = document.getElementById("voidCanvas"), ctx = cv.getContext("2d", { alpha: false });
   let W = 800, H = 600, DPR = 1, rafId = null, lastTs = 0, spawnT = 0;
   function resize() { DPR = Math.min(window.devicePixelRatio || 1, 1.5); W = window.innerWidth; H = window.innerHeight; cv.width = Math.floor(W * DPR); cv.height = Math.floor(H * DPR); ctx.setTransform(DPR, 0, 0, DPR, 0, 0); }
   resize(); window.addEventListener("resize", resize, { passive: true });

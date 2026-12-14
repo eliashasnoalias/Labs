@@ -83,7 +83,7 @@ align-items: center;
 justify-content: center;
 padding: 20px;
 text-align: center;
-background: radial-gradient(circle at 50% 45%, rgba(8, 12, 24, 0.42), rgba(3, 5, 11, 0.86));
+background: radial-gradient(circle at 50% 45%, rgba(8, 12, 24, 0.22), rgba(3, 5, 11, 0.46));
 cursor: pointer;
 }
 .entry-orb {
@@ -603,7 +603,7 @@ white-space: nowrap;
 .corner-pill, .audio-reactive-btn { padding: 5px 8px !important; font-size: 10px !important; }
 }
 </style>
-<link rel="preload" href="./priovex-core.js?v=0.15" as="script" />
+<link rel="preload" href="./priovex-core.js?v=0.17" as="script" />
 <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
 <link rel="icon" type="image/png" href="./favicon.png" />
 </head>
@@ -644,14 +644,27 @@ cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-spac
 </div>
 <div class="ub-r">
 <button type="button" id="pvxQuickAudioBtn" class="ub-btn" aria-pressed="false">Audio: OFF</button>
-<span id="priovexLangSlot"></span>
-<button type="button" class="ub-btn" data-pvx-haptics="1" data-compact="1" title="Toggle Haptic Feedback">📳 ON</button>
-<button type="button" class="ub-btn" style="border-color:rgba(56,189,248,0.5);color:#bae6fd;" data-pvx-share="pg-resonance" data-share-file="pg-resonance.html" title="Share">&#8599; Share</button>
-<button type="button" id="pvxUbGuideBtn" class="ub-btn" title="Quick Guide">? Guide</button>
-<button type="button" class="ub-btn" data-pvx-fullscreen title="Toggle Fullscreen">&#x26F6; Full</button>
+<button type="button" id="pvxUbMoreBtn" class="ub-btn" title="Language, Haptics, Share, Guide &amp; Fullscreen">&#9776; More</button>
 <button type="button" class="ub-btn exit" data-pvx-exit="./playground.html" title="Exit to Playground">&#10005; Exit</button>
 </div>
 </div>
+<div id="pvxUbPop" class="pvx-menu-pop" role="menu">
+<span id="priovexLangSlot"></span>
+<button type="button" class="pvx-core-btn" data-pvx-haptics="1" title="Toggle Haptic Feedback">&#128243; Haptics: ON</button>
+<button type="button" class="pvx-core-btn pvx-share-btn" data-pvx-share="pg-resonance" data-share-file="pg-resonance.html" title="Share">&#8599; Share</button>
+<button type="button" class="pvx-core-btn" data-pvx-mav-toggle="1" title="Master Audio, Tone &amp; 60fps Video Controls">&#127898; Master Audio &amp; Video</button>
+<button type="button" id="pvxUbGuideBtn" class="pvx-core-btn" title="Quick Guide">? Guide</button>
+<button type="button" class="pvx-core-btn" data-pvx-fullscreen title="Toggle Fullscreen">&#x26F6; Fullscreen</button>
+</div>
+<script>
+(() => {
+  const mb = document.getElementById("pvxUbMoreBtn"), pop = document.getElementById("pvxUbPop");
+  if (mb && pop) {
+    mb.addEventListener("click", (e) => { e.stopPropagation(); pop.classList.toggle("open"); if (window.PRIOVEX_HAPTICS) window.PRIOVEX_HAPTICS.trigger("tap"); });
+    document.addEventListener("click", (e) => { if (!pop.contains(e.target) && e.target !== mb) pop.classList.remove("open"); });
+  }
+})();
+</script>
 <canvas id="stageCanvas"></canvas>
 <div id="entryOverlay" role="button" tabindex="0">
 <div class="entry-orb">
@@ -698,10 +711,11 @@ cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-spac
 <div id="telemetryPill"></div>
 <aside id="controlsDrawer" role="region" aria-label="PRIOVEX Audio Lab Controls">
 <div class="drawer-head">
-<span>PRIOVEX | LABS · v0.15</span>
+<span>PRIOVEX | LABS · v0.17</span>
 <button type="button" class="chip-btn" id="closeDrawerBtn" style="padding:5px 10px;">HIDE ✕</button>
 </div>
 <div class="sec" style="border-top:none;padding-top:0;" id="progSpecificSec"></div>
+<div class="sec" id="pvxPgSeqMount"></div>
 <div class="sec">
 <div class="sec-h"><span>3D Binaural Engine</span><b id="spatialLbl">HRTF MAX</b></div>
 <div class="grid-3" id="spatialGrid">
@@ -779,7 +793,7 @@ cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-spac
 <div class="blind-txt">OLED BLIND MODE · PURE 3D BINAURAL AUDIO<br>Tap anywhere to restore visuals</div>
 </div>
 <div id="toast"></div>
-<script src="./priovex-core.js?v=0.15" data-pvx-app="pg-resonance"></script>
+<script src="./priovex-core.js?v=0.17" data-pvx-app="pg-resonance"></script>
 <script>
 (() => {
 'use strict';
@@ -1306,7 +1320,8 @@ if (step % div === 0) audio.playBuf(audio.snareBuf, audio.channels[2].input, tim
 if (step % 2 === 0) audio.playSpatialFM(audio.channels[4].input, time, scaleMidi(ch[step % 4] + Math.floor(this.tension * 6), 1), sixteenth * 1.4, 0.16, 2.0, 1.5);
 return;
 }
-const kickHit = g.dnb > 0.5 ? (step === 0 || step === 10) : (g.half > 0.5 ? (step === 0 || step === 10) : (step % 4 === 0));
+const defKick = g.dnb > 0.5 ? (step === 0 || step === 10) : (g.half > 0.5 ? (step === 0 || step === 10) : (step % 4 === 0));
+const kickHit = _pgSeq ? _pgSeq.isHit(0, step, defKick) : defKick;
 if (bar >= 1 && kickHit && !this.layers[0].muted) {
 audio.playBuf(audio.kickBuf, audio.subMonoBus, time, step === 0 ? 0.98 : 0.85);
 audio.playBuf(audio.kickBuf, audio.channels[0].input, time, 0.32);
@@ -2176,7 +2191,7 @@ document.getElementById('bpmLbl').textContent = `${bpm} BPM`;
 }
 // Container-aware Canvas Resize (ResizeObserver + DPR cap <= 1.75 for buttery mobile speed)
 const canvas = document.getElementById('stageCanvas');
-const ctx = canvas.getContext('2d', { alpha: false, desynchronized: true });
+const ctx = canvas.getContext('2d', { alpha: false });
 let W = 0, H = 0, DPR = 1;
 function resize() {
 const rect = document.body.getBoundingClientRect();
@@ -2325,6 +2340,7 @@ if (currentExp.render) currentExp.render(ctx, W, H, theme, fft);
 }
 resize();
 applyThemeUI();
+const _pgSeq = window.PRIOVEX_SEQUENCER ? window.PRIOVEX_SEQUENCER.mount(document.getElementById('pvxPgSeqMount'), 'pg-resonance') : null;
 switchProgram(startProg);
 notifyHost();
 requestAnimationFrame(frame);

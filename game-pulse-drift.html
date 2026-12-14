@@ -7,7 +7,7 @@
 <title>PULSE DRIFT — Tactile Harmonic Reflex Game | PRIOVEX | LABS</title>
 <meta name="description" content="Guide a luminous Resonance Core through a living algorithmic field, chain harmonic orbs powered by adaptive audio, dodge Fracture Shards, and detonate Phase Bursts." />
 <link rel="canonical" href="https://labs.priovex.app/game-pulse-drift.html" />
-  <link rel="preload" href="./priovex-core.js?v=0.15" as="script" />
+  <link rel="preload" href="./priovex-core.js?v=0.17" as="script" />
   <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
   <link rel="icon" type="image/png" href="./favicon.png" />
 <style>
@@ -117,7 +117,7 @@
  .score-summary span { display: block; font-size: 9.5px; color: var(--muted); }
  .score-summary strong { font-size: 16px; color: #fff; }
  #toast {
-  position: fixed; top: 64px; left: 50%; transform: translateX(-50%) translateY(-10px); z-index: 60;
+  position: fixed; top: 92px; left: 50%; transform: translateX(-50%) translateY(-10px); z-index: 60;
   background: var(--panel); border: 1px solid var(--accent); color: #fff;
   padding: 7px 16px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
   opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease;
@@ -170,7 +170,7 @@
  </div>
 </section>
 
-<script src="./priovex-core.js?v=0.15" data-pvx-app="pulse-drift"></script>
+<script src="./priovex-core.js?v=0.17" data-pvx-app="pulse-drift"></script>
 <script>
 (() => {
   "use strict";
@@ -374,7 +374,7 @@
     updateHud();
   }
 
-  const cv = document.getElementById("gameCanvas"), ctx = cv.getContext("2d", { alpha: false, desynchronized: true });
+  const cv = document.getElementById("gameCanvas"), ctx = cv.getContext("2d", { alpha: false });
   let W = 800, H = 600, DPR = 1, rafId = null, lastTs = 0, spawnAcc = 0;
   const freqBuf = new Uint8Array(128);
 

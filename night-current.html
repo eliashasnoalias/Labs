@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#03050a">
 <title>NIGHT CURRENT — 3D Binaural Doppler Velocity Studio | PRIOVEX LABS</title>
 <link rel="canonical" href="https://labs.priovex.app/night-current.html" />
-  <link rel="preload" href="./priovex-core.js?v=0.15" as="script" />
+  <link rel="preload" href="./priovex-core.js?v=0.17" as="script" />
   <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
   <link rel="icon" type="image/png" href="./favicon.png" />
 <style>
@@ -920,14 +920,14 @@
      <span id="recTimer" class="rec-timer"></span>
     </button>
 
-    <select id="recFormatSelect" class="studio-select" aria-label="Recording Format">
+    <select id="recFormatSelect" class="studio-select pvx-mob-hide" aria-label="Recording Format">
      <option value="video">REC: Video + Audio (60fps HD)</option>
      <option value="videoOnly">REC: Video Only (60fps Silent)</option>
      <option value="wav24">REC: Audio Only (24-bit WAV)</option>
      <option value="wav32">REC: Audio Only (32-bit Float WAV)</option>
     </select>
     <button id="recStudioDrawerBtn" type="button" class="btn" title="Open Universal Rec Studio Drawer (Audio / Video / Both + Preview)">Rec Studio</button>
-   <button id="exportPngBtn" type="button" class="btn" title="Export Ultra-HD Branded Visual Snapshot (PNG)">PNG</button>
+   <button id="exportPngBtn" type="button" class="btn pvx-mob-hide" title="Export Ultra-HD Branded Visual Snapshot (PNG)">PNG</button>
 
     <button id="saveTakeVaultBtn" type="button" class="btn" style="display:none;" title="Save last WAV take into VelvetVoltageSampleVault">+ Save to Vault</button>
 
@@ -943,7 +943,7 @@
      <option value="3">4. Cinematic Breakbeat (140)</option>
     </select>
 
-    <select id="topRoomSelect" class="studio-select" aria-label="Convolver Room">
+    <select id="topRoomSelect" class="studio-select pvx-mob-hide" aria-label="Convolver Room">
      <option value="0" selected>Room: Rain-Slick Tunnel (1.6s)</option>
      <option value="1">Room: Midnight Overpass (2.9s)</option>
      <option value="2">Room: Glass Atrium (3.8s)</option>
@@ -956,7 +956,7 @@
     </div>
 
     <span class="badge-binaural">3D Doppler &middot; Headphones</span><button id="lxMutateStudioBtn" type="button" class="btn" style="padding:4px 8px;font-size:0.68rem;" title="Roll Fresh Audio + Visual Seed">&#127922; Shuffle</button>
-    <button id="zenBtn" type="button" class="btn">Zen</button>
+    <button id="zenBtn" type="button" class="btn pvx-mob-hide">Zen</button>
     <div id="priovexCoreSlot"></div>
    </div>
   </div>
@@ -975,6 +975,7 @@
    <div class="console-body">
     <!-- TAB 1: 10-STEM MIXER -->
     <div id="tab-mixer" class="tab-pane active">
+   <div id="pvxDockSeqMount"></div>
      <div id="mixerGrid" class="mixer-grid"></div>
     </div>
 
@@ -1102,7 +1103,7 @@
  </div>
 </div>
 
-<script src="./priovex-core.js?v=0.15" data-pvx-app="night-current"></script>
+<script src="./priovex-core.js?v=0.17" data-pvx-app="night-current"></script>
 <script>
 
 (function () {
@@ -1884,10 +1885,11 @@
       if (step === 8) trigSnare(time, 1.0, false);
       if (step % 2 === 0) trigHat(time, 0.55, step === 14);
     } else {
-      if (ncState.bar >= 1 && kit.kick[step]) trigKick(time, ncState.bar === 1 ? 0.78 : 1.0);
-      if (ncState.bar >= 1 && kit.snare[step]) trigSnare(time, 0.92, false);
+      const _ncSeq = window.PRIOVEX_SEQUENCER ? window.PRIOVEX_SEQUENCER.mount(document.getElementById('pvxDockSeqMount'), 'night-current') : null;
+      if (ncState.bar >= 1 && (_ncSeq ? _ncSeq.isHit(0, step, kit.kick[step]) : kit.kick[step])) trigKick(time, ncState.bar === 1 ? 0.78 : 1.0);
+      if (ncState.bar >= 1 && (_ncSeq ? _ncSeq.isHit(1, step, kit.snare[step]) : kit.snare[step])) trigSnare(time, 0.92, false);
       if (kit.ghost[step]) trigSnare(time, 0.55, true);
-      if (kit.hat[step]) trigHat(time, step % 4 === 0 ? 0.72 : 0.48, step === 14);
+      if (_ncSeq ? _ncSeq.isHit(2, step, kit.hat[step]) : kit.hat[step]) trigHat(time, step % 4 === 0 ? 0.72 : 0.48, step === 14);
     }
 
     const bassDeg = kit.bass[step];
@@ -3000,8 +3002,7 @@
   };
 
   if (!isStandalone) {
-    const closeBtn = document.getElementById("ncCloseBtn");
-    if (closeBtn) closeBtn.addEventListener("click", window.PRIOVEX_NIGHT_CURRENT.close);
+    // Standalone mode uses unified Quick Exit button
 
     const homeLink = document.getElementById("ncBrandHomeLink");
     if (homeLink) {

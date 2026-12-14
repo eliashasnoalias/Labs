@@ -6,7 +6,7 @@
  <meta name="theme-color" content="#06070c" />
  <title>GUOFENG PORTAL (国风声景) — Chinese Acoustic Sanctuary | PRIOVEX | LABS</title>
  <link rel="canonical" href="https://labs.priovex.app/guofeng-portal.html" />
-   <link rel="preload" href="./priovex-core.js?v=0.15" as="script" />
+   <link rel="preload" href="./priovex-core.js?v=0.17" as="script" />
   <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
   <link rel="icon" type="image/png" href="./favicon.png" />
  <style>
@@ -97,7 +97,7 @@
   .gz-k { font-size:8px; font-family:var(--mono); color:var(--muted); }
   .gz-cn { font-size:9px; font-family:var(--serif); color:var(--gold); }
 
-  #toast { position:fixed; top:56px; left:50%; transform:translateX(-50%); z-index:95; background:var(--panel); border:1px solid var(--gold); color:var(--gold); padding:6px 14px; border-radius:999px; font-size:11px; font-weight:700; opacity:0; pointer-events:none; transition:opacity 0.2s; }
+  #toast { position:fixed; top:92px; left:50%; transform:translateX(-50%); z-index:95; background:var(--panel); border:1px solid var(--gold); color:var(--gold); padding:6px 14px; border-radius:999px; font-size:11px; font-weight:700; opacity:0; pointer-events:none; transition:opacity 0.2s; }
   #toast.show { opacity:1; }
   @media (max-width:720px) { .title-cn { display:none; } .gz-grid { height:56px; gap:2px; } .gz-k { display:none; } .drawer { width:calc(100vw - 20px); bottom:100px; } }
  </style>
@@ -128,7 +128,7 @@
    <button id="playBtn" type="button" class="hbtn prim">&#9654; Play</button>
    <button id="vocalBtn" type="button" class="hbtn">&#127908; Vocals: OFF</button>
    <button id="shuffleBtn" type="button" class="hbtn" title="Randomize scale, rhythm &amp; sanctuary">&#127922; Shuffle</button>
-   <button id="recBtn" type="button" class="hbtn">&#9679; Rec</button>
+   <button id="recBtn" type="button" class="hbtn pvx-mob-hide">&#9679; Rec</button>
    <button id="studioBtn" type="button" class="hbtn">Studio</button>
    <div id="priovexCoreSlot"></div>
   </div>
@@ -142,6 +142,7 @@
   </nav>
   <div class="dbody">
    <div class="pane active" id="pane-music">
+<div id="pvxGfSeqMount"></div>
     <div class="g2">
      <div><div class="sl-top"><span>KEY</span></div><select id="keySel" class="sel"></select></div>
      <div><div class="sl-top"><span>MODE</span></div><select id="modeSel" class="sel"></select></div>
@@ -178,7 +179,7 @@
   <div id="gzTray" class="gz-tray"><div id="gzGrid" class="gz-grid"></div></div>
  </section>
 
- <script src="./priovex-core.js?v=0.15" data-pvx-app="guofeng-portal"></script>
+ <script src="./priovex-core.js?v=0.17" data-pvx-app="guofeng-portal"></script>
  <script>
     (() => {
       "use strict";
@@ -308,7 +309,9 @@
             playGuzheng(idx, 0.58); pulseGz(idx);
           }
           if (bar >= 1 && beat === 4) playDizi((bar + 3) % 7);
-          if (bar >= 2 && (beat === 0 || (st.arc >= 2 && beat === 4))) playTanggu(beat === 4);
+          const _gfSeq = window.PRIOVEX_SEQUENCER ? window.PRIOVEX_SEQUENCER.mount(document.getElementById('pvxGfSeqMount'), 'guofeng-portal', { labels: ['DRUM','WOOD','GUZHENG','GUQIN'] }) : null;
+          if (bar >= 2 && (_gfSeq ? _gfSeq.isHit(0, s % 16, beat === 0) : beat === 0)) playTanggu(false);
+          if (bar >= 2 && (_gfSeq ? _gfSeq.isHit(1, s % 16, st.arc >= 2 && beat === 4) : (st.arc >= 2 && beat === 4))) playTanggu(true);
           st.timer = setTimeout(stepLoop, Math.max(115, (60000 / st.bpm) * 0.5));
         };
         clearTimeout(st.timer); stepLoop();
@@ -326,7 +329,7 @@
       }
 
       // Zero-Dependency 3D Ink-Wash Sanctuary Renderer (6 Worlds, 60fps!)
-      const cv = document.getElementById("gfCanvas"), ctx = cv.getContext("2d", { alpha: false, desynchronized: true });
+      const cv = document.getElementById("gfCanvas"), ctx = cv.getContext("2d", { alpha: false });
       let W = 900, H = 640, rafId = null, lastTs = 0;
       function resize() { const dpr = Math.min(window.devicePixelRatio || 1, 1.5); W = window.innerWidth; H = window.innerHeight; cv.width = Math.floor(W * dpr); cv.height = Math.floor(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
       resize(); window.addEventListener("resize", resize, { passive: true });

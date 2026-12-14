@@ -6,7 +6,7 @@
  <meta name="theme-color" content="#06070c" />
  <title>PRIOPHONK — 10-Variant Phonk Studio &amp; Vocal Chop Sequencer | PRIOVEX | LABS</title>
  <link rel="canonical" href="https://labs.priovex.app/priophonk.html" />
-   <link rel="preload" href="./priovex-core.js?v=0.15" as="script" />
+   <link rel="preload" href="./priovex-core.js?v=0.17" as="script" />
   <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
   <link rel="icon" type="image/png" href="./favicon.png" />
  <style>
@@ -79,7 +79,7 @@
   .pad { border:1px solid var(--border); background:#0e121e; border-radius:8px; padding:7px 4px; color:var(--ink); font-family:var(--mono); font-size:9.5px; font-weight:800; cursor:pointer; text-align:center; }
   .pad.hit { background:rgba(0,240,255,0.26); border-color:var(--cyan); color:#fff; }
 
-  #toast { position:fixed; top:56px; left:50%; transform:translateX(-50%); z-index:95; background:var(--panel); border:1px solid var(--cyan); color:#fff; padding:6px 14px; border-radius:999px; font-family:var(--mono); font-size:11px; opacity:0; pointer-events:none; transition:opacity 0.2s; }
+  #toast { position:fixed; top:92px; left:50%; transform:translateX(-50%); z-index:95; background:var(--panel); border:1px solid var(--cyan); color:#fff; padding:6px 14px; border-radius:999px; font-family:var(--mono); font-size:11px; opacity:0; pointer-events:none; transition:opacity 0.2s; }
   #toast.show { opacity:1; }
   @media (max-width:720px) { .st-lbl { display:none; } .seq-grid { grid-template-columns:repeat(8,1fr); } .pads8 { grid-template-columns:repeat(4,1fr); } }
  </style>
@@ -106,9 +106,9 @@
   <div class="cr">
    <button id="playBtn" type="button" class="hbtn on">&#9646;&#9646; Pause</button>
    <button id="vocalBtn" type="button" class="hbtn on">&#127908; Vocals: ON</button>
-   <button id="screwBtn" type="button" class="hbtn">Screwed: OFF</button>
+   <button id="screwBtn" type="button" class="hbtn pvx-mob-hide">Screwed: OFF</button>
    <button id="shuffleBtn" type="button" class="hbtn" title="Randomize Phonk variant, tempo &amp; visuals">&#127922; Shuffle</button>
-   <button id="recBtn" type="button" class="hbtn">&#9679; Rec</button>
+   <button id="recBtn" type="button" class="hbtn pvx-mob-hide">&#9679; Rec</button>
    <button id="hudBtn" type="button" class="hbtn">▼ Deck</button>
    <div id="priovexCoreSlot"></div>
   </div>
@@ -125,6 +125,7 @@
   </div>
   <div class="dbody">
    <div class="pane active" id="pane-vars">
+<div id="pvxPpSeqMount"></div>
     <div class="vgrid" id="varGrid"></div>
    </div>
    <div class="pane" id="pane-voc">
@@ -148,7 +149,7 @@
   </div>
  </section>
 
- <script src="./priovex-core.js?v=0.15" data-pvx-app="priophonk"></script>
+ <script src="./priovex-core.js?v=0.17" data-pvx-app="priophonk"></script>
  <script>
     (() => {
       "use strict";
@@ -241,14 +242,15 @@
         if (st.vocals && st.seq[s16]) setTimeout(() => playVocalChop((s16 + bar) % 8), Math.max(0, (t - ac.currentTime) * 1000));
         if (s16 === 0 || s16 === 3 || s16 === 6 || s16 === 10 || s16 === 14) playCowbell(t, (s16 + bar) % v.iv.length, 0.62);
         if (bar === 0) return;
-        if (s16 === 0 || s16 === 6 || s16 === 10) {
+        const _ppSeq = window.PRIOVEX_SEQUENCER ? window.PRIOVEX_SEQUENCER.mount(document.getElementById('pvxPpSeqMount'), 'priophonk', { labels: ['808','SNARE','COWBELL','CHOP'] }) : null;
+        if (_ppSeq ? _ppSeq.isHit(0, s16, s16 === 0 || s16 === 6 || s16 === 10) : (s16 === 0 || s16 === 6 || s16 === 10)) {
           const o = ac.createOscillator(), g = ac.createGain();
           o.type = "sine"; o.frequency.setValueAtTime(VEX.midiToFreq(v.root - 12 + (s16 === 10 ? 5 : 0), "bass"), t);
           g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(0.46, t + 0.008); g.gain.exponentialRampToValueAtTime(0.001, t + 0.36);
           o.connect(g).connect(sumBus); o.start(t); o.stop(t + 0.38);
           setTimeout(() => { st.kick = 1; }, Math.max(0, (t - ac.currentTime) * 1000));
         }
-        if (s16 === 4 || s16 === 12) {
+        if (_ppSeq ? _ppSeq.isHit(1, s16, s16 === 4 || s16 === 12) : (s16 === 4 || s16 === 12)) {
           const n = ac.createBufferSource(); n.buffer = noiseBuf;
           const bp = ac.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 1520;
           const g = ac.createGain(); g.gain.setValueAtTime(0.22, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
@@ -284,7 +286,7 @@
       }
 
       // 60fps 3D Phonk Drift Visual Stage
-      const cv = document.getElementById("stageCanvas"), ctx = cv.getContext("2d", { alpha: false, desynchronized: true });
+      const cv = document.getElementById("stageCanvas"), ctx = cv.getContext("2d", { alpha: false });
       let W = 900, H = 640, rafId = null, lastTs = 0;
       function resize() { const dpr = Math.min(window.devicePixelRatio || 1, 1.5); W = window.innerWidth; H = window.innerHeight; cv.width = Math.floor(W * dpr); cv.height = Math.floor(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
       resize(); window.addEventListener("resize", resize, { passive: true });

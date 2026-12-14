@@ -900,7 +900,7 @@ transform: translate(-50%, 0);
 .top-bar, header { top: 44px !important; } #entryOverlay { top: 42px !important; } #studioDrawer { top: 44px !important; }
 @media (max-width: 680px) { .top-bar, header { top: 40px !important; } #entryOverlay { top: 38px !important; } }
 </style>
-<link rel="preload" href="./priovex-core.js?v=0.15" as="script" />
+<link rel="preload" href="./priovex-core.js?v=0.17" as="script" />
 <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
 <link rel="icon" type="image/png" href="./favicon.png" />
 </head>
@@ -941,14 +941,27 @@ cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-spac
 </div>
 <div class="ub-r">
 <button type="button" id="pvxQuickAudioBtn" class="ub-btn" aria-pressed="false">Audio: OFF</button>
-<span id="priovexLangSlot"></span>
-<button type="button" class="ub-btn" data-pvx-haptics="1" data-compact="1" title="Toggle Haptic Feedback">📳 ON</button>
-<button type="button" class="ub-btn" style="border-color:rgba(56,189,248,0.5);color:#bae6fd;" data-pvx-share="pg-pendulum-wave" data-share-file="pg-pendulum-wave.html" title="Share">&#8599; Share</button>
-<button type="button" id="pvxUbGuideBtn" class="ub-btn" title="Quick Guide">? Guide</button>
-<button type="button" class="ub-btn" data-pvx-fullscreen title="Toggle Fullscreen">&#x26F6; Full</button>
+<button type="button" id="pvxUbMoreBtn" class="ub-btn" title="Language, Haptics, Share, Guide &amp; Fullscreen">&#9776; More</button>
 <button type="button" class="ub-btn exit" data-pvx-exit="./playground.html" title="Exit to Playground">&#10005; Exit</button>
 </div>
 </div>
+<div id="pvxUbPop" class="pvx-menu-pop" role="menu">
+<span id="priovexLangSlot"></span>
+<button type="button" class="pvx-core-btn" data-pvx-haptics="1" title="Toggle Haptic Feedback">&#128243; Haptics: ON</button>
+<button type="button" class="pvx-core-btn pvx-share-btn" data-pvx-share="pg-pendulum-wave" data-share-file="pg-pendulum-wave.html" title="Share">&#8599; Share</button>
+<button type="button" class="pvx-core-btn" data-pvx-mav-toggle="1" title="Master Audio, Tone &amp; 60fps Video Controls">&#127898; Master Audio &amp; Video</button>
+<button type="button" id="pvxUbGuideBtn" class="pvx-core-btn" title="Quick Guide">? Guide</button>
+<button type="button" class="pvx-core-btn" data-pvx-fullscreen title="Toggle Fullscreen">&#x26F6; Fullscreen</button>
+</div>
+<script>
+(() => {
+  const mb = document.getElementById("pvxUbMoreBtn"), pop = document.getElementById("pvxUbPop");
+  if (mb && pop) {
+    mb.addEventListener("click", (e) => { e.stopPropagation(); pop.classList.toggle("open"); if (window.PRIOVEX_HAPTICS) window.PRIOVEX_HAPTICS.trigger("tap"); });
+    document.addEventListener("click", (e) => { if (!pop.contains(e.target) && e.target !== mb) pop.classList.remove("open"); });
+  }
+})();
+</script>
 <!-- 1. Pure 2D Canvas Rendering the 12-Pendulum Phase-Shift Acoustic Sculpture -->
 <canvas id="pendulumCanvas"></canvas>
 <!-- 2. Translucent Glass "TAP TO ENTER" Overlay over Live 60fps Pendulum Wave -->
@@ -1063,6 +1076,7 @@ cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-spac
 <!-- 5. Slide-Out EQ & SYNTH Studio Drawer -->
 <div id="drawerBackdrop"></div>
 <aside id="studioDrawer" role="region" aria-label="EQ and Synth Studio">
+<div id="pvxPwSeqMount"></div>
 <div class="drawer-top">
 <span class="drawer-title">EQ &amp; SYNTH STUDIO</span>
 <button type="button" class="mini-btn" id="closeDrawerBtn">Done ✕</button>
@@ -1203,7 +1217,7 @@ cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-spac
 </div>
 <!-- 7. Non-Intrusive Toast Notification (Zero alert/confirm) -->
 <div id="toast"></div>
-<script src="./priovex-core.js?v=0.15" data-pvx-app="pg-pendulum-wave"></script>
+<script src="./priovex-core.js?v=0.17" data-pvx-app="pg-pendulum-wave"></script>
 <script>
 /**
 * =========================================================================
@@ -2071,6 +2085,7 @@ synthHat(time, false, 0.34 + t * 0.45);
 return;
 }
 // 1. Style-Adaptive Dry Kick, Snare/Rim & Hats
+const _pwSeq = window.PRIOVEX_SEQUENCER ? window.PRIOVEX_SEQUENCER.mount(document.getElementById('pvxPwSeqMount'), 'pg-pendulum-wave') : null;
 let kickHit = false;
 let snareHit = false;
 if (g.dnb > 0.5) {
@@ -2084,8 +2099,8 @@ snareHit = (s16 === 4 || s16 === 12);
 kickHit = (s16 === 0 || s16 === 10 || (s16 === 7 && Math.random() < 0.30));
 snareHit = (s16 === 8);
 }
-if (kickHit) synthKick(time, g, s16 === 0 ? 1.02 : 0.84);
-if (snareHit) synthSnareRim(time, 0.74);
+if (_pwSeq ? _pwSeq.isHit(0, s16, kickHit) : kickHit) synthKick(time, g, s16 === 0 ? 1.02 : 0.84);
+if (_pwSeq ? _pwSeq.isHit(1, s16, snareHit) : snareHit) synthSnareRim(time, 0.74);
 if (s16 % 4 === 2) {
 synthHat(time, true, 0.56);
 } else if (s16 % 2 === 0 && Math.random() < 0.62) {
