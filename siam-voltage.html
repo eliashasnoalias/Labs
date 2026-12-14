@@ -6,7 +6,7 @@
  <meta name="theme-color" content="#070812" />
  <title>SIAM VOLTAGE — Thai Midnight Sound System &amp; Isaan Phin | PRIOVEX | LABS</title>
  <link rel="canonical" href="https://labs.priovex.app/siam-voltage.html" />
-   <link rel="preload" href="./priovex-core.js?v=0.13" as="script" />
+   <link rel="preload" href="./priovex-core.js?v=0.14" as="script" />
   <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
   <link rel="icon" type="image/png" href="./favicon.png" />
  <style>
@@ -86,7 +86,27 @@
   #toast { position:fixed; top:56px; left:50%; transform:translateX(-50%); z-index:95; background:var(--panel); border:1px solid var(--cyan); color:#fff; padding:6px 14px; border-radius:999px; font-family:var(--mono); font-size:11px; opacity:0; pointer-events:none; transition:opacity 0.2s; }
   #toast.show { opacity:1; }
   @media (max-width:720px) { .st-lbl { display:none; } .sfx-row { grid-template-columns:repeat(3,1fr); } .phin-strip { grid-template-columns:repeat(6,1fr); } }
- </style>
+ 
+  @media (max-width: 768px) {
+    .top-bar {
+      top: max(6px, env(safe-area-inset-top)); left: 8px; right: 8px;
+      padding: 6px 8px; border-radius: 14px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.56);
+    }
+    .hbtn { height: 28px; padding: 0 9px; font-size: 10.5px; }
+    #recBtn { display: none !important; }
+    #startupOverlay, #entryOverlay, #startOverlay, #igniteOverlay { align-items: flex-end; padding: 0; }
+    .start-card {
+      max-width: 100%; border-radius: 22px 22px 0 0; border-bottom: none;
+      padding: 22px 18px calc(22px + env(safe-area-inset-bottom, 0px));
+    }
+    .drawer, .dock {
+      border-radius: 20px 20px 0 0 !important;
+      padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    }
+  }
+
+</style>
 </head>
 <body>
  <canvas id="stageCanvas"></canvas>
@@ -153,7 +173,7 @@
   </section>
  </div>
 
- <script src="./priovex-core.js?v=0.13" data-pvx-app="siam-voltage"></script>
+ <script src="./priovex-core.js?v=0.14" data-pvx-app="siam-voltage"></script>
  <script>
     (() => {
       "use strict";

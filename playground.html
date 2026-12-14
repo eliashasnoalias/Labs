@@ -7,7 +7,7 @@
   <title>Sound Playground — 8 Interactive 3D Audio-Visual Instruments | PRIOVEX | LABS</title>
   <meta name="description" content="Explore 8 interactive 3D binaural sculptures and acoustic instruments in the PRIOVEX | LABS Sound Playground powered by VEXORA™ and LUMAVEX™." />
   <link rel="canonical" href="https://labs.priovex.app/playground.html" />
-    <link rel="preload" href="./priovex-core.js?v=0.13" as="script" />
+    <link rel="preload" href="./priovex-core.js?v=0.14" as="script" />
   <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
   <link rel="icon" type="image/png" href="./favicon.png" />
   <style>
@@ -41,6 +41,19 @@
     .pg-cta:hover { background:linear-gradient(135deg,#0ea5e9,#38bdf8); color:#04101d; }
     footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12px; color:var(--muted); }
     @media (max-width: 680px) { .pg-grid { grid-template-columns:1fr; } .pg-badge { display:none; } }
+  
+    @media (max-width: 768px) {
+      .shell { padding: 0 13px 24px; }
+      .nav-pill { height: 32px; padding: 0 11px; font-size: 11.5px; }
+      .hero { padding: 14px 0 10px; }
+      h1 { font-size: 25px; }
+      .pg-grid { gap: 11px; }
+      .pg-card { border-radius: 16px; background: linear-gradient(180deg, #0e172a 0%, #09101e 100%); }
+      .pg-vis { height: 118px; }
+      .pg-cta { height: 40px !important; border-radius: 10px; }
+      .card-share { height: 40px !important; width: 40px !important; border-radius: 10px; }
+    }
+
   </style>
 </head>
 <body>
@@ -51,21 +64,22 @@
         <span class="pg-badge">SOUND PLAYGROUND</span>
       </a>
       <nav class="nav" aria-label="Sound Playground Navigation">
-        <a href="./index.html" class="nav-pill" data-i18n="nav_studios">Studios</a>
-        <a href="./games.html" class="nav-pill" data-i18n="nav_games">Games (3)</a>
-        <a href="./playground.html" class="nav-pill active" data-i18n="nav_pg">Playground (8)</a>
-        <a href="./apps.html" class="nav-pill" data-i18n="nav_all">All Apps</a>
-        <span id="priovexLangSlot"></span>
-        <button type="button" class="nav-pill" data-pvx-haptics="1" data-compact="1" title="Toggle Haptic Feedback">&#128243; ON</button>
+        <a href="./index.html" class="nav-pill pvx-m-hide" data-i18n="nav_studios">Studios</a>
+        <a href="./games.html" class="nav-pill pvx-m-hide" data-i18n="nav_games">Games (3)</a>
+        <a href="./playground.html" class="nav-pill active pvx-m-hide" data-i18n="nav_pg">Playground (8)</a>
+        <a href="./apps.html" class="nav-pill pvx-m-hide" data-i18n="nav_all">All Apps</a>
+        <span id="priovexLangSlot" class="pvx-m-hide"></span>
+        <button type="button" class="nav-pill pvx-m-hide" data-pvx-haptics="1" data-compact="1" title="Toggle Haptic Feedback">&#128243; ON</button>
         <button type="button" class="nav-pill" data-pvx-share="playground" data-share-file="playground.html" data-share-title="PRIOVEX Sound Playground" title="Share Sound Playground">&#8599; Share</button>
-        <button type="button" class="nav-pill" data-pvx-fullscreen title="Toggle Fullscreen">&#x26F6; Full</button>
-        <button type="button" class="nav-pill exit" data-pvx-exit="./index.html" title="Exit to Home">&#10005; Exit</button>
+        <button type="button" class="nav-pill pvx-m-hide" data-pvx-fullscreen title="Toggle Fullscreen">&#x26F6; Full</button>
+        <button type="button" class="nav-pill pvx-m-only" data-pvx-menu="1" data-menu-title="Playground Settings">&#9881; Menu</button>
+        <button type="button" class="nav-pill exit pvx-m-hide" data-pvx-exit="./index.html" title="Exit to Home">&#10005; Exit</button>
       </nav>
     </header>
     <section class="hero">
       <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
-        <span class="vexora-badge-pill" data-vexora-info role="button" tabindex="0"><span class="vx-kicker">AUDIO .041</span><span class="vx-name">VEXORA&trade;</span><span class="vexora-q-btn" aria-hidden="true">?</span></span>
-        <span class="lumavex-badge-pill" data-lumavex-info role="button" tabindex="0"><span class="lx-kicker">VISUALS .041</span><span class="lx-name">LUMAVEX&trade;</span><span class="lumavex-q-btn" aria-hidden="true">?</span></span>
+        <span class="vexora-badge-pill" data-vexora-info role="button" tabindex="0"><span class="vx-kicker">AUDIO .051</span><span class="vx-name">VEXORA&trade;</span><span class="vexora-q-btn" aria-hidden="true">?</span></span>
+        <span class="lumavex-badge-pill" data-lumavex-info role="button" tabindex="0"><span class="lx-kicker">VISUALS .051</span><span class="lx-name">LUMAVEX&trade;</span><span class="lumavex-q-btn" aria-hidden="true">?</span></span>
         <span class="hp-note" data-i18n="hp_note">Best with headphones</span>
       </div>
       <h1>PRIOVEX <span data-i18n="sec_pg">Sound Playground</span></h1>
@@ -73,14 +87,14 @@
     </section>
     <section id="pgGrid" class="pg-grid" aria-label="Sound Playground Instruments"></section>
     <footer>
-      <span>&copy; 2026 PRIOVEX&trade; / PRIOVEX | LABS&trade; &middot; v0.13</span>
+      <span>&copy; 2026 PRIOVEX&trade; / PRIOVEX | LABS&trade; &middot; v0.14</span>
       <div style="display:flex;gap:12px;">
         <a href="./games.html" style="color:#a855f7;text-decoration:none;font-weight:700;" data-i18n="nav_games">Games (3)</a>
         <a href="./privacy.html" style="color:var(--muted);text-decoration:none;" data-i18n="lbl_privacy">Privacy</a>
       </div>
     </footer>
   </div>
-  <script src="./priovex-core.js?v=0.13" data-pvx-app="hub"></script>
+  <script src="./priovex-core.js?v=0.14" data-pvx-app="hub"></script>
   <script>
     (function () {
       "use strict";

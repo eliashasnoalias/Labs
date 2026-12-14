@@ -7,7 +7,7 @@
   <title>PRIOVEX GAMES — Aether, Nullspace &amp; Pulse Drift | PRIOVEX | LABS</title>
   <meta name="description" content="Dedicated PRIOVEX | LABS Arcade: play Aether (3D Tunnel Flight), Nullspace (Gravity-Slingshot Void), and Pulse Drift (Harmonic Reflex) powered by VEXORA™ and LUMAVEX™." />
   <link rel="canonical" href="https://labs.priovex.app/games.html" />
-    <link rel="preload" href="./priovex-core.js?v=0.13" as="script" />
+    <link rel="preload" href="./priovex-core.js?v=0.14" as="script" />
   <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
   <link rel="icon" type="image/png" href="./favicon.png" />
   <style>
@@ -144,6 +144,19 @@
       .telemetry-panel { width: 100%; min-width: 0; }
       .games-grid { grid-template-columns: 1fr; }
     }
+  
+    @media (max-width: 768px) {
+      .shell { padding: 0 13px 24px; }
+      .tab-pill { height: 32px; padding: 0 11px; font-size: 11.5px; border-radius: 999px; }
+      .arcade-hero { margin-top: 12px; padding: 15px 14px; border-radius: 16px; }
+      h1 { font-size: 25px; }
+      .games-grid { gap: 12px; margin-top: 14px; }
+      .game-card { border-radius: 16px; background: linear-gradient(180deg, #0f1022 0%, #080914 100%); }
+      .g-vis { height: 136px; }
+      .g-play { height: 42px; font-size: 12.5px; border-radius: 10px; }
+      .g-guide, .card-share { height: 42px !important; border-radius: 10px; }
+    }
+
   </style>
 </head>
 <body>
@@ -154,24 +167,25 @@
         <span class="arcade-tag">GAMES</span>
       </a>
       <nav class="nav-rail" aria-label="Games Arcade Navigation">
-        <a href="./index.html" class="tab-pill" data-i18n="nav_studios">Studios</a>
-        <a href="./games.html" class="tab-pill active" data-i18n="nav_games">Games (3)</a>
-        <a href="./playground.html" class="tab-pill" data-i18n="nav_pg">Playground (8)</a>
-        <a href="./apps.html" class="tab-pill" data-i18n="nav_all">All Apps</a>
-        <span id="priovexLangSlot"></span>
-        <button type="button" class="tab-pill" style="border-color:rgba(245,166,66,0.52);color:#fde68a;" data-pvx-scores="all">&#127942; High Scores</button>
-        <button type="button" class="tab-pill" data-pvx-haptics="1" data-compact="1" title="Toggle Haptic Feedback">&#128243; ON</button>
+        <a href="./index.html" class="tab-pill pvx-m-hide" data-i18n="nav_studios">Studios</a>
+        <a href="./games.html" class="tab-pill active pvx-m-hide" data-i18n="nav_games">Games (3)</a>
+        <a href="./playground.html" class="tab-pill pvx-m-hide" data-i18n="nav_pg">Playground (8)</a>
+        <a href="./apps.html" class="tab-pill pvx-m-hide" data-i18n="nav_all">All Apps</a>
+        <span id="priovexLangSlot" class="pvx-m-hide"></span>
+        <button type="button" class="tab-pill pvx-m-hide" style="border-color:rgba(245,166,66,0.52);color:#fde68a;" data-pvx-scores="all">&#127942; High Scores</button>
+        <button type="button" class="tab-pill pvx-m-hide" data-pvx-haptics="1" data-compact="1" title="Toggle Haptic Feedback">&#128243; ON</button>
         <button type="button" class="tab-pill" data-pvx-share="games" data-share-file="games.html" data-share-title="PRIOVEX Games Arcade" title="Share Games Arcade">&#8599; Share</button>
-        <button type="button" class="tab-pill" data-pvx-fullscreen title="Toggle Fullscreen">&#x26F6; Full</button>
-        <button type="button" class="tab-pill exit" data-pvx-exit="./index.html" title="Exit Games Arcade">&#10005; Exit</button>
+        <button type="button" class="tab-pill pvx-m-hide" data-pvx-fullscreen title="Toggle Fullscreen">&#x26F6; Full</button>
+        <button type="button" class="tab-pill pvx-m-only" data-pvx-menu="1" data-menu-title="Games Settings">&#9881; Menu</button>
+        <button type="button" class="tab-pill exit pvx-m-hide" data-pvx-exit="./index.html" title="Exit Games Arcade">&#10005; Exit</button>
       </nav>
     </header>
 
     <section class="arcade-hero">
       <div class="hero-copy-col">
         <div class="hero-kicker">
-          <span class="vexora-badge-pill" data-vexora-info role="button" tabindex="0"><span class="vx-kicker">AUDIO .041</span><span class="vx-name">VEXORA&trade;</span><span class="vexora-q-btn" aria-hidden="true">?</span></span>
-          <span class="lumavex-badge-pill" data-lumavex-info role="button" tabindex="0"><span class="lx-kicker">VISUALS .041</span><span class="lx-name">LUMAVEX&trade;</span><span class="lumavex-q-btn" aria-hidden="true">?</span></span>
+          <span class="vexora-badge-pill" data-vexora-info role="button" tabindex="0"><span class="vx-kicker">AUDIO .051</span><span class="vx-name">VEXORA&trade;</span><span class="vexora-q-btn" aria-hidden="true">?</span></span>
+          <span class="lumavex-badge-pill" data-lumavex-info role="button" tabindex="0"><span class="lx-kicker">VISUALS .051</span><span class="lx-name">LUMAVEX&trade;</span><span class="lumavex-q-btn" aria-hidden="true">?</span></span>
           <span style="font-size:11px;color:var(--muted);opacity:0.8;" data-i18n="hp_note">Best with headphones</span>
         </div>
         <h1>PRIOVEX <span>GAMES ARCADE</span></h1>
@@ -179,7 +193,7 @@
       </div>
       <div class="telemetry-panel">
         <div class="tel-cell"><span>TITLES</span><strong>03</strong></div>
-        <div class="tel-cell"><span>ENGINE</span><strong style="color:#a855f7;">v0.041</strong></div>
+        <div class="tel-cell"><span>ENGINE</span><strong style="color:#a855f7;">v0.051</strong></div>
         <div class="tel-cell"><span>SITEWIDE SCORE</span><strong id="arcadeTopBest" style="color:#f5a642;">0</strong></div>
       </div>
     </section>
@@ -187,7 +201,7 @@
     <main id="gamesGrid" class="games-grid" aria-label="Standalone PRIOVEX Games"></main>
 
     <footer>
-      <span>&copy; 2026 PRIOVEX&trade; / PRIOVEX | LABS&trade; &middot; v0.13</span>
+      <span>&copy; 2026 PRIOVEX&trade; / PRIOVEX | LABS&trade; &middot; v0.14</span>
       <div style="display:flex;gap:12px;align-items:center;">
         <a href="./index.html" style="color:var(--cyan);text-decoration:none;font-weight:700;" data-i18n="nav_home">Home</a>
         <a href="./privacy.html" style="color:var(--muted);text-decoration:none;" data-i18n="lbl_privacy">Privacy</a>
@@ -196,7 +210,7 @@
     </footer>
   </div>
 
-  <script src="./priovex-core.js?v=0.13" data-pvx-app="hub"></script>
+  <script src="./priovex-core.js?v=0.14" data-pvx-app="hub"></script>
   <script>
     (function () {
       "use strict";

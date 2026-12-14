@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b0704">
 <title>INSIDE THE SPRUCE — 3D Binaural Acoustic Cello Studio | PRIOVEX LABS</title>
 <meta name="description" content="Step inside the resonant amber soundbox of a concert cello with real-time physical modeling, 4 procedural stereo convolver rooms, 120Hz mono-sub mastering, touch string strumming, and universal HD recording." />
-  <link rel="preload" href="./priovex-core.js?v=0.13" as="script" />
+  <link rel="preload" href="./priovex-core.js?v=0.14" as="script" />
   <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
   <link rel="icon" type="image/png" href="./favicon.png" />
 <style>
@@ -157,6 +157,26 @@
  .empty-vault { font-size: 11.5px; color: var(--text-muted); padding: 14px; text-align: center; border: 1px dashed rgba(245, 185, 105, 0.25); border-radius: var(--radius-sm); }
 
  @media (max-width: 680px) { .top-bar, .top-hud, #top-bar { gap: 4px !important; } }
+
+  @media (max-width: 768px) {
+    header, .top-bar, .top-hud, #top-bar {
+      padding-left: 8px !important; padding-right: 8px !important;
+      gap: 5px !important;
+    }
+    #splash, #unlockOverlay, #entryOverlay {
+      align-items: flex-end !important; padding: 0 !important;
+    }
+    .splash-card, .unlock-card {
+      width: 100% !important; max-width: 100% !important;
+      border-radius: 22px 22px 0 0 !important; border-bottom: none !important;
+      padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+    .console-dock, .studio-drawer, #bottomDock {
+      border-radius: 18px 18px 0 0 !important;
+      padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+    }
+  }
+
 </style>
 </head>
 <body>
@@ -315,7 +335,7 @@
  </div>
 </section>
 
-<script src="./priovex-core.js?v=0.13" data-pvx-app="inside-the-spruce"></script>
+<script src="./priovex-core.js?v=0.14" data-pvx-app="inside-the-spruce"></script>
 <script>
 (() => {
   'use strict';

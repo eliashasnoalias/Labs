@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#030710">
 <title>THE SUNKEN NAVE — 3D Submerged Cathedral &amp; Octobass-Cello Studio | PRIOVEX LABS</title>
 <link rel="canonical" href="https://labs.priovex.app/sunken-nave.html" />
-  <link rel="preload" href="./priovex-core.js?v=0.13" as="script" />
+  <link rel="preload" href="./priovex-core.js?v=0.14" as="script" />
   <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
   <link rel="icon" type="image/png" href="./favicon.png" />
 <style>
@@ -457,6 +457,26 @@
 
 
  @media (max-width: 680px) { .top-bar, .top-hud, #top-bar { gap: 4px !important; } }
+
+  @media (max-width: 768px) {
+    header, .top-bar, .top-hud, #top-bar {
+      padding-left: 8px !important; padding-right: 8px !important;
+      gap: 5px !important;
+    }
+    #splash, #unlockOverlay, #entryOverlay {
+      align-items: flex-end !important; padding: 0 !important;
+    }
+    .splash-card, .unlock-card {
+      width: 100% !important; max-width: 100% !important;
+      border-radius: 22px 22px 0 0 !important; border-bottom: none !important;
+      padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+    .console-dock, .studio-drawer, #bottomDock {
+      border-radius: 18px 18px 0 0 !important;
+      padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+    }
+  }
+
 </style>
 </head>
 <body>
@@ -665,7 +685,7 @@
  </section>
 </div>
 
-<script src="./priovex-core.js?v=0.13" data-pvx-app="sunken-nave"></script>
+<script src="./priovex-core.js?v=0.14" data-pvx-app="sunken-nave"></script>
 <script>
 (function () {
   "use strict";

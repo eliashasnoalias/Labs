@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>PRIOVEX | LABS — Interactive 3D Studios, Games &amp; Sound Playground</title>
-  <meta name="description" content="Explore PRIOVEX | LABS powered by VEXORA™ v0.041 and LUMAVEX™ v0.041: New Releases (Mushroom Kingdom, Guofeng Portal, Siam Voltage, PrioPhonk), Flagship Studios, Games Arcade, and Sound Playground." />
+  <meta name="description" content="Explore PRIOVEX | LABS powered by VEXORA™ v0.051 and LUMAVEX™ v0.051: New Releases (Mushroom Kingdom, Guofeng Portal, Siam Voltage, PrioPhonk), Flagship Studios, Games Arcade, and Sound Playground." />
   <meta name="theme-color" content="#050811" />
   <link rel="canonical" href="https://labs.priovex.app/" />
-    <link rel="preload" href="./priovex-core.js?v=0.13" as="script" />
+    <link rel="preload" href="./priovex-core.js?v=0.14" as="script" />
   <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
   <link rel="preload" href="./priovex-banner-merged.webp" as="image" type="image/webp" fetchpriority="high" />
   <link rel="icon" type="image/png" href="./favicon.png" />
@@ -183,6 +183,36 @@
     #homeToast { position:fixed; bottom:18px; left:50%; transform:translateX(-50%) translateY(14px); z-index:90; background:#0c1424; border:1px solid var(--accent); color:#f1f5f9; padding:8px 16px; border-radius:999px; font-size:12px; font-weight:700; opacity:0; pointer-events:none; transition:opacity 0.2s, transform 0.2s; }
     #homeToast.show { opacity:1; transform:translateX(-50%) translateY(0); }
     @media (max-width:680px) { .pvx-header-logo { height:22px; } .icon-pill { height:26px; padding:0 8px; font-size:10.5px; } .tiles-grid { grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); } }
+  
+    @media (max-width: 768px) {
+      .app-shell { padding: 0 13px 24px; }
+      header { padding: 8px 0; }
+      .pvx-header-logo { height: 23px; }
+      .icon-pill { height: 32px; padding: 0 11px; font-size: 11.5px; }
+      .hero { padding: 14px 0 10px; }
+      .hero-meta-row { gap: 6px; margin-bottom: 10px; }
+      h1 { font-size: 26px; line-height: 1.1; margin-bottom: 8px; }
+      .hero-copy { font-size: 13px; margin-bottom: 13px; }
+      .cta-stack { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+      .cta-stack .btn-primary, .cta-stack .btn-secondary { height: 40px; padding: 0 10px; font-size: 12px; width: 100%; border-radius: 12px; }
+      .monkey-stage-card { border-radius: 16px; max-height: 175px; }
+      .monkey-stage-card img { max-height: 175px; }
+      .section { margin-top: 20px; }
+      .section-title { font-size: 16.5px; }
+      .section-sub { font-size: 11.5px; }
+      .tiles-grid { grid-template-columns: 1fr; gap: 11px; }
+      .studio-card { border-radius: 16px; border-color: rgba(56, 189, 248, 0.20); background: linear-gradient(180deg, #0e172a 0%, #09101e 100%); }
+      .card-preview { height: 126px; }
+      .card-body { padding: 12px 13px 13px; }
+      .card-launch { height: 40px; font-size: 12.5px; border-radius: 10px; }
+      .card-share, .card-guide { height: 40px; border-radius: 10px; }
+      .card-share { width: 40px; }
+      .pg-callout { padding: 14px; border-radius: 16px; }
+      .pg-callout .btn-primary { width: 100%; height: 42px; }
+      .connect-row { padding: 13px; border-radius: 15px; }
+      footer { flex-direction: column; align-items: flex-start; gap: 8px; padding-bottom: 8px; }
+    }
+
   </style>
 </head>
 <body>
@@ -195,17 +225,18 @@
         <img data-pvx-logo="wide" src="./priovex-logo-wide.webp" alt="PRIOVEX | LABS" class="pvx-header-logo" />
       </a>
       <div class="header-controls">
-        <a href="#newReleasesSec" class="icon-pill hi" data-i18n="nav_new">New (4)</a>
-        <a href="./games.html" class="icon-pill gm" data-i18n="nav_games">Games (3)</a>
-        <a href="./playground.html" class="icon-pill" data-i18n="nav_pg">Playground (8)</a>
-        <a href="./apps.html" class="icon-pill" data-i18n="nav_all">All (11)</a>
-        <button type="button" class="icon-pill rk" data-pvx-scores="heat" title="Sitewide Heat Rankings &amp; High Scores">&#127942; Rankings</button>
-        <button type="button" class="icon-pill" data-pvx-haptics="1" data-compact="1" title="Toggle Haptic Feedback">&#128243; ON</button>
-        <span id="priovexLangSlot"></span>
-        <button id="tactile-sfx-toggle" class="icon-pill" type="button" aria-pressed="false" title="Toggle Tactile Click Sound">SFX</button>
-        <button id="theme-toggle" class="icon-pill" type="button" aria-label="Toggle Theme">&#9788;</button>
+        <a href="#newReleasesSec" class="icon-pill hi pvx-m-hide" data-i18n="nav_new">New (4)</a>
+        <a href="./games.html" class="icon-pill gm pvx-m-hide" data-i18n="nav_games">Games (3)</a>
+        <a href="./playground.html" class="icon-pill pvx-m-hide" data-i18n="nav_pg">Playground (8)</a>
+        <a href="./apps.html" class="icon-pill pvx-m-hide" data-i18n="nav_all">All (11)</a>
+        <button type="button" class="icon-pill rk pvx-m-hide" data-pvx-scores="heat" title="Sitewide Heat Rankings &amp; High Scores">&#127942; Rankings</button>
+        <button type="button" class="icon-pill pvx-m-hide" data-pvx-haptics="1" data-compact="1" title="Toggle Haptic Feedback">&#128243; ON</button>
+        <span id="priovexLangSlot" class="pvx-m-hide"></span>
+        <button id="tactile-sfx-toggle" class="icon-pill pvx-m-hide" type="button" aria-pressed="false" title="Toggle Tactile Click Sound">SFX</button>
+        <button id="theme-toggle" class="icon-pill pvx-m-hide" type="button" aria-label="Toggle Theme">&#9788;</button>
         <button type="button" class="icon-pill hi" data-pvx-share="hub" data-share-file="index.html" data-share-title="PRIOVEX | LABS" title="Share PRIOVEX | LABS">&#8599; Share</button>
-        <button type="button" class="icon-pill" data-pvx-fullscreen title="Toggle Fullscreen">&#x26F6; Full</button>
+        <button type="button" class="icon-pill pvx-m-hide" data-pvx-fullscreen title="Toggle Fullscreen">&#x26F6; Full</button>
+        <button type="button" class="icon-pill pvx-m-only" data-pvx-menu="1" data-menu-title="PRIOVEX Settings" aria-label="Quick Settings">&#9881; Menu</button>
       </div>
     </header>
 
@@ -213,10 +244,10 @@
       <section class="hero">
         <div class="hero-meta-row">
           <div class="vexora-badge-pill" data-vexora-info role="button" tabindex="0">
-            <span class="vx-kicker">AUDIO .041</span><span class="vx-name">VEXORA&trade;</span><span class="vexora-q-btn" aria-hidden="true">?</span>
+            <span class="vx-kicker">AUDIO .051</span><span class="vx-name">VEXORA&trade;</span><span class="vexora-q-btn" aria-hidden="true">?</span>
           </div>
           <div class="lumavex-badge-pill" data-lumavex-info role="button" tabindex="0">
-            <span class="lx-kicker">VISUALS .041</span><span class="lx-name">LUMAVEX&trade;</span><span class="lumavex-q-btn" aria-hidden="true">?</span>
+            <span class="lx-kicker">VISUALS .051</span><span class="lx-name">LUMAVEX&trade;</span><span class="lumavex-q-btn" aria-hidden="true">?</span>
           </div>
           <span class="hp-subtle" data-i18n="hp_note">&#127911; Best with headphones</span>
         </div>
@@ -319,16 +350,16 @@
     </main>
 
     <footer>
-      <span>&copy; 2026 PRIOVEX&trade; / PRIOVEX | LABS&trade; &middot; Powered by <button type="button" data-vexora-info style="background:none;border:none;color:var(--accent);font-weight:800;cursor:pointer;padding:0;font-size:11.5px;">VEXORA&trade; v0.041</button> &amp; <button type="button" data-lumavex-info style="background:none;border:none;color:#c084fc;font-weight:800;cursor:pointer;padding:0;font-size:11.5px;">LUMAVEX&trade; v0.041</button></span>
+      <span>&copy; 2026 PRIOVEX&trade; / PRIOVEX | LABS&trade; &middot; Powered by <button type="button" data-vexora-info style="background:none;border:none;color:var(--accent);font-weight:800;cursor:pointer;padding:0;font-size:11.5px;">VEXORA&trade; v0.051</button> &amp; <button type="button" data-lumavex-info style="background:none;border:none;color:#c084fc;font-weight:800;cursor:pointer;padding:0;font-size:11.5px;">LUMAVEX&trade; v0.051</button></span>
       <div class="footer-right">
         <a href="./privacy.html" class="footer-action" data-i18n="lbl_privacy">Privacy</a>
         <button id="legalTriggerBtn" type="button" class="footer-action" data-i18n="lbl_legal">Legal &amp; IP</button>
-        <button id="telemetryTriggerBtn" type="button" class="footer-action"><span class="sys-dot"></span><span>v0.13</span></button>
+        <button id="telemetryTriggerBtn" type="button" class="footer-action"><span class="sys-dot"></span><span>v0.14</span></button>
       </div>
     </footer>
   </div>
 
-  <script src="./priovex-core.js?v=0.13" data-pvx-app="hub"></script>
+  <script src="./priovex-core.js?v=0.14" data-pvx-app="hub"></script>
   <script>
     (function () {
       "use strict";

@@ -1,8 +1,8 @@
-/* PRIOVEX | LABS Core v0.13 · VEXORA™ v0.041 · LUMAVEX™ v0.041 */
+/* PRIOVEX | LABS Core v0.14 · VEXORA™ v0.051 · LUMAVEX™ v0.051 */
 (function () {
 "use strict";
-const CORE_VERSION = "0.13";
-const ENGINE_VERSION = "0.041";
+const CORE_VERSION = "0.14";
+const ENGINE_VERSION = "0.051";
 function escHtml(str) {
 return String(str == null ? "" : str)
 .replaceAll("&", "&amp;")
@@ -206,7 +206,7 @@ return { val: cur + nVel * d, vel: nVel };
 },
 expLerp: (a, b, rate, dt) => b + (a - b) * Math.exp(-rate * Math.min(0.05, dt || 0.016))
 };
-const FALLBACK_REGISTRY = {"hubVersion": "0.13", "brand": {"name": "PRIOVEX | LABS", "url": "./index.html", "canonicalOrigin": "https://labs.priovex.app", "socialHandle": "@priovexofficial", "socialUrl": "https://x.com/priovexofficial", "tagline": "Touch · Sound · Visuals · Games"}, "engine": {"name": "VEXORA™", "version": "0.041", "fullName": "PRIOVEX VEXORA™ Audio Engine v0.041", "tagline": "Studio-Quality 12-Mode · 10-Rhythm · Natural Vocal Synthesis & Safe-Pitch Audio Engine"}, "visualEngine": {"name": "LUMAVEX™", "version": "0.041", "fullName": "PRIOVEX LUMAVEX™ Visual Engine v0.041", "tagline": "12-World · 10-Geometry · Fixed-Step Physics & Starry Dust 60fps Visual Engine"}, "ecosystem": [{"id": "quant-intel", "division": "QUANT & INTELLIGENCE", "label": "PRIOVEX Markets & Global Intelligence", "shortLabel": "Markets & Intel Terminal", "url": "https://markets.priovex.app", "description": "Live equity & options screening, technical charts, GDELT conflict radar, and real-time market intelligence."}], "apps": [{"id": "mushroom-kingdom", "num": "N1", "title": "MUSHROOM KINGDOM", "subtitle": "Mushroom Jazz & Chicago House · Interactive 3D World", "category": "New Release · Studio", "isNew": true, "baseHeat": 94, "file": "mushroom-kingdom.html", "visualTheme": "mushroom", "standalone": true, "badge": "New Release · Jazz & House", "bpm": "96–125 BPM", "accent": "#00f5d4", "accentSecondary": "#f59e0b", "description": "Interactive 3D Mushroom World blending warm Mushroom Jazz & Chicago Jackin' House with tappable mushrooms, ? blocks, Trip Mode, soulful vocal ad-libs, and 3D spatial radar.", "tags": ["New Release", "Jazz Vocals", "Trip Mode", "3D World"], "tutorial": [{"title": "Tap Mushrooms & ? Blocks", "body": "Tap or swipe glowing mushrooms and golden ? blocks directly on the stage to trigger warm woody chimes, spore bursts, and Starman surges."}, {"title": "Morph Groove & Vocals", "body": "Open Studio to morph between Mushroom Jazz and Chicago House, toggle natural jazz vocals, or hit Shuffle to randomize rhythm, key, and world harmony."}]}, {"id": "guofeng-portal", "num": "N2", "title": "GUOFENG PORTAL", "subtitle": "国风声景 · 15-String Guzheng & Ink-Wash Sanctuary", "category": "New Release · Studio", "isNew": true, "baseHeat": 92, "file": "guofeng-portal.html", "visualTheme": "guofeng", "standalone": true, "badge": "New Release · 国风声景", "bpm": "64–112 BPM", "accent": "#e5b96f", "accentSecondary": "#4fd1a5", "description": "Chinese acoustic-visual sanctuary featuring a playable 15-string Guzheng ribbon, Guqin, Dizi, Erhu, ethereal silk falsetto vocals, 6 ink-wash 3D worlds, and 6-stage evolving Song Arcs.", "tags": ["New Release", "15-String Guzheng", "Silk Vocals", "6 Sanctuaries"], "tutorial": [{"title": "Play the 15-String Guzheng", "body": "Swipe or tap across the bottom 15-string ribbon (or press A–; and Z–B) to strum warm pentatonic phrases with live shockwaves."}, {"title": "Explore 6 Sanctuaries & Vocals", "body": "Switch between Shan Shui, Lotus Mandala, Dragon Silk, Bianzhong, Pagoda, and Taiji worlds, toggle silk vocals, and hit Shuffle for instant new compositions."}]}, {"id": "siam-voltage", "num": "N3", "title": "SIAM VOLTAGE", "subtitle": "7-11 Lot · Beach Road · 3D Palms · Isaan Phin & Mor Lam", "category": "New Release · Studio", "isNew": true, "baseHeat": 95, "file": "siam-voltage.html", "visualTheme": "siam", "standalone": true, "badge": "New Release · Thai Street", "bpm": "116–154 BPM", "accent": "#ffb800", "accentSecondary": "#00f0ff", "description": "Midnight Thai street sound-system studio: cruise Beach Road and 7-11 parking lots flanked by 3D swaying palms, shred a 12-fret Isaan Phin, fire 7-11 door chimes & Songkran splashes, with Mor Lam vocal chants.", "tags": ["New Release", "7-11 & Beach Road", "Mor Lam Vocals", "12-Fret Phin"], "tutorial": [{"title": "Switch Thai Night Scenes", "body": "Jump between 7-11 Parking Lot, Beach Road Palm Cruise, Rot Hae Wall, Kranok Vortex, and Cyber Truck — tap the 7-11 Chime or Songkran Splash pads live."}, {"title": "Play Isaan Phin & Mor Lam Vocals", "body": "Swipe the 12-fret Phin strip or tap the stage to play melodies, switch Sai Yor / Sam Cha / Mor Lam Sing grooves, and toggle natural Mor Lam vocal chants."}]}, {"id": "priophonk", "num": "N4", "title": "PRIOPHONK", "subtitle": "10 Phonk Variants · Vocal Chop Sequencer · Warm 808s", "category": "New Release · Studio", "isNew": true, "baseHeat": 93, "file": "priophonk.html", "visualTheme": "phonk", "standalone": true, "badge": "New Release · 10 Variants", "bpm": "72–158 BPM", "accent": "#ff2a85", "accentSecondary": "#00f0ff", "description": "10-variant 3D binaural Phonk studio featuring warm bronze TR-808 cowbells, split-band unclipped 808s, a 16-step Loopable Vocal Chop Sequencer, 8 playable pads, Chopped & Screwed FX, and Phonk Radar.", "tags": ["New Release", "10 Phonk Styles", "Vocal Sequencer", "Warm 808s"], "tutorial": [{"title": "10 Phonk Styles & Warm Cowbells", "body": "Switch across OG Memphis, Drift, Rare, Wave, Cosmic, Phonk House, Brazilian, Dirt, G-Phonk, and Jungle — tap keys A–K for warm bronze cowbell melodies."}, {"title": "Loopable Vocal Chop Deck", "body": "Open Vocal Deck to program the 16-step chop sequencer, play 8 formant vocal pads (keys Z–,), switch 6 vocal chains, or hit Shuffle for instant beats."}]}, {"id": "velvet-voltage", "num": "01", "title": "VELVET VOLTAGE", "subtitle": "Generative Organic Sanctuary · 8 Classic Worlds & Soul Vocals", "category": "Flagship Studio", "isNew": false, "baseHeat": 91, "file": "velvet-voltage.html", "visualTheme": "velvet", "standalone": true, "badge": "Flagship · 8 Art Worlds", "bpm": "84–138 BPM", "accent": "#e8b86d", "accentSecondary": "#58c9ec", "description": "Every launch composes a fresh musical progression and algorithmic art world alongside 8 classic gallery installations, warm soulful vocal harmonies, 3-tab dock, and Dual A+V / 24-bit WAV recording.", "tags": ["Soul Vocals", "8 Art Worlds", "Touch Stage", "Dual A+V + WAV"], "tutorial": [{"title": "Shuffle Sound & Visuals Anytime", "body": "Tap Shuffle to roll a fresh musical mode, tempo, and visual world on the spot."}, {"title": "Touch & Play + Soul Vocals", "body": "Glide across the canvas to play harmonics and toggle warm soulful vocal harmonies from the top bar."}]}, {"id": "sunken-nave", "num": "02", "title": "THE SUNKEN NAVE", "subtitle": "Submerged Gothic Cathedral · Octobass & Cathedral Choir", "category": "Flagship Studio", "isNew": false, "baseHeat": 87, "file": "sunken-nave.html", "visualTheme": "cathedral", "standalone": true, "badge": "Flagship · Cathedral 3D", "bpm": "118–132 BPM", "accent": "#22d3ee", "accentSecondary": "#818cf8", "description": "3D submerged gothic cathedral with 10 spatial stems, resonant cathedral choir vocals, distortion-free Hydro Pressure filtering with Hold/Latch ON, 120 Hz mono sub, and Universal Rec Studio.", "tags": ["Cathedral Choir", "Hydro-Organ", "Latched XY", "10 Stems"], "tutorial": [{"title": "3D Cathedral Depth", "body": "Tap PLAY to awaken the submerged cathedral and drag the canvas to steer through flooded arches."}, {"title": "Choir Vocals & Latched XY", "body": "Toggle resonant Cathedral Choir vocals in the top bar and sculpt Hydro Pressure on the latched XY pad."}]}, {"id": "night-current", "num": "03", "title": "NIGHT CURRENT", "subtitle": "Nocturnal Doppler Highway · Liquid DnB & Airy Vocals", "category": "Flagship Studio", "isNew": false, "baseHeat": 89, "file": "night-current.html", "visualTheme": "highway", "standalone": true, "badge": "Flagship · Liquid DnB", "bpm": "134–174 BPM", "accent": "#22e6ff", "accentSecondary": "#ff922b", "description": "3D wet-asphalt highway studio with 10-stem spatial mixer, 4 DnB / UKG / Breakbeat kits, airy liquid vocal chops, Latched Touch XY Doppler velocity, and Universal Rec Studio.", "tags": ["Liquid Vocals", "Doppler 3D", "DnB & UKG", "60fps Rec"], "tutorial": [{"title": "Nocturnal Doppler Velocity", "body": "Tap PLAY to ignite the highway engine across Liquid DnB, Deep Roller, UKG, and Breakbeat."}, {"title": "Liquid Vocals & Touch XY", "body": "Toggle airy Liquid vocal chops in the top bar and steer camera yaw/pitch directly on the stage."}]}, {"id": "inside-the-spruce", "num": "04", "title": "INSIDE THE SPRUCE", "subtitle": "3D Acoustic Soundbox · 4 Wood Chambers & Chamber Vocals", "category": "Flagship Studio", "isNew": false, "baseHeat": 86, "file": "spruce.html", "visualTheme": "spruce", "standalone": true, "badge": "Flagship · Acoustic 3D", "bpm": "96–126 BPM", "accent": "#f5a642", "accentSecondary": "#49b6a8", "description": "Step inside a resonant amber acoustic soundbox. Swipe across 4 glowing strings, switch 4 stereo wood convolver rooms, layer intimate chamber vocal hums, and record Dual A+V or 24-bit WAV.", "tags": ["Chamber Vocals", "Touch Strings", "4 Wood Rooms", "Rec Studio"], "tutorial": [{"title": "Step Inside the Soundbox", "body": "Swipe directly across the 4 illuminated strings on the canvas to play warm acoustic harmonics."}, {"title": "Wood Chambers & Vocals", "body": "Toggle intimate chamber vocal hums and switch between 4 procedural stereo wood rooms."}]}], "games": [{"id": "aether", "num": "G1", "title": "AETHER", "subtitle": "3D Hyperspace Tunnel Flight · Multi-Level · Turbo Starry Dust", "category": "3D Flight Game", "isNew": false, "baseHeat": 96, "file": "game-aether.html", "visualTheme": "aether", "standalone": true, "badge": "Multi-Level · Turbo Dust", "bpm": "Adaptive", "accent": "#22d3ee", "accentSecondary": "#a855f7", "description": "Pilot a 3D Delta Craft through 8+ evolving cosmic warp sectors with fixed-step spring physics, hyperspace Starry Dust in Turbo Mode, instant Pause, Shuffle soundtracks, and Sitewide High Scoring.", "tags": ["Multi-Level", "Turbo Dust", "Instant Pause", "High Scores"], "tutorial": [{"title": "Smooth 3D Flight & Pause", "body": "Drag anywhere (or WASD / Arrows) to bank your Delta Craft. Press P or tap Pause anytime for instant freeze and clean audio mute."}, {"title": "Turbo Starry Dust & Phase Drop", "body": "Hold TURBO (or Shift) to ignite Starry Dust and earn 2x points. Tap Drop (Space / double-tap) at 100% to shatter barriers."}]}, {"id": "nullspace", "num": "G2", "title": "NULLSPACE", "subtitle": "3D Vector Void & Gravity-Slingshot Survival", "category": "Void Strategy Game", "isNew": false, "baseHeat": 90, "file": "game-nullspace.html", "visualTheme": "nullspace", "standalone": true, "badge": "Gravity Physics · Multi-Wave", "bpm": "Adaptive", "accent": "#a855f7", "accentSecondary": "#38bdf8", "description": "Place gravitational Singularity Wells inside a living vector void to bend Void Pulses into golden Harmonic Anchors, detonate Collapse Waves, pause instantaneously, and climb the Sitewide Leaderboard.", "tags": ["Gravity Physics", "Instant Pause", "Multi-Wave", "High Scores"], "tutorial": [{"title": "Bend Gravity in the Void", "body": "Hold and drag anywhere to open a Singularity Well that curves Void Pulses away from your Core into golden anchors."}, {"title": "Collapse Waves & Instant Pause", "body": "Fire Collapse (Space) at 100% energy to clear the void. Tap Pause or press P anytime."}]}, {"id": "pulse-drift", "num": "G3", "title": "PULSE DRIFT", "subtitle": "Tactile Harmonic Reflex Arcade · Overdrive Starry Dust", "category": "Reflex Arcade Game", "isNew": false, "baseHeat": 88, "file": "game-pulse-drift.html", "visualTheme": "pulsedrift", "standalone": true, "badge": "Reflex Arcade · Overdrive", "bpm": "Adaptive", "accent": "#38bdf8", "accentSecondary": "#f5a642", "description": "Guide your Resonance Core with silky spring-damper touch physics to chain harmonic orbs, enter Starry Dust Overdrive, weave past Fracture Shards, fire Phase Bursts, and set Sitewide records.", "tags": ["Spring Physics", "Instant Pause", "Overdrive Dust", "High Scores"], "tutorial": [{"title": "Fluid Spring Steering", "body": "Drag anywhere (or WASD / Arrows) to glide smoothly, stack orb combos up to x12, and enter Starry Dust Overdrive."}, {"title": "Phase Bursts & Pause", "body": "Fire Phase Burst (Space / double-tap) at 100% charge to shatter all shards. Tap Pause or press P anytime."}]}]};
+const FALLBACK_REGISTRY = {"hubVersion": "0.14", "brand": {"name": "PRIOVEX | LABS", "url": "./index.html", "canonicalOrigin": "https://labs.priovex.app", "socialHandle": "@priovexofficial", "socialUrl": "https://x.com/priovexofficial", "tagline": "Touch · Sound · Visuals · Games"}, "engine": {"name": "VEXORA™", "version": "0.051", "fullName": "PRIOVEX VEXORA™ Audio Engine v0.051", "tagline": "Studio-Quality 12-Mode · 10-Rhythm · Natural Vocal Synthesis & Safe-Pitch Audio Engine"}, "visualEngine": {"name": "LUMAVEX™", "version": "0.051", "fullName": "PRIOVEX LUMAVEX™ Visual Engine v0.051", "tagline": "12-World · 10-Geometry · Fixed-Step Physics & Starry Dust 60fps Visual Engine"}, "ecosystem": [{"id": "quant-intel", "division": "QUANT & INTELLIGENCE", "label": "PRIOVEX Markets & Global Intelligence", "shortLabel": "Markets & Intel Terminal", "url": "https://markets.priovex.app", "description": "Live equity & options screening, technical charts, GDELT conflict radar, and real-time market intelligence."}], "apps": [{"id": "mushroom-kingdom", "num": "N1", "title": "MUSHROOM KINGDOM", "subtitle": "Mushroom Jazz & Chicago House · Interactive 3D World", "category": "New Release · Studio", "isNew": true, "baseHeat": 94, "file": "mushroom-kingdom.html", "visualTheme": "mushroom", "standalone": true, "badge": "New Release · Jazz & House", "bpm": "96–125 BPM", "accent": "#00f5d4", "accentSecondary": "#f59e0b", "description": "Interactive 3D Mushroom World blending warm Mushroom Jazz & Chicago Jackin' House with tappable mushrooms, ? blocks, Trip Mode, soulful vocal ad-libs, and 3D spatial radar.", "tags": ["New Release", "Jazz Vocals", "Trip Mode", "3D World"], "tutorial": [{"title": "Tap Mushrooms & ? Blocks", "body": "Tap or swipe glowing mushrooms and golden ? blocks directly on the stage to trigger warm woody chimes, spore bursts, and Starman surges."}, {"title": "Morph Groove & Vocals", "body": "Open Studio to morph between Mushroom Jazz and Chicago House, toggle natural jazz vocals, or hit Shuffle to randomize rhythm, key, and world harmony."}]}, {"id": "guofeng-portal", "num": "N2", "title": "GUOFENG PORTAL", "subtitle": "国风声景 · 15-String Guzheng & Ink-Wash Sanctuary", "category": "New Release · Studio", "isNew": true, "baseHeat": 92, "file": "guofeng-portal.html", "visualTheme": "guofeng", "standalone": true, "badge": "New Release · 国风声景", "bpm": "64–112 BPM", "accent": "#e5b96f", "accentSecondary": "#4fd1a5", "description": "Chinese acoustic-visual sanctuary featuring a playable 15-string Guzheng ribbon, Guqin, Dizi, Erhu, ethereal silk falsetto vocals, 6 ink-wash 3D worlds, and 6-stage evolving Song Arcs.", "tags": ["New Release", "15-String Guzheng", "Silk Vocals", "6 Sanctuaries"], "tutorial": [{"title": "Play the 15-String Guzheng", "body": "Swipe or tap across the bottom 15-string ribbon (or press A–; and Z–B) to strum warm pentatonic phrases with live shockwaves."}, {"title": "Explore 6 Sanctuaries & Vocals", "body": "Switch between Shan Shui, Lotus Mandala, Dragon Silk, Bianzhong, Pagoda, and Taiji worlds, toggle silk vocals, and hit Shuffle for instant new compositions."}]}, {"id": "siam-voltage", "num": "N3", "title": "SIAM VOLTAGE", "subtitle": "7-11 Lot · Beach Road · 3D Palms · Isaan Phin & Mor Lam", "category": "New Release · Studio", "isNew": true, "baseHeat": 95, "file": "siam-voltage.html", "visualTheme": "siam", "standalone": true, "badge": "New Release · Thai Street", "bpm": "116–154 BPM", "accent": "#ffb800", "accentSecondary": "#00f0ff", "description": "Midnight Thai street sound-system studio: cruise Beach Road and 7-11 parking lots flanked by 3D swaying palms, shred a 12-fret Isaan Phin, fire 7-11 door chimes & Songkran splashes, with Mor Lam vocal chants.", "tags": ["New Release", "7-11 & Beach Road", "Mor Lam Vocals", "12-Fret Phin"], "tutorial": [{"title": "Switch Thai Night Scenes", "body": "Jump between 7-11 Parking Lot, Beach Road Palm Cruise, Rot Hae Wall, Kranok Vortex, and Cyber Truck — tap the 7-11 Chime or Songkran Splash pads live."}, {"title": "Play Isaan Phin & Mor Lam Vocals", "body": "Swipe the 12-fret Phin strip or tap the stage to play melodies, switch Sai Yor / Sam Cha / Mor Lam Sing grooves, and toggle natural Mor Lam vocal chants."}]}, {"id": "priophonk", "num": "N4", "title": "PRIOPHONK", "subtitle": "10 Phonk Variants · Vocal Chop Sequencer · Warm 808s", "category": "New Release · Studio", "isNew": true, "baseHeat": 93, "file": "priophonk.html", "visualTheme": "phonk", "standalone": true, "badge": "New Release · 10 Variants", "bpm": "72–158 BPM", "accent": "#ff2a85", "accentSecondary": "#00f0ff", "description": "10-variant 3D binaural Phonk studio featuring warm bronze TR-808 cowbells, split-band unclipped 808s, a 16-step Loopable Vocal Chop Sequencer, 8 playable pads, Chopped & Screwed FX, and Phonk Radar.", "tags": ["New Release", "10 Phonk Styles", "Vocal Sequencer", "Warm 808s"], "tutorial": [{"title": "10 Phonk Styles & Warm Cowbells", "body": "Switch across OG Memphis, Drift, Rare, Wave, Cosmic, Phonk House, Brazilian, Dirt, G-Phonk, and Jungle — tap keys A–K for warm bronze cowbell melodies."}, {"title": "Loopable Vocal Chop Deck", "body": "Open Vocal Deck to program the 16-step chop sequencer, play 8 formant vocal pads (keys Z–,), switch 6 vocal chains, or hit Shuffle for instant beats."}]}, {"id": "velvet-voltage", "num": "01", "title": "VELVET VOLTAGE", "subtitle": "Generative Organic Sanctuary · 8 Classic Worlds & Soul Vocals", "category": "Flagship Studio", "isNew": false, "baseHeat": 91, "file": "velvet-voltage.html", "visualTheme": "velvet", "standalone": true, "badge": "Flagship · 8 Art Worlds", "bpm": "84–138 BPM", "accent": "#e8b86d", "accentSecondary": "#58c9ec", "description": "Every launch composes a fresh musical progression and algorithmic art world alongside 8 classic gallery installations, warm soulful vocal harmonies, 3-tab dock, and Dual A+V / 24-bit WAV recording.", "tags": ["Soul Vocals", "8 Art Worlds", "Touch Stage", "Dual A+V + WAV"], "tutorial": [{"title": "Shuffle Sound & Visuals Anytime", "body": "Tap Shuffle to roll a fresh musical mode, tempo, and visual world on the spot."}, {"title": "Touch & Play + Soul Vocals", "body": "Glide across the canvas to play harmonics and toggle warm soulful vocal harmonies from the top bar."}]}, {"id": "sunken-nave", "num": "02", "title": "THE SUNKEN NAVE", "subtitle": "Submerged Gothic Cathedral · Octobass & Cathedral Choir", "category": "Flagship Studio", "isNew": false, "baseHeat": 87, "file": "sunken-nave.html", "visualTheme": "cathedral", "standalone": true, "badge": "Flagship · Cathedral 3D", "bpm": "118–132 BPM", "accent": "#22d3ee", "accentSecondary": "#818cf8", "description": "3D submerged gothic cathedral with 10 spatial stems, resonant cathedral choir vocals, distortion-free Hydro Pressure filtering with Hold/Latch ON, 120 Hz mono sub, and Universal Rec Studio.", "tags": ["Cathedral Choir", "Hydro-Organ", "Latched XY", "10 Stems"], "tutorial": [{"title": "3D Cathedral Depth", "body": "Tap PLAY to awaken the submerged cathedral and drag the canvas to steer through flooded arches."}, {"title": "Choir Vocals & Latched XY", "body": "Toggle resonant Cathedral Choir vocals in the top bar and sculpt Hydro Pressure on the latched XY pad."}]}, {"id": "night-current", "num": "03", "title": "NIGHT CURRENT", "subtitle": "Nocturnal Doppler Highway · Liquid DnB & Airy Vocals", "category": "Flagship Studio", "isNew": false, "baseHeat": 89, "file": "night-current.html", "visualTheme": "highway", "standalone": true, "badge": "Flagship · Liquid DnB", "bpm": "134–174 BPM", "accent": "#22e6ff", "accentSecondary": "#ff922b", "description": "3D wet-asphalt highway studio with 10-stem spatial mixer, 4 DnB / UKG / Breakbeat kits, airy liquid vocal chops, Latched Touch XY Doppler velocity, and Universal Rec Studio.", "tags": ["Liquid Vocals", "Doppler 3D", "DnB & UKG", "60fps Rec"], "tutorial": [{"title": "Nocturnal Doppler Velocity", "body": "Tap PLAY to ignite the highway engine across Liquid DnB, Deep Roller, UKG, and Breakbeat."}, {"title": "Liquid Vocals & Touch XY", "body": "Toggle airy Liquid vocal chops in the top bar and steer camera yaw/pitch directly on the stage."}]}, {"id": "inside-the-spruce", "num": "04", "title": "INSIDE THE SPRUCE", "subtitle": "3D Acoustic Soundbox · 4 Wood Chambers & Chamber Vocals", "category": "Flagship Studio", "isNew": false, "baseHeat": 86, "file": "spruce.html", "visualTheme": "spruce", "standalone": true, "badge": "Flagship · Acoustic 3D", "bpm": "96–126 BPM", "accent": "#f5a642", "accentSecondary": "#49b6a8", "description": "Step inside a resonant amber acoustic soundbox. Swipe across 4 glowing strings, switch 4 stereo wood convolver rooms, layer intimate chamber vocal hums, and record Dual A+V or 24-bit WAV.", "tags": ["Chamber Vocals", "Touch Strings", "4 Wood Rooms", "Rec Studio"], "tutorial": [{"title": "Step Inside the Soundbox", "body": "Swipe directly across the 4 illuminated strings on the canvas to play warm acoustic harmonics."}, {"title": "Wood Chambers & Vocals", "body": "Toggle intimate chamber vocal hums and switch between 4 procedural stereo wood rooms."}]}], "games": [{"id": "aether", "num": "G1", "title": "AETHER", "subtitle": "3D Hyperspace Tunnel Flight · Multi-Level · Turbo Starry Dust", "category": "3D Flight Game", "isNew": false, "baseHeat": 96, "file": "game-aether.html", "visualTheme": "aether", "standalone": true, "badge": "Multi-Level · Turbo Dust", "bpm": "Adaptive", "accent": "#22d3ee", "accentSecondary": "#a855f7", "description": "Pilot a 3D Delta Craft through 8+ evolving cosmic warp sectors with fixed-step spring physics, hyperspace Starry Dust in Turbo Mode, instant Pause, Shuffle soundtracks, and Sitewide High Scoring.", "tags": ["Multi-Level", "Turbo Dust", "Instant Pause", "High Scores"], "tutorial": [{"title": "Smooth 3D Flight & Pause", "body": "Drag anywhere (or WASD / Arrows) to bank your Delta Craft. Press P or tap Pause anytime for instant freeze and clean audio mute."}, {"title": "Turbo Starry Dust & Phase Drop", "body": "Hold TURBO (or Shift) to ignite Starry Dust and earn 2x points. Tap Drop (Space / double-tap) at 100% to shatter barriers."}]}, {"id": "nullspace", "num": "G2", "title": "NULLSPACE", "subtitle": "3D Vector Void & Gravity-Slingshot Survival", "category": "Void Strategy Game", "isNew": false, "baseHeat": 90, "file": "game-nullspace.html", "visualTheme": "nullspace", "standalone": true, "badge": "Gravity Physics · Multi-Wave", "bpm": "Adaptive", "accent": "#a855f7", "accentSecondary": "#38bdf8", "description": "Place gravitational Singularity Wells inside a living vector void to bend Void Pulses into golden Harmonic Anchors, detonate Collapse Waves, pause instantaneously, and climb the Sitewide Leaderboard.", "tags": ["Gravity Physics", "Instant Pause", "Multi-Wave", "High Scores"], "tutorial": [{"title": "Bend Gravity in the Void", "body": "Hold and drag anywhere to open a Singularity Well that curves Void Pulses away from your Core into golden anchors."}, {"title": "Collapse Waves & Instant Pause", "body": "Fire Collapse (Space) at 100% energy to clear the void. Tap Pause or press P anytime."}]}, {"id": "pulse-drift", "num": "G3", "title": "PULSE DRIFT", "subtitle": "Tactile Harmonic Reflex Arcade · Overdrive Starry Dust", "category": "Reflex Arcade Game", "isNew": false, "baseHeat": 88, "file": "game-pulse-drift.html", "visualTheme": "pulsedrift", "standalone": true, "badge": "Reflex Arcade · Overdrive", "bpm": "Adaptive", "accent": "#38bdf8", "accentSecondary": "#f5a642", "description": "Guide your Resonance Core with silky spring-damper touch physics to chain harmonic orbs, enter Starry Dust Overdrive, weave past Fracture Shards, fire Phase Bursts, and set Sitewide records.", "tags": ["Spring Physics", "Instant Pause", "Overdrive Dust", "High Scores"], "tutorial": [{"title": "Fluid Spring Steering", "body": "Drag anywhere (or WASD / Arrows) to glide smoothly, stack orb combos up to x12, and enter Starry Dust Overdrive."}, {"title": "Phase Bursts & Pause", "body": "Fire Phase Burst (Space / double-tap) at 100% charge to shatter all shards. Tap Pause or press P anytime."}]}]};
 const PATHNAME = window.location.pathname || "";
 const IS_GAME_FLAT = /\/game-[a-z0-9-]+\.html$/i.test(PATHNAME) || /pulse-drift\.html$/i.test(PATHNAME);
 const IS_PG_FLAT = /\/pg-[a-z0-9-]+\.html$/i.test(PATHNAME);
@@ -566,7 +566,113 @@ background: rgba(14, 165, 233, 0.12); color: #7dd3fc; font-size: 13px; font-weig
 display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; touch-action: manipulation;
 }
 .card-share:hover { background: #38bdf8; color: #04101d; border-color: #7dd3fc; }
-.pvx-core-btn.pvx-score-btn { border-color: rgba(245, 166, 66, 0.52); background: rgba(245, 166, 66, 0.14); color: #fde68a; }
+
+      .pvx-m-only { display: none !important; }
+      .pvx-core-btn.pvx-more-btn { display: none; border-color: rgba(148, 163, 184, 0.42); background: rgba(15, 23, 42, 0.94); color: #f8fafc; font-weight: 900; letter-spacing: 0.08em; }
+      .pvx-core-btn.pvx-more-btn:hover { border-color: #38bdf8; color: #38bdf8; }
+
+      /* Native Mobile Bottom Navigation Dock (Hub & Directory Pages) */
+      #pvxMobileNav {
+        display: none;
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 99988;
+        background: rgba(6, 10, 20, 0.97);
+        border-top: 1px solid rgba(56, 189, 248, 0.22);
+        box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.62);
+        padding: 6px 8px calc(7px + env(safe-area-inset-bottom, 0px));
+        grid-template-columns: repeat(5, 1fr); gap: 4px;
+        font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      }
+      #pvxMobileNav .mn-item {
+        appearance: none; border: 1px solid transparent; background: transparent;
+        color: #94a3b8; text-decoration: none; border-radius: 12px;
+        padding: 5px 2px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+        font-size: 9.5px; font-weight: 700; letter-spacing: 0.02em; cursor: pointer; touch-action: manipulation;
+        transition: color 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+      }
+      #pvxMobileNav .mn-item svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+      #pvxMobileNav .mn-item.active {
+        color: #38bdf8; background: rgba(56, 189, 248, 0.13); border-color: rgba(56, 189, 248, 0.34);
+      }
+      #pvxMobileNav .mn-item.active-gm {
+        color: #c084fc; background: rgba(168, 85, 247, 0.16); border-color: rgba(168, 85, 247, 0.42);
+      }
+      #pvxMobileNav .mn-item.rk { color: #fde68a; }
+
+      /* Slide-Up Obsidian Quick Sheet (Universal Mobile Settings & App Controls) */
+      #pvxSheetBackdrop {
+        position: fixed; inset: 0; z-index: 100012; background: rgba(2, 5, 12, 0.76);
+        display: none; align-items: flex-end; justify-content: center;
+        font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      }
+      #pvxSheetBackdrop.open { display: flex; }
+      .pvx-sheet {
+        width: min(500px, 100%); max-height: 82dvh; overflow-y: auto;
+        background: linear-gradient(180deg, #0e1629 0%, #070b15 100%);
+        border: 1px solid rgba(56, 189, 248, 0.36); border-bottom: none;
+        border-radius: 22px 22px 0 0;
+        padding: 10px 16px calc(18px + env(safe-area-inset-bottom, 0px));
+        box-shadow: 0 -18px 54px rgba(0, 0, 0, 0.82); color: #f1f5f9;
+        display: flex; flex-direction: column; gap: 12px;
+      }
+      .pvx-sheet-handle { width: 40px; height: 4px; border-radius: 999px; background: rgba(148, 163, 184, 0.36); margin: 0 auto 2px; }
+      .pvx-sheet-hdr { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+      .pvx-sheet-hdr strong { font-size: 14px; font-weight: 800; letter-spacing: 0.04em; color: #f8fafc; }
+      .pvx-sheet-hdr span { font-family: ui-monospace, monospace; font-size: 10px; color: #38bdf8; }
+      .pvx-sheet-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .pvx-sheet-btn {
+        appearance: none; min-height: 44px; padding: 9px 12px; border-radius: 13px;
+        border: 1px solid rgba(148, 163, 184, 0.22); background: rgba(17, 25, 44, 0.92);
+        color: #f1f5f9; font-size: 12.5px; font-weight: 700; cursor: pointer; text-decoration: none;
+        display: flex; align-items: center; justify-content: center; gap: 6px; touch-action: manipulation;
+      }
+      .pvx-sheet-btn.hi { border-color: rgba(56, 189, 248, 0.5); background: rgba(14, 165, 233, 0.16); color: #bae6fd; }
+      .pvx-sheet-btn.gold { border-color: rgba(245, 166, 66, 0.5); background: rgba(245, 166, 66, 0.14); color: #fde68a; }
+      .pvx-sheet-btn.on { border-color: rgba(52, 211, 153, 0.55); background: rgba(52, 211, 153, 0.16); color: #a7f3d0; }
+      .pvx-sheet-btn.danger { border-color: rgba(251, 113, 133, 0.58); background: rgba(136, 19, 55, 0.72); color: #ffe4e6; grid-column: 1 / -1; }
+      .pvx-sheet-lang-row {
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        padding: 9px 12px; border-radius: 13px; background: rgba(15, 23, 42, 0.86);
+        border: 1px solid rgba(148, 163, 184, 0.20); font-size: 12px; font-weight: 700; color: #cbd5e1;
+      }
+      .pvx-sheet-lang-row .pvx-lang-sel { max-width: 170px; height: 34px; font-size: 12px; padding: 0 10px; }
+
+      /* Mobile Consolidation & Luxury Polish (<= 768px) */
+      @media (max-width: 768px) {
+        .pvx-m-hide { display: none !important; }
+        .pvx-m-only { display: inline-flex !important; }
+        .pvx-core-btn.pvx-more-btn { display: inline-flex !important; }
+        .pvx-core-slot-group > .pvx-lang-sel,
+        .pvx-core-slot-group > .pvx-desk-only { display: none !important; }
+        body.pvx-has-mnav { padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important; }
+        body.pvx-has-mnav #pvxMobileNav { display: grid !important; }
+
+        /* Transform modals into ergonomic thumb-friendly Bottom Sheets on mobile */
+        #pvxTutorialBackdrop, #pvxVexoraBackdrop, #pvxLumavexBackdrop, #pvxScoresBackdrop, #pvxShareBackdrop, #pvxLegalBackdrop {
+          align-items: flex-end !important; padding: 0 !important;
+        }
+        #pvxTutorialBackdrop .pvx-tut-card,
+        #pvxVexoraBackdrop .vx-card,
+        #pvxLumavexBackdrop .vx-card,
+        #pvxScoresBackdrop .vx-card,
+        #pvxShareBackdrop .vx-card,
+        #pvxLegalBackdrop > div {
+          width: 100% !important; max-width: 100% !important;
+          border-radius: 22px 22px 0 0 !important; border-bottom: none !important;
+          padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px)) !important;
+          max-height: 86dvh !important;
+        }
+
+        /* Refine floating vocal pill on mobile so it never collides with bottom docks */
+        #pvxStudioVocalBtn {
+          top: calc(52px + env(safe-area-inset-top, 0px)) !important;
+          bottom: auto !important; left: 10px !important;
+          font-size: 10px !important; padding: 5px 10px !important;
+        }
+        /* Larger touch-friendly range slider thumbs on mobile */
+        input[type="range"]::-webkit-slider-thumb { width: 18px; height: 18px; }
+      }
+
+      .pvx-core-btn.pvx-score-btn { border-color: rgba(245, 166, 66, 0.52); background: rgba(245, 166, 66, 0.14); color: #fde68a; }
 .pvx-core-floating-bar { position: fixed; top: max(8px, env(safe-area-inset-top)); right: 10px; z-index: 99990; display: inline-flex; align-items: center; gap: 5px; padding: 4px 6px; border-radius: 999px; background: rgba(6, 12, 24, 0.94); border: 1px solid rgba(56, 189, 248, 0.34); }
 @media (max-width: 720px) { .pvx-core-btn, .pvx-lang-sel { height: 26px; padding: 0 7px; font-size: 10.5px; } .pvx-lang-sel { max-width: 66px; } }
 #pvxTutorialBackdrop, #pvxVexoraBackdrop, #pvxLumavexBackdrop { position: fixed; inset: 0; z-index: 100005; background: rgba(2, 6, 14, 0.86); display: none; align-items: center; justify-content: center; padding: 16px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
@@ -1100,7 +1206,7 @@ return { sub: s / (8 * 255), mid: m / (32 * 255), air: a / (56 * 255) };
 };
 }
 const PILLARS = [
-{ label:"01 Safe Acoustics", title:"Studio Pitch Guardrails & Warm Mastering (v0.041)", body:"Clamps extreme sub-rumble (<44 Hz) and piercing highs (>1.38 kHz) automatically, paired with a 38 Hz Butterworth HPF, -2.5 dB de-harsh presence shelf, 11.5 kHz analog air LPF, and -2.2 dBFS limiter.", spec:"38 Hz HPF · De-Harsh 3.1kHz · Safe Pitch Clamp" },
+{ label:"01 Safe Acoustics", title:"Studio Pitch Guardrails & Warm Mastering (v0.051)", body:"Clamps extreme sub-rumble (<44 Hz) and piercing highs (>1.38 kHz) automatically, paired with a 38 Hz Butterworth HPF, -2.5 dB de-harsh presence shelf, 11.5 kHz analog air LPF, and -2.2 dBFS limiter.", spec:"38 Hz HPF · De-Harsh 3.1kHz · Safe Pitch Clamp" },
 { label:"02 Natural Vocals", title:"Genre-Adaptive 4-Formant Vocal Synthesis", body:"Synthesizes natural genre-relative vocal phrasing (Soul, Cathedral Choir, Liquid DnB, Chamber Hum, Jazz, Guofeng Falsetto, Mor Lam Chant, Memphis Phonk) with parallel F1–F4 formants, soft breath, and organic vibrato.", spec:"4-Formant Tract · Breath Aspiration · Delayed Vibrato" },
 { label:"03 12×10 Variety", title:"Zero-Bias 12 Modes × 10 Rhythms (78–174 BPM)", body:"3-step anti-repeat cryptographic memory across 12 musical modes, 12 chromatic keys, 10 Euclidean rhythm archetypes, and 6 warm timbres.", spec:"12 Modes · 10 Rhythms · PRIOVEX_RNG" },
 { label:"04 Instant Pause", title:"Click-Free Pause, Shuffle & Mobile Auto-Resume", body:"Zero-click setTargetAtTime audio pausing, instant shuffle randomization, and automatic Safari/Chrome 'interrupted' AudioContext recovery.", spec:"Click-Free Pause · Mobile Auto-Resume" }
@@ -1298,7 +1404,7 @@ ctx.beginPath(); ctx.arc(pt.x * W, pt.y * H, pt.r * (1 + sub * 0.45), 0, Math.PI
 ctx.restore();
 }
 const PILLARS = [
-{ label:"01 12 Worlds", title:"Zero-Bias 12-World Color Grammar (v0.041)", body:"Full 360° dark-luxury spectrum across 12 curated palettes with 3-step anti-repeat cryptographic memory.", spec:"12 Color Worlds · PRIOVEX_RNG Anti-Repeat" },
+{ label:"01 12 Worlds", title:"Zero-Bias 12-World Color Grammar (v0.051)", body:"Full 360° dark-luxury spectrum across 12 curated palettes with 3-step anti-repeat cryptographic memory.", spec:"12 Color Worlds · PRIOVEX_RNG Anti-Repeat" },
 { label:"02 10 Geometries", title:"10 Procedural 60fps Visual Engines", body:"Composes 3D Warp Tunnels, Lissajous Knots, Phyllotaxis Galaxies, Chladni Plates, Catenary Harps, Sacred Mandalas, Gyroscopic Rings, Hyperbolic Grids, Flow Ribbons, and Prism Lattices.", spec:"10 Geometries × 4 Atmospheres" },
 { label:"03 Smooth Physics", title:"Fixed-Step Spring Physics & Starry Dust", body:"Silky spring-damper motion, coalesced max-sensitivity touch input, haptic pulse integration, and 3D Starry Dust acceleration.", spec:"Fixed-Step Springs · Max Touch · Haptics" },
 { label:"04 60fps Clean GPU", title:"Zero-Lag Rendering Discipline", body:"Zero ctx.filter, zero backdrop-filter blur over canvases, zero per-frame shadowBlur, capped 1.5x DPR, and off-screen IntersectionObserver throttling.", spec:"60fps Capped DPR · 0% Idle CPU" }
@@ -1489,6 +1595,145 @@ _telRaf = requestAnimationFrame(step);
 }
 window.PRIOVEX_TACTILE = { pulse: tactilePulse, setAudio: (on) => { _tacAudioOn = !!on; return _tacAudioOn; }, isAudioOn: () => _tacAudioOn, openLegal: openLegalModal, toggleTelemetry: toggleTelemetryDrawer };
 window.addEventListener("keydown", (e) => { if (e.ctrlKey && e.shiftKey && (e.key === "T" || e.key === "t")) { e.preventDefault(); toggleTelemetryDrawer(); } else if (e.altKey && (e.key === "x" || e.key === "X")) { e.preventDefault(); exitToHub(EXIT_HREF); } });
+
+  // ==========================================================================
+  // UNIVERSAL MOBILE QUICK SHEET & NATIVE BOTTOM TAB BAR (v0.14)
+  // ==========================================================================
+  window.PRIOVEX_MOBILE_SHEET = (function () {
+    let bd = null;
+
+    function close() {
+      if (bd) bd.classList.remove("open");
+    }
+
+    function open(ctxOpts) {
+      const opts = ctxOpts || {};
+      const isHub = !!opts.isHub;
+      const appId = opts.appId || "hub";
+      const title = opts.title || "PRIOVEX | LABS";
+      const isGame = !!opts.isGame;
+      const onGuide = opts.onGuide || null;
+
+      if (!bd) {
+        bd = document.createElement("div");
+        bd.id = "pvxSheetBackdrop";
+        bd.setAttribute("role", "dialog"); bd.setAttribute("aria-modal", "true");
+        document.body.appendChild(bd);
+        bd.addEventListener("click", (e) => { if (e.target === bd) close(); });
+        window.addEventListener("keydown", (e) => { if (e.key === "Escape" && bd.classList.contains("open")) close(); });
+      }
+
+      const hapOn = window.PRIOVEX_HAPTICS.isEnabled();
+      const sfxOn = window.PRIOVEX_TACTILE && window.PRIOVEX_TACTILE.isAudioOn();
+      const isDark = document.documentElement.getAttribute("data-theme") !== "light";
+
+      bd.innerHTML = `
+        <div class="pvx-sheet">
+          <div class="pvx-sheet-handle" aria-hidden="true"></div>
+          <div class="pvx-sheet-hdr">
+            <div>
+              <strong>${escHtml(title)}</strong>
+              <span style="display:block;">PRIOVEX | LABS · v${CORE_VERSION}</span>
+            </div>
+            <button type="button" class="vx-close" id="pvxShCloseBtn">&#10005; Done</button>
+          </div>
+          <div class="pvx-sheet-lang-row">
+            <span>&#127760; Language</span>
+            <span id="pvxSheetLangMount"></span>
+          </div>
+          <div class="pvx-sheet-grid" id="pvxSheetActions">
+            <button type="button" class="pvx-sheet-btn hi" id="pvxMsShare">&#8599; Share</button>
+            <button type="button" class="pvx-sheet-btn ${hapOn ? "on" : ""}" data-pvx-haptics="1">${hapOn ? "&#128243; Haptics: ON" : "&#128243; Haptics: OFF"}</button>
+            <button type="button" class="pvx-sheet-btn" id="pvxMsFull">&#x26F6; Fullscreen</button>
+            ${isHub ? `<button type="button" class="pvx-sheet-btn ${sfxOn ? "on" : ""}" id="pvxMsSfx">${sfxOn ? "&#128266; Click SFX: ON" : "&#128264; Click SFX: OFF"}</button>` : ""}
+            ${isHub ? `<button type="button" class="pvx-sheet-btn" id="pvxMsTheme">${isDark ? "&#9788; Light Mode" : "&#9790; Dark Mode"}</button>` : ""}
+            ${isHub ? `<button type="button" class="pvx-sheet-btn gold" id="pvxMsRanks">&#127942; Rankings</button>` : ""}
+            ${isHub ? `<button type="button" class="pvx-sheet-btn" id="pvxMsLegal">Legal &amp; IP</button>` : ""}
+            ${isHub ? `<button type="button" class="pvx-sheet-btn" id="pvxMsTel">Telemetry</button>` : ""}
+            ${(!isHub && isGame) ? `<button type="button" class="pvx-sheet-btn gold" id="pvxMsScores">&#127942; High Scores</button>` : ""}
+            ${(!isHub && onGuide) ? `<button type="button" class="pvx-sheet-btn" id="pvxMsGuide">? Quick Guide</button>` : ""}
+            ${!isHub ? `<button type="button" class="pvx-sheet-btn danger" id="pvxMsExit">&#10005; Exit to ${IS_GAME_FLAT ? "Games" : (IS_PG_FLAT ? "Playground" : "Home")}</button>` : ""}
+          </div>
+        </div>`;
+
+      const lMount = bd.querySelector("#pvxSheetLangMount");
+      if (lMount) lMount.appendChild(window.PRIOVEX_I18N.buildLangSelect());
+
+      bd.querySelector("#pvxShCloseBtn").onclick = close;
+      bd.querySelector("#pvxMsShare").onclick = () => { close(); window.PRIOVEX_SHARE.share({ id: appId }); };
+      bd.querySelector("#pvxMsFull").onclick = () => { close(); toggleFullscreen(null); };
+
+      const msSfx = bd.querySelector("#pvxMsSfx");
+      if (msSfx) msSfx.onclick = () => {
+        const next = window.PRIOVEX_TACTILE.setAudio(!window.PRIOVEX_TACTILE.isAudioOn());
+        msSfx.classList.toggle("on", next);
+        msSfx.innerHTML = next ? "&#128266; Click SFX: ON" : "&#128264; Click SFX: OFF";
+        const hdrSfx = document.getElementById("tactile-sfx-toggle");
+        if (hdrSfx) { hdrSfx.classList.toggle("on", next); hdrSfx.textContent = next ? "SFX: ON" : "SFX"; }
+      };
+      const msTheme = bd.querySelector("#pvxMsTheme");
+      if (msTheme) msTheme.onclick = () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        msTheme.innerHTML = next === "dark" ? "&#9788; Light Mode" : "&#9790; Dark Mode";
+      };
+      const msRanks = bd.querySelector("#pvxMsRanks");
+      if (msRanks) msRanks.onclick = () => { close(); window.PRIOVEX_SCORES.openLeaderboard("heat"); };
+      const msLegal = bd.querySelector("#pvxMsLegal");
+      if (msLegal) msLegal.onclick = () => { close(); window.PRIOVEX_TACTILE.openLegal(); };
+      const msTel = bd.querySelector("#pvxMsTel");
+      if (msTel) msTel.onclick = () => { close(); window.PRIOVEX_TACTILE.toggleTelemetry(); };
+      const msScores = bd.querySelector("#pvxMsScores");
+      if (msScores) msScores.onclick = () => { close(); window.PRIOVEX_SCORES.openLeaderboard(appId); };
+      const msGuide = bd.querySelector("#pvxMsGuide");
+      if (msGuide && onGuide) msGuide.onclick = () => { close(); onGuide(); };
+      const msExit = bd.querySelector("#pvxMsExit");
+      if (msExit) msExit.onclick = () => { close(); exitToHub(EXIT_HREF); };
+
+      window.PRIOVEX_HAPTICS.syncButtons();
+      bd.classList.add("open");
+      window.PRIOVEX_HAPTICS.trigger("tap");
+    }
+
+    return { open, close };
+  })();
+
+  function mountMobileBottomNav() {
+    if (document.getElementById("pvxMobileNav")) return;
+    const p = (window.location.pathname || "").toLowerCase();
+    const isGames = p.endsWith("games.html");
+    const isPg = p.endsWith("playground.html");
+    const isApps = p.endsWith("apps.html");
+    const isHome = !isGames && !isPg && !isApps && !p.endsWith("privacy.html");
+
+    const nav = document.createElement("nav");
+    nav.id = "pvxMobileNav";
+    nav.setAttribute("aria-label", "Mobile Navigation");
+    nav.innerHTML = `
+      <a href="./index.html" class="mn-item${isHome ? " active" : ""}">
+        <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+        <span data-i18n="nav_home">Home</span>
+      </a>
+      <a href="./games.html" class="mn-item${isGames ? " active-gm" : ""}">
+        <svg viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="11" rx="4"/><path d="M6.5 12.5h4M8.5 10.5v4"/><circle cx="15.5" cy="11.5" r="0.9"/><circle cx="17.5" cy="13.5" r="0.9"/></svg>
+        <span data-i18n="nav_games">Games</span>
+      </a>
+      <a href="./playground.html" class="mn-item${isPg ? " active" : ""}">
+        <svg viewBox="0 0 24 24"><path d="M4 12h2l2-5 3 10 3-7 2 4 2-2h2"/></svg>
+        <span data-i18n="nav_pg">Sounds</span>
+      </a>
+      <a href="./apps.html" class="mn-item${isApps ? " active" : ""}">
+        <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg>
+        <span data-i18n="nav_all">All</span>
+      </a>
+      <button type="button" class="mn-item rk" data-pvx-scores="heat">
+        <svg viewBox="0 0 24 24"><path d="M6 9H4a2 2 0 0 1 0-4h2"/><path d="M18 9h2a2 2 0 0 0 0-4h-2"/><path d="M6 4h12v6a6 6 0 0 1-12 0V4z"/><path d="M12 16v4M8 20h8"/></svg>
+        <span data-i18n="nav_ranks">Ranks</span>
+      </button>`;
+    document.body.appendChild(nav);
+    document.body.classList.add("pvx-has-mnav");
+  }
+
 async function bootCore() {
 let _pressedEl = null;
 document.addEventListener("pointerdown", (e) => {
@@ -1521,6 +1766,20 @@ level: sh.getAttribute("data-share-level") || undefined
 });
 return;
 }
+const mn = e.target.closest("[data-pvx-menu]");
+if (mn && window.PRIOVEX_MOBILE_SHEET) {
+e.preventDefault(); e.stopPropagation();
+const csM = document.querySelector("script[data-pvx-app]");
+const aidM = csM ? csM.getAttribute("data-pvx-app") : "hub";
+window.PRIOVEX_MOBILE_SHEET.open({
+isHub: aidM === "hub",
+appId: aidM,
+isGame: IS_GAME_FLAT,
+title: mn.getAttribute("data-menu-title") || (aidM === "hub" ? "Quick Settings" : document.title.split("—")[0].split("|")[0].trim()),
+onGuide: (window.PRIOVEX_HUB && window.PRIOVEX_HUB.openTutorial) ? window.PRIOVEX_HUB.openTutorial : null
+});
+return;
+}
 const ex = e.target.closest("[data-pvx-exit]");
 if (ex) { e.preventDefault(); window.PRIOVEX_HAPTICS.trigger("tap"); exitToHub(ex.getAttribute("data-pvx-exit") || EXIT_HREF); }
 });
@@ -1545,6 +1804,9 @@ const cs = document.querySelector("script[data-pvx-app]");
 const appId = cs ? cs.getAttribute("data-pvx-app") : null;
 if (appId && appId !== "hub") window.PRIOVEX_RANK.recordActivity(appId.replace(/^pg-/, ""), 2);
 const hasUnifiedBar = !!document.getElementById("pvxUnifiedBar");
+if (appId === "hub") {
+mountMobileBottomNav();
+}
 if (appId && appId !== "hub") {
 const meta = getCatalog().find((a) => a.id === appId || ("pg-" + a.id) === appId) || { id: appId, title: document.title };
 const tut = createTutorialController(meta);
@@ -1555,16 +1817,19 @@ if (!hasUnifiedBar && !appId.startsWith("pg-")) {
 const slot = document.getElementById("priovexCoreSlot");
 const group = document.createElement("div");
 group.className = slot ? "pvx-core-slot-group" : "pvx-core-floating-bar";
-group.appendChild(window.PRIOVEX_I18N.buildLangSelect());
-const hapBtn = document.createElement("button"); hapBtn.type = "button"; hapBtn.className = "pvx-core-btn";
+const langEl = window.PRIOVEX_I18N.buildLangSelect();
+langEl.classList.add("pvx-desk-only");
+group.appendChild(langEl);
+const hapBtn = document.createElement("button"); hapBtn.type = "button"; hapBtn.className = "pvx-core-btn pvx-desk-only";
 hapBtn.setAttribute("data-pvx-haptics", "1"); hapBtn.setAttribute("data-compact", "1"); hapBtn.title = "Toggle Haptic Feedback";
 group.appendChild(hapBtn);
 if (IS_GAME_FLAT) {
-const sBtn = document.createElement("button"); sBtn.type = "button"; sBtn.className = "pvx-core-btn pvx-score-btn"; sBtn.innerHTML = "&#127942; Scores"; sBtn.setAttribute("data-pvx-scores", appId); group.appendChild(sBtn);
+const sBtn = document.createElement("button"); sBtn.type = "button"; sBtn.className = "pvx-core-btn pvx-score-btn pvx-desk-only"; sBtn.innerHTML = "&#127942; Scores"; sBtn.setAttribute("data-pvx-scores", appId); group.appendChild(sBtn);
 }
-const shBtn = document.createElement("button"); shBtn.type = "button"; shBtn.className = "pvx-core-btn pvx-share-btn"; shBtn.innerHTML = "&#8599; Share"; shBtn.setAttribute("data-pvx-share", appId); shBtn.title = "Share this experience"; group.appendChild(shBtn);
-const gBtn = document.createElement("button"); gBtn.type = "button"; gBtn.className = "pvx-core-btn"; gBtn.textContent = "? Guide"; gBtn.onclick = () => tut.open(0); group.appendChild(gBtn);
-const fBtn = document.createElement("button"); fBtn.type = "button"; fBtn.className = "pvx-core-btn"; fBtn.innerHTML = "&#x26F6; Full"; fBtn.onclick = () => toggleFullscreen(null); group.appendChild(fBtn);
+const shBtn = document.createElement("button"); shBtn.type = "button"; shBtn.className = "pvx-core-btn pvx-share-btn pvx-desk-only"; shBtn.innerHTML = "&#8599; Share"; shBtn.setAttribute("data-pvx-share", appId); shBtn.title = "Share this experience"; group.appendChild(shBtn);
+const gBtn = document.createElement("button"); gBtn.type = "button"; gBtn.className = "pvx-core-btn pvx-desk-only"; gBtn.textContent = "? Guide"; gBtn.onclick = () => tut.open(0); group.appendChild(gBtn);
+const fBtn = document.createElement("button"); fBtn.type = "button"; fBtn.className = "pvx-core-btn pvx-desk-only"; fBtn.innerHTML = "&#x26F6; Full"; fBtn.onclick = () => toggleFullscreen(null); group.appendChild(fBtn);
+const moreBtn = document.createElement("button"); moreBtn.type = "button"; moreBtn.className = "pvx-core-btn pvx-more-btn"; moreBtn.innerHTML = "&#8943;"; moreBtn.title = "Menu (Share, Haptics, Language, Guide, Fullscreen)"; moreBtn.setAttribute("data-pvx-menu", "1"); moreBtn.setAttribute("data-menu-title", meta.title || "Controls"); group.appendChild(moreBtn);
 const xBtn = document.createElement("button"); xBtn.type = "button"; xBtn.className = "pvx-core-btn pvx-exit-btn"; xBtn.innerHTML = "&#10005; Exit"; xBtn.title = "Quick Exit (Alt+X)"; xBtn.onclick = () => { window.PRIOVEX_HAPTICS.trigger("tap"); exitToHub(EXIT_HREF); }; group.appendChild(xBtn);
 if (slot) slot.appendChild(group); else document.body.appendChild(group);
 }

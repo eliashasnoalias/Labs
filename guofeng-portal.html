@@ -6,7 +6,7 @@
  <meta name="theme-color" content="#06070c" />
  <title>GUOFENG PORTAL (国风声景) — Chinese Acoustic Sanctuary | PRIOVEX | LABS</title>
  <link rel="canonical" href="https://labs.priovex.app/guofeng-portal.html" />
-   <link rel="preload" href="./priovex-core.js?v=0.13" as="script" />
+   <link rel="preload" href="./priovex-core.js?v=0.14" as="script" />
   <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
   <link rel="icon" type="image/png" href="./favicon.png" />
  <style>
@@ -100,7 +100,27 @@
   #toast { position:fixed; top:56px; left:50%; transform:translateX(-50%); z-index:95; background:var(--panel); border:1px solid var(--gold); color:var(--gold); padding:6px 14px; border-radius:999px; font-size:11px; font-weight:700; opacity:0; pointer-events:none; transition:opacity 0.2s; }
   #toast.show { opacity:1; }
   @media (max-width:720px) { .title-cn { display:none; } .gz-grid { height:56px; gap:2px; } .gz-k { display:none; } .drawer { width:calc(100vw - 20px); bottom:100px; } }
- </style>
+ 
+  @media (max-width: 768px) {
+    .top-bar {
+      top: max(6px, env(safe-area-inset-top)); left: 8px; right: 8px;
+      padding: 6px 8px; border-radius: 14px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.56);
+    }
+    .hbtn { height: 28px; padding: 0 9px; font-size: 10.5px; }
+    #recBtn { display: none !important; }
+    #startupOverlay, #entryOverlay, #startOverlay, #igniteOverlay { align-items: flex-end; padding: 0; }
+    .start-card {
+      max-width: 100%; border-radius: 22px 22px 0 0; border-bottom: none;
+      padding: 22px 18px calc(22px + env(safe-area-inset-bottom, 0px));
+    }
+    .drawer, .dock {
+      border-radius: 20px 20px 0 0 !important;
+      padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    }
+  }
+
+</style>
 </head>
 <body class="drawer-closed">
  <canvas id="gfCanvas"></canvas>
@@ -178,7 +198,7 @@
   <div id="gzTray" class="gz-tray"><div id="gzGrid" class="gz-grid"></div></div>
  </section>
 
- <script src="./priovex-core.js?v=0.13" data-pvx-app="guofeng-portal"></script>
+ <script src="./priovex-core.js?v=0.14" data-pvx-app="guofeng-portal"></script>
  <script>
     (() => {
       "use strict";
