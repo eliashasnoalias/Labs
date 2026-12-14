@@ -5,99 +5,99 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <meta name="theme-color" content="#04040a" />
 <title>NULLSPACE — 3D Vector Void &amp; Gravity-Slingshot Game | PRIOVEX | LABS</title>
-<meta name="description" content="Bend gravity wells inside an algorithmic LUMAVEX™ vector void to slingshot incoming Void Pulses into golden Harmonic Anchors with VEXORA™ neutral-entry adaptive audio." />
+<meta name="description" content="Bend gravity wells inside an algorithmic vector void to slingshot incoming Void Pulses into golden Harmonic Anchors with neutral-entry adaptive audio." />
 <link rel="canonical" href="https://labs.priovex.app/game-nullspace.html" />
 <link rel="icon" type="image/png" href="./favicon.png" />
 <style>
-  :root {
-    --bg: #04040a; --panel: rgba(9, 11, 22, 0.94); --border: rgba(168, 85, 247, 0.34);
-    --ink: #f8fafc; --muted: #94a3b8; --violet: #a855f7; --cyan: #22d3ee; --gold: #f5a642; --rose: #fb7185;
-    --font: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
-    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
-  html, body { width: 100%; height: 100%; height: 100dvh; overflow: hidden; background: var(--bg); color: var(--ink); font-family: var(--font); touch-action: none; }
-  #voidCanvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 1; touch-action: none; cursor: crosshair; }
+ :root {
+  --bg: #04040a; --panel: rgba(9, 11, 22, 0.94); --border: rgba(168, 85, 247, 0.34);
+  --ink: #f8fafc; --muted: #94a3b8; --violet: #a855f7; --cyan: #22d3ee; --gold: #f5a642; --rose: #fb7185;
+  --font: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+ }
+ * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
+ html, body { width: 100%; height: 100%; height: 100dvh; overflow: hidden; background: var(--bg); color: var(--ink); font-family: var(--font); touch-action: none; }
+ #voidCanvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 1; touch-action: none; cursor: crosshair; }
 
-  .top-hud {
-    position: fixed; top: max(8px, env(safe-area-inset-top)); left: 10px; right: 10px; z-index: 25;
-    display: flex; align-items: center; justify-content: space-between; gap: 6px;
-    padding: 6px 10px; border-radius: 12px; background: var(--panel); border: 1px solid var(--border);
-  }
-  .hud-l { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-  .hud-l img { height: 22px; width: auto; display: block; }
-  .g-name { font-family: var(--mono); font-size: 12px; font-weight: 900; letter-spacing: 0.16em; color: #d8b4fe; }
-  .hud-r { display: flex; align-items: center; gap: 5px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  .hud-r::-webkit-scrollbar { display: none; }
-  .hud-r > * { flex-shrink: 0; }
-  .chip {
-    display: inline-flex; align-items: baseline; gap: 4px; padding: 3px 8px; border-radius: 999px;
-    background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.10);
-    font-family: var(--mono); font-size: 10px; color: var(--muted); white-space: nowrap;
-  }
-  .chip strong { color: #fff; font-size: 12px; }
-  .chip.gold strong { color: var(--gold); }
-  .hbtn {
-    appearance: none; border: 1px solid var(--border); background: rgba(18, 16, 36, 0.94);
-    color: var(--ink); font-size: 10.5px; font-weight: 700; height: 28px; padding: 0 9px; border-radius: 999px; cursor: pointer; white-space: nowrap;
-  }
-  .hbtn:hover { border-color: var(--cyan); color: #fff; }
-  .hbtn.on { background: rgba(34, 211, 238, 0.20); border-color: var(--cyan); color: #e0f2fe; }
+ .top-hud {
+  position: fixed; top: max(8px, env(safe-area-inset-top)); left: 10px; right: 10px; z-index: 25;
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  padding: 6px 10px; border-radius: 12px; background: var(--panel); border: 1px solid var(--border);
+ }
+ .hud-l { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+ .hud-l img { height: 22px; width: auto; display: block; }
+ .g-name { font-family: var(--mono); font-size: 12px; font-weight: 900; letter-spacing: 0.16em; color: #d8b4fe; }
+ .hud-r { display: flex; align-items: center; gap: 5px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+ .hud-r::-webkit-scrollbar { display: none; }
+ .hud-r > * { flex-shrink: 0; }
+ .chip {
+  display: inline-flex; align-items: baseline; gap: 4px; padding: 3px 8px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.10);
+  font-family: var(--mono); font-size: 10px; color: var(--muted); white-space: nowrap;
+ }
+ .chip strong { color: #fff; font-size: 12px; }
+ .chip.gold strong { color: var(--gold); }
+ .hbtn {
+  appearance: none; border: 1px solid var(--border); background: rgba(18, 16, 36, 0.94);
+  color: var(--ink); font-size: 10.5px; font-weight: 700; height: 28px; padding: 0 9px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+ }
+ .hbtn:hover { border-color: var(--cyan); color: #fff; }
+ .hbtn.on { background: rgba(34, 211, 238, 0.20); border-color: var(--cyan); color: #e0f2fe; }
 
-  .bot-bar {
-    position: fixed; left: 50%; bottom: max(10px, env(safe-area-inset-bottom)); transform: translateX(-50%);
-    z-index: 25; display: flex; align-items: center; gap: 8px;
-    padding: 6px 12px; border-radius: 999px; background: var(--panel); border: 1px solid var(--border);
-    max-width: calc(100vw - 16px);
-  }
-  .col-btn {
-    appearance: none; border: 1px solid rgba(168, 85, 247, 0.5); background: rgba(168, 85, 247, 0.14);
-    color: var(--muted); font-family: var(--mono); font-size: 10.5px; font-weight: 800; padding: 6px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap;
-  }
-  .col-btn.ready { background: linear-gradient(135deg, #a855f7, #22d3ee); border-color: #fff; color: #04040a; box-shadow: 0 0 16px rgba(168, 85, 247, 0.5); }
-  .track { width: 84px; height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.10); overflow: hidden; }
-  #colFill { width: 0%; height: 100%; background: linear-gradient(90deg, #22d3ee, #a855f7, #f5a642); }
-  .hp-hearts { font-family: var(--mono); font-size: 11px; color: var(--cyan); letter-spacing: 0.12em; }
+ .bot-bar {
+  position: fixed; left: 50%; bottom: max(10px, env(safe-area-inset-bottom)); transform: translateX(-50%);
+  z-index: 25; display: flex; align-items: center; gap: 8px;
+  padding: 6px 12px; border-radius: 999px; background: var(--panel); border: 1px solid var(--border);
+  max-width: calc(100vw - 16px);
+ }
+ .col-btn {
+  appearance: none; border: 1px solid rgba(168, 85, 247, 0.5); background: rgba(168, 85, 247, 0.14);
+  color: var(--muted); font-family: var(--mono); font-size: 10.5px; font-weight: 800; padding: 6px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+ }
+ .col-btn.ready { background: linear-gradient(135deg, #a855f7, #22d3ee); border-color: #fff; color: #04040a; box-shadow: 0 0 16px rgba(168, 85, 247, 0.5); }
+ .track { width: 84px; height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.10); overflow: hidden; }
+ #colFill { width: 0%; height: 100%; background: linear-gradient(90deg, #22d3ee, #a855f7, #f5a642); }
+ .hp-hearts { font-family: var(--mono); font-size: 11px; color: var(--cyan); letter-spacing: 0.12em; }
 
-  .overlay {
-    position: fixed; inset: 0; z-index: 45; display: flex; align-items: center; justify-content: center;
-    padding: 18px; background: radial-gradient(circle at 50% 42%, rgba(20, 12, 42, 0.86), rgba(4, 4, 10, 0.96));
-    transition: opacity 0.28s ease, visibility 0.28s ease;
-  }
-  .overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-  .card {
-    width: min(440px, 100%); padding: 24px 22px 20px; border-radius: 20px; background: var(--panel);
-    border: 1px solid var(--border); box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78); text-align: center;
-    display: flex; flex-direction: column; align-items: center; gap: 13px;
-  }
-  .card h1 {
-    font-size: clamp(26px, 6vw, 40px); font-weight: 900; letter-spacing: 0.18em;
-    background: linear-gradient(90deg, #f8fafc, #a855f7, #22d3ee); -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
-  .card p { font-size: 13px; color: var(--muted); line-height: 1.54; max-width: 38ch; }
-  .cta {
-    width: 100%; height: 46px; border-radius: 12px; border: none; cursor: pointer;
-    background: linear-gradient(135deg, #a855f7, #0ea5e9); color: #fff;
-    font-family: var(--mono); font-size: 13px; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase;
-  }
-  .stats-end {
-    display: none; width: 100%; grid-template-columns: repeat(3, 1fr); gap: 8px;
-    padding: 9px; border-radius: 10px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); font-family: var(--mono);
-  }
-  .stats-end.show { display: grid; }
-  .stats-end span { display: block; font-size: 9px; color: var(--muted); }
-  .stats-end strong { font-size: 16px; color: #fff; }
-  #toast {
-    position: fixed; top: 56px; left: 50%; transform: translateX(-50%) translateY(-8px); z-index: 60;
-    background: var(--panel); border: 1px solid var(--violet); color: #fff; padding: 6px 14px; border-radius: 999px;
-    font-size: 11px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s;
-  }
-  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-  @media (max-width: 680px) {
-    .top-hud { padding: 5px 8px; }
-    .g-name { display: none; }
-    .hbtn { height: 26px; padding: 0 7px; font-size: 10px; }
-  }
+ .overlay {
+  position: fixed; inset: 0; z-index: 45; display: flex; align-items: center; justify-content: center;
+  padding: 18px; background: radial-gradient(circle at 50% 42%, rgba(20, 12, 42, 0.86), rgba(4, 4, 10, 0.96));
+  transition: opacity 0.28s ease, visibility 0.28s ease;
+ }
+ .overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+ .card {
+  width: min(440px, 100%); padding: 24px 22px 20px; border-radius: 20px; background: var(--panel);
+  border: 1px solid var(--border); box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78); text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 13px;
+ }
+ .card h1 {
+  font-size: clamp(26px, 6vw, 40px); font-weight: 900; letter-spacing: 0.18em;
+  background: linear-gradient(90deg, #f8fafc, #a855f7, #22d3ee); -webkit-background-clip: text; background-clip: text; color: transparent;
+ }
+ .card p { font-size: 13px; color: var(--muted); line-height: 1.54; max-width: 38ch; }
+ .cta {
+  width: 100%; height: 46px; border-radius: 12px; border: none; cursor: pointer;
+  background: linear-gradient(135deg, #a855f7, #0ea5e9); color: #fff;
+  font-family: var(--mono); font-size: 13px; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase;
+ }
+ .stats-end {
+  display: none; width: 100%; grid-template-columns: repeat(3, 1fr); gap: 8px;
+  padding: 9px; border-radius: 10px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); font-family: var(--mono);
+ }
+ .stats-end.show { display: grid; }
+ .stats-end span { display: block; font-size: 9px; color: var(--muted); }
+ .stats-end strong { font-size: 16px; color: #fff; }
+ #toast {
+  position: fixed; top: 56px; left: 50%; transform: translateX(-50%) translateY(-8px); z-index: 60;
+  background: var(--panel); border: 1px solid var(--violet); color: #fff; padding: 6px 14px; border-radius: 999px;
+  font-size: 11px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s;
+ }
+ #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+ @media (max-width: 680px) {
+  .top-hud { padding: 5px 8px; }
+  .g-name { display: none; }
+  .hbtn { height: 26px; padding: 0 7px; font-size: 10px; }
+ }
 </style>
 </head>
 <body>
@@ -106,52 +106,50 @@
 <div id="toast" role="status" aria-live="polite"></div>
 
 <header class="top-hud">
-  <div class="hud-l">
-    <a href="./index.html" target="_top" title="PRIOVEX | LABS Home"><img data-pvx-logo="wide" src="./priovex-logo-wide.webp" alt="PRIOVEX | LABS" /></a>
-    <span class="g-name">NULLSPACE</span>
-  </div>
-  <div class="hud-r">
-    <span class="chip"><span data-i18n="lbl_score">SCORE</span> <strong id="scVal">0</strong></span>
-    <span class="chip gold"><span data-i18n="lbl_wave">WAVE</span> <strong id="wvVal">1</strong></span>
-    <span class="chip"><span data-i18n="lbl_best">BEST</span> <strong id="bsVal">0</strong></span>
-    <button type="button" id="audioBtn" class="hbtn on">Audio: ON</button>
-    <button type="button" id="seedBtn" class="hbtn">&#8635; Seed</button>
-    <button type="button" id="recBtn" class="hbtn">&#9679; Rec</button>
-    <div id="priovexCoreSlot"></div>
-  </div>
+ <div class="hud-l">
+  <a href="./index.html" target="_top" title="PRIOVEX | LABS Home"><img data-pvx-logo="wide" src="./priovex-logo-wide.webp" alt="PRIOVEX | LABS" /></a>
+  <span class="g-name">NULLSPACE</span>
+ </div>
+ <div class="hud-r">
+  <span class="chip"><span data-i18n="lbl_score">SCORE</span> <strong id="scVal">0</strong></span>
+  <span class="chip gold"><span data-i18n="lbl_wave">WAVE</span> <strong id="wvVal">1</strong></span>
+  <span class="chip"><span data-i18n="lbl_best">BEST</span> <strong id="bsVal">0</strong></span>
+  <button type="button" id="pauseBtn" class="hbtn" title="Instant Pause (P)">&#9646;&#9646; Pause</button>
+  <button type="button" id="audioBtn" class="hbtn on">Audio: ON</button>
+  <button type="button" id="seedBtn" class="hbtn">&#127922; Shuffle</button>
+  <button type="button" id="recBtn" class="hbtn">&#9679; Rec</button>
+  <div id="priovexCoreSlot"></div>
+ </div>
 </header>
 
 <div class="bot-bar">
-  <span class="hp-hearts" id="shieldEl">SHIELD ◆◆◆</span>
-  <button type="button" id="collapseBtn" class="col-btn">COLLAPSE (0%)</button>
-  <div class="track"><div id="colFill"></div></div>
+ <span class="hp-hearts" id="shieldEl">SHIELD ◆◆◆</span>
+ <button type="button" id="collapseBtn" class="col-btn">COLLAPSE (0%)</button>
+ <div class="track"><div id="colFill"></div></div>
 </div>
 
 <section id="overlay" class="overlay" aria-label="Nullspace Start">
-  <div class="card">
-    <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;">
-      <span class="vexora-badge-pill" data-vexora-info role="button" tabindex="0"><span class="vx-kicker">AUDIO .021</span><span class="vx-name">VEXORA&trade;</span><span class="vexora-q-btn" aria-hidden="true">?</span></span>
-      <span class="lumavex-badge-pill" data-lumavex-info role="button" tabindex="0"><span class="lx-kicker">VISUALS .021</span><span class="lx-name">LUMAVEX&trade;</span><span class="lumavex-q-btn" aria-hidden="true">?</span></span>
-    </div>
-    <h1 id="ovTitle">NULLSPACE</h1>
-    <p id="ovDesc">Hold anywhere in the void to open a Gravitational Well. Curve incoming Void Pulses away from the Central Core and slingshot them into golden Harmonic Anchors.</p>
-    <div class="stats-end" id="endBox">
-      <div><span>SCORE</span><strong id="eSc">0</strong></div>
-      <div><span>WAVE</span><strong id="eWv">1</strong></div>
-      <div><span>BEST</span><strong id="eBs">0</strong></div>
-    </div>
-    <div id="seedInfo" style="font-family:var(--mono);font-size:10.5px;color:#c084fc;">Generating Void Seed...</div>
-    <button type="button" id="startBtn" class="cta" data-i18n="btn_start">Enter Nullspace</button>
-    <div style="font-size:10.5px;color:var(--muted);opacity:0.8;">Hold &amp; drag to warp gravity &middot; Space / Collapse at 100% &middot; Best with headphones</div>
+ <div class="card">
+  
+  <h1 id="ovTitle">NULLSPACE</h1>
+  <p id="ovDesc">Hold anywhere in the void to open a Gravitational Well. Curve incoming Void Pulses away from the Central Core and slingshot them into golden Harmonic Anchors.</p>
+  <div class="stats-end" id="endBox">
+   <div><span>SCORE</span><strong id="eSc">0</strong></div>
+   <div><span>WAVE</span><strong id="eWv">1</strong></div>
+   <div><span>BEST</span><strong id="eBs">0</strong></div>
   </div>
+  <div id="seedInfo" style="font-family:var(--mono);font-size:10.5px;color:#c084fc;">Generating Void Seed...</div>
+  <button type="button" id="startBtn" class="cta" data-i18n="btn_start">Enter Nullspace</button>
+  <div style="font-size:10.5px;color:var(--muted);opacity:0.8;">Hold &amp; drag to warp gravity &middot; Space / Collapse at 100% &middot; Best with headphones</div>
+ </div>
 </section>
 
-<script src="./priovex-core.js?v=0.11" data-pvx-app="nullspace"></script>
+<script src="./priovex-core.js?v=0.12" data-pvx-app="nullspace"></script>
 <script>
 (() => {
   "use strict";
 
-  // Neutral-Tone VEXORA™ Adaptive Audio (Warm Open Fifths / Sine-Triangle, Zero Distortion)
+  // Neutral-Tone  Adaptive Audio (Warm Open Fifths / Sine-Triangle, Zero Distortion)
   const NEUTRAL_BANKS = [
     { name: "Neutral Fifths",  notes: [220.00, 293.66, 329.63, 440.00, 493.88, 587.33] },
     { name: "Open Lydian",     notes: [261.63, 329.63, 392.00, 493.88, 523.25, 587.33] },
@@ -242,7 +240,7 @@
   const nsVex = window.PRIOVEX_VEXORA ? window.PRIOVEX_VEXORA.createSession({ scope: "nullspace" }) : null;
 
   const st = {
-    running: false, score: 0, wave: 1, shields: 3, charge: 0, time: 0, collapseWave: 0,
+    running: false, paused: false, score: 0, wave: 1, shields: 3, charge: 0, time: 0, collapseWave: 0,
     seed: null, well: { active: false, x: 0.5, y: 0.5, power: 0 },
     pulses: [], anchors: [], sparks: []
   };
@@ -259,9 +257,9 @@
     st.seed = window.PRIOVEX_LUMAVEX ? window.PRIOVEX_LUMAVEX.createSeed() : null;
     if (nsVex) nsVex.reroll();
     syncBank();
-    const label = `${activeBank.name} · ${st.seed ? st.seed.geometry : "Vector Void"} [${st.seed ? st.seed.hash : "LMX-VOID"}]`;
-    document.getElementById("seedInfo").textContent = "Seed: " + label;
-    if (!silent) showToast("Nullspace Seed: " + label);
+    const label = `${activeBank.name} · ${st.seed ? st.seed.harmony : "Vector Void"}`;
+    document.getElementById("seedInfo").textContent = label;
+    if (!silent) showToast(label);
   }
 
   function syncHud() {
@@ -328,7 +326,7 @@
     if (nsVex) nsVex.stop();
     if (window.PRIOVEX_SCORES) { const r = window.PRIOVEX_SCORES.submit("nullspace", st.score, { level: st.wave, combo: st.wave, seed: st.seed ? st.seed.hash : "VOID" }); savedBest = r.best; } else if (st.score > savedBest) { savedBest = st.score; }
     document.getElementById("ovTitle").textContent = "CORE BREACHED";
-    document.getElementById("ovDesc").textContent = "A fresh LUMAVEX™ vector void and VEXORA™ harmonic bank are ready.";
+    document.getElementById("ovDesc").textContent = "A fresh  vector void and  harmonic bank are ready.";
     document.getElementById("eSc").textContent = String(st.score);
     document.getElementById("eWv").textContent = String(st.wave);
     document.getElementById("eBs").textContent = String(savedBest);
@@ -347,7 +345,8 @@
   function step(now) {
     if (document.hidden) { rafId = null; return; }
     rafId = requestAnimationFrame(step);
-    const dt = lastTs ? Math.min(0.05, (now - lastTs) / 1000) : 0.016;
+    if (st.paused) { lastTs = now; return; }
+    const dt = window.PRIOVEX_PHYSICS ? window.PRIOVEX_PHYSICS.clampDt(lastTs ? (now - lastTs) / 1000 : 0.016) : 0.016;
     lastTs = now; st.time += dt;
     if (st.collapseWave > 0) st.collapseWave = Math.max(0, st.collapseWave - dt * 1.8);
     st.well.power += ((st.well.active ? 1 : 0) - st.well.power) * Math.min(1, dt * 12);
@@ -413,7 +412,7 @@
       }
     }
 
-    // Draw Void Backdrop + Live LUMAVEX™ Geometry
+    // Draw Void Backdrop + Live  Geometry
     const bg = ctx.createRadialGradient(cx, cy, 8, cx, cy, Math.max(W, H) * 0.78);
     bg.addColorStop(0, pal.bg1); bg.addColorStop(1, pal.bg2);
     ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
@@ -479,7 +478,23 @@
   window.addEventListener("pointercancel", endWell, { passive: true });
   window.addEventListener("keydown", (e) => { if (e.key === " " && st.running) { e.preventDefault(); fireCollapse(); } });
 
-  document.getElementById("startBtn").addEventListener("click", startRun);
+  document.getElementById("startBtn").addEventListener("click", () => { st.paused = false; startRun(); });
+
+  function setPaused(p) {
+    if (!st.running) return;
+    st.paused = !!p;
+    if (nsVex) nsVex.setPaused(st.paused);
+    if (masterGain && ac) masterGain.gain.setTargetAtTime((!st.paused && audioOn) ? 0.82 : 0.0001, ac.currentTime, 0.025);
+    const pb = document.getElementById("pvxPauseBackdrop"), btn = document.getElementById("pauseBtn");
+    if (pb) pb.style.display = st.paused ? "flex" : "none";
+    if (btn) { btn.innerHTML = st.paused ? "&#9654; Resume" : "&#9646;&#9646; Pause"; btn.classList.toggle("on", st.paused); }
+    window.PRIOVEX_HAPTICS.trigger("pause");
+  }
+  document.getElementById("pauseBtn").addEventListener("click", () => setPaused(!st.paused));
+  document.getElementById("pvxResumeBtn").addEventListener("click", () => setPaused(false));
+  document.getElementById("pvxRestartBtn").addEventListener("click", () => { setPaused(false); rollSeed(true); startRun(); });
+  window.addEventListener("keydown", (e) => { if ((e.key === "p" || e.key === "P" || e.key === "Escape") && st.running) { e.preventDefault(); setPaused(!st.paused); } });
+
   document.getElementById("collapseBtn").addEventListener("click", fireCollapse);
   document.getElementById("seedBtn").addEventListener("click", () => rollSeed(false));
   document.getElementById("audioBtn").addEventListener("click", (e) => {
@@ -499,5 +514,16 @@
   rollSeed(true); syncHud(); rafId = requestAnimationFrame(step);
 })();
 </script>
+
+<div id="pvxPauseBackdrop" style="position:fixed;inset:0;z-index:85;background:rgba(4,7,16,0.74);display:none;align-items:center;justify-content:center;padding:18px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+ <div style="width:min(360px,100%);background:rgba(9,14,26,0.96);border:1px solid rgba(56,189,248,0.45);border-radius:18px;padding:22px;text-align:center;color:#f8fafc;box-shadow:0 24px 60px rgba(0,0,0,0.75);display:flex;flex-direction:column;gap:12px;">
+  <div style="font-family:ui-monospace,monospace;font-size:10px;color:#38bdf8;letter-spacing:0.16em;">PAUSED</div>
+  <h2 style="font-size:24px;font-weight:900;letter-spacing:0.12em;">GAME PAUSED</h2>
+  <button type="button" id="pvxResumeBtn" style="height:44px;border-radius:12px;border:none;background:linear-gradient(135deg,#22d3ee,#0ea5e9);color:#04101d;font-weight:900;font-size:13px;cursor:pointer;">&#9654; Resume</button>
+  <button type="button" id="pvxRestartBtn" style="height:40px;border-radius:12px;border:1px solid rgba(56,189,248,0.4);background:rgba(56,189,248,0.12);color:#e2f3ff;font-weight:700;font-size:12px;cursor:pointer;">&#127922; Shuffle &amp; Restart</button>
+  <button type="button" data-pvx-exit="./games.html" style="height:38px;border-radius:12px;border:1px solid rgba(251,113,133,0.5);background:rgba(88,16,34,0.6);color:#ffe4e6;font-weight:700;font-size:12px;cursor:pointer;">&#10005; Exit to Games</button>
+ </div>
+</div>
+
 </body>
 </html>

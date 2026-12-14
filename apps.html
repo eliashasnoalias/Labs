@@ -10,8 +10,8 @@
   <style>
     :root { --bg:#050811; --surface:#0c1424; --border:rgba(148,163,184,0.16); --accent:#38bdf8; --ink:#f1f5f9; --muted:#94a3b8; }
     * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
-    body { background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; min-height:100vh; line-height:1.5; }
-    .shell { max-width:1180px; margin:0 auto; padding:0 16px 56px; }
+    body { background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; min-height:100vh; line-height:1.48; }
+    .shell { max-width:1200px; margin:0 auto; padding:0 16px 56px; }
     header { position:sticky; top:0; z-index:45; display:flex; align-items:center; justify-content:space-between; gap:8px; padding:9px 0; background:rgba(5,8,17,0.96); border-bottom:1px solid var(--border); flex-wrap:wrap; }
     .brand img { height:26px; width:auto; display:block; }
     .nav { display:flex; align-items:center; gap:5px; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; }
@@ -20,19 +20,19 @@
     .pill { height:28px; padding:0 10px; border-radius:999px; background:var(--surface); border:1px solid var(--border); color:var(--ink); text-decoration:none; font-size:11px; font-weight:700; display:inline-flex; align-items:center; gap:4px; cursor:pointer; white-space:nowrap; }
     .pill.active, .pill:hover { border-color:var(--accent); color:var(--accent); }
     .pill.exit { border-color:rgba(251,113,133,0.5); color:#fecdd3; background:rgba(88,16,34,0.55); }
-    .pill.exit:hover { background:#e11d48; color:#fff; }
-    .hero { padding:24px 0 14px; }
-    .filters { display:flex; gap:6px; margin-top:14px; flex-wrap:wrap; }
-    .fbtn { height:28px; padding:0 12px; border-radius:999px; border:1px solid var(--border); background:var(--surface); color:var(--muted); font-size:11.5px; font-weight:700; cursor:pointer; }
+    .hero { padding:22px 0 12px; }
+    .filters { display:flex; gap:6px; margin-top:12px; flex-wrap:wrap; }
+    .fbtn { height:28px; padding:0 12px; border-radius:999px; border:1px solid var(--border); background:var(--surface); color:var(--muted); font-size:11px; font-weight:700; cursor:pointer; }
     .fbtn.active { border-color:var(--accent); background:rgba(56,189,248,0.16); color:#fff; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:15px; margin-top:16px; }
-    .card { background:var(--surface); border:1px solid var(--border); border-radius:16px; overflow:hidden; display:flex; flex-direction:column; }
-    .prev { position:relative; height:152px; background:#040710; border-bottom:1px solid var(--border); display:block; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(265px, 1fr)); gap:13px; margin-top:14px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:15px; overflow:hidden; display:flex; flex-direction:column; }
+    .prev { position:relative; height:132px; background:#040710; border-bottom:1px solid var(--border); display:block; }
     .prev canvas { width:100%; height:100%; display:block; }
-    .body { padding:14px 15px 15px; display:flex; flex-direction:column; gap:7px; flex:1; }
-    .cta { margin-top:auto; display:inline-flex; justify-content:center; align-items:center; height:38px; border-radius:10px; background:rgba(56,189,248,0.16); border:1px solid rgba(56,189,248,0.45); color:#fff; text-decoration:none; font-size:12.5px; font-weight:800; }
+    .rank-b { position:absolute; top:8px; left:8px; font-family:ui-monospace,monospace; font-size:10px; font-weight:900; padding:3px 8px; border-radius:999px; background:rgba(5,8,17,0.88); border:1px solid rgba(251,146,60,0.5); color:#fdba74; }
+    .body { padding:12px 13px 13px; display:flex; flex-direction:column; gap:6px; flex:1; }
+    .cta { margin-top:auto; display:inline-flex; justify-content:center; align-items:center; height:36px; border-radius:9px; background:rgba(56,189,248,0.16); border:1px solid rgba(56,189,248,0.45); color:#fff; text-decoration:none; font-size:12px; font-weight:800; }
     .cta:hover { background:linear-gradient(135deg,#38bdf8,#0ea5e9); color:#04101d; }
-    footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12px; color:var(--muted); }
+    footer { margin-top:36px; padding-top:14px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12px; color:var(--muted); }
   </style>
 </head>
 <body>
@@ -40,33 +40,35 @@
     <header>
       <a href="./index.html" class="brand"><img data-pvx-logo="wide" src="./priovex-logo-wide.webp" alt="PRIOVEX | LABS" /></a>
       <nav class="nav">
-        <a href="./index.html" class="pill" data-i18n="nav_studios">Studios</a>
+        <a href="./index.html" class="pill" data-i18n="nav_home">Home</a>
         <a href="./games.html" class="pill" data-i18n="nav_games">Games (3)</a>
         <a href="./playground.html" class="pill" data-i18n="nav_pg">Playground (8)</a>
-        <a href="./apps.html" class="pill active" data-i18n="nav_all">All Apps</a>
+        <a href="./apps.html" class="pill active" data-i18n="nav_all">All (11)</a>
+        <button type="button" class="pill" style="border-color:rgba(245,166,66,0.52);color:#fde68a;" data-pvx-scores="heat">&#127942; Rankings</button>
+        <button type="button" class="pill" data-pvx-haptics="1" data-compact="1">&#128243; ON</button>
         <span id="priovexLangSlot"></span>
-        <button type="button" class="pill" style="border-color:rgba(245,166,66,0.52);color:#fde68a;" data-pvx-scores="all">&#127942; Scores</button>
         <button type="button" class="pill" data-pvx-fullscreen title="Toggle Fullscreen">&#x26F6; Full</button>
         <button type="button" class="pill exit" data-pvx-exit="./index.html" title="Exit to Home">&#10005; Exit</button>
       </nav>
     </header>
     <section class="hero">
       <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
-        <span class="vexora-badge-pill" data-vexora-info role="button" tabindex="0"><span class="vx-kicker">AUDIO .021</span><span class="vx-name">VEXORA&trade;</span><span class="vexora-q-btn" aria-hidden="true">?</span></span>
-        <span class="lumavex-badge-pill" data-lumavex-info role="button" tabindex="0"><span class="lx-kicker">VISUALS .021</span><span class="lx-name">LUMAVEX&trade;</span><span class="lumavex-q-btn" aria-hidden="true">?</span></span>
+        <span class="vexora-badge-pill" data-vexora-info role="button" tabindex="0"><span class="vx-kicker">AUDIO .031</span><span class="vx-name">VEXORA&trade;</span><span class="vexora-q-btn" aria-hidden="true">?</span></span>
+        <span class="lumavex-badge-pill" data-lumavex-info role="button" tabindex="0"><span class="lx-kicker">VISUALS .031</span><span class="lx-name">LUMAVEX&trade;</span><span class="lumavex-q-btn" aria-hidden="true">?</span></span>
       </div>
-      <h1 style="font-size:clamp(26px,5vw,40px);margin:10px 0 6px;">PRIOVEX <span style="color:var(--accent);">Directory</span></h1>
-      <p style="color:var(--muted);font-size:14px;">All 4 Flagship Studios + 3 Standalone Games — launch any experience full-screen.</p>
+      <h1 style="font-size:clamp(24px,4.5vw,38px);margin:10px 0 6px;">PRIOVEX <span style="color:var(--accent);">Directory</span></h1>
+      <p style="color:var(--muted);font-size:13.5px;">All 4 New Releases, 4 Flagship Studios, and 3 Standalone Games — automatically sorted by live Heat Index.</p>
       <div class="filters" id="catFilters">
-        <button type="button" class="fbtn active" data-cat="all">All (7)</button>
-        <button type="button" class="fbtn" data-cat="studios" data-i18n="nav_studios">Studios (4)</button>
-        <button type="button" class="fbtn" data-cat="games" data-i18n="nav_games">Games (3)</button>
+        <button type="button" class="fbtn active" data-cat="all">All (11)</button>
+        <button type="button" class="fbtn" data-cat="new">New Releases (4)</button>
+        <button type="button" class="fbtn" data-cat="studios">Flagship Studios (4)</button>
+        <button type="button" class="fbtn" data-cat="games">Games (3)</button>
       </div>
     </section>
     <main id="appsGrid" class="grid"></main>
-    <footer><span>&copy; 2026 PRIOVEX | LABS &middot; v0.11</span><a href="./privacy.html" style="color:var(--muted);text-decoration:none;" data-i18n="lbl_privacy">Privacy</a></footer>
+    <footer><span>&copy; 2026 PRIOVEX | LABS &middot; v0.12</span><a href="./privacy.html" style="color:var(--muted);text-decoration:none;">Privacy</a></footer>
   </div>
-  <script src="./priovex-core.js?v=0.11" data-pvx-app="hub"></script>
+  <script src="./priovex-core.js?v=0.12" data-pvx-app="hub"></script>
   <script>
     (function () {
       "use strict";
@@ -74,11 +76,13 @@
       function render() {
         const g = document.getElementById("appsGrid"), esc = window.PRIOVEX_ESC || ((s) => String(s));
         if (!g || !cachedReg) return;
-        const list = activeCat === "studios" ? (cachedReg.apps || []) : (activeCat === "games" ? (cachedReg.games || []) : (cachedReg.games || []).concat(cachedReg.apps || []));
+        const apps = cachedReg.apps || [], games = cachedReg.games || [];
+        let list = activeCat === "new" ? apps.filter((a) => a.isNew) : (activeCat === "studios" ? apps.filter((a) => !a.isNew) : (activeCat === "games" ? games : apps.concat(games)));
+        if (window.PRIOVEX_RANK) list = window.PRIOVEX_RANK.sortByHeat(list);
         g.innerHTML = "";
-        list.forEach((a) => {
+        list.forEach((a, idx) => {
           const el = document.createElement("article"); el.className = "card";
-          el.innerHTML = `<a class="prev" href="./${esc(a.file)}"><canvas></canvas></a><div class="body"><div style="font-size:10.5px;color:var(--accent);font-weight:700;">${esc(a.num)} · ${esc(a.category)}</div><h2 style="font-size:18px;">${esc(a.title)}</h2><p style="font-size:13px;color:var(--muted);">${esc(a.description)}</p><a class="cta" href="./${esc(a.file)}">Open ${esc(a.title)} &rarr;</a></div>`;
+          el.innerHTML = `<a class="prev" href="./${esc(a.file)}"><canvas></canvas><span class="rank-b">#${idx + 1} &#128293; ${a._heat || a.baseHeat || 88}</span></a><div class="body"><div style="font-size:10px;color:var(--accent);font-weight:700;">${esc(a.category)}</div><h2 style="font-size:16px;">${esc(a.title)}</h2><p style="font-size:12px;color:var(--muted);">${esc(a.description)}</p><a class="cta" href="./${esc(a.file)}">Open ${esc(a.title)} &rarr;</a></div>`;
           g.appendChild(el);
           if (window.PRIOVEX_PREVIEW) window.PRIOVEX_PREVIEW.attach(el.querySelector("canvas"), a.visualTheme, a.accent, a.accentSecondary);
         });

@@ -8,453 +8,453 @@
 <link rel="canonical" href="https://labs.priovex.app/sunken-nave.html" />
 <link rel="icon" type="image/png" href="./favicon.png" />
 <style>
-  :root {
-    --abyss-0: #02050b;
-    --abyss-1: #06101d;
-    --panel-bg: rgba(5, 12, 24, 0.94);
-    --card-bg: rgba(9, 20, 38, 0.8);
-    --border: rgba(56, 189, 248, 0.24);
-    --border-violet: rgba(129, 140, 248, 0.36);
-    --cyan: #22d3ee;
-    --cyan-soft: rgba(34, 211, 238, 0.16);
-    --violet: #818cf8;
-    --emerald: #34d399;
-    --text: #eaf6ff;
-    --muted: #84a3c0;
-    --danger: #fb7185;
-    --solo: #38bdf8;
-    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  }
+ :root {
+  --abyss-0: #02050b;
+  --abyss-1: #06101d;
+  --panel-bg: rgba(5, 12, 24, 0.94);
+  --card-bg: rgba(9, 20, 38, 0.8);
+  --border: rgba(56, 189, 248, 0.24);
+  --border-violet: rgba(129, 140, 248, 0.36);
+  --cyan: #22d3ee;
+  --cyan-soft: rgba(34, 211, 238, 0.16);
+  --violet: #818cf8;
+  --emerald: #34d399;
+  --text: #eaf6ff;
+  --muted: #84a3c0;
+  --danger: #fb7185;
+  --solo: #38bdf8;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+ }
 
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    -webkit-tap-highlight-color: transparent;
-  }
+ * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+ }
 
-  html, body {
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    background: var(--abyss-0);
-    color: var(--text);
-    font-family: var(--font-sans);
-    user-select: none;
-  }
+ html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--abyss-0);
+  color: var(--text);
+  font-family: var(--font-sans);
+  user-select: none;
+ }
 
-  #naveCanvas {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    height: 100dvh;
-    display: block;
-    z-index: 0;
-    cursor: grab;
-    touch-action: none;
-  }
+ #naveCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  display: block;
+  z-index: 0;
+  cursor: grab;
+  touch-action: none;
+ }
 
-  #naveCanvas:active { cursor: grabbing; }
+ #naveCanvas:active { cursor: grabbing; }
 
-  .studio-shell {
-    position: fixed;
-    inset: 0;
-    z-index: 10;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    pointer-events: none;
-  }
+ .studio-shell {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+ }
 
-  .studio-shell > * { pointer-events: auto; }
+ .studio-shell > * { pointer-events: auto; }
 
+ .top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 14px;
+  background: linear-gradient(180deg, rgba(2, 6, 14, 0.94) 0%, rgba(6, 15, 28, 0.76) 100%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: 1px solid var(--border);
+  transition: transform 0.28s ease, opacity 0.28s ease;
+ }
+
+ .brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+ }
+ .priovex-official-link { display: inline-flex; align-items: center; text-decoration: none; flex-shrink: 0; }
+ .priovex-official-link img { height: 30px; width: auto; display: block; }
+
+
+ .brand-divider { width: 1px; height: 26px; background: linear-gradient(180deg, transparent, rgba(34, 211, 238, 0.45), transparent); }
+ .brand-title { font-size: 0.86rem; font-weight: 800; letter-spacing: 0.16em; background: linear-gradient(90deg, var(--cyan), var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; text-transform: uppercase; }
+ .brand-sub { font-size: 0.6rem; letter-spacing: 0.07em; color: var(--muted); display: block; }
+ .brand-sub a { color: #7dd3fc; text-decoration: none; }
+
+ .transport-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+ }
+
+ .badge-binaural {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #c7d2fe;
+  background: rgba(129, 140, 248, 0.14);
+  border: 1px solid var(--border-violet);
+ }
+
+ .btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: rgba(9, 20, 38, 0.88);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+ }
+
+ .btn:hover { border-color: var(--cyan); background: rgba(14, 34, 62, 0.94); }
+ .btn:active { transform: scale(0.97); }
+
+ .btn-play {
+  background: linear-gradient(135deg, #0891b2, #3730a3);
+  border-color: var(--cyan);
+  color: #ffffff;
+  font-weight: 800;
+  min-width: 78px;
+  box-shadow: 0 0 14px rgba(34, 211, 238, 0.32);
+ }
+
+ .btn-play.playing {
+  background: linear-gradient(135deg, #e11d48, #881337);
+  border-color: #fda4af;
+  box-shadow: 0 0 14px rgba(244, 63, 94, 0.45);
+ }
+
+ .btn-rec {
+  background: rgba(48, 12, 24, 0.88);
+  border-color: rgba(251, 113, 133, 0.44);
+  color: #fecdd3;
+  min-width: 74px;
+ }
+
+ .btn-rec.recording {
+  background: linear-gradient(135deg, #e11d48, #881337);
+  border-color: #fda4af;
+  color: #ffffff;
+  box-shadow: 0 0 16px rgba(251, 113, 133, 0.65);
+ }
+
+ .rec-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--danger); display: inline-block; }
+ .btn-rec.recording .rec-dot { background: #ffffff; animation: recPulse 1s ease-in-out infinite; }
+ .rec-timer { font-family: var(--font-mono); font-size: 0.7rem; }
+
+ @keyframes recPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.8); }
+ }
+
+ .btn-active { background: rgba(34, 211, 238, 0.22); border-color: var(--cyan); color: var(--cyan); }
+
+ select.studio-select {
+  background: rgba(6, 14, 28, 0.94);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 9px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  outline: none;
+  cursor: pointer;
+  touch-action: none;
+ }
+
+ .pill-readout {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(5, 12, 24, 0.82);
+  border: 1px solid rgba(34, 211, 238, 0.18);
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 0.7rem;
+  color: var(--muted);
+ }
+
+ .pill-readout strong { color: var(--cyan); font-family: var(--font-mono); }
+
+ input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  background: rgba(34, 211, 238, 0.2);
+  height: 4px;
+  border-radius: 4px;
+  outline: none;
+  cursor: pointer;
+  touch-action: none;
+ }
+
+ input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffffff, var(--cyan));
+  border: 1px solid #082f49;
+  box-shadow: 0 0 8px rgba(34, 211, 238, 0.65);
+ }
+
+ #zenRestoreBtn {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 30;
+  display: none;
+  background: rgba(5, 12, 24, 0.78);
+  backdrop-filter: none;
+ }
+
+ body.zen-mode .top-bar,
+ body.zen-mode .console-dock {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(20px);
+ }
+
+ body.zen-mode .top-bar { transform: translateY(-20px); }
+ body.zen-mode #zenRestoreBtn { display: inline-flex; }
+
+ .console-dock {
+  background: var(--panel-bg);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  max-height: 39vh;
+  transition: transform 0.28s ease, opacity 0.28s ease;
+ }
+
+ .console-dock.collapsed .console-body { display: none; }
+
+ .console-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  border-bottom: 1px solid rgba(34, 211, 238, 0.14);
+  gap: 8px;
+  overflow-x: auto;
+ }
+
+ .tab-list { display: flex; gap: 6px; }
+ .tab-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--muted);
+  padding: 6px 12px;
+  border-radius: 7px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+ }
+ .tab-btn.active { background: var(--cyan-soft); border-color: var(--border); color: var(--cyan); }
+ .console-body { padding: 12px 14px; overflow-y: auto; overflow-x: hidden; }
+ .tab-pane { display: none; }
+ .tab-pane.active { display: block; }
+
+ .mixer-grid { display: grid; grid-template-columns: repeat(10, minmax(80px, 1fr)); gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+ @media (max-width: 1020px) { .mixer-grid { grid-template-columns: repeat(5, minmax(84px, 1fr)); } }
+ @media (max-width: 560px) { .mixer-grid { grid-template-columns: repeat(2, 1fr); } }
+
+ .stem-strip {
+  background: var(--card-bg);
+  border: 1px solid rgba(34, 211, 238, 0.14);
+  border-radius: 10px;
+  padding: 8px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+ }
+
+ .stem-name { font-size: 0.66rem; font-weight: 600; text-align: center; color: var(--text); line-height: 1.2; height: 24px; display: flex; align-items: center; justify-content: center; }
+ .stem-meter-wrap { width: 100%; height: 6px; background: rgba(0, 0, 0, 0.55); border-radius: 3px; overflow: hidden; }
+ .stem-meter-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--cyan), var(--violet) 75%, var(--emerald)); transition: width 0.06s linear; }
+ .stem-btns { display: flex; gap: 3px; width: 100%; }
+ .ms-btn { flex: 1; border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(0, 0, 0, 0.35); color: var(--muted); font-size: 0.62rem; font-weight: 700; padding: 4px 0; border-radius: 5px; cursor: pointer; }
+ .ms-btn.mute.active { background: rgba(251, 113, 133, 0.28); border-color: var(--danger); color: #fecdd3; }
+ .ms-btn.solo.active { background: rgba(56, 189, 248, 0.25); border-color: var(--solo); color: #bae6fd; }
+ .ms-btn.orbit.active { background: rgba(129, 140, 248, 0.24); border-color: var(--violet); color: #c7d2fe; }
+
+ .fx-layout { display: grid; grid-template-columns: 1.15fr 1fr; gap: 12px; }
+ @media (max-width: 760px) { .fx-layout { grid-template-columns: 1fr; } }
+
+ .panel-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
+ .card-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; color: var(--cyan); text-transform: uppercase; }
+
+ .xy-pad-wrap { position: relative; width: 100%; height: 168px; border-radius: 10px; overflow: hidden; border: 1px solid rgba(34, 211, 238, 0.36); background: radial-gradient(circle at center, rgba(14, 70, 120, 0.28), rgba(2, 5, 11, 0.96)); touch-action: none; cursor: crosshair; }
+ #xyCanvas { width: 100%; height: 100%; display: block; }
+ .xy-telemetry { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.66rem; color: var(--muted); margin-top: 6px; }
+ .xy-telemetry strong { color: #c7d2fe; }
+
+ .oneshot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; height: calc(100% - 28px); }
+ .pad-btn {
+  background: linear-gradient(160deg, rgba(14, 30, 58, 0.92), rgba(4, 10, 22, 0.96));
+  border: 1px solid rgba(34, 211, 238, 0.26);
+  border-radius: 10px;
+  color: var(--text);
+  padding: 12px 8px;
+  font-size: 0.73rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  text-align: center;
+  transition: transform 0.08s ease, box-shadow 0.15s ease;
+ }
+ .pad-btn small { font-size: 0.6rem; color: var(--muted); }
+ .pad-btn:active, .pad-btn.hit { transform: scale(0.96); border-color: var(--violet); box-shadow: 0 0 18px rgba(129, 140, 248, 0.55) inset; background: rgba(129, 140, 248, 0.24); }
+
+ .master-layout { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+ @media (max-width: 820px) { .master-layout { grid-template-columns: 1fr; } }
+ .room-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+ .room-btn { padding: 8px; border-radius: 8px; border: 1px solid rgba(34, 211, 238, 0.2); background: rgba(5, 10, 22, 0.84); color: var(--text); font-size: 0.71rem; font-weight: 600; cursor: pointer; text-align: left; }
+ .room-btn small { display: block; font-size: 0.6rem; color: var(--muted); margin-top: 2px; }
+ .room-btn.active { border-color: var(--cyan); background: rgba(34, 211, 238, 0.18); color: var(--cyan); }
+ .ctrl-row { display: flex; flex-direction: column; gap: 4px; margin-bottom: 9px; }
+ .ctrl-row label { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--muted); }
+ .ctrl-row label strong { color: var(--cyan); font-family: var(--font-mono); }
+ #meterCanvas { width: 100%; height: 118px; display: block; border-radius: 8px; background: rgba(2, 6, 14, 0.88); border: 1px solid rgba(34, 211, 238, 0.18); }
+
+ .vault-layout { display: grid; grid-template-columns: 1fr 1.35fr; gap: 12px; }
+ @media (max-width: 760px) { .vault-layout { grid-template-columns: 1fr; } }
+ .drop-zone { border: 1px dashed rgba(34, 211, 238, 0.34); border-radius: 8px; padding: 8px; text-align: center; font-size: 0.68rem; color: var(--muted); margin-bottom: 8px; }
+ .drop-zone.dragover { background: rgba(34, 211, 238, 0.14); border-color: var(--cyan); color: var(--cyan); }
+ .sample-list { max-height: 132px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; }
+ .sample-item { display: flex; align-items: center; justify-content: space-between; padding: 6px 9px; border-radius: 7px; background: rgba(5, 10, 22, 0.88); border: 1px solid rgba(34, 211, 238, 0.16); font-size: 0.72rem; cursor: pointer; gap: 6px; }
+ .sample-item.selected { border-color: var(--cyan); background: rgba(34, 211, 238, 0.18); }
+ .sample-item .del-btn { background: transparent; border: none; color: var(--muted); cursor: pointer; padding: 2px 6px; }
+ .sample-item .del-btn:hover { color: var(--danger); }
+ .hotcue-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 8px; }
+ @media (max-width: 520px) { .hotcue-grid { grid-template-columns: repeat(3, 1fr); } }
+ .cue-btn { padding: 8px 4px; border-radius: 8px; border: 1px solid rgba(34, 211, 238, 0.24); background: rgba(5, 10, 22, 0.88); color: var(--muted); font-size: 0.66rem; font-weight: 700; cursor: pointer; text-align: center; }
+ .cue-btn.set { background: rgba(129, 140, 248, 0.24); border-color: var(--violet); color: var(--text); }
+ .cue-btn.clear-mode { border-color: var(--danger); }
+
+ #toast {
+  position: fixed;
+  top: 62px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-10px);
+  background: rgba(5, 12, 24, 0.96);
+  border: 1px solid var(--cyan);
+  color: var(--text);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  z-index: 50;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.22s ease;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.65);
+ }
+ #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+ /* Responsive Mobile Display Fix — Keeps 3D Canvas 80%+ Clear & Unclipped */
+ html, body, .studio-shell {
+  height: 100%;
+  height: 100dvh;
+ }
+
+ .console-dock {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+ }
+
+ @media (max-width: 820px) {
   .top-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 8px 14px;
-    background: linear-gradient(180deg, rgba(2, 6, 14, 0.94) 0%, rgba(6, 15, 28, 0.76) 100%);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    border-bottom: 1px solid var(--border);
-    transition: transform 0.28s ease, opacity 0.28s ease;
+   flex-direction: column;
+   align-items: stretch;
+   gap: 6px;
+   padding: 6px 10px;
   }
 
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+  .brand, .nc-brand {
+   justify-content: space-between;
+   width: 100%;
   }
-  .priovex-official-link { display: inline-flex; align-items: center; text-decoration: none; flex-shrink: 0; }
-  .priovex-official-link img { height: 30px; width: auto; display: block; }
 
+  .brand-sub, .nc-brand-sub, .badge-binaural {
+   display: none !important;
+  }
 
-  .brand-divider { width: 1px; height: 26px; background: linear-gradient(180deg, transparent, rgba(34, 211, 238, 0.45), transparent); }
-  .brand-title { font-size: 0.86rem; font-weight: 800; letter-spacing: 0.16em; background: linear-gradient(90deg, var(--cyan), var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; text-transform: uppercase; }
-  .brand-sub { font-size: 0.6rem; letter-spacing: 0.07em; color: var(--muted); display: block; }
-  .brand-sub a { color: #7dd3fc; text-decoration: none; }
+  .priovex-official-link img {
+   height: 24px !important;
+  }
 
   .transport-group {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 7px;
+   flex-wrap: nowrap !important;
+   overflow-x: auto;
+   -webkit-overflow-scrolling: touch;
+   scrollbar-width: none;
+   padding-bottom: 2px;
+   gap: 6px;
   }
 
-  .badge-binaural {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 4px 8px;
-    border-radius: 999px;
-    font-size: 0.64rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    color: #c7d2fe;
-    background: rgba(129, 140, 248, 0.14);
-    border: 1px solid var(--border-violet);
+  .transport-group::-webkit-scrollbar {
+   display: none;
   }
 
-  .btn {
-    appearance: none;
-    border: 1px solid var(--border);
-    background: rgba(9, 20, 38, 0.88);
-    color: var(--text);
-    font-family: var(--font-sans);
-    font-size: 0.74rem;
-    font-weight: 600;
-    padding: 6px 11px;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: all 0.15s ease;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
+  .transport-group > * {
+   flex-shrink: 0;
   }
-
-  .btn:hover { border-color: var(--cyan); background: rgba(14, 34, 62, 0.94); }
-  .btn:active { transform: scale(0.97); }
-
-  .btn-play {
-    background: linear-gradient(135deg, #0891b2, #3730a3);
-    border-color: var(--cyan);
-    color: #ffffff;
-    font-weight: 800;
-    min-width: 78px;
-    box-shadow: 0 0 14px rgba(34, 211, 238, 0.32);
-  }
-
-  .btn-play.playing {
-    background: linear-gradient(135deg, #e11d48, #881337);
-    border-color: #fda4af;
-    box-shadow: 0 0 14px rgba(244, 63, 94, 0.45);
-  }
-
-  .btn-rec {
-    background: rgba(48, 12, 24, 0.88);
-    border-color: rgba(251, 113, 133, 0.44);
-    color: #fecdd3;
-    min-width: 74px;
-  }
-
-  .btn-rec.recording {
-    background: linear-gradient(135deg, #e11d48, #881337);
-    border-color: #fda4af;
-    color: #ffffff;
-    box-shadow: 0 0 16px rgba(251, 113, 133, 0.65);
-  }
-
-  .rec-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--danger); display: inline-block; }
-  .btn-rec.recording .rec-dot { background: #ffffff; animation: recPulse 1s ease-in-out infinite; }
-  .rec-timer { font-family: var(--font-mono); font-size: 0.7rem; }
-
-  @keyframes recPulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.35; transform: scale(0.8); }
-  }
-
-  .btn-active { background: rgba(34, 211, 238, 0.22); border-color: var(--cyan); color: var(--cyan); }
-
-  select.studio-select {
-    background: rgba(6, 14, 28, 0.94);
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 6px 9px;
-    font-size: 0.74rem;
-    font-weight: 600;
-    outline: none;
-    cursor: pointer;
-    touch-action: none;
-  }
-
-  .pill-readout {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: rgba(5, 12, 24, 0.82);
-    border: 1px solid rgba(34, 211, 238, 0.18);
-    padding: 4px 8px;
-    border-radius: 8px;
-    font-size: 0.7rem;
-    color: var(--muted);
-  }
-
-  .pill-readout strong { color: var(--cyan); font-family: var(--font-mono); }
-
-  input[type="range"] {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 100%;
-    background: rgba(34, 211, 238, 0.2);
-    height: 4px;
-    border-radius: 4px;
-    outline: none;
-    cursor: pointer;
-    touch-action: none;
-  }
-
-  input[type="range"]::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, #ffffff, var(--cyan));
-    border: 1px solid #082f49;
-    box-shadow: 0 0 8px rgba(34, 211, 238, 0.65);
-  }
-
-  #zenRestoreBtn {
-    position: fixed;
-    top: 12px;
-    right: 12px;
-    z-index: 30;
-    display: none;
-    background: rgba(5, 12, 24, 0.78);
-    backdrop-filter: none;
-  }
-
-  body.zen-mode .top-bar,
-  body.zen-mode .console-dock {
-    opacity: 0;
-    pointer-events: none;
-    transform: translateY(20px);
-  }
-
-  body.zen-mode .top-bar { transform: translateY(-20px); }
-  body.zen-mode #zenRestoreBtn { display: inline-flex; }
 
   .console-dock {
-    background: var(--panel-bg);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    border-top: 1px solid var(--border);
-    display: flex;
-    flex-direction: column;
-    max-height: 39vh;
-    transition: transform 0.28s ease, opacity 0.28s ease;
+   max-height: 35dvh;
   }
-
-  .console-dock.collapsed .console-body { display: none; }
 
   .console-tabs {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 6px 12px;
-    border-bottom: 1px solid rgba(34, 211, 238, 0.14);
-    gap: 8px;
-    overflow-x: auto;
+   padding: 5px 8px;
   }
 
-  .tab-list { display: flex; gap: 6px; }
   .tab-btn {
-    background: transparent;
-    border: 1px solid transparent;
-    color: var(--muted);
-    padding: 6px 12px;
-    border-radius: 7px;
-    font-size: 0.74rem;
-    font-weight: 600;
-    cursor: pointer;
-    white-space: nowrap;
+   padding: 5px 9px;
+   font-size: 0.7rem;
   }
-  .tab-btn.active { background: var(--cyan-soft); border-color: var(--border); color: var(--cyan); }
-  .console-body { padding: 12px 14px; overflow-y: auto; overflow-x: hidden; }
-  .tab-pane { display: none; }
-  .tab-pane.active { display: block; }
-
-  .mixer-grid { display: grid; grid-template-columns: repeat(10, minmax(80px, 1fr)); gap: 8px; overflow-x: auto; padding-bottom: 4px; }
-  @media (max-width: 1020px) { .mixer-grid { grid-template-columns: repeat(5, minmax(84px, 1fr)); } }
-  @media (max-width: 560px) { .mixer-grid { grid-template-columns: repeat(2, 1fr); } }
-
-  .stem-strip {
-    background: var(--card-bg);
-    border: 1px solid rgba(34, 211, 238, 0.14);
-    border-radius: 10px;
-    padding: 8px 6px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .stem-name { font-size: 0.66rem; font-weight: 600; text-align: center; color: var(--text); line-height: 1.2; height: 24px; display: flex; align-items: center; justify-content: center; }
-  .stem-meter-wrap { width: 100%; height: 6px; background: rgba(0, 0, 0, 0.55); border-radius: 3px; overflow: hidden; }
-  .stem-meter-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--cyan), var(--violet) 75%, var(--emerald)); transition: width 0.06s linear; }
-  .stem-btns { display: flex; gap: 3px; width: 100%; }
-  .ms-btn { flex: 1; border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(0, 0, 0, 0.35); color: var(--muted); font-size: 0.62rem; font-weight: 700; padding: 4px 0; border-radius: 5px; cursor: pointer; }
-  .ms-btn.mute.active { background: rgba(251, 113, 133, 0.28); border-color: var(--danger); color: #fecdd3; }
-  .ms-btn.solo.active { background: rgba(56, 189, 248, 0.25); border-color: var(--solo); color: #bae6fd; }
-  .ms-btn.orbit.active { background: rgba(129, 140, 248, 0.24); border-color: var(--violet); color: #c7d2fe; }
-
-  .fx-layout { display: grid; grid-template-columns: 1.15fr 1fr; gap: 12px; }
-  @media (max-width: 760px) { .fx-layout { grid-template-columns: 1fr; } }
-
-  .panel-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
-  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; color: var(--cyan); text-transform: uppercase; }
-
-  .xy-pad-wrap { position: relative; width: 100%; height: 168px; border-radius: 10px; overflow: hidden; border: 1px solid rgba(34, 211, 238, 0.36); background: radial-gradient(circle at center, rgba(14, 70, 120, 0.28), rgba(2, 5, 11, 0.96)); touch-action: none; cursor: crosshair; }
-  #xyCanvas { width: 100%; height: 100%; display: block; }
-  .xy-telemetry { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.66rem; color: var(--muted); margin-top: 6px; }
-  .xy-telemetry strong { color: #c7d2fe; }
-
-  .oneshot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; height: calc(100% - 28px); }
-  .pad-btn {
-    background: linear-gradient(160deg, rgba(14, 30, 58, 0.92), rgba(4, 10, 22, 0.96));
-    border: 1px solid rgba(34, 211, 238, 0.26);
-    border-radius: 10px;
-    color: var(--text);
-    padding: 12px 8px;
-    font-size: 0.73rem;
-    font-weight: 600;
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-    text-align: center;
-    transition: transform 0.08s ease, box-shadow 0.15s ease;
-  }
-  .pad-btn small { font-size: 0.6rem; color: var(--muted); }
-  .pad-btn:active, .pad-btn.hit { transform: scale(0.96); border-color: var(--violet); box-shadow: 0 0 18px rgba(129, 140, 248, 0.55) inset; background: rgba(129, 140, 248, 0.24); }
-
-  .master-layout { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
-  @media (max-width: 820px) { .master-layout { grid-template-columns: 1fr; } }
-  .room-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
-  .room-btn { padding: 8px; border-radius: 8px; border: 1px solid rgba(34, 211, 238, 0.2); background: rgba(5, 10, 22, 0.84); color: var(--text); font-size: 0.71rem; font-weight: 600; cursor: pointer; text-align: left; }
-  .room-btn small { display: block; font-size: 0.6rem; color: var(--muted); margin-top: 2px; }
-  .room-btn.active { border-color: var(--cyan); background: rgba(34, 211, 238, 0.18); color: var(--cyan); }
-  .ctrl-row { display: flex; flex-direction: column; gap: 4px; margin-bottom: 9px; }
-  .ctrl-row label { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--muted); }
-  .ctrl-row label strong { color: var(--cyan); font-family: var(--font-mono); }
-  #meterCanvas { width: 100%; height: 118px; display: block; border-radius: 8px; background: rgba(2, 6, 14, 0.88); border: 1px solid rgba(34, 211, 238, 0.18); }
-
-  .vault-layout { display: grid; grid-template-columns: 1fr 1.35fr; gap: 12px; }
-  @media (max-width: 760px) { .vault-layout { grid-template-columns: 1fr; } }
-  .drop-zone { border: 1px dashed rgba(34, 211, 238, 0.34); border-radius: 8px; padding: 8px; text-align: center; font-size: 0.68rem; color: var(--muted); margin-bottom: 8px; }
-  .drop-zone.dragover { background: rgba(34, 211, 238, 0.14); border-color: var(--cyan); color: var(--cyan); }
-  .sample-list { max-height: 132px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; }
-  .sample-item { display: flex; align-items: center; justify-content: space-between; padding: 6px 9px; border-radius: 7px; background: rgba(5, 10, 22, 0.88); border: 1px solid rgba(34, 211, 238, 0.16); font-size: 0.72rem; cursor: pointer; gap: 6px; }
-  .sample-item.selected { border-color: var(--cyan); background: rgba(34, 211, 238, 0.18); }
-  .sample-item .del-btn { background: transparent; border: none; color: var(--muted); cursor: pointer; padding: 2px 6px; }
-  .sample-item .del-btn:hover { color: var(--danger); }
-  .hotcue-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 8px; }
-  @media (max-width: 520px) { .hotcue-grid { grid-template-columns: repeat(3, 1fr); } }
-  .cue-btn { padding: 8px 4px; border-radius: 8px; border: 1px solid rgba(34, 211, 238, 0.24); background: rgba(5, 10, 22, 0.88); color: var(--muted); font-size: 0.66rem; font-weight: 700; cursor: pointer; text-align: center; }
-  .cue-btn.set { background: rgba(129, 140, 248, 0.24); border-color: var(--violet); color: var(--text); }
-  .cue-btn.clear-mode { border-color: var(--danger); }
-
-  #toast {
-    position: fixed;
-    top: 62px;
-    left: 50%;
-    transform: translateX(-50%) translateY(-10px);
-    background: rgba(5, 12, 24, 0.96);
-    border: 1px solid var(--cyan);
-    color: var(--text);
-    padding: 8px 16px;
-    border-radius: 20px;
-    font-size: 0.74rem;
-    font-weight: 600;
-    z-index: 50;
-    opacity: 0;
-    pointer-events: none;
-    transition: all 0.22s ease;
-    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.65);
-  }
-  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-  /* Responsive Mobile Display Fix — Keeps 3D Canvas 80%+ Clear & Unclipped */
-  html, body, .studio-shell {
-    height: 100%;
-    height: 100dvh;
-  }
-
-  .console-dock {
-    padding-bottom: env(safe-area-inset-bottom, 0px);
-  }
-
-  @media (max-width: 820px) {
-    .top-bar {
-      flex-direction: column;
-      align-items: stretch;
-      gap: 6px;
-      padding: 6px 10px;
-    }
-
-    .brand, .nc-brand {
-      justify-content: space-between;
-      width: 100%;
-    }
-
-    .brand-sub, .nc-brand-sub, .badge-binaural {
-      display: none !important;
-    }
-
-    .priovex-official-link img {
-      height: 24px !important;
-    }
-
-    .transport-group {
-      flex-wrap: nowrap !important;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      padding-bottom: 2px;
-      gap: 6px;
-    }
-
-    .transport-group::-webkit-scrollbar {
-      display: none;
-    }
-
-    .transport-group > * {
-      flex-shrink: 0;
-    }
-
-    .console-dock {
-      max-height: 35dvh;
-    }
-
-    .console-tabs {
-      padding: 5px 8px;
-    }
-
-    .tab-btn {
-      padding: 5px 9px;
-      font-size: 0.7rem;
-    }
-  }
+ }
 
 
-  @media (max-width: 680px) { .top-bar, .top-hud, #top-bar { gap: 4px !important; } }
+ @media (max-width: 680px) { .top-bar, .top-hud, #top-bar { gap: 4px !important; } }
 </style>
 </head>
 <body>
@@ -465,205 +465,205 @@
 <div id="toast" role="status" aria-live="polite"></div>
 
 <div class="studio-shell">
-  <header class="top-bar">
-    <div class="brand">
-      <a href="./index.html" target="_top" class="priovex-official-link" title="PRIOVEX | LABS — labs.priovex.app"><img data-pvx-logo="wide" src="./priovex-logo-wide.webp" alt="PRIOVEX | LABS" class="pvx-official-logo-wide" /></a>
-      <div class="brand-divider"></div>
-      <div>
-        <div class="brand-title">THE SUNKEN NAVE</div>
-        <span class="brand-sub">Octobass-Cello &amp; Hydro-Organ Cathedral &middot; <a href="./index.html" target="_top">labs.priovex.app</a></span>
+ <header class="top-bar">
+  <div class="brand">
+   <a href="./index.html" target="_top" class="priovex-official-link" title="PRIOVEX | LABS — labs.priovex.app"><img data-pvx-logo="wide" src="./priovex-logo-wide.webp" alt="PRIOVEX | LABS" class="pvx-official-logo-wide" /></a>
+   <div class="brand-divider"></div>
+   <div>
+    <div class="brand-title">THE SUNKEN NAVE</div>
+    <span class="brand-sub">Octobass-Cello &amp; Hydro-Organ Cathedral &middot; <a href="./index.html" target="_top">labs.priovex.app</a></span>
+   </div>
+  </div>
+
+  <div class="transport-group">
+   <button id="playBtn" type="button" class="btn btn-play">&#9654; PLAY</button>
+
+   <button id="recBtn" type="button" class="btn btn-rec" title="Record Master Output (@priovex_labs)">
+    <span class="rec-dot"></span>
+    <span id="recLabel">REC</span>
+    <span id="recTimer" class="rec-timer"></span>
+   </button>
+
+   <select id="recFormatSelect" class="studio-select" aria-label="Recording Format">
+    <option value="video">REC: Video + Audio (60fps HD)</option>
+    <option value="videoOnly">REC: Video Only (60fps Silent)</option>
+    <option value="wav24">REC: Audio Only (24-bit WAV)</option>
+    <option value="wav32">REC: Audio Only (32-bit Float WAV)</option>
+   </select>
+   <button id="recStudioDrawerBtn" type="button" class="btn" title="Open Universal Rec Studio Drawer (Audio / Video / Both + Preview)">Rec Studio</button>
+   <button id="exportPngBtn" type="button" class="btn" title="Export Ultra-HD Branded Visual Snapshot (PNG)">PNG</button>
+
+   <button id="saveTakeVaultBtn" type="button" class="btn" style="display:none;">+ Save to Vault</button>
+
+   <div class="pill-readout">
+    <span>BPM</span>
+    <strong id="bpmDisplay">124</strong>
+   </div>
+
+   <select id="kitSelect" class="studio-select" aria-label="Dark Techno Groove Kit">
+    <option value="0">1. Abyssal Dub Techno (124)</option>
+    <option value="1">2. Cathedral Industrial (132)</option>
+    <option value="2">3. Submerged Minimal (126)</option>
+    <option value="3">4. Sunken Choir Doom (118)</option>
+   </select>
+
+   <select id="topRoomSelect" class="studio-select" aria-label="Convolver Room">
+    <option value="0">Room: Flooded Crypt (2.4s)</option>
+    <option value="1" selected>Room: Sunken Nave Vault (4.8s)</option>
+    <option value="2">Room: Abyssal Trench (6.5s)</option>
+    <option value="3">Room: Tidal Catacomb (3.6s)</option>
+   </select>
+
+   <div class="pill-readout">
+    <span>WIDTH</span>
+    <strong id="topWidthVal">130%</strong>
+   </div>
+
+   <span class="badge-binaural">3D HRTF &middot; Headphones</span><button id="lxMutateStudioBtn" type="button" class="btn" style="padding:4px 8px;font-size:0.68rem;" title="Roll Fresh Audio + Visual Seed">&#127922; Shuffle</button>
+   <button id="zenBtn" type="button" class="btn">Zen</button>
+   <div id="priovexCoreSlot"></div>
+  </div>
+ </header>
+
+ <section id="consoleDock" class="console-dock">
+  <div class="console-tabs">
+   <div class="tab-list">
+    <button type="button" class="tab-btn active" data-tab="mixer">10-Stem Mixer</button>
+    <button type="button" class="tab-btn" data-tab="fx">FX &amp; Touch XY</button>
+    <button type="button" class="tab-btn" data-tab="master">Rooms &amp; Mastering</button>
+    <button type="button" class="tab-btn" data-tab="vault">Sample Vault</button>
+   </div>
+   <button id="collapseBtn" type="button" class="btn" style="padding:4px 10px; font-size:0.7rem;">&#9660; Dock</button>
+  </div>
+
+  <div class="console-body">
+   <!-- TAB 1: 10-STEM MIXER -->
+   <div id="tab-mixer" class="tab-pane active">
+    <div id="mixerGrid" class="mixer-grid"></div>
+   </div>
+
+   <!-- TAB 2: FX & TOUCH XY -->
+   <div id="tab-fx" class="tab-pane">
+    <div class="fx-layout">
+     <div class="panel-card">
+      <div class="card-head">
+       <span>Touch XY &mdash; Submersion Pressure Cutoff &times; Beat-Synced Gate</span>
+       <button id="xyLatchBtn" type="button" class="btn btn-active" style="padding:3px 9px; font-size:0.66rem;">Hold / Latch: ON</button>
       </div>
+      <div id="xyPadWrap" class="xy-pad-wrap">
+       <canvas id="xyCanvas"></canvas>
+      </div>
+      <div class="xy-telemetry">
+       <span>X Hydro Pressure Filter: <strong id="xyXVal">3.2 kHz</strong></span>
+       <span>Y Cathedral Gate: <strong id="xyYVal">Bypass</strong></span>
+      </div>
+     </div>
+
+     <div class="panel-card">
+      <div class="card-head"><span>6 Abyssal Cathedral One-Shot Pads</span></div>
+      <div class="oneshot-grid">
+       <button type="button" class="pad-btn" data-pad="0">Octobass Swell<small>Sub-Bowed Surge</small></button>
+       <button type="button" class="pad-btn" data-pad="1">Hydro-Organ<small>Nave Chord</small></button>
+       <button type="button" class="pad-btn" data-pad="2">Deep Sonar<small>Warm Abyssal Pulse</small></button>
+       <button type="button" class="pad-btn" data-pad="3">Crypt Roll<small>Techno Flurry</small></button>
+       <button type="button" class="pad-btn" data-pad="4">Pressure Dive<small>Sub-Harmonic Drop</small></button>
+       <button type="button" class="pad-btn" data-pad="5">Half-Time Stomp<small>1-Bar Liturgy</small></button>
+      </div>
+     </div>
     </div>
+   </div>
 
-    <div class="transport-group">
-      <button id="playBtn" type="button" class="btn btn-play">&#9654; PLAY</button>
-
-      <button id="recBtn" type="button" class="btn btn-rec" title="Record Master Output (@priovex_labs)">
-        <span class="rec-dot"></span>
-        <span id="recLabel">REC</span>
-        <span id="recTimer" class="rec-timer"></span>
-      </button>
-
-      <select id="recFormatSelect" class="studio-select" aria-label="Recording Format">
-        <option value="video">REC: Video + Audio (60fps HD)</option>
-        <option value="videoOnly">REC: Video Only (60fps Silent)</option>
-        <option value="wav24">REC: Audio Only (24-bit WAV)</option>
-        <option value="wav32">REC: Audio Only (32-bit Float WAV)</option>
-      </select>
-      <button id="recStudioDrawerBtn" type="button" class="btn" title="Open Universal Rec Studio Drawer (Audio / Video / Both + Preview)">Rec Studio</button>
-      <button id="exportPngBtn" type="button" class="btn" title="Export Ultra-HD Branded Visual Snapshot (PNG)">PNG</button>
-
-      <button id="saveTakeVaultBtn" type="button" class="btn" style="display:none;">+ Save to Vault</button>
-
-      <div class="pill-readout">
-        <span>BPM</span>
-        <strong id="bpmDisplay">124</strong>
+   <!-- TAB 3: ROOMS & MASTERING -->
+   <div id="tab-master" class="tab-pane">
+    <div class="master-layout">
+     <div class="panel-card">
+      <div class="card-head"><span>4 Procedural Cathedral Convolver Rooms</span></div>
+      <div class="room-grid">
+       <button type="button" class="room-btn" data-room="0">1. Flooded Crypt<small>2.4s &middot; Damp Stone Vault</small></button>
+       <button type="button" class="room-btn active" data-room="1">2. Sunken Nave Vault<small>4.8s &middot; Towering Vertical Tail</small></button>
+       <button type="button" class="room-btn" data-room="2">3. Abyssal Trench<small>6.5s &middot; Deep Water Pressure</small></button>
+       <button type="button" class="room-btn" data-room="3">4. Tidal Catacomb<small>3.6s &middot; Sidechain Ducked</small></button>
       </div>
-
-      <select id="kitSelect" class="studio-select" aria-label="Dark Techno Groove Kit">
-        <option value="0">1. Abyssal Dub Techno (124)</option>
-        <option value="1">2. Cathedral Industrial (132)</option>
-        <option value="2">3. Submerged Minimal (126)</option>
-        <option value="3">4. Sunken Choir Doom (118)</option>
-      </select>
-
-      <select id="topRoomSelect" class="studio-select" aria-label="Convolver Room">
-        <option value="0">Room: Flooded Crypt (2.4s)</option>
-        <option value="1" selected>Room: Sunken Nave Vault (4.8s)</option>
-        <option value="2">Room: Abyssal Trench (6.5s)</option>
-        <option value="3">Room: Tidal Catacomb (3.6s)</option>
-      </select>
-
-      <div class="pill-readout">
-        <span>WIDTH</span>
-        <strong id="topWidthVal">130%</strong>
+      <div class="ctrl-row" style="margin-bottom:0;">
+       <label><span>Convolver Wet / Dry Send</span><strong id="wetVal">46%</strong></label>
+       <input id="wetSlider" type="range" min="0" max="100" value="46">
       </div>
+     </div>
 
-      <span class="badge-binaural">3D HRTF &middot; Headphones</span><span class="vexora-badge-pill" data-vexora-info role="button" tabindex="0" style="padding:3px 5px 3px 9px;font-size:10px;"><span class="vx-name">VEXORA&trade;</span><span class="vexora-q-btn" style="width:17px;height:17px;font-size:10px;" aria-hidden="true">?</span></span><span class="lumavex-badge-pill" data-lumavex-info role="button" tabindex="0" style="padding:3px 5px 3px 9px;font-size:10px;"><span class="lx-name">LUMAVEX&trade;</span><span class="lumavex-q-btn" style="width:17px;height:17px;font-size:10px;" aria-hidden="true">?</span></span><button id="lxMutateStudioBtn" type="button" class="btn" style="padding:4px 8px;font-size:0.68rem;" title="Roll Fresh VEXORA™ Audio + LUMAVEX™ Visual Seed">&#8635; Seed</button>
-      <button id="zenBtn" type="button" class="btn">Zen</button>
-      <div id="priovexCoreSlot"></div>
+     <div class="panel-card">
+      <div class="card-head"><span>120 Hz LR4 Crossover &amp; M/S Mastering</span></div>
+      <div class="ctrl-row">
+       <label><span>Mono Sub-Bass Pressure (&lt;120 Hz)</span><strong id="subLevelVal">90%</strong></label>
+       <input id="subLevelSlider" type="range" min="0" max="130" value="90">
+      </div>
+      <div class="ctrl-row">
+       <label><span>Live M/S Stereo Width (&gt;120 Hz)</span><strong id="widthVal">130%</strong></label>
+       <input id="widthSlider" type="range" min="0" max="180" value="130">
+      </div>
+      <div class="ctrl-row" style="margin-bottom:0;">
+       <label><span>Master Output (-0.8 dBFS Clean Limiter)</span><strong id="masterVolVal">84%</strong></label>
+       <input id="masterVolSlider" type="range" min="0" max="100" value="84">
+      </div>
+     </div>
+
+     <div class="panel-card">
+      <div class="card-head"><span>L/R, Sub-Mono &amp; Phase Correlation</span></div>
+      <canvas id="meterCanvas"></canvas>
+     </div>
     </div>
-  </header>
+   </div>
 
-  <section id="consoleDock" class="console-dock">
-    <div class="console-tabs">
-      <div class="tab-list">
-        <button type="button" class="tab-btn active" data-tab="mixer">10-Stem Mixer</button>
-        <button type="button" class="tab-btn" data-tab="fx">FX &amp; Touch XY</button>
-        <button type="button" class="tab-btn" data-tab="master">Rooms &amp; Mastering</button>
-        <button type="button" class="tab-btn" data-tab="vault">Sample Vault</button>
+   <!-- TAB 4: SAMPLE VAULT -->
+   <div id="tab-vault" class="tab-pane">
+    <div class="vault-layout">
+     <div class="panel-card">
+      <div class="card-head">
+       <span>VelvetVoltageSampleVault</span>
+       <label class="btn" style="padding:4px 10px; font-size:0.68rem; cursor:pointer;">
+        + Import MP3/WAV
+        <input id="sampleFileInput" type="file" accept="audio/*" style="display:none;">
+       </label>
       </div>
-      <button id="collapseBtn" type="button" class="btn" style="padding:4px 10px; font-size:0.7rem;">&#9660; Dock</button>
+      <div id="dropZone" class="drop-zone">Drop local MP3 / WAV files here to persist in IndexedDB</div>
+      <div id="sampleList" class="sample-list"></div>
+     </div>
+
+     <div class="panel-card">
+      <div class="card-head">
+       <span id="activeSampleName">No Sample Selected</span>
+       <div style="display:flex; gap:5px; flex-wrap:wrap;">
+        <button id="samplePlayBtn" type="button" class="btn" style="padding:4px 9px; font-size:0.68rem;">&#9654; Play</button>
+        <button id="sampleStopBtn" type="button" class="btn" style="padding:4px 9px; font-size:0.68rem;">&#9632; Stop</button>
+        <button id="sampleLoopBtn" type="button" class="btn" style="padding:4px 8px; font-size:0.68rem;">Loop</button>
+        <button id="cueClearModeBtn" type="button" class="btn" style="padding:4px 8px; font-size:0.66rem;">Clear Cue</button>
+       </div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+       <div class="ctrl-row" style="margin-bottom:4px;">
+        <label><span>Sample Level</span><strong id="sampleVolVal">88%</strong></label>
+        <input id="sampleVolSlider" type="range" min="0" max="140" value="88">
+       </div>
+       <div class="ctrl-row" style="margin-bottom:4px;">
+        <label><span>Pitch / Speed</span><strong id="samplePitchVal">1.00x</strong></label>
+        <input id="samplePitchSlider" type="range" min="50" max="200" value="100">
+       </div>
+      </div>
+      <div id="hotcueGrid" class="hotcue-grid">
+       <button type="button" class="cue-btn" data-cue="0">CUE 1</button>
+       <button type="button" class="cue-btn" data-cue="1">CUE 2</button>
+       <button type="button" class="cue-btn" data-cue="2">CUE 3</button>
+       <button type="button" class="cue-btn" data-cue="3">CUE 4</button>
+       <button type="button" class="cue-btn" data-cue="4">CUE 5</button>
+       <button type="button" class="cue-btn" data-cue="5">CUE 6</button>
+      </div>
+     </div>
     </div>
-
-    <div class="console-body">
-      <!-- TAB 1: 10-STEM MIXER -->
-      <div id="tab-mixer" class="tab-pane active">
-        <div id="mixerGrid" class="mixer-grid"></div>
-      </div>
-
-      <!-- TAB 2: FX & TOUCH XY -->
-      <div id="tab-fx" class="tab-pane">
-        <div class="fx-layout">
-          <div class="panel-card">
-            <div class="card-head">
-              <span>Touch XY &mdash; Submersion Pressure Cutoff &times; Beat-Synced Gate</span>
-              <button id="xyLatchBtn" type="button" class="btn btn-active" style="padding:3px 9px; font-size:0.66rem;">Hold / Latch: ON</button>
-            </div>
-            <div id="xyPadWrap" class="xy-pad-wrap">
-              <canvas id="xyCanvas"></canvas>
-            </div>
-            <div class="xy-telemetry">
-              <span>X Hydro Pressure Filter: <strong id="xyXVal">3.2 kHz</strong></span>
-              <span>Y Cathedral Gate: <strong id="xyYVal">Bypass</strong></span>
-            </div>
-          </div>
-
-          <div class="panel-card">
-            <div class="card-head"><span>6 Abyssal Cathedral One-Shot Pads</span></div>
-            <div class="oneshot-grid">
-              <button type="button" class="pad-btn" data-pad="0">Octobass Swell<small>Sub-Bowed Surge</small></button>
-              <button type="button" class="pad-btn" data-pad="1">Hydro-Organ<small>Nave Chord</small></button>
-              <button type="button" class="pad-btn" data-pad="2">Deep Sonar<small>Warm Abyssal Pulse</small></button>
-              <button type="button" class="pad-btn" data-pad="3">Crypt Roll<small>Techno Flurry</small></button>
-              <button type="button" class="pad-btn" data-pad="4">Pressure Dive<small>Sub-Harmonic Drop</small></button>
-              <button type="button" class="pad-btn" data-pad="5">Half-Time Stomp<small>1-Bar Liturgy</small></button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- TAB 3: ROOMS & MASTERING -->
-      <div id="tab-master" class="tab-pane">
-        <div class="master-layout">
-          <div class="panel-card">
-            <div class="card-head"><span>4 Procedural Cathedral Convolver Rooms</span></div>
-            <div class="room-grid">
-              <button type="button" class="room-btn" data-room="0">1. Flooded Crypt<small>2.4s &middot; Damp Stone Vault</small></button>
-              <button type="button" class="room-btn active" data-room="1">2. Sunken Nave Vault<small>4.8s &middot; Towering Vertical Tail</small></button>
-              <button type="button" class="room-btn" data-room="2">3. Abyssal Trench<small>6.5s &middot; Deep Water Pressure</small></button>
-              <button type="button" class="room-btn" data-room="3">4. Tidal Catacomb<small>3.6s &middot; Sidechain Ducked</small></button>
-            </div>
-            <div class="ctrl-row" style="margin-bottom:0;">
-              <label><span>Convolver Wet / Dry Send</span><strong id="wetVal">46%</strong></label>
-              <input id="wetSlider" type="range" min="0" max="100" value="46">
-            </div>
-          </div>
-
-          <div class="panel-card">
-            <div class="card-head"><span>120 Hz LR4 Crossover &amp; M/S Mastering</span></div>
-            <div class="ctrl-row">
-              <label><span>Mono Sub-Bass Pressure (&lt;120 Hz)</span><strong id="subLevelVal">90%</strong></label>
-              <input id="subLevelSlider" type="range" min="0" max="130" value="90">
-            </div>
-            <div class="ctrl-row">
-              <label><span>Live M/S Stereo Width (&gt;120 Hz)</span><strong id="widthVal">130%</strong></label>
-              <input id="widthSlider" type="range" min="0" max="180" value="130">
-            </div>
-            <div class="ctrl-row" style="margin-bottom:0;">
-              <label><span>Master Output (-0.8 dBFS Clean Limiter)</span><strong id="masterVolVal">84%</strong></label>
-              <input id="masterVolSlider" type="range" min="0" max="100" value="84">
-            </div>
-          </div>
-
-          <div class="panel-card">
-            <div class="card-head"><span>L/R, Sub-Mono &amp; Phase Correlation</span></div>
-            <canvas id="meterCanvas"></canvas>
-          </div>
-        </div>
-      </div>
-
-      <!-- TAB 4: SAMPLE VAULT -->
-      <div id="tab-vault" class="tab-pane">
-        <div class="vault-layout">
-          <div class="panel-card">
-            <div class="card-head">
-              <span>VelvetVoltageSampleVault</span>
-              <label class="btn" style="padding:4px 10px; font-size:0.68rem; cursor:pointer;">
-                + Import MP3/WAV
-                <input id="sampleFileInput" type="file" accept="audio/*" style="display:none;">
-              </label>
-            </div>
-            <div id="dropZone" class="drop-zone">Drop local MP3 / WAV files here to persist in IndexedDB</div>
-            <div id="sampleList" class="sample-list"></div>
-          </div>
-
-          <div class="panel-card">
-            <div class="card-head">
-              <span id="activeSampleName">No Sample Selected</span>
-              <div style="display:flex; gap:5px; flex-wrap:wrap;">
-                <button id="samplePlayBtn" type="button" class="btn" style="padding:4px 9px; font-size:0.68rem;">&#9654; Play</button>
-                <button id="sampleStopBtn" type="button" class="btn" style="padding:4px 9px; font-size:0.68rem;">&#9632; Stop</button>
-                <button id="sampleLoopBtn" type="button" class="btn" style="padding:4px 8px; font-size:0.68rem;">Loop</button>
-                <button id="cueClearModeBtn" type="button" class="btn" style="padding:4px 8px; font-size:0.66rem;">Clear Cue</button>
-              </div>
-            </div>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-              <div class="ctrl-row" style="margin-bottom:4px;">
-                <label><span>Sample Level</span><strong id="sampleVolVal">88%</strong></label>
-                <input id="sampleVolSlider" type="range" min="0" max="140" value="88">
-              </div>
-              <div class="ctrl-row" style="margin-bottom:4px;">
-                <label><span>Pitch / Speed</span><strong id="samplePitchVal">1.00x</strong></label>
-                <input id="samplePitchSlider" type="range" min="50" max="200" value="100">
-              </div>
-            </div>
-            <div id="hotcueGrid" class="hotcue-grid">
-              <button type="button" class="cue-btn" data-cue="0">CUE 1</button>
-              <button type="button" class="cue-btn" data-cue="1">CUE 2</button>
-              <button type="button" class="cue-btn" data-cue="2">CUE 3</button>
-              <button type="button" class="cue-btn" data-cue="3">CUE 4</button>
-              <button type="button" class="cue-btn" data-cue="4">CUE 5</button>
-              <button type="button" class="cue-btn" data-cue="5">CUE 6</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+   </div>
+  </div>
+ </section>
 </div>
 
-<script src="./priovex-core.js?v=0.11" data-pvx-app="sunken-nave"></script>
+<script src="./priovex-core.js?v=0.12" data-pvx-app="sunken-nave"></script>
 <script>
 (function () {
   "use strict";
@@ -1914,7 +1914,7 @@
     const bpmEl = document.getElementById("bpmDisplay"); if (bpmEl) bpmEl.textContent = String(kit.bpm);
     selectRoom(rIdx);
     if (window.PRIOVEX_LUMAVEX) lxVar = window.PRIOVEX_LUMAVEX.createStudioVariation("sunken-nave");
-    if (!silent) showToast("VEXORA™ " + kit.name + " · LUMAVEX™ " + lxVar.hash);
+    if (!silent) showToast(" " + kit.name + " ·  " + lxVar.hash);
   }
   const lxBtn = document.getElementById("lxMutateStudioBtn");
   if (lxBtn) lxBtn.addEventListener("click", function () { rollNaveSeed(false); });
@@ -2275,5 +2275,46 @@
   });
 })();
 </script>
+
+<style>
+ #pvxStudioVocalBtn {
+  position: fixed; bottom: max(12px, env(safe-area-inset-bottom)); left: 12px; z-index: 99982;
+  appearance: none; border: 1px solid rgba(56, 189, 248, 0.44); background: rgba(9, 15, 28, 0.92);
+  color: #e2f3ff; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 11px; font-weight: 800; padding: 6px 12px; border-radius: 999px; cursor: pointer;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45); touch-action: manipulation;
+ }
+ #pvxStudioVocalBtn.on { background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(168, 85, 247, 0.28)); border-color: #7dd3fc; color: #fff; }
+</style>
+<button type="button" id="pvxStudioVocalBtn" aria-pressed="false" title="Toggle natural genre-matched vocals">&#127908; Cathedral Choir: OFF</button>
+<script>
+(() => {
+  "use strict";
+  let vAc = null, vEng = null, vOn = false;
+  const btn = document.getElementById("pvxStudioVocalBtn");
+  if (!btn) return;
+  const NOTES = [50, 52, 55, 57, 60, 62, 64];
+  let idx = 0;
+  btn.addEventListener("click", () => {
+    if (!window.PRIOVEX_VEXORA || !window.PRIOVEX_VEXORA.createVocalEngine) return;
+    if (!vAc) {
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      vAc = new AC({ latencyHint: "interactive" });
+      vEng = window.PRIOVEX_VEXORA.createVocalEngine(vAc, vAc.destination, "choir");
+    }
+    if (vAc.state === "suspended" || vAc.state === "interrupted") vAc.resume().catch(() => {});
+    vOn = !vOn;
+    vEng.setEnabled(vOn, () => {
+      const m = NOTES[(idx++) % NOTES.length];
+      return { midi: m };
+    });
+    btn.classList.toggle("on", vOn);
+    btn.setAttribute("aria-pressed", String(vOn));
+    btn.innerHTML = vOn ? "&#127908; Cathedral Choir: ON" : "&#127908; Cathedral Choir: OFF";
+    if (window.PRIOVEX_HAPTICS) window.PRIOVEX_HAPTICS.trigger("tap");
+  });
+})();
+</script>
+
 </body>
 </html>

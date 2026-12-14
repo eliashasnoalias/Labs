@@ -1,1272 +1,1273 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>V1 — PENDULUM WAVE: Phase-Shift Acoustic Sculpture</title>
-  <style>
-    /* =========================================================================
-       1. DESIGN TOKENS & RESET (Zero Dependencies, Responsive 100dvh Mobile-First)
-       ========================================================================= */
-    :root {
-      --bg-void: #07060b;
-      --glass-bg: rgba(13, 14, 23, 0.74);
-      --glass-strong: rgba(10, 11, 19, 0.94);
-      --glass-border: rgba(255, 255, 255, 0.14);
-      --glass-highlight: rgba(255, 255, 255, 0.28);
-      --text-primary: #f6f7fb;
-      --text-secondary: rgba(226, 232, 245, 0.68);
-      --accent: #f59e0b;
-      --accent-glow: rgba(245, 158, 11, 0.48);
-      --radius-pill: 999px;
-      --radius-card: 20px;
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    }
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+ <title>V1 — PENDULUM WAVE: Phase-Shift Acoustic Sculpture</title>
+ <style>
+  /* =========================================================================
+    1. DESIGN TOKENS & RESET (Zero Dependencies, Responsive 100dvh Mobile-First)
+    ========================================================================= */
+  :root {
+   --bg-void: #07060b;
+   --glass-bg: rgba(13, 14, 23, 0.74);
+   --glass-strong: rgba(10, 11, 19, 0.94);
+   --glass-border: rgba(255, 255, 255, 0.14);
+   --glass-highlight: rgba(255, 255, 255, 0.28);
+   --text-primary: #f6f7fb;
+   --text-secondary: rgba(226, 232, 245, 0.68);
+   --accent: #f59e0b;
+   --accent-glow: rgba(245, 158, 11, 0.48);
+   --radius-pill: 999px;
+   --radius-card: 20px;
+   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
-      -webkit-user-select: none;
-    }
+  * {
+   box-sizing: border-box;
+   margin: 0;
+   padding: 0;
+   -webkit-tap-highlight-color: transparent;
+   user-select: none;
+   -webkit-user-select: none;
+  }
 
-    html, body {
-      width: 100%;
-      height: 100%;
-      height: 100dvh;
-      overflow: hidden;
-      background-color: var(--bg-void);
-      color: var(--text-primary);
-      font-family: var(--font-sans);
-      overscroll-behavior: none;
-    }
+  html, body {
+   width: 100%;
+   height: 100%;
+   height: 100dvh;
+   overflow: hidden;
+   background-color: var(--bg-void);
+   color: var(--text-primary);
+   font-family: var(--font-sans);
+   overscroll-behavior: none;
+  }
 
-    /* Adaptive Light Theme (Ivory Daylight Palette) */
-    body.light-theme {
-      --glass-bg: rgba(252, 248, 240, 0.84);
-      --glass-strong: rgba(247, 242, 232, 0.96);
-      --glass-border: rgba(24, 24, 27, 0.15);
-      --glass-highlight: rgba(24, 24, 27, 0.30);
-      --text-primary: #18181b;
-      --text-secondary: rgba(24, 24, 27, 0.64);
-    }
-    body.light-theme .pill-btn.active,
-    body.light-theme .mode-btn.active,
-    body.light-theme .chip-btn.active {
-      background: rgba(24, 24, 27, 0.12);
-      color: #18181b;
-    }
-    body.light-theme .genre-ticks {
-      color: rgba(24, 24, 27, 0.46);
-    }
-    body.light-theme .genre-ticks span.active {
-      color: #18181b;
-    }
-    body.light-theme #buildBtn {
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(236, 229, 215, 0.86));
-      color: #18181b;
-      border-color: rgba(24, 24, 27, 0.28);
-    }
-    body.light-theme input[type="range"] {
-      background: rgba(24, 24, 27, 0.18);
-    }
-    body.light-theme input[type="range"]::-webkit-slider-thumb {
-      background: #18181b;
-    }
-    body.light-theme input[type="range"]::-moz-range-thumb {
-      background: #18181b;
-    }
-    body.light-theme .inst-select {
-      background: rgba(24, 24, 27, 0.07);
-      color: #18181b;
-    }
-    body.light-theme .inst-select option {
-      background: #faf6ed;
-      color: #18181b;
-    }
-    body.light-theme #toast {
-      background: rgba(24, 24, 27, 0.94);
-      color: #faf6ed;
-    }
+  /* Adaptive Light Theme (Ivory Daylight Palette) */
+  body.light-theme {
+   --glass-bg: rgba(252, 248, 240, 0.84);
+   --glass-strong: rgba(247, 242, 232, 0.96);
+   --glass-border: rgba(24, 24, 27, 0.15);
+   --glass-highlight: rgba(24, 24, 27, 0.30);
+   --text-primary: #18181b;
+   --text-secondary: rgba(24, 24, 27, 0.64);
+  }
+  body.light-theme .pill-btn.active,
+  body.light-theme .mode-btn.active,
+  body.light-theme .chip-btn.active {
+   background: rgba(24, 24, 27, 0.12);
+   color: #18181b;
+  }
+  body.light-theme .genre-ticks {
+   color: rgba(24, 24, 27, 0.46);
+  }
+  body.light-theme .genre-ticks span.active {
+   color: #18181b;
+  }
+  body.light-theme #buildBtn {
+   background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(236, 229, 215, 0.86));
+   color: #18181b;
+   border-color: rgba(24, 24, 27, 0.28);
+  }
+  body.light-theme input[type="range"] {
+   background: rgba(24, 24, 27, 0.18);
+  }
+  body.light-theme input[type="range"]::-webkit-slider-thumb {
+   background: #18181b;
+  }
+  body.light-theme input[type="range"]::-moz-range-thumb {
+   background: #18181b;
+  }
+  body.light-theme .inst-select {
+   background: rgba(24, 24, 27, 0.07);
+   color: #18181b;
+  }
+  body.light-theme .inst-select option {
+   background: #faf6ed;
+   color: #18181b;
+  }
+  body.light-theme #toast {
+   background: rgba(24, 24, 27, 0.94);
+   color: #faf6ed;
+  }
 
-    /* =========================================================================
-       2. FULLSCREEN INTERACTIVE 2D CANVAS (touch-action: none ONLY on canvas)
-       ========================================================================= */
-    #pendulumCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-      touch-action: none;
-      z-index: 1;
-      cursor: grab;
-    }
-    #pendulumCanvas:active {
-      cursor: grabbing;
-    }
+  /* =========================================================================
+    2. FULLSCREEN INTERACTIVE 2D CANVAS (touch-action: none ONLY on canvas)
+    ========================================================================= */
+  #pendulumCanvas {
+   position: fixed;
+   inset: 0;
+   width: 100%;
+   height: 100%;
+   display: block;
+   touch-action: none;
+   z-index: 1;
+   cursor: grab;
+  }
+  #pendulumCanvas:active {
+   cursor: grabbing;
+  }
 
-    /* =========================================================================
-       3. TRANSLUCENT "TAP TO ENTER" OVERLAY (Over Live 60fps Pendulum Wave)
-       ========================================================================= */
-    #entryOverlay {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: radial-gradient(circle at center, rgba(6, 7, 14, 0.18) 0%, rgba(4, 5, 10, 0.72) 100%);
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      cursor: pointer;
-      padding: 20px;
-      pointer-events: auto;
-    }
+  /* =========================================================================
+    3. TRANSLUCENT "TAP TO ENTER" OVERLAY (Over Live 60fps Pendulum Wave)
+    ========================================================================= */
+  #entryOverlay {
+   position: fixed;
+   inset: 0;
+   z-index: 100;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   background: radial-gradient(circle at center, rgba(6, 7, 14, 0.18) 0%, rgba(4, 5, 10, 0.72) 100%);
+   backdrop-filter: none;
+   -webkit-backdrop-filter: none;
+   cursor: pointer;
+   padding: 20px;
+   pointer-events: auto;
+  }
 
-    .entry-card {
-      width: 100%;
-      max-width: 390px;
-      padding: 28px 24px 24px;
-      border-radius: 28px;
-      background: rgba(12, 14, 24, 0.70);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), 0 0 42px var(--accent-glow);
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 13px;
-    }
+  .entry-card {
+   width: 100%;
+   max-width: 390px;
+   padding: 28px 24px 24px;
+   border-radius: 28px;
+   background: rgba(12, 14, 24, 0.70);
+   border: 1px solid rgba(255, 255, 255, 0.22);
+   backdrop-filter: none;
+   -webkit-backdrop-filter: none;
+   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), 0 0 42px var(--accent-glow);
+   text-align: center;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   gap: 13px;
+  }
 
-    .entry-emblem {
-      width: 84px;
-      height: 84px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.02) 72%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 36px var(--accent-glow);
-      animation: swingEmblem 3.0s ease-in-out infinite;
-    }
-    @keyframes swingEmblem {
-      0%, 100% { transform: rotate(-6deg); }
-      50% { transform: rotate(6deg); }
-    }
+  .entry-emblem {
+   width: 84px;
+   height: 84px;
+   border-radius: 50%;
+   border: 1px solid rgba(255, 255, 255, 0.25);
+   background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.02) 72%);
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   box-shadow: 0 0 36px var(--accent-glow);
+   animation: swingEmblem 3.0s ease-in-out infinite;
+  }
+  @keyframes swingEmblem {
+   0%, 100% { transform: rotate(-6deg); }
+   50% { transform: rotate(6deg); }
+  }
 
-    .entry-kicker {
-      font-family: var(--font-mono);
-      font-size: 0.66rem;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: var(--accent);
-    }
+  .entry-kicker {
+   font-family: var(--font-mono);
+   font-size: 0.66rem;
+   letter-spacing: 0.24em;
+   text-transform: uppercase;
+   color: var(--accent);
+  }
 
-    .entry-title {
-      font-size: clamp(1.38rem, 5.5vw, 1.95rem);
-      font-weight: 300;
-      letter-spacing: 0.22em;
-      text-indent: 0.22em;
-      color: #ffffff;
-    }
+  .entry-title {
+   font-size: clamp(1.38rem, 5.5vw, 1.95rem);
+   font-weight: 300;
+   letter-spacing: 0.22em;
+   text-indent: 0.22em;
+   color: #ffffff;
+  }
 
-    .entry-sub {
-      font-size: 0.83rem;
-      color: rgba(235, 240, 255, 0.82);
-      line-height: 1.5;
-    }
+  .entry-sub {
+   font-size: 0.83rem;
+   color: rgba(235, 240, 255, 0.82);
+   line-height: 1.5;
+  }
 
-    #enterBtn {
-      margin-top: 4px;
-      border: 1px solid rgba(255, 255, 255, 0.48);
-      background: rgba(255, 255, 255, 0.16);
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 0.80rem;
-      font-weight: 700;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      padding: 14px 34px;
-      border-radius: var(--radius-pill);
-      cursor: pointer;
-      box-shadow: 0 0 28px var(--accent-glow);
-      transition: transform 0.15s ease, background 0.2s ease;
-      pointer-events: auto;
-    }
-    #enterBtn:hover {
-      background: rgba(255, 255, 255, 0.26);
-      transform: scale(1.03);
-    }
-    #enterBtn:active {
-      transform: scale(0.97);
-    }
+  #enterBtn {
+   margin-top: 4px;
+   border: 1px solid rgba(255, 255, 255, 0.48);
+   background: rgba(255, 255, 255, 0.16);
+   color: #ffffff;
+   font-family: inherit;
+   font-size: 0.80rem;
+   font-weight: 700;
+   letter-spacing: 0.22em;
+   text-transform: uppercase;
+   padding: 14px 34px;
+   border-radius: var(--radius-pill);
+   cursor: pointer;
+   box-shadow: 0 0 28px var(--accent-glow);
+   transition: transform 0.15s ease, background 0.2s ease;
+   pointer-events: auto;
+  }
+  #enterBtn:hover {
+   background: rgba(255, 255, 255, 0.26);
+   transform: scale(1.03);
+  }
+  #enterBtn:active {
+   transform: scale(0.97);
+  }
 
-    .entry-tips {
-      font-size: 0.69rem;
-      color: rgba(255, 255, 255, 0.56);
-      line-height: 1.45;
-    }
+  .entry-tips {
+   font-size: 0.69rem;
+   color: rgba(255, 255, 255, 0.56);
+   line-height: 1.45;
+  }
 
-    /* =========================================================================
-       4. HUD LAYER (z-index: 20, wrappers pointer-events: none, controls auto)
-       ========================================================================= */
-    #hud {
-      position: fixed;
-      inset: 0;
-      z-index: 20;
-      pointer-events: none;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: max(10px, env(safe-area-inset-top)) 12px max(10px, env(safe-area-inset-bottom)) 12px;
-    }
+  /* =========================================================================
+    4. HUD LAYER (z-index: 20, wrappers pointer-events: none, controls auto)
+    ========================================================================= */
+  #hud {
+   position: fixed;
+   inset: 0;
+   z-index: 20;
+   pointer-events: none;
+   display: flex;
+   flex-direction: column;
+   justify-content: space-between;
+   padding: max(10px, env(safe-area-inset-top)) 12px max(10px, env(safe-area-inset-bottom)) 12px;
+  }
 
-    .top-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      width: 100%;
-      pointer-events: none;
-    }
+  .top-stack {
+   display: flex;
+   flex-direction: column;
+   gap: 7px;
+   width: 100%;
+   pointer-events: none;
+  }
 
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      width: 100%;
-      pointer-events: none;
-    }
+  .top-bar {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 8px;
+   width: 100%;
+   pointer-events: none;
+  }
 
-    .brand-chip {
-      pointer-events: auto;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 12px;
-      border-radius: var(--radius-pill);
-      background: var(--glass-bg);
-      border: 1px solid var(--glass-border);
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      cursor: pointer;
-      min-width: 0;
-    }
-    .beat-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 12px var(--accent);
-      flex-shrink: 0;
-      transition: transform 0.08s ease;
-    }
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.12;
-      min-width: 0;
-    }
-    .brand-name {
-      font-size: 0.67rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      white-space: nowrap;
-    }
-    .brand-meta {
-      font-family: var(--font-mono);
-      font-size: 0.58rem;
-      color: var(--text-secondary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+  .brand-chip {
+   pointer-events: auto;
+   display: flex;
+   align-items: center;
+   gap: 8px;
+   padding: 7px 12px;
+   border-radius: var(--radius-pill);
+   background: var(--glass-bg);
+   border: 1px solid var(--glass-border);
+   backdrop-filter: none;
+   -webkit-backdrop-filter: none;
+   cursor: pointer;
+   min-width: 0;
+  }
+  .beat-dot {
+   width: 9px;
+   height: 9px;
+   border-radius: 50%;
+   background: var(--accent);
+   box-shadow: 0 0 12px var(--accent);
+   flex-shrink: 0;
+   transition: transform 0.08s ease;
+  }
+  .brand-text {
+   display: flex;
+   flex-direction: column;
+   line-height: 1.12;
+   min-width: 0;
+  }
+  .brand-name {
+   font-size: 0.67rem;
+   font-weight: 700;
+   letter-spacing: 0.14em;
+   white-space: nowrap;
+  }
+  .brand-meta {
+   font-family: var(--font-mono);
+   font-size: 0.58rem;
+   color: var(--text-secondary);
+   white-space: nowrap;
+   overflow: hidden;
+   text-overflow: ellipsis;
+  }
 
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      pointer-events: none;
-      flex-shrink: 0;
-    }
+  .top-actions {
+   display: flex;
+   align-items: center;
+   gap: 7px;
+   pointer-events: none;
+   flex-shrink: 0;
+  }
 
-    /* Dedicated One-Tap B&W / COLOR Toggle Button */
-    .bw-color-btn {
-      pointer-events: auto;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      height: 36px;
-      padding: 0 12px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--glass-highlight);
-      background: var(--glass-bg);
-      color: var(--text-primary);
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      font-family: inherit;
-      font-size: 0.65rem;
-      font-weight: 700;
-      letter-spacing: 0.10em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .bw-swatch {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: conic-gradient(#f59e0b, #22d3ee, #10b981, #f43f5e, #f59e0b);
-      box-shadow: 0 0 8px var(--accent-glow);
-      flex-shrink: 0;
-    }
-    .bw-color-btn.is-bw .bw-swatch {
-      background: linear-gradient(90deg, #ffffff 50%, #111111 50%);
-      border: 1px solid rgba(255, 255, 255, 0.7);
-      box-shadow: none;
-    }
+  /* Dedicated One-Tap B&W / COLOR Toggle Button */
+  .bw-color-btn {
+   pointer-events: auto;
+   display: inline-flex;
+   align-items: center;
+   gap: 6px;
+   height: 36px;
+   padding: 0 12px;
+   border-radius: var(--radius-pill);
+   border: 1px solid var(--glass-highlight);
+   background: var(--glass-bg);
+   color: var(--text-primary);
+   backdrop-filter: none;
+   -webkit-backdrop-filter: none;
+   font-family: inherit;
+   font-size: 0.65rem;
+   font-weight: 700;
+   letter-spacing: 0.10em;
+   text-transform: uppercase;
+   cursor: pointer;
+   transition: all 0.2s ease;
+  }
+  .bw-swatch {
+   width: 12px;
+   height: 12px;
+   border-radius: 50%;
+   background: conic-gradient(#f59e0b, #22d3ee, #10b981, #f43f5e, #f59e0b);
+   box-shadow: 0 0 8px var(--accent-glow);
+   flex-shrink: 0;
+  }
+  .bw-color-btn.is-bw .bw-swatch {
+   background: linear-gradient(90deg, #ffffff 50%, #111111 50%);
+   border: 1px solid rgba(255, 255, 255, 0.7);
+   box-shadow: none;
+  }
 
-    .icon-btn {
-      pointer-events: auto;
-      height: 36px;
-      padding: 0 12px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--glass-border);
-      background: var(--glass-bg);
-      color: var(--text-primary);
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      font-family: inherit;
-      font-size: 0.65rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .icon-btn:hover, .icon-btn.active {
-      border-color: var(--accent);
-      box-shadow: 0 0 14px var(--accent-glow);
-    }
-    .icon-btn svg {
-      width: 15px;
-      height: 15px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
+  .icon-btn {
+   pointer-events: auto;
+   height: 36px;
+   padding: 0 12px;
+   border-radius: var(--radius-pill);
+   border: 1px solid var(--glass-border);
+   background: var(--glass-bg);
+   color: var(--text-primary);
+   backdrop-filter: none;
+   -webkit-backdrop-filter: none;
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   gap: 6px;
+   font-family: inherit;
+   font-size: 0.65rem;
+   font-weight: 700;
+   letter-spacing: 0.08em;
+   text-transform: uppercase;
+   cursor: pointer;
+   transition: all 0.2s ease;
+  }
+  .icon-btn:hover, .icon-btn.active {
+   border-color: var(--accent);
+   box-shadow: 0 0 14px var(--accent-glow);
+  }
+  .icon-btn svg {
+   width: 15px;
+   height: 15px;
+   stroke: currentColor;
+   fill: none;
+   stroke-width: 2;
+   stroke-linecap: round;
+   stroke-linejoin: round;
+  }
 
-    /* Compact 5-Scheme Color Palette Chips (visible in COLOR mode) */
-    .palette-row {
-      display: flex;
-      justify-content: center;
-      width: 100%;
-      pointer-events: none;
-    }
-    .palette-row.hidden {
-      display: none;
-    }
-    .palette-strip {
-      pointer-events: auto;
-      display: flex;
-      gap: 5px;
-      padding: 4px 6px;
-      border-radius: var(--radius-pill);
-      background: var(--glass-bg);
-      border: 1px solid var(--glass-border);
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      max-width: 100%;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .palette-strip::-webkit-scrollbar {
-      display: none;
-    }
-    .pill-btn {
-      pointer-events: auto;
-      flex-shrink: 0;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--text-secondary);
-      font-family: inherit;
-      font-size: 0.63rem;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: var(--radius-pill);
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.18s ease;
-    }
-    .pill-btn.active {
-      background: rgba(255, 255, 255, 0.16);
-      color: var(--text-primary);
-      border-color: var(--accent);
-      box-shadow: 0 0 10px var(--accent-glow);
-    }
+  /* Compact 5-Scheme Color Palette Chips (visible in COLOR mode) */
+  .palette-row {
+   display: flex;
+   justify-content: center;
+   width: 100%;
+   pointer-events: none;
+  }
+  .palette-row.hidden {
+   display: none;
+  }
+  .palette-strip {
+   pointer-events: auto;
+   display: flex;
+   gap: 5px;
+   padding: 4px 6px;
+   border-radius: var(--radius-pill);
+   background: var(--glass-bg);
+   border: 1px solid var(--glass-border);
+   backdrop-filter: none;
+   -webkit-backdrop-filter: none;
+   max-width: 100%;
+   overflow-x: auto;
+   scrollbar-width: none;
+  }
+  .palette-strip::-webkit-scrollbar {
+   display: none;
+  }
+  .pill-btn {
+   pointer-events: auto;
+   flex-shrink: 0;
+   border: 1px solid transparent;
+   background: transparent;
+   color: var(--text-secondary);
+   font-family: inherit;
+   font-size: 0.63rem;
+   font-weight: 600;
+   padding: 5px 10px;
+   border-radius: var(--radius-pill);
+   cursor: pointer;
+   white-space: nowrap;
+   transition: all 0.18s ease;
+  }
+  .pill-btn.active {
+   background: rgba(255, 255, 255, 0.16);
+   color: var(--text-primary);
+   border-color: var(--accent);
+   box-shadow: 0 0 10px var(--accent-glow);
+  }
 
-    /* Live Bob Interaction Telemetry Pill */
-    #bobHint {
-      position: fixed;
-      top: calc(max(10px, env(safe-area-inset-top)) + 84px);
-      left: 50%;
-      transform: translateX(-50%);
-      padding: 5px 13px;
-      border-radius: var(--radius-pill);
-      background: var(--glass-strong);
-      border: 1px solid var(--glass-highlight);
-      font-family: var(--font-mono);
-      font-size: 0.66rem;
-      letter-spacing: 0.05em;
-      color: var(--text-primary);
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.18s ease;
-      white-space: nowrap;
-      z-index: 25;
-    }
-    #bobHint.visible {
-      opacity: 1;
-    }
+  /* Live Bob Interaction Telemetry Pill */
+  #bobHint {
+   position: fixed;
+   top: calc(max(10px, env(safe-area-inset-top)) + 84px);
+   left: 50%;
+   transform: translateX(-50%);
+   padding: 5px 13px;
+   border-radius: var(--radius-pill);
+   background: var(--glass-strong);
+   border: 1px solid var(--glass-highlight);
+   font-family: var(--font-mono);
+   font-size: 0.66rem;
+   letter-spacing: 0.05em;
+   color: var(--text-primary);
+   pointer-events: none;
+   opacity: 0;
+   transition: opacity 0.18s ease;
+   white-space: nowrap;
+   z-index: 25;
+  }
+  #bobHint.visible {
+   opacity: 1;
+  }
 
-    /* =========================================================================
-       5. COMPACT BOTTOM PERFORMANCE BAR (Gravity Strip + Genre Morph + Modes + Drop)
-       ========================================================================= */
-    .bottom-wrap {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 7px;
-      pointer-events: none;
-    }
+  /* =========================================================================
+    5. COMPACT BOTTOM PERFORMANCE BAR (Gravity Strip + Genre Morph + Modes + Drop)
+    ========================================================================= */
+  .bottom-wrap {
+   width: 100%;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   gap: 7px;
+   pointer-events: none;
+  }
 
-    /* Compact Gravity / Phase Velocity Strip */
-    .gravity-strip {
-      pointer-events: auto;
-      width: 100%;
-      max-width: 580px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 6px 12px;
-      border-radius: var(--radius-pill);
-      background: var(--glass-bg);
-      border: 1px solid var(--glass-border);
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-    }
-    .grav-label {
-      font-family: var(--font-mono);
-      font-size: 0.60rem;
-      font-weight: 700;
-      letter-spacing: 0.10em;
-      text-transform: uppercase;
-      color: var(--text-secondary);
-      white-space: nowrap;
-    }
-    .grav-val {
-      font-family: var(--font-mono);
-      font-size: 0.63rem;
-      font-weight: 700;
-      color: var(--accent);
-      min-width: 38px;
-      text-align: right;
-    }
-    .sync-mini-btn {
-      pointer-events: auto;
-      border: 1px solid var(--glass-highlight);
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text-primary);
-      font-family: var(--font-mono);
-      font-size: 0.60rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 5px 10px;
-      border-radius: var(--radius-pill);
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.16s ease;
-    }
-    .sync-mini-btn:active {
-      transform: scale(0.95);
-    }
+  /* Compact Gravity / Phase Velocity Strip */
+  .gravity-strip {
+   pointer-events: auto;
+   width: 100%;
+   max-width: 580px;
+   display: flex;
+   align-items: center;
+   gap: 10px;
+   padding: 6px 12px;
+   border-radius: var(--radius-pill);
+   background: var(--glass-bg);
+   border: 1px solid var(--glass-border);
+   backdrop-filter: none;
+   -webkit-backdrop-filter: none;
+  }
+  .grav-label {
+   font-family: var(--font-mono);
+   font-size: 0.60rem;
+   font-weight: 700;
+   letter-spacing: 0.10em;
+   text-transform: uppercase;
+   color: var(--text-secondary);
+   white-space: nowrap;
+  }
+  .grav-val {
+   font-family: var(--font-mono);
+   font-size: 0.63rem;
+   font-weight: 700;
+   color: var(--accent);
+   min-width: 38px;
+   text-align: right;
+  }
+  .sync-mini-btn {
+   pointer-events: auto;
+   border: 1px solid var(--glass-highlight);
+   background: rgba(255, 255, 255, 0.08);
+   color: var(--text-primary);
+   font-family: var(--font-mono);
+   font-size: 0.60rem;
+   font-weight: 700;
+   letter-spacing: 0.08em;
+   text-transform: uppercase;
+   padding: 5px 10px;
+   border-radius: var(--radius-pill);
+   cursor: pointer;
+   white-space: nowrap;
+   transition: all 0.16s ease;
+  }
+  .sync-mini-btn:active {
+   transform: scale(0.95);
+  }
 
-    .perf-dock {
-      pointer-events: auto;
-      width: 100%;
-      max-width: 580px;
-      padding: 10px 12px 11px;
-      border-radius: var(--radius-card);
-      background: var(--glass-bg);
-      border: 1px solid var(--glass-border);
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.36);
-    }
+  .perf-dock {
+   pointer-events: auto;
+   width: 100%;
+   max-width: 580px;
+   padding: 10px 12px 11px;
+   border-radius: var(--radius-card);
+   background: var(--glass-bg);
+   border: 1px solid var(--glass-border);
+   backdrop-filter: none;
+   -webkit-backdrop-filter: none;
+   display: flex;
+   flex-direction: column;
+   gap: 9px;
+   box-shadow: 0 14px 40px rgba(0, 0, 0, 0.36);
+  }
 
-    .genre-group {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .control-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.61rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--text-secondary);
-    }
-    .control-val {
-      font-family: var(--font-mono);
-      color: var(--accent);
-      font-weight: 700;
-    }
-    .genre-ticks {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.57rem;
-      color: rgba(255, 255, 255, 0.44);
-    }
-    .genre-ticks span.active {
-      color: var(--text-primary);
-      font-weight: 700;
-    }
+  .genre-group {
+   display: flex;
+   flex-direction: column;
+   gap: 4px;
+  }
+  .control-head {
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   font-size: 0.61rem;
+   letter-spacing: 0.14em;
+   text-transform: uppercase;
+   color: var(--text-secondary);
+  }
+  .control-val {
+   font-family: var(--font-mono);
+   color: var(--accent);
+   font-weight: 700;
+  }
+  .genre-ticks {
+   display: flex;
+   justify-content: space-between;
+   font-size: 0.57rem;
+   color: rgba(255, 255, 255, 0.44);
+  }
+  .genre-ticks span.active {
+   color: var(--text-primary);
+   font-weight: 700;
+  }
 
-    input[type="range"] {
-      pointer-events: auto;
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 6px;
-      border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.16);
-      outline: none;
-      cursor: pointer;
-    }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: #ffffff;
-      border: 2px solid var(--accent);
-      box-shadow: 0 0 10px var(--accent-glow);
-      cursor: pointer;
-    }
-    input[type="range"]::-moz-range-thumb {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: #ffffff;
-      border: 2px solid var(--accent);
-      box-shadow: 0 0 10px var(--accent-glow);
-      cursor: pointer;
-    }
+  input[type="range"] {
+   pointer-events: auto;
+   -webkit-appearance: none;
+   appearance: none;
+   width: 100%;
+   height: 6px;
+   border-radius: var(--radius-pill);
+   background: rgba(255, 255, 255, 0.16);
+   outline: none;
+   cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+   -webkit-appearance: none;
+   appearance: none;
+   width: 18px;
+   height: 18px;
+   border-radius: 50%;
+   background: #ffffff;
+   border: 2px solid var(--accent);
+   box-shadow: 0 0 10px var(--accent-glow);
+   cursor: pointer;
+  }
+  input[type="range"]::-moz-range-thumb {
+   width: 18px;
+   height: 18px;
+   border-radius: 50%;
+   background: #ffffff;
+   border: 2px solid var(--accent);
+   box-shadow: 0 0 10px var(--accent-glow);
+   cursor: pointer;
+  }
 
-    .perf-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
+  .perf-row {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 8px;
+  }
 
-    .mode-group {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      padding: 3px;
-      border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--glass-border);
-    }
-    .mode-btn {
-      pointer-events: auto;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--text-secondary);
-      font-family: inherit;
-      font-size: 0.64rem;
-      font-weight: 700;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      padding: 7px 11px;
-      border-radius: var(--radius-pill);
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-    .mode-btn.active {
-      background: rgba(255, 255, 255, 0.16);
-      color: var(--text-primary);
-      border-color: var(--accent);
-      box-shadow: 0 0 10px var(--accent-glow);
-    }
+  .mode-group {
+   display: flex;
+   align-items: center;
+   gap: 4px;
+   padding: 3px;
+   border-radius: var(--radius-pill);
+   background: rgba(255, 255, 255, 0.05);
+   border: 1px solid var(--glass-border);
+  }
+  .mode-btn {
+   pointer-events: auto;
+   border: 1px solid transparent;
+   background: transparent;
+   color: var(--text-secondary);
+   font-family: inherit;
+   font-size: 0.64rem;
+   font-weight: 700;
+   letter-spacing: 0.09em;
+   text-transform: uppercase;
+   padding: 7px 11px;
+   border-radius: var(--radius-pill);
+   cursor: pointer;
+   transition: all 0.18s ease;
+  }
+  .mode-btn.active {
+   background: rgba(255, 255, 255, 0.16);
+   color: var(--text-primary);
+   border-color: var(--accent);
+   box-shadow: 0 0 10px var(--accent-glow);
+  }
 
-    #buildBtn {
-      pointer-events: auto;
-      flex: 1;
-      position: relative;
-      overflow: hidden;
-      border: 1px solid var(--glass-highlight);
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
-      color: var(--text-primary);
-      font-family: inherit;
-      font-size: 0.67rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      padding: 10px 14px;
-      border-radius: var(--radius-pill);
-      cursor: pointer;
-      touch-action: none;
-      text-align: center;
-      white-space: nowrap;
-      transition: transform 0.12s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    #buildBtn.building {
-      transform: scale(0.97);
-      border-color: var(--accent);
-      box-shadow: 0 0 24px var(--accent-glow);
-    }
-    #buildFill {
-      position: absolute;
-      inset: 0;
-      width: 0%;
-      background: linear-gradient(90deg, rgba(245, 158, 11, 0.36), rgba(244, 63, 94, 0.56));
-      pointer-events: none;
-    }
-    #buildBtn span {
-      position: relative;
-      z-index: 1;
-    }
+  #buildBtn {
+   pointer-events: auto;
+   flex: 1;
+   position: relative;
+   overflow: hidden;
+   border: 1px solid var(--glass-highlight);
+   background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
+   color: var(--text-primary);
+   font-family: inherit;
+   font-size: 0.67rem;
+   font-weight: 700;
+   letter-spacing: 0.12em;
+   text-transform: uppercase;
+   padding: 10px 14px;
+   border-radius: var(--radius-pill);
+   cursor: pointer;
+   touch-action: none;
+   text-align: center;
+   white-space: nowrap;
+   transition: transform 0.12s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  #buildBtn.building {
+   transform: scale(0.97);
+   border-color: var(--accent);
+   box-shadow: 0 0 24px var(--accent-glow);
+  }
+  #buildFill {
+   position: absolute;
+   inset: 0;
+   width: 0%;
+   background: linear-gradient(90deg, rgba(245, 158, 11, 0.36), rgba(244, 63, 94, 0.56));
+   pointer-events: none;
+  }
+  #buildBtn span {
+   position: relative;
+   z-index: 1;
+  }
 
-    /* =========================================================================
-       6. SLIDE-OUT EQ & SYNTH STUDIO DRAWER (z-index: 40)
-       ========================================================================= */
-    #drawerBackdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 35;
-      background: rgba(4, 5, 10, 0.45);
-      display: none;
-      pointer-events: auto;
-    }
-    #drawerBackdrop.open {
-      display: block;
-    }
+  /* =========================================================================
+    6. SLIDE-OUT EQ & SYNTH STUDIO DRAWER (z-index: 40)
+    ========================================================================= */
+  #drawerBackdrop {
+   position: fixed;
+   inset: 0;
+   z-index: 35;
+   background: rgba(4, 5, 10, 0.45);
+   display: none;
+   pointer-events: auto;
+  }
+  #drawerBackdrop.open {
+   display: block;
+  }
 
-    #studioDrawer {
-      position: fixed;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      width: min(376px, 92vw);
-      z-index: 40;
-      background: var(--glass-strong);
-      border-left: 1px solid var(--glass-highlight);
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      padding: max(16px, env(safe-area-inset-top)) 16px max(22px, env(safe-area-inset-bottom)) 16px;
-      overflow-y: auto;
-      scrollbar-width: none;
-      transform: translateX(104%);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-      pointer-events: auto;
-      box-shadow: -16px 0 48px rgba(0, 0, 0, 0.55);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    #studioDrawer.open {
-      transform: translateX(0);
-    }
-    #studioDrawer::-webkit-scrollbar {
-      display: none;
-    }
+  #studioDrawer {
+   position: fixed;
+   top: 0;
+   right: 0;
+   bottom: 0;
+   width: min(376px, 92vw);
+   z-index: 40;
+   background: var(--glass-strong);
+   border-left: 1px solid var(--glass-highlight);
+   backdrop-filter: none;
+   -webkit-backdrop-filter: none;
+   padding: max(16px, env(safe-area-inset-top)) 16px max(22px, env(safe-area-inset-bottom)) 16px;
+   overflow-y: auto;
+   scrollbar-width: none;
+   transform: translateX(104%);
+   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+   pointer-events: auto;
+   box-shadow: -16px 0 48px rgba(0, 0, 0, 0.55);
+   display: flex;
+   flex-direction: column;
+   gap: 14px;
+  }
+  #studioDrawer.open {
+   transform: translateX(0);
+  }
+  #studioDrawer::-webkit-scrollbar {
+   display: none;
+  }
 
-    .drawer-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--glass-border);
-    }
-    .drawer-title {
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-    }
+  .drawer-top {
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   padding-bottom: 10px;
+   border-bottom: 1px solid var(--glass-border);
+  }
+  .drawer-title {
+   font-size: 0.78rem;
+   font-weight: 700;
+   letter-spacing: 0.18em;
+   text-transform: uppercase;
+  }
 
-    .drawer-sec {
-      padding-top: 10px;
-      border-top: 1px solid var(--glass-border);
-    }
-    .sec-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 7px;
-      font-size: 0.64rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--text-secondary);
-    }
-    .sec-val {
-      font-family: var(--font-mono);
-      color: var(--accent);
-      font-weight: 700;
-    }
+  .drawer-sec {
+   padding-top: 10px;
+   border-top: 1px solid var(--glass-border);
+  }
+  .sec-head {
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   margin-bottom: 7px;
+   font-size: 0.64rem;
+   font-weight: 700;
+   letter-spacing: 0.14em;
+   text-transform: uppercase;
+   color: var(--text-secondary);
+  }
+  .sec-val {
+   font-family: var(--font-mono);
+   color: var(--accent);
+   font-weight: 700;
+  }
 
-    .tempo-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .mini-btn {
-      pointer-events: auto;
-      border: 1px solid var(--glass-highlight);
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text-primary);
-      font-family: var(--font-mono);
-      font-size: 0.63rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 6px 11px;
-      border-radius: 9px;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.18s ease;
-    }
-    .mini-btn.active {
-      border-color: var(--accent);
-      color: var(--accent);
-      box-shadow: 0 0 10px var(--accent-glow);
-    }
+  .tempo-row {
+   display: flex;
+   align-items: center;
+   gap: 8px;
+  }
+  .mini-btn {
+   pointer-events: auto;
+   border: 1px solid var(--glass-highlight);
+   background: rgba(255, 255, 255, 0.08);
+   color: var(--text-primary);
+   font-family: var(--font-mono);
+   font-size: 0.63rem;
+   font-weight: 700;
+   letter-spacing: 0.08em;
+   text-transform: uppercase;
+   padding: 6px 11px;
+   border-radius: 9px;
+   cursor: pointer;
+   white-space: nowrap;
+   transition: all 0.18s ease;
+  }
+  .mini-btn.active {
+   border-color: var(--accent);
+   color: var(--accent);
+   box-shadow: 0 0 10px var(--accent-glow);
+  }
 
-    /* 5-Band Graphic Equalizer */
-    .chip-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-    .chip-btn {
-      pointer-events: auto;
-      border: 1px solid var(--glass-border);
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text-secondary);
-      font-family: inherit;
-      font-size: 0.65rem;
-      font-weight: 600;
-      padding: 7px 6px;
-      border-radius: 10px;
-      cursor: pointer;
-      text-align: center;
-      transition: all 0.18s ease;
-    }
-    .chip-btn.active {
-      background: rgba(255, 255, 255, 0.16);
-      color: var(--text-primary);
-      border-color: var(--accent);
-      box-shadow: 0 0 10px var(--accent-glow);
-    }
+  /* 5-Band Graphic Equalizer */
+  .chip-grid {
+   display: grid;
+   grid-template-columns: repeat(3, 1fr);
+   gap: 6px;
+  }
+  .chip-btn {
+   pointer-events: auto;
+   border: 1px solid var(--glass-border);
+   background: rgba(255, 255, 255, 0.05);
+   color: var(--text-secondary);
+   font-family: inherit;
+   font-size: 0.65rem;
+   font-weight: 600;
+   padding: 7px 6px;
+   border-radius: 10px;
+   cursor: pointer;
+   text-align: center;
+   transition: all 0.18s ease;
+  }
+  .chip-btn.active {
+   background: rgba(255, 255, 255, 0.16);
+   color: var(--text-primary);
+   border-color: var(--accent);
+   box-shadow: 0 0 10px var(--accent-glow);
+  }
 
-    .eq-sliders {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 4px;
-      padding: 10px 4px 8px;
-      margin-top: 8px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--glass-border);
-    }
-    .eq-band {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-    }
-    .eq-db {
-      font-family: var(--font-mono);
-      font-size: 0.60rem;
-      color: var(--accent);
-      font-weight: 700;
-    }
-    .eq-vwrap {
-      height: 76px;
-      width: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .eq-vslider {
-      width: 72px !important;
-      height: 5px !important;
-      transform: rotate(-90deg);
-    }
-    .eq-hz {
-      font-family: var(--font-mono);
-      font-size: 0.58rem;
-      color: var(--text-secondary);
-    }
+  .eq-sliders {
+   display: grid;
+   grid-template-columns: repeat(5, 1fr);
+   gap: 4px;
+   padding: 10px 4px 8px;
+   margin-top: 8px;
+   border-radius: 14px;
+   background: rgba(255, 255, 255, 0.04);
+   border: 1px solid var(--glass-border);
+  }
+  .eq-band {
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   gap: 6px;
+  }
+  .eq-db {
+   font-family: var(--font-mono);
+   font-size: 0.60rem;
+   color: var(--accent);
+   font-weight: 700;
+  }
+  .eq-vwrap {
+   height: 76px;
+   width: 24px;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+  }
+  .eq-vslider {
+   width: 72px !important;
+   height: 5px !important;
+   transform: rotate(-90deg);
+  }
+  .eq-hz {
+   font-family: var(--font-mono);
+   font-size: 0.58rem;
+   color: var(--text-secondary);
+  }
 
-    /* Multi-Engine Synth Bank */
-    .inst-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-    .inst-slot {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .inst-slot label {
-      font-size: 0.59rem;
-      letter-spacing: 0.10em;
-      text-transform: uppercase;
-      color: var(--text-secondary);
-    }
-    .inst-select {
-      pointer-events: auto;
-      width: 100%;
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text-primary);
-      border: 1px solid var(--glass-border);
-      border-radius: 10px;
-      padding: 8px 9px;
-      font-family: inherit;
-      font-size: 0.71rem;
-      font-weight: 600;
-      outline: none;
-      cursor: pointer;
-    }
-    .inst-select option {
-      background: #0d101b;
-      color: #f6f7fb;
-    }
+  /* Multi-Engine Synth Bank */
+  .inst-grid {
+   display: grid;
+   grid-template-columns: repeat(2, 1fr);
+   gap: 8px;
+  }
+  .inst-slot {
+   display: flex;
+   flex-direction: column;
+   gap: 4px;
+  }
+  .inst-slot label {
+   font-size: 0.59rem;
+   letter-spacing: 0.10em;
+   text-transform: uppercase;
+   color: var(--text-secondary);
+  }
+  .inst-select {
+   pointer-events: auto;
+   width: 100%;
+   background: rgba(255, 255, 255, 0.08);
+   color: var(--text-primary);
+   border: 1px solid var(--glass-border);
+   border-radius: 10px;
+   padding: 8px 9px;
+   font-family: inherit;
+   font-size: 0.71rem;
+   font-weight: 600;
+   outline: none;
+   cursor: pointer;
+  }
+  .inst-select option {
+   background: #0d101b;
+   color: #f6f7fb;
+  }
 
-    .action-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
+  .action-grid {
+   display: grid;
+   grid-template-columns: repeat(2, 1fr);
+   gap: 8px;
+  }
 
-    /* =========================================================================
-       7. BLIND MODE PURE OLED BLACK OVERLAY & TOAST
-       ========================================================================= */
-    #blindOverlay {
-      position: fixed;
-      inset: 0;
-      z-index: 80;
-      background: #000000;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      pointer-events: auto;
-    }
-    #blindOverlay.active {
-      display: flex;
-    }
-    .blind-whisper {
-      font-size: 0.74rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.24);
-      text-align: center;
-      padding: 24px;
-      line-height: 1.9;
-      animation: breathe 4.6s ease-in-out infinite;
-    }
-    @keyframes breathe {
-      0%, 100% { opacity: 0.28; }
-      50% { opacity: 0.90; }
-    }
+  /* =========================================================================
+    7. BLIND MODE PURE OLED BLACK OVERLAY & TOAST
+    ========================================================================= */
+  #blindOverlay {
+   position: fixed;
+   inset: 0;
+   z-index: 80;
+   background: #000000;
+   display: none;
+   align-items: center;
+   justify-content: center;
+   cursor: pointer;
+   pointer-events: auto;
+  }
+  #blindOverlay.active {
+   display: flex;
+  }
+  .blind-whisper {
+   font-size: 0.74rem;
+   letter-spacing: 0.22em;
+   text-transform: uppercase;
+   color: rgba(255, 255, 255, 0.24);
+   text-align: center;
+   padding: 24px;
+   line-height: 1.9;
+   animation: breathe 4.6s ease-in-out infinite;
+  }
+  @keyframes breathe {
+   0%, 100% { opacity: 0.28; }
+   50% { opacity: 0.90; }
+  }
 
-    #toast {
-      position: fixed;
-      top: calc(max(10px, env(safe-area-inset-top)) + 52px);
-      left: 50%;
-      transform: translate(-50%, -8px);
-      background: rgba(12, 14, 24, 0.94);
-      border: 1px solid var(--accent);
-      color: #ffffff;
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 8px 16px;
-      border-radius: var(--radius-pill);
-      z-index: 110;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.22s ease;
-      white-space: nowrap;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-    }
-    #toast.show {
-      opacity: 1;
-      transform: translate(-50%, 0);
-    }
+  #toast {
+   position: fixed;
+   top: calc(max(10px, env(safe-area-inset-top)) + 52px);
+   left: 50%;
+   transform: translate(-50%, -8px);
+   background: rgba(12, 14, 24, 0.94);
+   border: 1px solid var(--accent);
+   color: #ffffff;
+   font-size: 0.72rem;
+   font-weight: 600;
+   padding: 8px 16px;
+   border-radius: var(--radius-pill);
+   z-index: 110;
+   opacity: 0;
+   pointer-events: none;
+   transition: opacity 0.22s ease, transform 0.22s ease;
+   white-space: nowrap;
+   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+  #toast.show {
+   opacity: 1;
+   transform: translate(-50%, 0);
+  }
 
-    @media (max-width: 460px) {
-      .eq-label-text { display: none; }
-      .mode-btn { padding: 7px 8px; font-size: 0.61rem; }
-      #buildBtn { font-size: 0.61rem; padding: 9px 10px; letter-spacing: 0.08em; }
-      .brand-meta { font-size: 0.54rem; }
-      .grav-label { font-size: 0.56rem; }
-    }
-  
-    .top-bar, header { top: 44px !important; } #entryOverlay { top: 42px !important; } #studioDrawer { top: 44px !important; }
-    @media (max-width: 680px) { .top-bar, header { top: 40px !important; } #entryOverlay { top: 38px !important; } }
-  </style>
-  <link rel="icon" type="image/png" href="./favicon.png" />
+  @media (max-width: 460px) {
+   .eq-label-text { display: none; }
+   .mode-btn { padding: 7px 8px; font-size: 0.61rem; }
+   #buildBtn { font-size: 0.61rem; padding: 9px 10px; letter-spacing: 0.08em; }
+   .brand-meta { font-size: 0.54rem; }
+   .grav-label { font-size: 0.56rem; }
+  }
+ 
+  .top-bar, header { top: 44px !important; } #entryOverlay { top: 42px !important; } #studioDrawer { top: 44px !important; }
+  @media (max-width: 680px) { .top-bar, header { top: 40px !important; } #entryOverlay { top: 38px !important; } }
+ </style>
+ <link rel="icon" type="image/png" href="./favicon.png" />
 </head>
 <body>
 
 <style>
-  #pvxUnifiedBar {
-    position: fixed; top: 0; left: 0; right: 0; height: 42px; z-index: 99985;
-    display: flex; align-items: center; justify-content: space-between; gap: 6px;
-    padding: 0 10px; padding-top: env(safe-area-inset-top, 0px);
-    background: rgba(5, 8, 17, 0.95); border-bottom: 1px solid rgba(56, 189, 248, 0.24);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  }
-  #pvxUnifiedBar .ub-l { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-  #pvxUnifiedBar .ub-l a { display: inline-flex; align-items: center; text-decoration: none; }
-  #pvxUnifiedBar .ub-l img { height: 21px; width: auto; display: block; }
-  #pvxUnifiedBar .ub-title { font-family: ui-monospace, monospace; font-size: 11px; font-weight: 800; letter-spacing: 0.12em; color: #38bdf8; }
-  #pvxUnifiedBar .ub-r { display: flex; align-items: center; gap: 5px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  #pvxUnifiedBar .ub-r::-webkit-scrollbar { display: none; }
-  #pvxUnifiedBar .ub-r > * { flex-shrink: 0; }
-  #pvxUnifiedBar .ub-btn {
-    appearance: none; border: 1px solid rgba(56, 189, 248, 0.34); background: rgba(11, 20, 38, 0.94);
-    color: #e2f3ff; font-size: 10.5px; font-weight: 700; height: 26px; padding: 0 9px; border-radius: 999px;
-    cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
-  }
-  #pvxUnifiedBar .ub-btn.on { background: rgba(56, 189, 248, 0.22); border-color: #38bdf8; color: #fff; }
-  #pvxUnifiedBar .ub-btn.exit { border-color: rgba(251, 113, 133, 0.55); background: rgba(88, 16, 34, 0.85); color: #ffe4e6; }
-  #pvxUnifiedBar .ub-btn.exit:hover { background: #e11d48; color: #fff; }
-  @media (max-width: 680px) {
-    #pvxUnifiedBar { height: 38px; padding: 0 7px; }
-    #pvxUnifiedBar .ub-title, #pvxUnifiedBar .ub-hide-sm { display: none !important; }
-    #pvxUnifiedBar .ub-btn { height: 25px; padding: 0 7px; font-size: 10px; }
-  }
+ #pvxUnifiedBar {
+  position: fixed; top: 0; left: 0; right: 0; height: 42px; z-index: 99985;
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  padding: 0 10px; padding-top: env(safe-area-inset-top, 0px);
+  background: rgba(5, 8, 17, 0.95); border-bottom: 1px solid rgba(56, 189, 248, 0.24);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+ }
+ #pvxUnifiedBar .ub-l { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+ #pvxUnifiedBar .ub-l a { display: inline-flex; align-items: center; text-decoration: none; }
+ #pvxUnifiedBar .ub-l img { height: 21px; width: auto; display: block; }
+ #pvxUnifiedBar .ub-title { font-family: ui-monospace, monospace; font-size: 11px; font-weight: 800; letter-spacing: 0.12em; color: #38bdf8; }
+ #pvxUnifiedBar .ub-r { display: flex; align-items: center; gap: 5px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+ #pvxUnifiedBar .ub-r::-webkit-scrollbar { display: none; }
+ #pvxUnifiedBar .ub-r > * { flex-shrink: 0; }
+ #pvxUnifiedBar .ub-btn {
+  appearance: none; border: 1px solid rgba(56, 189, 248, 0.34); background: rgba(11, 20, 38, 0.94);
+  color: #e2f3ff; font-size: 10.5px; font-weight: 700; height: 26px; padding: 0 9px; border-radius: 999px;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+ }
+ #pvxUnifiedBar .ub-btn.on { background: rgba(56, 189, 248, 0.22); border-color: #38bdf8; color: #fff; }
+ #pvxUnifiedBar .ub-btn.exit { border-color: rgba(251, 113, 133, 0.55); background: rgba(88, 16, 34, 0.85); color: #ffe4e6; }
+ #pvxUnifiedBar .ub-btn.exit:hover { background: #e11d48; color: #fff; }
+ @media (max-width: 680px) {
+  #pvxUnifiedBar { height: 38px; padding: 0 7px; }
+  #pvxUnifiedBar .ub-title, #pvxUnifiedBar .ub-hide-sm { display: none !important; }
+  #pvxUnifiedBar .ub-btn { height: 25px; padding: 0 7px; font-size: 10px; }
+ }
 </style>
 <div id="pvxUnifiedBar" role="navigation" aria-label="PRIOVEX App Bar">
-  <div class="ub-l">
-    <a href="./index.html" target="_top" title="PRIOVEX | LABS Home"><img data-pvx-logo="wide" src="./priovex-logo-wide.webp" alt="PRIOVEX | LABS" /></a>
-    <span class="ub-title">PENDULUM WAVE</span>
-    <span class="vexora-badge-pill ub-hide-sm" data-vexora-info role="button" tabindex="0" style="padding:2px 5px 2px 8px;font-size:9.5px;"><span class="vx-name">VEXORA&trade;</span><span class="vexora-q-btn" style="width:15px;height:15px;font-size:9.5px;">?</span></span>
-    <span class="lumavex-badge-pill ub-hide-sm" data-lumavex-info role="button" tabindex="0" style="padding:2px 5px 2px 8px;font-size:9.5px;"><span class="lx-name">LUMAVEX&trade;</span><span class="lumavex-q-btn" style="width:15px;height:15px;font-size:9.5px;">?</span></span>
-  </div>
-  <div class="ub-r">
-    <button type="button" id="pvxQuickAudioBtn" class="ub-btn" aria-pressed="false">Audio: OFF</button>
-    <span id="priovexLangSlot"></span>
-    <button type="button" id="pvxUbGuideBtn" class="ub-btn" title="Quick Guide">? Guide</button>
-    <button type="button" class="ub-btn" data-pvx-fullscreen title="Toggle Fullscreen">&#x26F6; Full</button>
-    <button type="button" class="ub-btn exit" data-pvx-exit="./playground.html" title="Exit to Playground">&#10005; Exit</button>
-  </div>
+ <div class="ub-l">
+  <a href="./index.html" target="_top" title="PRIOVEX | LABS Home"><img data-pvx-logo="wide" src="./priovex-logo-wide.webp" alt="PRIOVEX | LABS" /></a>
+  <span class="ub-title">PENDULUM WAVE</span>
+  
+  
+ </div>
+ <div class="ub-r">
+  <button type="button" id="pvxQuickAudioBtn" class="ub-btn" aria-pressed="false">Audio: OFF</button>
+  <span id="priovexLangSlot"></span>
+  <button type="button" class="ub-btn" data-pvx-haptics="1" data-compact="1" title="Toggle Haptic Feedback">📳 ON</button>
+  <button type="button" id="pvxUbGuideBtn" class="ub-btn" title="Quick Guide">? Guide</button>
+  <button type="button" class="ub-btn" data-pvx-fullscreen title="Toggle Fullscreen">&#x26F6; Full</button>
+  <button type="button" class="ub-btn exit" data-pvx-exit="./playground.html" title="Exit to Playground">&#10005; Exit</button>
+ </div>
 </div>
 
 
-  <!-- 1. Pure 2D Canvas Rendering the 12-Pendulum Phase-Shift Acoustic Sculpture -->
-  <canvas id="pendulumCanvas"></canvas>
+ <!-- 1. Pure 2D Canvas Rendering the 12-Pendulum Phase-Shift Acoustic Sculpture -->
+ <canvas id="pendulumCanvas"></canvas>
 
-  <!-- 2. Translucent Glass "TAP TO ENTER" Overlay over Live 60fps Pendulum Wave -->
-  <div id="entryOverlay" role="button" tabindex="0" aria-label="Tap to enter V1 PENDULUM WAVE">
-    <div class="entry-card">
-      <div class="entry-emblem">
-        <svg width="54" height="54" viewBox="0 0 60 60" fill="none" stroke="#ffffff">
-          <line x1="12" y1="8" x2="48" y2="8" stroke-width="1.6" opacity="0.65"></line>
-          <line x1="30" y1="8" x2="30" y2="54" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="2 3" opacity="0.7"></line>
-          <line x1="30" y1="8" x2="18" y2="30" stroke-width="1.2" opacity="0.7"></line>
-          <line x1="30" y1="8" x2="41" y2="41" stroke-width="1.2" opacity="0.85"></line>
-          <line x1="30" y1="8" x2="22" y2="50" stroke-width="1.2" opacity="0.9"></line>
-          <circle cx="18" cy="30" r="3.5" fill="#fde047" stroke="none"></circle>
-          <circle cx="41" cy="41" r="4.2" fill="#f59e0b" stroke="none"></circle>
-          <circle cx="22" cy="50" r="4.8" fill="#ffffff" stroke="none"></circle>
-        </svg>
-      </div>
-      <div class="entry-kicker">V1 · PHASE-SHIFT ACOUSTIC SCULPTURE</div>
-      <h1 class="entry-title">PENDULUM WAVE</h1>
-      <p class="entry-sub">Twelve harmonic pendulums drifting into sine waves, double helices, and standing waves. Pull any bob to sculpt energy, tap to mute, or swipe across the field to launch a cascading wave.</p>
-      <button id="enterBtn" type="button">TAP TO ENTER</button>
-      <div class="entry-tips">Wide-stereo Web Audio · 74 BPM Downtempo · Headphones recommended</div>
+ <!-- 2. Translucent Glass "TAP TO ENTER" Overlay over Live 60fps Pendulum Wave -->
+ <div id="entryOverlay" role="button" tabindex="0" aria-label="Tap to enter V1 PENDULUM WAVE">
+  <div class="entry-card">
+   <div class="entry-emblem">
+    <svg width="54" height="54" viewBox="0 0 60 60" fill="none" stroke="#ffffff">
+     <line x1="12" y1="8" x2="48" y2="8" stroke-width="1.6" opacity="0.65"></line>
+     <line x1="30" y1="8" x2="30" y2="54" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="2 3" opacity="0.7"></line>
+     <line x1="30" y1="8" x2="18" y2="30" stroke-width="1.2" opacity="0.7"></line>
+     <line x1="30" y1="8" x2="41" y2="41" stroke-width="1.2" opacity="0.85"></line>
+     <line x1="30" y1="8" x2="22" y2="50" stroke-width="1.2" opacity="0.9"></line>
+     <circle cx="18" cy="30" r="3.5" fill="#fde047" stroke="none"></circle>
+     <circle cx="41" cy="41" r="4.2" fill="#f59e0b" stroke="none"></circle>
+     <circle cx="22" cy="50" r="4.8" fill="#ffffff" stroke="none"></circle>
+    </svg>
+   </div>
+   <div class="entry-kicker">V1 · PHASE-SHIFT ACOUSTIC SCULPTURE</div>
+   <h1 class="entry-title">PENDULUM WAVE</h1>
+   <p class="entry-sub">Twelve harmonic pendulums drifting into sine waves, double helices, and standing waves. Pull any bob to sculpt energy, tap to mute, or swipe across the field to launch a cascading wave.</p>
+   <button id="enterBtn" type="button">TAP TO ENTER</button>
+   <div class="entry-tips">Wide-stereo Web Audio · 74 BPM Downtempo · Headphones recommended</div>
+  </div>
+ </div>
+
+ <!-- 3. Sleek Mobile-First Glassmorphism HUD -->
+ <div id="hud">
+  <div class="top-stack">
+   <div class="top-bar">
+    <div class="brand-chip" id="brandChip" title="Tap to open BPM &amp; EQ Studio">
+     <div class="beat-dot" id="beatDot"></div>
+     <div class="brand-text">
+      <span class="brand-name">V1 PENDULUM WAVE</span>
+      <span class="brand-meta" id="statusMeta">74 BPM · DOWNTEMPO · C MIN PENT</span>
+     </div>
     </div>
+
+    <div class="top-actions">
+     <!-- Dedicated One-Tap B&W / COLOR Toggle -->
+     <button type="button" class="bw-color-btn" id="bwColorToggleBtn" aria-label="Toggle B&W and Color Mode">
+      <span class="bw-swatch"></span>
+      <span id="bwColorLabel">COLOR</span>
+     </button>
+
+     <!-- EQ & SYNTH Slide-Out Studio Drawer Toggle -->
+     <button type="button" class="icon-btn" id="studioToggleBtn" aria-label="Open EQ and Synth Studio">
+      <svg viewBox="0 0 24 24">
+       <line x1="4" y1="21" x2="4" y2="14"></line>
+       <line x1="4" y1="10" x2="4" y2="3"></line>
+       <line x1="12" y1="21" x2="12" y2="12"></line>
+       <line x1="12" y1="8" x2="12" y2="3"></line>
+       <line x1="20" y1="21" x2="20" y2="16"></line>
+       <line x1="20" y1="12" x2="20" y2="3"></line>
+       <line x1="2" y1="14" x2="6" y2="14"></line>
+       <line x1="10" y1="8" x2="14" y2="8"></line>
+       <line x1="18" y1="16" x2="22" y2="16"></line>
+      </svg>
+      <span class="eq-label-text">EQ &amp; SYNTH</span>
+     </button>
+    </div>
+   </div>
+
+   <!-- Compact 5-Scheme Color Palette Chips (shown in COLOR mode) -->
+   <div class="palette-row" id="paletteRow">
+    <div class="palette-strip" id="paletteStrip">
+     <button type="button" class="pill-btn active" data-palette="0">Sunset Amber</button>
+     <button type="button" class="pill-btn" data-palette="1">Bioluminescent Cyan</button>
+     <button type="button" class="pill-btn" data-palette="2">Emerald Aurora</button>
+     <button type="button" class="pill-btn" data-palette="3">Crimson Silk</button>
+     <button type="button" class="pill-btn" data-palette="4">Ivory Daylight</button>
+    </div>
+   </div>
   </div>
 
-  <!-- 3. Sleek Mobile-First Glassmorphism HUD -->
-  <div id="hud">
-    <div class="top-stack">
-      <div class="top-bar">
-        <div class="brand-chip" id="brandChip" title="Tap to open BPM &amp; EQ Studio">
-          <div class="beat-dot" id="beatDot"></div>
-          <div class="brand-text">
-            <span class="brand-name">V1 PENDULUM WAVE</span>
-            <span class="brand-meta" id="statusMeta">74 BPM · DOWNTEMPO · C MIN PENT</span>
-          </div>
-        </div>
+  <!-- Compact Bottom Control Bar -->
+  <div class="bottom-wrap">
+   <!-- Subtle Gravity / Phase Velocity Strip -->
+   <div class="gravity-strip">
+    <span class="grav-label">Gravity</span>
+    <input type="range" id="gravitySlider" min="0.35" max="2.20" step="0.01" value="1.00" aria-label="Gravity Phase Velocity">
+    <span class="grav-val" id="gravityVal">1.00×</span>
+    <button type="button" class="sync-mini-btn" id="syncWaveBtn" title="Align all 12 pendulums into a cascading wave">Wave</button>
+   </div>
 
-        <div class="top-actions">
-          <!-- Dedicated One-Tap B&W / COLOR Toggle -->
-          <button type="button" class="bw-color-btn" id="bwColorToggleBtn" aria-label="Toggle B&W and Color Mode">
-            <span class="bw-swatch"></span>
-            <span id="bwColorLabel">COLOR</span>
-          </button>
-
-          <!-- EQ & SYNTH Slide-Out Studio Drawer Toggle -->
-          <button type="button" class="icon-btn" id="studioToggleBtn" aria-label="Open EQ and Synth Studio">
-            <svg viewBox="0 0 24 24">
-              <line x1="4" y1="21" x2="4" y2="14"></line>
-              <line x1="4" y1="10" x2="4" y2="3"></line>
-              <line x1="12" y1="21" x2="12" y2="12"></line>
-              <line x1="12" y1="8" x2="12" y2="3"></line>
-              <line x1="20" y1="21" x2="20" y2="16"></line>
-              <line x1="20" y1="12" x2="20" y2="3"></line>
-              <line x1="2" y1="14" x2="6" y2="14"></line>
-              <line x1="10" y1="8" x2="14" y2="8"></line>
-              <line x1="18" y1="16" x2="22" y2="16"></line>
-            </svg>
-            <span class="eq-label-text">EQ &amp; SYNTH</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Compact 5-Scheme Color Palette Chips (shown in COLOR mode) -->
-      <div class="palette-row" id="paletteRow">
-        <div class="palette-strip" id="paletteStrip">
-          <button type="button" class="pill-btn active" data-palette="0">Sunset Amber</button>
-          <button type="button" class="pill-btn" data-palette="1">Bioluminescent Cyan</button>
-          <button type="button" class="pill-btn" data-palette="2">Emerald Aurora</button>
-          <button type="button" class="pill-btn" data-palette="3">Crimson Silk</button>
-          <button type="button" class="pill-btn" data-palette="4">Ivory Daylight</button>
-        </div>
-      </div>
+   <div class="perf-dock">
+    <!-- Continuous Genre / Feel Morph Slider -->
+    <div class="genre-group">
+     <div class="control-head">
+      <span>Genre / Feel Morph</span>
+      <span class="control-val" id="genreLabel">Downtempo · 74 BPM</span>
+     </div>
+     <input type="range" id="genreSlider" min="0" max="4" step="0.01" value="0" aria-label="Genre Feel Morph">
+     <div class="genre-ticks" id="genreTicks">
+      <span class="active">Downtempo</span>
+      <span>Deep Dub</span>
+      <span>Deep House</span>
+      <span>Minimal</span>
+      <span>Liquid DnB</span>
+     </div>
     </div>
 
-    <!-- Compact Bottom Control Bar -->
-    <div class="bottom-wrap">
-      <!-- Subtle Gravity / Phase Velocity Strip -->
-      <div class="gravity-strip">
-        <span class="grav-label">Gravity</span>
-        <input type="range" id="gravitySlider" min="0.35" max="2.20" step="0.01" value="1.00" aria-label="Gravity Phase Velocity">
-        <span class="grav-val" id="gravityVal">1.00×</span>
-        <button type="button" class="sync-mini-btn" id="syncWaveBtn" title="Align all 12 pendulums into a cascading wave">Wave</button>
-      </div>
+    <!-- Mode Buttons (PLAY, DRIFT, BLIND) + Press-and-Hold BUILD / DROP -->
+    <div class="perf-row">
+     <div class="mode-group" role="tablist" aria-label="Experience Modes">
+      <button type="button" class="mode-btn active" data-mode="play">Play</button>
+      <button type="button" class="mode-btn" data-mode="drift">Drift</button>
+      <button type="button" class="mode-btn" data-mode="blind">Blind</button>
+     </div>
 
-      <div class="perf-dock">
-        <!-- Continuous Genre / Feel Morph Slider -->
-        <div class="genre-group">
-          <div class="control-head">
-            <span>Genre / Feel Morph</span>
-            <span class="control-val" id="genreLabel">Downtempo · 74 BPM</span>
-          </div>
-          <input type="range" id="genreSlider" min="0" max="4" step="0.01" value="0" aria-label="Genre Feel Morph">
-          <div class="genre-ticks" id="genreTicks">
-            <span class="active">Downtempo</span>
-            <span>Deep Dub</span>
-            <span>Deep House</span>
-            <span>Minimal</span>
-            <span>Liquid DnB</span>
-          </div>
-        </div>
-
-        <!-- Mode Buttons (PLAY, DRIFT, BLIND) + Press-and-Hold BUILD / DROP -->
-        <div class="perf-row">
-          <div class="mode-group" role="tablist" aria-label="Experience Modes">
-            <button type="button" class="mode-btn active" data-mode="play">Play</button>
-            <button type="button" class="mode-btn" data-mode="drift">Drift</button>
-            <button type="button" class="mode-btn" data-mode="blind">Blind</button>
-          </div>
-
-          <button type="button" id="buildBtn">
-            <div id="buildFill"></div>
-            <span id="buildBtnText">HOLD BUILD / DROP</span>
-          </button>
-        </div>
-      </div>
+     <button type="button" id="buildBtn">
+      <div id="buildFill"></div>
+      <span id="buildBtnText">HOLD BUILD / DROP</span>
+     </button>
     </div>
+   </div>
+  </div>
+ </div>
+
+ <!-- 4. Live Pendulum Telemetry Pill -->
+ <div id="bobHint">PENDULUM 05 · G4 · AMP 78% · PAN 32% R</div>
+
+ <!-- 5. Slide-Out EQ & SYNTH Studio Drawer -->
+ <div id="drawerBackdrop"></div>
+ <aside id="studioDrawer" role="region" aria-label="EQ and Synth Studio">
+  <div class="drawer-top">
+   <span class="drawer-title">EQ &amp; SYNTH STUDIO</span>
+   <button type="button" class="mini-btn" id="closeDrawerBtn">Done ✕</button>
   </div>
 
-  <!-- 4. Live Pendulum Telemetry Pill -->
-  <div id="bobHint">PENDULUM 05 · G4 · AMP 78% · PAN 32% R</div>
-
-  <!-- 5. Slide-Out EQ & SYNTH Studio Drawer -->
-  <div id="drawerBackdrop"></div>
-  <aside id="studioDrawer" role="region" aria-label="EQ and Synth Studio">
-    <div class="drawer-top">
-      <span class="drawer-title">EQ &amp; SYNTH STUDIO</span>
-      <button type="button" class="mini-btn" id="closeDrawerBtn">Done ✕</button>
-    </div>
-
-    <!-- Manual 50–176 BPM Slider + Auto Button -->
-    <div>
-      <div class="sec-head">
-        <span>Master Tempo (50–176 BPM)</span>
-        <span class="sec-val" id="bpmOverrideLabel">AUTO (74)</span>
-      </div>
-      <div class="tempo-row">
-        <input type="range" id="bpmSlider" min="50" max="176" step="1" value="74" aria-label="Manual BPM Slider">
-        <button type="button" class="mini-btn active" id="bpmAutoBtn">Auto</button>
-      </div>
-    </div>
-
-    <!-- Real-Time 5-Band Graphic Equalizer -->
-    <div class="drawer-sec">
-      <div class="sec-head">
-        <span>5-Band Graphic EQ</span>
-        <span class="sec-val" id="eqPresetLabel">FLAT</span>
-      </div>
-      <div class="chip-grid" id="eqPresetGrid">
-        <button type="button" class="chip-btn active" data-eq="flat">Flat</button>
-        <button type="button" class="chip-btn" data-eq="warmsub">Warm Sub</button>
-        <button type="button" class="chip-btn" data-eq="downtempo">Downtempo</button>
-        <button type="button" class="chip-btn" data-eq="crispair">Crisp Air</button>
-        <button type="button" class="chip-btn" data-eq="clubpunch">Club Punch</button>
-        <button type="button" class="chip-btn" id="unmuteAllBtn">Unmute All</button>
-      </div>
-
-      <div class="eq-sliders">
-        <div class="eq-band">
-          <span class="eq-db" id="eqDb0">0</span>
-          <div class="eq-vwrap"><input type="range" class="eq-vslider" data-band="0" min="-12" max="12" step="0.5" value="0" aria-label="60Hz"></div>
-          <span class="eq-hz">60Hz</span>
-        </div>
-        <div class="eq-band">
-          <span class="eq-db" id="eqDb1">0</span>
-          <div class="eq-vwrap"><input type="range" class="eq-vslider" data-band="1" min="-12" max="12" step="0.5" value="0" aria-label="250Hz"></div>
-          <span class="eq-hz">250Hz</span>
-        </div>
-        <div class="eq-band">
-          <span class="eq-db" id="eqDb2">0</span>
-          <div class="eq-vwrap"><input type="range" class="eq-vslider" data-band="2" min="-12" max="12" step="0.5" value="0" aria-label="1kHz"></div>
-          <span class="eq-hz">1kHz</span>
-        </div>
-        <div class="eq-band">
-          <span class="eq-db" id="eqDb3">0</span>
-          <div class="eq-vwrap"><input type="range" class="eq-vslider" data-band="3" min="-12" max="12" step="0.5" value="0" aria-label="4kHz"></div>
-          <span class="eq-hz">4kHz</span>
-        </div>
-        <div class="eq-band">
-          <span class="eq-db" id="eqDb4">0</span>
-          <div class="eq-vwrap"><input type="range" class="eq-vslider" data-band="4" min="-12" max="12" step="0.5" value="0" aria-label="12kHz"></div>
-          <span class="eq-hz">12kHz</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Multi-Engine Synth Bank, Musical Scale & Root + Mutate DNA -->
-    <div class="drawer-sec">
-      <div class="sec-head">
-        <span>Multi-Engine Synth Bank</span>
-        <button type="button" class="mini-btn active" id="mutateBtn">Mutate DNA</button>
-      </div>
-      <div class="inst-grid">
-        <div class="inst-slot">
-          <label for="selPendulum">Pendulum Voice</label>
-          <select id="selPendulum" class="inst-select">
-            <option value="rhodes">Warm Rhodes</option>
-            <option value="marimba">Crystal Marimba</option>
-            <option value="glass">Bowed Glass</option>
-            <option value="pluck">Analog Pluck</option>
-          </select>
-        </div>
-        <div class="inst-slot">
-          <label for="selSub">Sub / Bass</label>
-          <select id="selSub" class="inst-select">
-            <option value="sine">Deep Sine</option>
-            <option value="moog">Warm Moog</option>
-            <option value="reese">Dub Reese</option>
-            <option value="upright">Muted Upright</option>
-          </select>
-        </div>
-        <div class="inst-slot">
-          <label for="selPerc">Perc / Groove</label>
-          <select id="selPerc" class="inst-select">
-            <option value="analog">Dry Analog Minimal</option>
-            <option value="lofi">Lo-Fi Vinyl</option>
-            <option value="shakers">Organic Shakers</option>
-            <option value="glitch">Micro Glitch</option>
-          </select>
-        </div>
-        <div class="inst-slot">
-          <label for="selScale">Musical Scale</label>
-          <select id="selScale" class="inst-select">
-            <option value="min_pent">Minor Pentatonic</option>
-            <option value="dorian">Dorian</option>
-            <option value="lydian">Lydian</option>
-            <option value="phrygian">Phrygian</option>
-            <option value="hirajoshi">Hirajoshi</option>
-          </select>
-        </div>
-        <div class="inst-slot">
-          <label for="selRoot">Root Note</label>
-          <select id="selRoot" class="inst-select">
-            <option value="45">A (Deep)</option>
-            <option value="48" selected>C (Warm)</option>
-            <option value="50">D (Open)</option>
-            <option value="52">E (Lush)</option>
-            <option value="53">F (Sub)</option>
-            <option value="55">G (Bright)</option>
-          </select>
-        </div>
-        <div class="inst-slot">
-          <label for="selTriggerMode">Trigger Points</label>
-          <select id="selTriggerMode" class="inst-select">
-            <option value="meridian">Center Meridian + Soft Apex</option>
-            <option value="center_only">Center Meridian Only</option>
-            <option value="both_strong">Center &amp; Full Apex</option>
-          </select>
-        </div>
-      </div>
-    </div>
-
-    <!-- Phase Pattern Presets -->
-    <div class="drawer-sec">
-      <div class="sec-head">
-        <span>Phase Formations</span>
-        <span class="sec-val" id="dnaTag">PW-0000</span>
-      </div>
-      <div class="action-grid">
-        <button type="button" class="mini-btn" id="presetUnisonBtn">Unison Sync</button>
-        <button type="button" class="mini-btn" id="presetHelixBtn">Double Helix</button>
-      </div>
-    </div>
-  </aside>
-
-  <!-- 6. Blind Mode Pure OLED Black Screen Deep Listening Overlay -->
-  <div id="blindOverlay" role="button" tabindex="0" aria-label="Tap anywhere to wake visuals">
-    <div class="blind-whisper">BLIND MODE · PURE STEREO PENDULUM AUDIO<br>Tap anywhere to wake visuals</div>
+  <!-- Manual 50–176 BPM Slider + Auto Button -->
+  <div>
+   <div class="sec-head">
+    <span>Master Tempo (50–176 BPM)</span>
+    <span class="sec-val" id="bpmOverrideLabel">AUTO (74)</span>
+   </div>
+   <div class="tempo-row">
+    <input type="range" id="bpmSlider" min="50" max="176" step="1" value="74" aria-label="Manual BPM Slider">
+    <button type="button" class="mini-btn active" id="bpmAutoBtn">Auto</button>
+   </div>
   </div>
 
-  <!-- 7. Non-Intrusive Toast Notification (Zero alert/confirm) -->
-  <div id="toast"></div>
+  <!-- Real-Time 5-Band Graphic Equalizer -->
+  <div class="drawer-sec">
+   <div class="sec-head">
+    <span>5-Band Graphic EQ</span>
+    <span class="sec-val" id="eqPresetLabel">FLAT</span>
+   </div>
+   <div class="chip-grid" id="eqPresetGrid">
+    <button type="button" class="chip-btn active" data-eq="flat">Flat</button>
+    <button type="button" class="chip-btn" data-eq="warmsub">Warm Sub</button>
+    <button type="button" class="chip-btn" data-eq="downtempo">Downtempo</button>
+    <button type="button" class="chip-btn" data-eq="crispair">Crisp Air</button>
+    <button type="button" class="chip-btn" data-eq="clubpunch">Club Punch</button>
+    <button type="button" class="chip-btn" id="unmuteAllBtn">Unmute All</button>
+   </div>
 
-  <script src="./priovex-core.js?v=0.11" data-pvx-app="pg-pendulum-wave"></script>
-  <script>
+   <div class="eq-sliders">
+    <div class="eq-band">
+     <span class="eq-db" id="eqDb0">0</span>
+     <div class="eq-vwrap"><input type="range" class="eq-vslider" data-band="0" min="-12" max="12" step="0.5" value="0" aria-label="60Hz"></div>
+     <span class="eq-hz">60Hz</span>
+    </div>
+    <div class="eq-band">
+     <span class="eq-db" id="eqDb1">0</span>
+     <div class="eq-vwrap"><input type="range" class="eq-vslider" data-band="1" min="-12" max="12" step="0.5" value="0" aria-label="250Hz"></div>
+     <span class="eq-hz">250Hz</span>
+    </div>
+    <div class="eq-band">
+     <span class="eq-db" id="eqDb2">0</span>
+     <div class="eq-vwrap"><input type="range" class="eq-vslider" data-band="2" min="-12" max="12" step="0.5" value="0" aria-label="1kHz"></div>
+     <span class="eq-hz">1kHz</span>
+    </div>
+    <div class="eq-band">
+     <span class="eq-db" id="eqDb3">0</span>
+     <div class="eq-vwrap"><input type="range" class="eq-vslider" data-band="3" min="-12" max="12" step="0.5" value="0" aria-label="4kHz"></div>
+     <span class="eq-hz">4kHz</span>
+    </div>
+    <div class="eq-band">
+     <span class="eq-db" id="eqDb4">0</span>
+     <div class="eq-vwrap"><input type="range" class="eq-vslider" data-band="4" min="-12" max="12" step="0.5" value="0" aria-label="12kHz"></div>
+     <span class="eq-hz">12kHz</span>
+    </div>
+   </div>
+  </div>
+
+  <!-- Multi-Engine Synth Bank, Musical Scale & Root + Mutate DNA -->
+  <div class="drawer-sec">
+   <div class="sec-head">
+    <span>Multi-Engine Synth Bank</span>
+    <button type="button" class="mini-btn active" id="mutateBtn">Mutate DNA</button>
+   </div>
+   <div class="inst-grid">
+    <div class="inst-slot">
+     <label for="selPendulum">Pendulum Voice</label>
+     <select id="selPendulum" class="inst-select">
+      <option value="rhodes">Warm Rhodes</option>
+      <option value="marimba">Crystal Marimba</option>
+      <option value="glass">Bowed Glass</option>
+      <option value="pluck">Analog Pluck</option>
+     </select>
+    </div>
+    <div class="inst-slot">
+     <label for="selSub">Sub / Bass</label>
+     <select id="selSub" class="inst-select">
+      <option value="sine">Deep Sine</option>
+      <option value="moog">Warm Moog</option>
+      <option value="reese">Dub Reese</option>
+      <option value="upright">Muted Upright</option>
+     </select>
+    </div>
+    <div class="inst-slot">
+     <label for="selPerc">Perc / Groove</label>
+     <select id="selPerc" class="inst-select">
+      <option value="analog">Dry Analog Minimal</option>
+      <option value="lofi">Lo-Fi Vinyl</option>
+      <option value="shakers">Organic Shakers</option>
+      <option value="glitch">Micro Glitch</option>
+     </select>
+    </div>
+    <div class="inst-slot">
+     <label for="selScale">Musical Scale</label>
+     <select id="selScale" class="inst-select">
+      <option value="min_pent">Minor Pentatonic</option>
+      <option value="dorian">Dorian</option>
+      <option value="lydian">Lydian</option>
+      <option value="phrygian">Phrygian</option>
+      <option value="hirajoshi">Hirajoshi</option>
+     </select>
+    </div>
+    <div class="inst-slot">
+     <label for="selRoot">Root Note</label>
+     <select id="selRoot" class="inst-select">
+      <option value="45">A (Deep)</option>
+      <option value="48" selected>C (Warm)</option>
+      <option value="50">D (Open)</option>
+      <option value="52">E (Lush)</option>
+      <option value="53">F (Sub)</option>
+      <option value="55">G (Bright)</option>
+     </select>
+    </div>
+    <div class="inst-slot">
+     <label for="selTriggerMode">Trigger Points</label>
+     <select id="selTriggerMode" class="inst-select">
+      <option value="meridian">Center Meridian + Soft Apex</option>
+      <option value="center_only">Center Meridian Only</option>
+      <option value="both_strong">Center &amp; Full Apex</option>
+     </select>
+    </div>
+   </div>
+  </div>
+
+  <!-- Phase Pattern Presets -->
+  <div class="drawer-sec">
+   <div class="sec-head">
+    <span>Phase Formations</span>
+    <span class="sec-val" id="dnaTag">PW-0000</span>
+   </div>
+   <div class="action-grid">
+    <button type="button" class="mini-btn" id="presetUnisonBtn">Unison Sync</button>
+    <button type="button" class="mini-btn" id="presetHelixBtn">Double Helix</button>
+   </div>
+  </div>
+ </aside>
+
+ <!-- 6. Blind Mode Pure OLED Black Screen Deep Listening Overlay -->
+ <div id="blindOverlay" role="button" tabindex="0" aria-label="Tap anywhere to wake visuals">
+  <div class="blind-whisper">BLIND MODE · PURE STEREO PENDULUM AUDIO<br>Tap anywhere to wake visuals</div>
+ </div>
+
+ <!-- 7. Non-Intrusive Toast Notification (Zero alert/confirm) -->
+ <div id="toast"></div>
+
+ <script src="./priovex-core.js?v=0.12" data-pvx-app="pg-pendulum-wave"></script>
+ <script>
     /**
      * =========================================================================
      * V1 — PENDULUM WAVE: PHASE-SHIFT ACOUSTIC SCULPTURE
@@ -3168,6 +3169,47 @@
       };
     })();
   </script>
+
+
+<style>
+ #pvxStudioVocalBtn {
+  position: fixed; bottom: max(12px, env(safe-area-inset-bottom)); left: 12px; z-index: 99982;
+  appearance: none; border: 1px solid rgba(56, 189, 248, 0.44); background: rgba(9, 15, 28, 0.92);
+  color: #e2f3ff; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 11px; font-weight: 800; padding: 6px 12px; border-radius: 999px; cursor: pointer;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45); touch-action: manipulation;
+ }
+ #pvxStudioVocalBtn.on { background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(168, 85, 247, 0.28)); border-color: #7dd3fc; color: #fff; }
+</style>
+<button type="button" id="pvxStudioVocalBtn" aria-pressed="false" title="Toggle natural genre-matched vocals">&#127908; Vocals: OFF</button>
+<script>
+(() => {
+  "use strict";
+  let vAc = null, vEng = null, vOn = false;
+  const btn = document.getElementById("pvxStudioVocalBtn");
+  if (!btn) return;
+  const NOTES = [50, 52, 55, 57, 60, 62, 64];
+  let idx = 0;
+  btn.addEventListener("click", () => {
+    if (!window.PRIOVEX_VEXORA || !window.PRIOVEX_VEXORA.createVocalEngine) return;
+    if (!vAc) {
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      vAc = new AC({ latencyHint: "interactive" });
+      vEng = window.PRIOVEX_VEXORA.createVocalEngine(vAc, vAc.destination, "chamber");
+    }
+    if (vAc.state === "suspended" || vAc.state === "interrupted") vAc.resume().catch(() => {});
+    vOn = !vOn;
+    vEng.setEnabled(vOn, () => {
+      const m = NOTES[(idx++) % NOTES.length];
+      return { midi: m };
+    });
+    btn.classList.toggle("on", vOn);
+    btn.setAttribute("aria-pressed", String(vOn));
+    btn.innerHTML = vOn ? "&#127908; Vocals: ON" : "&#127908; Vocals: OFF";
+    if (window.PRIOVEX_HAPTICS) window.PRIOVEX_HAPTICS.trigger("tap");
+  });
+})();
+</script>
 
 </body>
 </html>

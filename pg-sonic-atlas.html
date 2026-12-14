@@ -1,118 +1,119 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#050811" />
-  <title>SONIC ATLAS — Binaural Focus Soundscape | PRIOVEX | LABS</title>
-  <link rel="icon" type="image/png" href="./favicon.png" />
-  <style>
-    :root { --bg:#050811; --panel:rgba(9,15,28,0.94); --border:rgba(56,189,248,0.28); --ink:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; --emerald:#10b981; }
-    * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; user-select:none; }
-    html, body { width:100%; height:100%; height:100dvh; overflow:hidden; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; }
-    #saCanvas { position:fixed; inset:0; width:100%; height:100%; display:block; z-index:1; touch-action:none; cursor:crosshair; }
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+ <meta name="theme-color" content="#050811" />
+ <title>SONIC ATLAS — Binaural Focus Soundscape | PRIOVEX | LABS</title>
+ <link rel="icon" type="image/png" href="./favicon.png" />
+ <style>
+  :root { --bg:#050811; --panel:rgba(9,15,28,0.94); --border:rgba(56,189,248,0.28); --ink:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; --emerald:#10b981; }
+  * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; user-select:none; }
+  html, body { width:100%; height:100%; height:100dvh; overflow:hidden; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; }
+  #saCanvas { position:fixed; inset:0; width:100%; height:100%; display:block; z-index:1; touch-action:none; cursor:crosshair; }
 
-    #pvxUnifiedBar {
-      position:fixed; top:0; left:0; right:0; height:42px; z-index:99985;
-      display:flex; align-items:center; justify-content:space-between; gap:6px;
-      padding:0 10px; padding-top:env(safe-area-inset-top, 0px);
-      background:rgba(5,8,17,0.95); border-bottom:1px solid rgba(56,189,248,0.24);
-    }
-    #pvxUnifiedBar .ub-l { display:flex; align-items:center; gap:8px; flex-shrink:0; }
-    #pvxUnifiedBar .ub-l a { display:inline-flex; align-items:center; text-decoration:none; }
-    #pvxUnifiedBar .ub-l img { height:21px; width:auto; display:block; }
-    #pvxUnifiedBar .ub-title { font-family:ui-monospace,monospace; font-size:11px; font-weight:800; letter-spacing:0.12em; color:#38bdf8; }
-    #pvxUnifiedBar .ub-r { display:flex; align-items:center; gap:5px; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; }
-    #pvxUnifiedBar .ub-r::-webkit-scrollbar { display:none; }
-    #pvxUnifiedBar .ub-r > * { flex-shrink:0; }
-    #pvxUnifiedBar .ub-btn {
-      appearance:none; border:1px solid rgba(56,189,248,0.34); background:rgba(11,20,38,0.94);
-      color:#e2f3ff; font-size:10.5px; font-weight:700; height:26px; padding:0 9px; border-radius:999px;
-      cursor:pointer; display:inline-flex; align-items:center; gap:4px; white-space:nowrap;
-    }
-    #pvxUnifiedBar .ub-btn.on { background:rgba(56,189,248,0.22); border-color:#38bdf8; color:#fff; }
-    #pvxUnifiedBar .ub-btn.exit { border-color:rgba(251,113,133,0.55); background:rgba(88,16,34,0.85); color:#ffe4e6; }
-    #pvxUnifiedBar .ub-btn.exit:hover { background:#e11d48; color:#fff; }
+  #pvxUnifiedBar {
+   position:fixed; top:0; left:0; right:0; height:42px; z-index:99985;
+   display:flex; align-items:center; justify-content:space-between; gap:6px;
+   padding:0 10px; padding-top:env(safe-area-inset-top, 0px);
+   background:rgba(5,8,17,0.95); border-bottom:1px solid rgba(56,189,248,0.24);
+  }
+  #pvxUnifiedBar .ub-l { display:flex; align-items:center; gap:8px; flex-shrink:0; }
+  #pvxUnifiedBar .ub-l a { display:inline-flex; align-items:center; text-decoration:none; }
+  #pvxUnifiedBar .ub-l img { height:21px; width:auto; display:block; }
+  #pvxUnifiedBar .ub-title { font-family:ui-monospace,monospace; font-size:11px; font-weight:800; letter-spacing:0.12em; color:#38bdf8; }
+  #pvxUnifiedBar .ub-r { display:flex; align-items:center; gap:5px; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; }
+  #pvxUnifiedBar .ub-r::-webkit-scrollbar { display:none; }
+  #pvxUnifiedBar .ub-r > * { flex-shrink:0; }
+  #pvxUnifiedBar .ub-btn {
+   appearance:none; border:1px solid rgba(56,189,248,0.34); background:rgba(11,20,38,0.94);
+   color:#e2f3ff; font-size:10.5px; font-weight:700; height:26px; padding:0 9px; border-radius:999px;
+   cursor:pointer; display:inline-flex; align-items:center; gap:4px; white-space:nowrap;
+  }
+  #pvxUnifiedBar .ub-btn.on { background:rgba(56,189,248,0.22); border-color:#38bdf8; color:#fff; }
+  #pvxUnifiedBar .ub-btn.exit { border-color:rgba(251,113,133,0.55); background:rgba(88,16,34,0.85); color:#ffe4e6; }
+  #pvxUnifiedBar .ub-btn.exit:hover { background:#e11d48; color:#fff; }
 
-    .sa-dock {
-      position:fixed; left:50%; bottom:max(12px, env(safe-area-inset-bottom)); transform:translateX(-50%);
-      z-index:20; width:min(540px, calc(100vw - 20px)); background:var(--panel); border:1px solid var(--border);
-      border-radius:18px; padding:13px 15px; display:flex; flex-direction:column; gap:10px;
-      box-shadow:0 18px 46px rgba(0,0,0,0.62);
-    }
-    .sa-head { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
-    .sa-readout { font-family:ui-monospace,monospace; font-size:11px; color:#7dd3fc; font-weight:700; }
-    .sa-btn-row { display:flex; gap:6px; align-items:center; }
-    .sa-start {
-      border:none; border-radius:999px; padding:7px 14px; font-size:11.5px; font-weight:800; cursor:pointer;
-      background:linear-gradient(135deg,#10b981,#38bdf8); color:#04101d;
-    }
-    .sa-seed {
-      border:1px solid var(--border); background:rgba(14,24,44,0.92); color:#e2f3ff;
-      border-radius:999px; padding:6px 10px; font-size:11px; font-weight:700; cursor:pointer;
-    }
-    .sa-bands { display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; }
-    .sa-chip {
-      border:1px solid rgba(148,163,184,0.22); background:rgba(255,255,255,0.03); color:var(--muted);
-      border-radius:9px; padding:6px 4px; font-size:10.5px; font-weight:700; cursor:pointer; text-align:center;
-    }
-    .sa-chip.active { border-color:#38bdf8; background:rgba(56,189,248,0.18); color:#fff; }
-    .sa-sliders { display:grid; grid-template-columns:repeat(2, 1fr); gap:8px 12px; }
-    .sl-row { display:flex; flex-direction:column; gap:3px; }
-    .sl-top { display:flex; justify-content:space-between; font-size:10.5px; color:var(--muted); font-family:ui-monospace,monospace; }
-    .sl-top strong { color:#fff; }
-    input[type="range"] { width:100%; accent-color:#38bdf8; touch-action:none; cursor:pointer; }
-    @media (max-width: 680px) {
-      #pvxUnifiedBar { height:38px; padding:0 7px; }
-      #pvxUnifiedBar .ub-title, #pvxUnifiedBar .ub-hide-sm { display:none !important; }
-      .sa-dock { padding:10px 12px; gap:8px; }
-      .sa-sliders { grid-template-columns:1fr 1fr; gap:6px 8px; }
-    }
-  </style>
+  .sa-dock {
+   position:fixed; left:50%; bottom:max(12px, env(safe-area-inset-bottom)); transform:translateX(-50%);
+   z-index:20; width:min(540px, calc(100vw - 20px)); background:var(--panel); border:1px solid var(--border);
+   border-radius:18px; padding:13px 15px; display:flex; flex-direction:column; gap:10px;
+   box-shadow:0 18px 46px rgba(0,0,0,0.62);
+  }
+  .sa-head { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+  .sa-readout { font-family:ui-monospace,monospace; font-size:11px; color:#7dd3fc; font-weight:700; }
+  .sa-btn-row { display:flex; gap:6px; align-items:center; }
+  .sa-start {
+   border:none; border-radius:999px; padding:7px 14px; font-size:11.5px; font-weight:800; cursor:pointer;
+   background:linear-gradient(135deg,#10b981,#38bdf8); color:#04101d;
+  }
+  .sa-seed {
+   border:1px solid var(--border); background:rgba(14,24,44,0.92); color:#e2f3ff;
+   border-radius:999px; padding:6px 10px; font-size:11px; font-weight:700; cursor:pointer;
+  }
+  .sa-bands { display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; }
+  .sa-chip {
+   border:1px solid rgba(148,163,184,0.22); background:rgba(255,255,255,0.03); color:var(--muted);
+   border-radius:9px; padding:6px 4px; font-size:10.5px; font-weight:700; cursor:pointer; text-align:center;
+  }
+  .sa-chip.active { border-color:#38bdf8; background:rgba(56,189,248,0.18); color:#fff; }
+  .sa-sliders { display:grid; grid-template-columns:repeat(2, 1fr); gap:8px 12px; }
+  .sl-row { display:flex; flex-direction:column; gap:3px; }
+  .sl-top { display:flex; justify-content:space-between; font-size:10.5px; color:var(--muted); font-family:ui-monospace,monospace; }
+  .sl-top strong { color:#fff; }
+  input[type="range"] { width:100%; accent-color:#38bdf8; touch-action:none; cursor:pointer; }
+  @media (max-width: 680px) {
+   #pvxUnifiedBar { height:38px; padding:0 7px; }
+   #pvxUnifiedBar .ub-title, #pvxUnifiedBar .ub-hide-sm { display:none !important; }
+   .sa-dock { padding:10px 12px; gap:8px; }
+   .sa-sliders { grid-template-columns:1fr 1fr; gap:6px 8px; }
+  }
+ </style>
 </head>
 <body>
-  <canvas id="saCanvas"></canvas>
+ <canvas id="saCanvas"></canvas>
 
-  <div id="pvxUnifiedBar" role="navigation" aria-label="PRIOVEX App Bar">
-    <div class="ub-l">
-      <a href="./index.html" target="_top" title="PRIOVEX | LABS Home"><img data-pvx-logo="wide" src="./priovex-logo-wide.webp" alt="PRIOVEX | LABS" /></a>
-      <span class="ub-title">SONIC ATLAS</span>
-      <span class="vexora-badge-pill ub-hide-sm" data-vexora-info role="button" tabindex="0" style="padding:2px 5px 2px 8px;font-size:9.5px;"><span class="vx-name">VEXORA&trade;</span><span class="vexora-q-btn" style="width:15px;height:15px;font-size:9.5px;">?</span></span>
-      <span class="lumavex-badge-pill ub-hide-sm" data-lumavex-info role="button" tabindex="0" style="padding:2px 5px 2px 8px;font-size:9.5px;"><span class="lx-name">LUMAVEX&trade;</span><span class="lumavex-q-btn" style="width:15px;height:15px;font-size:9.5px;">?</span></span>
-    </div>
-    <div class="ub-r">
-      <button type="button" id="pvxQuickAudioBtn" class="ub-btn" aria-pressed="false">Audio: OFF</button>
-      <span id="priovexLangSlot"></span>
-      <button type="button" id="pvxUbGuideBtn" class="ub-btn" title="Quick Guide">? Guide</button>
-      <button type="button" class="ub-btn" data-pvx-fullscreen title="Toggle Fullscreen">&#x26F6; Full</button>
-      <button type="button" class="ub-btn exit" data-pvx-exit="./playground.html" title="Exit to Playground">&#10005; Exit</button>
-    </div>
+ <div id="pvxUnifiedBar" role="navigation" aria-label="PRIOVEX App Bar">
+  <div class="ub-l">
+   <a href="./index.html" target="_top" title="PRIOVEX | LABS Home"><img data-pvx-logo="wide" src="./priovex-logo-wide.webp" alt="PRIOVEX | LABS" /></a>
+   <span class="ub-title">SONIC ATLAS</span>
+   
+   
   </div>
+  <div class="ub-r">
+   <button type="button" id="pvxQuickAudioBtn" class="ub-btn" aria-pressed="false">Audio: OFF</button>
+   <span id="priovexLangSlot"></span>
+   <button type="button" class="ub-btn" data-pvx-haptics="1" data-compact="1" title="Toggle Haptic Feedback">📳 ON</button>
+  <button type="button" id="pvxUbGuideBtn" class="ub-btn" title="Quick Guide">? Guide</button>
+   <button type="button" class="ub-btn" data-pvx-fullscreen title="Toggle Fullscreen">&#x26F6; Full</button>
+   <button type="button" class="ub-btn exit" data-pvx-exit="./playground.html" title="Exit to Playground">&#10005; Exit</button>
+  </div>
+ </div>
 
-  <section class="sa-dock" aria-label="Sonic Atlas Focus Mixer">
-    <div class="sa-head">
-      <span class="sa-readout" id="saReadout">Carrier 196 Hz &middot; &Delta; 10.0 Hz</span>
-      <div class="sa-btn-row">
-        <button type="button" id="saSeedBtn" class="sa-seed" title="Roll Fresh Harmonic & Visual Seed">&#8635; Seed</button>
-        <button type="button" id="saStartBtn" class="sa-start">&#9654; Start Soundscape</button>
-      </div>
-    </div>
-    <div class="sa-bands" id="saBandRow">
-      <button type="button" class="sa-chip" data-hz="2.5">Delta 2.5Hz</button>
-      <button type="button" class="sa-chip" data-hz="6.0">Theta 6.0Hz</button>
-      <button type="button" class="sa-chip active" data-hz="10.0">Alpha 10Hz</button>
-      <button type="button" class="sa-chip" data-hz="16.0">Beta 16Hz</button>
-    </div>
-    <div class="sa-sliders">
-      <div class="sl-row"><div class="sl-top"><span>Pink Rain</span><strong id="vRain">45%</strong></div><input id="rRain" type="range" min="0" max="100" value="45" /></div>
-      <div class="sl-row"><div class="sl-top"><span>Neutral Drone</span><strong id="vDrone">35%</strong></div><input id="rDrone" type="range" min="0" max="100" value="35" /></div>
-      <div class="sl-row"><div class="sl-top"><span>Binaural Beat</span><strong id="vBin">30%</strong></div><input id="rBin" type="range" min="0" max="100" value="30" /></div>
-      <div class="sl-row"><div class="sl-top"><span>Harmonic Air</span><strong id="vAir">28%</strong></div><input id="rAir" type="range" min="0" max="100" value="28" /></div>
-    </div>
-  </section>
+ <section class="sa-dock" aria-label="Sonic Atlas Focus Mixer">
+  <div class="sa-head">
+   <span class="sa-readout" id="saReadout">Carrier 196 Hz &middot; &Delta; 10.0 Hz</span>
+   <div class="sa-btn-row">
+    <button type="button" id="saSeedBtn" class="sa-seed" title="Roll Fresh Harmonic & Visual Seed">&#127922; Shuffle</button>
+    <button type="button" id="saStartBtn" class="sa-start">&#9654; Start Soundscape</button>
+   </div>
+  </div>
+  <div class="sa-bands" id="saBandRow">
+   <button type="button" class="sa-chip" data-hz="2.5">Delta 2.5Hz</button>
+   <button type="button" class="sa-chip" data-hz="6.0">Theta 6.0Hz</button>
+   <button type="button" class="sa-chip active" data-hz="10.0">Alpha 10Hz</button>
+   <button type="button" class="sa-chip" data-hz="16.0">Beta 16Hz</button>
+  </div>
+  <div class="sa-sliders">
+   <div class="sl-row"><div class="sl-top"><span>Pink Rain</span><strong id="vRain">45%</strong></div><input id="rRain" type="range" min="0" max="100" value="45" /></div>
+   <div class="sl-row"><div class="sl-top"><span>Neutral Drone</span><strong id="vDrone">35%</strong></div><input id="rDrone" type="range" min="0" max="100" value="35" /></div>
+   <div class="sl-row"><div class="sl-top"><span>Binaural Beat</span><strong id="vBin">30%</strong></div><input id="rBin" type="range" min="0" max="100" value="30" /></div>
+   <div class="sl-row"><div class="sl-top"><span>Harmonic Air</span><strong id="vAir">28%</strong></div><input id="rAir" type="range" min="0" max="100" value="28" /></div>
+  </div>
+ </section>
 
-  <script src="./priovex-core.js?v=0.11" data-pvx-app="pg-sonic-atlas"></script>
-  <script>
+ <script src="./priovex-core.js?v=0.12" data-pvx-app="pg-sonic-atlas"></script>
+ <script>
     (function () {
       "use strict";
       const CARRIERS = [174.61, 196.00, 220.00, 246.94];
@@ -325,5 +326,46 @@
       document.addEventListener("visibilitychange", () => { if (!document.hidden && !raf) raf = requestAnimationFrame(draw); });
     })();
   </script>
+
+<style>
+ #pvxStudioVocalBtn {
+  position: fixed; bottom: max(12px, env(safe-area-inset-bottom)); left: 12px; z-index: 99982;
+  appearance: none; border: 1px solid rgba(56, 189, 248, 0.44); background: rgba(9, 15, 28, 0.92);
+  color: #e2f3ff; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 11px; font-weight: 800; padding: 6px 12px; border-radius: 999px; cursor: pointer;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45); touch-action: manipulation;
+ }
+ #pvxStudioVocalBtn.on { background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(168, 85, 247, 0.28)); border-color: #7dd3fc; color: #fff; }
+</style>
+<button type="button" id="pvxStudioVocalBtn" aria-pressed="false" title="Toggle natural genre-matched vocals">&#127908; Vocals: OFF</button>
+<script>
+(() => {
+  "use strict";
+  let vAc = null, vEng = null, vOn = false;
+  const btn = document.getElementById("pvxStudioVocalBtn");
+  if (!btn) return;
+  const NOTES = [50, 52, 55, 57, 60, 62, 64];
+  let idx = 0;
+  btn.addEventListener("click", () => {
+    if (!window.PRIOVEX_VEXORA || !window.PRIOVEX_VEXORA.createVocalEngine) return;
+    if (!vAc) {
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      vAc = new AC({ latencyHint: "interactive" });
+      vEng = window.PRIOVEX_VEXORA.createVocalEngine(vAc, vAc.destination, "ambient");
+    }
+    if (vAc.state === "suspended" || vAc.state === "interrupted") vAc.resume().catch(() => {});
+    vOn = !vOn;
+    vEng.setEnabled(vOn, () => {
+      const m = NOTES[(idx++) % NOTES.length];
+      return { midi: m };
+    });
+    btn.classList.toggle("on", vOn);
+    btn.setAttribute("aria-pressed", String(vOn));
+    btn.innerHTML = vOn ? "&#127908; Vocals: ON" : "&#127908; Vocals: OFF";
+    if (window.PRIOVEX_HAPTICS) window.PRIOVEX_HAPTICS.trigger("tap");
+  });
+})();
+</script>
+
 </body>
 </html>

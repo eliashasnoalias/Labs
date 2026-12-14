@@ -1,5 +1,5 @@
 {
-  "hubVersion": "0.11",
+  "hubVersion": "0.12",
   "brand": {
     "name": "PRIOVEX | LABS",
     "url": "./index.html",
@@ -10,15 +10,15 @@
   },
   "engine": {
     "name": "VEXORA™",
-    "version": "0.021",
-    "fullName": "PRIOVEX VEXORA™ Audio Engine v0.021",
-    "tagline": "Unbiased 12-Mode · 10-Rhythm · Euclidean Generative Audio Engine"
+    "version": "0.031",
+    "fullName": "PRIOVEX VEXORA™ Audio Engine v0.031",
+    "tagline": "Studio-Quality 12-Mode · 10-Rhythm · Natural Vocal Synthesis & Safe-Pitch Audio Engine"
   },
   "visualEngine": {
     "name": "LUMAVEX™",
-    "version": "0.021",
-    "fullName": "PRIOVEX LUMAVEX™ Visual Engine v0.021",
-    "tagline": "12-World · 10-Geometry · 60fps Starry Dust Visual Engine"
+    "version": "0.031",
+    "fullName": "PRIOVEX LUMAVEX™ Visual Engine v0.031",
+    "tagline": "12-World · 10-Geometry · Fixed-Step Physics & Starry Dust 60fps Visual Engine"
   },
   "ecosystem": [
     {
@@ -32,38 +32,167 @@
   ],
   "apps": [
     {
+      "id": "mushroom-kingdom",
+      "num": "N1",
+      "title": "MUSHROOM KINGDOM",
+      "subtitle": "Mushroom Jazz & Chicago House · Interactive 3D World",
+      "category": "New Release · Studio",
+      "isNew": true,
+      "baseHeat": 94,
+      "file": "mushroom-kingdom.html",
+      "visualTheme": "mushroom",
+      "standalone": true,
+      "badge": "New Release · Jazz & House",
+      "bpm": "96–125 BPM",
+      "accent": "#00f5d4",
+      "accentSecondary": "#f59e0b",
+      "description": "Interactive 3D Mushroom World blending warm Mushroom Jazz & Chicago Jackin' House with tappable mushrooms, ? blocks, Trip Mode, soulful vocal ad-libs, and 3D spatial radar.",
+      "tags": [
+        "New Release",
+        "Jazz Vocals",
+        "Trip Mode",
+        "3D World"
+      ],
+      "tutorial": [
+        {
+          "title": "Tap Mushrooms & ? Blocks",
+          "body": "Tap or swipe glowing mushrooms and golden ? blocks directly on the stage to trigger warm woody chimes, spore bursts, and Starman surges."
+        },
+        {
+          "title": "Morph Groove & Vocals",
+          "body": "Open Studio to morph between Mushroom Jazz and Chicago House, toggle natural jazz vocals, or hit Shuffle to randomize rhythm, key, and world harmony."
+        }
+      ]
+    },
+    {
+      "id": "guofeng-portal",
+      "num": "N2",
+      "title": "GUOFENG PORTAL",
+      "subtitle": "国风声景 · 15-String Guzheng & Ink-Wash Sanctuary",
+      "category": "New Release · Studio",
+      "isNew": true,
+      "baseHeat": 92,
+      "file": "guofeng-portal.html",
+      "visualTheme": "guofeng",
+      "standalone": true,
+      "badge": "New Release · 国风声景",
+      "bpm": "64–112 BPM",
+      "accent": "#e5b96f",
+      "accentSecondary": "#4fd1a5",
+      "description": "Chinese acoustic-visual sanctuary featuring a playable 15-string Guzheng ribbon, Guqin, Dizi, Erhu, ethereal silk falsetto vocals, 6 ink-wash 3D worlds, and 6-stage evolving Song Arcs.",
+      "tags": [
+        "New Release",
+        "15-String Guzheng",
+        "Silk Vocals",
+        "6 Sanctuaries"
+      ],
+      "tutorial": [
+        {
+          "title": "Play the 15-String Guzheng",
+          "body": "Swipe or tap across the bottom 15-string ribbon (or press A–; and Z–B) to strum warm pentatonic phrases with live shockwaves."
+        },
+        {
+          "title": "Explore 6 Sanctuaries & Vocals",
+          "body": "Switch between Shan Shui, Lotus Mandala, Dragon Silk, Bianzhong, Pagoda, and Taiji worlds, toggle silk vocals, and hit Shuffle for instant new compositions."
+        }
+      ]
+    },
+    {
+      "id": "siam-voltage",
+      "num": "N3",
+      "title": "SIAM VOLTAGE",
+      "subtitle": "7-11 Lot · Beach Road · 3D Palms · Isaan Phin & Mor Lam",
+      "category": "New Release · Studio",
+      "isNew": true,
+      "baseHeat": 95,
+      "file": "siam-voltage.html",
+      "visualTheme": "siam",
+      "standalone": true,
+      "badge": "New Release · Thai Street",
+      "bpm": "116–154 BPM",
+      "accent": "#ffb800",
+      "accentSecondary": "#00f0ff",
+      "description": "Midnight Thai street sound-system studio: cruise Beach Road and 7-11 parking lots flanked by 3D swaying palms, shred a 12-fret Isaan Phin, fire 7-11 door chimes & Songkran splashes, with Mor Lam vocal chants.",
+      "tags": [
+        "New Release",
+        "7-11 & Beach Road",
+        "Mor Lam Vocals",
+        "12-Fret Phin"
+      ],
+      "tutorial": [
+        {
+          "title": "Switch Thai Night Scenes",
+          "body": "Jump between 7-11 Parking Lot, Beach Road Palm Cruise, Rot Hae Wall, Kranok Vortex, and Cyber Truck — tap the 7-11 Chime or Songkran Splash pads live."
+        },
+        {
+          "title": "Play Isaan Phin & Mor Lam Vocals",
+          "body": "Swipe the 12-fret Phin strip or tap the stage to play melodies, switch Sai Yor / Sam Cha / Mor Lam Sing grooves, and toggle natural Mor Lam vocal chants."
+        }
+      ]
+    },
+    {
+      "id": "priophonk",
+      "num": "N4",
+      "title": "PRIOPHONK",
+      "subtitle": "10 Phonk Variants · Vocal Chop Sequencer · Warm 808s",
+      "category": "New Release · Studio",
+      "isNew": true,
+      "baseHeat": 93,
+      "file": "priophonk.html",
+      "visualTheme": "phonk",
+      "standalone": true,
+      "badge": "New Release · 10 Variants",
+      "bpm": "72–158 BPM",
+      "accent": "#ff2a85",
+      "accentSecondary": "#00f0ff",
+      "description": "10-variant 3D binaural Phonk studio featuring warm bronze TR-808 cowbells, split-band unclipped 808s, a 16-step Loopable Vocal Chop Sequencer, 8 playable pads, Chopped & Screwed FX, and Phonk Radar.",
+      "tags": [
+        "New Release",
+        "10 Phonk Styles",
+        "Vocal Sequencer",
+        "Warm 808s"
+      ],
+      "tutorial": [
+        {
+          "title": "10 Phonk Styles & Warm Cowbells",
+          "body": "Switch across OG Memphis, Drift, Rare, Wave, Cosmic, Phonk House, Brazilian, Dirt, G-Phonk, and Jungle — tap keys A–K for warm bronze cowbell melodies."
+        },
+        {
+          "title": "Loopable Vocal Chop Deck",
+          "body": "Open Vocal Deck to program the 16-step chop sequencer, play 8 formant vocal pads (keys Z–,), switch 6 vocal chains, or hit Shuffle for instant beats."
+        }
+      ]
+    },
+    {
       "id": "velvet-voltage",
       "num": "01",
       "title": "VELVET VOLTAGE",
-      "subtitle": "VEXORA™ Audio + LUMAVEX™ Algorithmic Visuals · 8 Classic Worlds",
+      "subtitle": "Generative Organic Sanctuary · 8 Classic Worlds & Soul Vocals",
       "category": "Flagship Studio",
+      "isNew": false,
+      "baseHeat": 91,
       "file": "velvet-voltage.html",
       "visualTheme": "velvet",
       "standalone": true,
-      "featured": true,
-      "badge": "VEXORA™ + LUMAVEX™",
-      "bpm": "92–126 BPM",
+      "badge": "Flagship · 8 Art Worlds",
+      "bpm": "84–138 BPM",
       "accent": "#e8b86d",
       "accentSecondary": "#58c9ec",
-      "description": "Every launch composes a warm, neutral-entry musical progression and a brand-new multi-layer LUMAVEX™ visual world, plus 8 classic gallery installations, consolidated 3-tab dock, and Dual A+V / 24-bit WAV recording.",
+      "description": "Every launch composes a fresh musical progression and algorithmic art world alongside 8 classic gallery installations, warm soulful vocal harmonies, 3-tab dock, and Dual A+V / 24-bit WAV recording.",
       "tags": [
-        "VEXORA™ Audio",
-        "LUMAVEX™ Visuals",
+        "Soul Vocals",
         "8 Art Worlds",
+        "Touch Stage",
         "Dual A+V + WAV"
       ],
       "tutorial": [
         {
-          "title": "Unique Seed Every Startup",
-          "body": "Rolls a fresh VEXORA™ musical seed and LUMAVEX™ algorithmic visual genome on every launch. Tap '↻ New Seed' anytime to generate a new world."
+          "title": "Shuffle Sound & Visuals Anytime",
+          "body": "Tap Shuffle to roll a fresh musical mode, tempo, and visual world on the spot."
         },
         {
-          "title": "Touch Directly on Canvas",
-          "body": "Tap or glide across the full-screen canvas to play luminous harmonics and spark ribbons with zero-lag coalesced touch."
-        },
-        {
-          "title": "Consolidated 3-Tab Studio Dock",
-          "body": "Streamlined into 3 hubs: Visuals, Sound & FX (Groove/Stems + Master LPF/XY Pad), and Rec & Vault."
+          "title": "Touch & Play + Soul Vocals",
+          "body": "Glide across the canvas to play harmonics and toggle warm soulful vocal harmonies from the top bar."
         }
       ]
     },
@@ -71,31 +200,32 @@
       "id": "sunken-nave",
       "num": "02",
       "title": "THE SUNKEN NAVE",
-      "subtitle": "Submerged Gothic Cathedral · Octobass & Hydro-Organ",
+      "subtitle": "Submerged Gothic Cathedral · Octobass & Cathedral Choir",
       "category": "Flagship Studio",
+      "isNew": false,
+      "baseHeat": 87,
       "file": "sunken-nave.html",
       "visualTheme": "cathedral",
       "standalone": true,
-      "featured": true,
-      "badge": "LUMAVEX™ Cathedral · VEXORA™",
+      "badge": "Flagship · Cathedral 3D",
       "bpm": "118–132 BPM",
       "accent": "#22d3ee",
       "accentSecondary": "#818cf8",
-      "description": "3D submerged gothic cathedral with 10 HRTF stems, distortion-free Butterworth Hydro Pressure filtering, Hold/Latch ON by default, 120 Hz LR4 mono sub, and Universal Rec Studio.",
+      "description": "3D submerged gothic cathedral with 10 spatial stems, resonant cathedral choir vocals, distortion-free Hydro Pressure filtering with Hold/Latch ON, 120 Hz mono sub, and Universal Rec Studio.",
       "tags": [
-        "Octobass",
+        "Cathedral Choir",
         "Hydro-Organ",
-        "LUMAVEX™ Seeds",
-        "Latched XY"
+        "Latched XY",
+        "10 Stems"
       ],
       "tutorial": [
         {
           "title": "3D Cathedral Depth",
-          "body": "Tap PLAY to awaken the submerged gothic cathedral and its 10 mixable HRTF spatial stems. Drag across the canvas to steer through the arches."
+          "body": "Tap PLAY to awaken the submerged cathedral and drag the canvas to steer through flooded arches."
         },
         {
-          "title": "Clean Hydro Pressure & Latched XY",
-          "body": "Open FX & Touch XY to sweep the distortion-free Hydro Pressure filter and smooth gate. Hold / Latch is ON by default."
+          "title": "Choir Vocals & Latched XY",
+          "body": "Toggle resonant Cathedral Choir vocals in the top bar and sculpt Hydro Pressure on the latched XY pad."
         }
       ]
     },
@@ -103,31 +233,32 @@
       "id": "night-current",
       "num": "03",
       "title": "NIGHT CURRENT",
-      "subtitle": "3D Binaural Doppler Velocity Studio · Liquid DnB & UKG",
+      "subtitle": "Nocturnal Doppler Highway · Liquid DnB & Airy Vocals",
       "category": "Flagship Studio",
+      "isNew": false,
+      "baseHeat": 89,
       "file": "night-current.html",
       "visualTheme": "highway",
       "standalone": true,
-      "featured": true,
-      "badge": "LUMAVEX™ Doppler · VEXORA™",
+      "badge": "Flagship · Liquid DnB",
       "bpm": "134–174 BPM",
       "accent": "#22e6ff",
       "accentSecondary": "#ff922b",
-      "description": "3D nocturnal wet-asphalt highway engine with 10-stem HRTF mixer, 4 DnB / UKG / Breakbeat kits, Latched Touch XY Doppler velocity & smooth slicer, zero-distortion M/S mastering, and Universal Rec Studio.",
+      "description": "3D wet-asphalt highway studio with 10-stem spatial mixer, 4 DnB / UKG / Breakbeat kits, airy liquid vocal chops, Latched Touch XY Doppler velocity, and Universal Rec Studio.",
       "tags": [
-        "Liquid DnB",
-        "Doppler HRTF",
-        "LUMAVEX™ Seeds",
-        "60fps HD Rec"
+        "Liquid Vocals",
+        "Doppler 3D",
+        "DnB & UKG",
+        "60fps Rec"
       ],
       "tutorial": [
         {
           "title": "Nocturnal Doppler Velocity",
-          "body": "Tap PLAY to ignite the wet-asphalt highway engine across Liquid DnB (174), Deep Roller (172), Nocturnal UKG (134), and Cinematic Breakbeat (140)."
+          "body": "Tap PLAY to ignite the highway engine across Liquid DnB, Deep Roller, UKG, and Breakbeat."
         },
         {
-          "title": "3D Highway & Latched Doppler XY",
-          "body": "Drag the canvas to steer camera yaw/pitch. Open FX & Touch XY to lock Doppler fly-by speed and smooth slicing."
+          "title": "Liquid Vocals & Touch XY",
+          "body": "Toggle airy Liquid vocal chops in the top bar and steer camera yaw/pitch directly on the stage."
         }
       ]
     },
@@ -135,31 +266,32 @@
       "id": "inside-the-spruce",
       "num": "04",
       "title": "INSIDE THE SPRUCE",
-      "subtitle": "3D Acoustic Soundbox · 4 Procedural Wood Chambers",
+      "subtitle": "3D Acoustic Soundbox · 4 Wood Chambers & Chamber Vocals",
       "category": "Flagship Studio",
+      "isNew": false,
+      "baseHeat": 86,
       "file": "spruce.html",
       "visualTheme": "spruce",
       "standalone": true,
-      "featured": true,
-      "badge": "LUMAVEX™ Spruce · VEXORA™",
+      "badge": "Flagship · Acoustic 3D",
       "bpm": "96–126 BPM",
       "accent": "#f5a642",
       "accentSecondary": "#49b6a8",
-      "description": "Step inside a resonant amber acoustic soundbox. Swipe across the 4 glowing strings to play live harmonics, switch 4 procedural stereo wood convolver rooms, shape 10 HRTF stems, and capture Dual A+V or 24-bit WAV.",
+      "description": "Step inside a resonant amber acoustic soundbox. Swipe across 4 glowing strings, switch 4 stereo wood convolver rooms, layer intimate chamber vocal hums, and record Dual A+V or 24-bit WAV.",
       "tags": [
+        "Chamber Vocals",
         "Touch Strings",
         "4 Wood Rooms",
-        "LUMAVEX™ Seeds",
         "Rec Studio"
       ],
       "tutorial": [
         {
           "title": "Step Inside the Soundbox",
-          "body": "Tap Enter the Soundbox and swipe directly across the 4 illuminated strings on the canvas to play live harmonic phrases."
+          "body": "Swipe directly across the 4 illuminated strings on the canvas to play warm acoustic harmonics."
         },
         {
-          "title": "4 Procedural Acoustic Wood Rooms",
-          "body": "Open Rooms & Master to morph between Inside the Soundbox, Luthier's Cedar Workshop, Stradivari Recital Hall, and Alpine Spruce Forest."
+          "title": "Wood Chambers & Vocals",
+          "body": "Toggle intimate chamber vocal hums and switch between 4 procedural stereo wood rooms."
         }
       ]
     }
@@ -171,34 +303,30 @@
       "title": "AETHER",
       "subtitle": "3D Hyperspace Tunnel Flight · Multi-Level · Turbo Starry Dust",
       "category": "3D Flight Game",
+      "isNew": false,
+      "baseHeat": 96,
       "file": "game-aether.html",
       "visualTheme": "aether",
       "standalone": true,
-      "featured": true,
-      "badge": "TOP SPOT · Multi-Level · Turbo Dust",
+      "badge": "Multi-Level · Turbo Dust",
       "bpm": "Adaptive",
       "accent": "#22d3ee",
       "accentSecondary": "#a855f7",
-      "description": "Rebuilt from the ground up with instant Frame-0 cosmic visuals, spring-inertia 3D flight physics, 8+ evolving tunnel levels, hyperspace Starry Dust in Turbo Mode, VEXORA™ v0.021 multi-genre rhythms, and Sitewide High Scoring.",
+      "description": "Pilot a 3D Delta Craft through 8+ evolving cosmic warp sectors with fixed-step spring physics, hyperspace Starry Dust in Turbo Mode, instant Pause, Shuffle soundtracks, and Sitewide High Scoring.",
       "tags": [
-        "Top Spot",
         "Multi-Level",
-        "Turbo Starry Dust",
-        "Sitewide High Scores",
-        "VEXORA™ .021"
+        "Turbo Dust",
+        "Instant Pause",
+        "High Scores"
       ],
       "tutorial": [
         {
-          "title": "Instant 3D Flight & Spring Physics",
-          "body": "Drag anywhere on screen (or use WASD / Arrow keys) to bank your 3D Delta Craft with responsive momentum. Thread luminous Harmonic Rings and ride Energy Ribbons to stack multipliers up to x16."
+          "title": "Smooth 3D Flight & Pause",
+          "body": "Drag anywhere (or WASD / Arrows) to bank your Delta Craft. Press P or tap Pause anytime for instant freeze and clean audio mute."
         },
         {
-          "title": "Turbo Mode & Starry Dust",
-          "body": "Hold TURBO (or Shift) to ignite hyperspace Starry Dust, widen your 3D FOV, and double your score rate. Skim past crystalline barriers for GRAZE bonuses, or fire Phase Drop (Space / double-tap) at 100% charge."
-        },
-        {
-          "title": "Multi-Level Progression & Sitewide Scores",
-          "body": "Clear score thresholds to warp into new Sectors with evolving tunnel geometry, fresh LUMAVEX™ v0.021 palettes, and dynamic VEXORA™ v0.021 rhythms. Every run posts to the Sitewide PRIOVEX Leaderboard."
+          "title": "Turbo Starry Dust & Phase Drop",
+          "body": "Hold TURBO (or Shift) to ignite Starry Dust and earn 2x points. Tap Drop (Space / double-tap) at 100% to shatter barriers."
         }
       ]
     },
@@ -208,29 +336,30 @@
       "title": "NULLSPACE",
       "subtitle": "3D Vector Void & Gravity-Slingshot Survival",
       "category": "Void Strategy Game",
+      "isNew": false,
+      "baseHeat": 90,
       "file": "game-nullspace.html",
       "visualTheme": "nullspace",
       "standalone": true,
-      "featured": true,
-      "badge": "Gravity Void · Multi-Level · Scores",
+      "badge": "Gravity Physics · Multi-Wave",
       "bpm": "Adaptive",
       "accent": "#a855f7",
       "accentSecondary": "#38bdf8",
-      "description": "Enter an algorithmic vector void. Tap or hold to place gravitational Singularity Wells that bend incoming Void Pulses into golden Harmonic Anchors, chain multi-kill slingshots, and survive escalating waves.",
+      "description": "Place gravitational Singularity Wells inside a living vector void to bend Void Pulses into golden Harmonic Anchors, detonate Collapse Waves, pause instantaneously, and climb the Sitewide Leaderboard.",
       "tags": [
         "Gravity Physics",
-        "Multi-Level",
-        "Sitewide High Scores",
-        "VEXORA™ .021"
+        "Instant Pause",
+        "Multi-Wave",
+        "High Scores"
       ],
       "tutorial": [
         {
           "title": "Bend Gravity in the Void",
-          "body": "Hold anywhere on the canvas to open a Gravity Well that curves Void Pulses away from your Core and slingshots them into golden targets."
+          "body": "Hold and drag anywhere to open a Singularity Well that curves Void Pulses away from your Core into golden anchors."
         },
         {
-          "title": "Detonate Collapse Waves",
-          "body": "Release a charged well or tap Collapse (Space) at 100% energy to clear the void and boost your wave multiplier."
+          "title": "Collapse Waves & Instant Pause",
+          "body": "Fire Collapse (Space) at 100% energy to clear the void. Tap Pause or press P anytime."
         }
       ]
     },
@@ -238,34 +367,34 @@
       "id": "pulse-drift",
       "num": "G3",
       "title": "PULSE DRIFT",
-      "subtitle": "Tactile Harmonic Reflex Game · VEXORA™ + LUMAVEX™",
+      "subtitle": "Tactile Harmonic Reflex Arcade · Overdrive Starry Dust",
       "category": "Reflex Arcade Game",
+      "isNew": false,
+      "baseHeat": 88,
       "file": "game-pulse-drift.html",
       "visualTheme": "pulsedrift",
       "standalone": true,
-      "featured": true,
-      "badge": "Harmonic Reflex · Turbo Dust · Scores",
+      "badge": "Reflex Arcade · Overdrive",
       "bpm": "Adaptive",
       "accent": "#38bdf8",
       "accentSecondary": "#f5a642",
-      "description": "Guide your Resonance Core with direct touch, mouse, or keys to chain harmonic orbs, weave past Fracture Shards, and fire Phase Bursts inside a brand-new randomized LUMAVEX™ visual world and VEXORA™ scale every run.",
+      "description": "Guide your Resonance Core with silky spring-damper touch physics to chain harmonic orbs, enter Starry Dust Overdrive, weave past Fracture Shards, fire Phase Bursts, and set Sitewide records.",
       "tags": [
-        "Tactile Reflex",
-        "Turbo Starry Dust",
-        "Sitewide High Scores",
-        "VEXORA™ .021"
+        "Spring Physics",
+        "Instant Pause",
+        "Overdrive Dust",
+        "High Scores"
       ],
       "tutorial": [
         {
-          "title": "Every Run Rolls a Unique World",
-          "body": "Generates a fresh LUMAVEX™ visual genome and VEXORA™ scale on every launch. Tap '↻ Seed' anytime to reroll."
+          "title": "Fluid Spring Steering",
+          "body": "Drag anywhere (or WASD / Arrows) to glide smoothly, stack orb combos up to x12, and enter Starry Dust Overdrive."
         },
         {
-          "title": "Chain Orbs & Fire Phase Bursts",
-          "body": "Drag anywhere to steer, chain orbs up to x12 combo, and tap Phase Burst (or Space / double-tap) at 100% charge."
+          "title": "Phase Bursts & Pause",
+          "body": "Fire Phase Burst (Space / double-tap) at 100% charge to shatter all shards. Tap Pause or press P anytime."
         }
       ]
     }
-  ],
-  "topSpot": "aether"
+  ]
 }

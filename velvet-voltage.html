@@ -2,1445 +2,1445 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#050609" />
-  <title>VELVET VOLTAGE — 3D Binaural Cello &amp; Organic Electronic Sanctuary | PRIOVEX LABS</title>
-  <meta name="description" content="Binaural Cello and organic electronic audio-visual sanctuary with 8 gallery art installations, Tropical Dusk mode, Trip mode, Master LPF, Sample Vault, and Dual A+V / 24-bit WAV studio recording." />
-  <link rel="canonical" href="https://labs.priovex.app/velvet-voltage.html" />
-  <link rel="icon" type="image/png" href="./favicon.png" />
-  <style>
-    /* =========================================================================
-       1. LUXURY STUDIO DESIGN TOKENS (OBSIDIAN GLASS & HAIRLINE TELEMETRY)
-       ========================================================================= */
-    :root {
-      --bg: #050609;
-      --glass: rgba(10, 13, 20, 0.90);
-      --glass-strong: rgba(9, 12, 19, 0.96);
-      --glass-card: rgba(255, 255, 255, 0.038);
-      --glass-hover: rgba(255, 255, 255, 0.085);
-      --hairline: rgba(255, 255, 255, 0.1);
-      --hairline-hi: rgba(255, 255, 255, 0.24);
-      --ink: #f3f5f8;
-      --muted: #8b95a5;
-      --accent: #e8b86d;
-      --cyan: #58c9ec;
-      --tropical: #e38b5b;
-      --jade: #38b29b;
-      --trip: #b983ff;
-      --danger: #ef5350;
-      --radius-pill: 999px;
-      --radius-card: 16px;
-      --shadow-float: 0 24px 64px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.09);
-      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
-      --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
-    }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--font-sans);
-      -webkit-font-smoothing: antialiased;
-    }
-
-    button, input, select {
-      font-family: inherit;
-      color: inherit;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .mono {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* =========================================================================
-       2. FULL-BLEED 60FPS CANVAS & ATMOSPHERIC OVERLAYS
-       ========================================================================= */
-    #viz-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-      z-index: 1;
-      touch-action: none;
-      background: var(--bg);
-    }
-
-    #flash-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 5;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.35s ease-out;
-    }
-
-    /* =========================================================================
-       3. AUTO-HIDING ZEN CHROME (TOP HEADER + FLOATING BOTTOM DOCK)
-       ========================================================================= */
-    .chrome-layer {
-      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    body.zen-idle .chrome-layer {
-      opacity: 0.08;
-    }
-
-    body.zen-idle .chrome-layer:hover {
-      opacity: 1;
-    }
-
-    body.cinema-mode .chrome-layer {
-      opacity: 0 !important;
-      pointer-events: none !important;
-      transform: translateY(-12px);
-    }
-
-    body.cinema-mode #bottom-dock {
-      transform: translateX(-50%) translateY(20px);
-    }
-
-    /* TOP HEADER */
-    #top-bar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 25;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: max(12px, env(safe-area-inset-top)) 16px 12px;
-      pointer-events: none;
-    }
-
-    .top-left, .top-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      pointer-events: auto;
-    }
-
-    .brand-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 6px 13px 6px 8px;
-      border-radius: var(--radius-pill);
-      background: var(--glass);
-      border: 1px solid var(--hairline);
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      box-shadow: var(--shadow-float);
-      transition: border-color 0.2s ease, background 0.2s ease;
-    }
-
-    .brand-link:hover {
-      border-color: var(--hairline-hi);
-      background: rgba(18, 22, 32, 0.85);
-    }
-
-    .brand-wordmark {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.05;
-    }
-
-    .brand-wordmark strong {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.16em;
-    }
-
-    .brand-wordmark .prio { color: #e6ecf5; }
-    .brand-wordmark .vex { color: var(--cyan); }
-
-    .brand-wordmark span {
-      font-size: 8.5px;
-      letter-spacing: 0.28em;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .telemetry-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: var(--radius-pill);
-      background: var(--glass);
-      border: 1px solid var(--hairline);
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      font-size: 10.5px;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-    }
-
-    .pulse-led {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 10px var(--accent);
-      transition: transform 0.08s ease;
-    }
-
-    .glass-pill {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      height: 36px;
-      padding: 0 13px;
-      border-radius: var(--radius-pill);
-      background: var(--glass);
-      border: 1px solid var(--hairline);
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      color: var(--ink);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.18s ease;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
-    }
-
-    .glass-pill:hover {
-      border-color: var(--hairline-hi);
-      background: rgba(24, 28, 40, 0.85);
-    }
-
-    .glass-pill:active { transform: scale(0.96); }
-
-    .glass-pill.active {
-      border-color: rgba(232, 184, 109, 0.65);
-      background: rgba(232, 184, 109, 0.16);
-      color: #fff;
-    }
-
-    .glass-pill.tropical-on {
-      border-color: rgba(227, 139, 91, 0.72);
-      background: linear-gradient(135deg, rgba(227, 139, 91, 0.24), rgba(56, 178, 155, 0.22));
-      color: #fff8f0;
-    }
-
-    .glass-pill.trip-on {
-      border-color: rgba(185, 131, 255, 0.72);
-      background: linear-gradient(135deg, rgba(185, 131, 255, 0.24), rgba(88, 201, 236, 0.2));
-      color: #fff;
-    }
-
-    .glass-pill.rec-on {
-      border-color: rgba(239, 83, 80, 0.85);
-      background: rgba(239, 83, 80, 0.24);
-      color: #fff;
-    }
-
-    .rec-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--danger);
-      display: inline-block;
-    }
-
-    .glass-pill.rec-on .rec-dot {
-      animation: recBlink 1s ease-in-out infinite;
-    }
-
-    @keyframes recBlink {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.35; transform: scale(0.8); }
-    }
-
-    /* Exit Fullscreen floating button */
-    #exit-cinema-btn {
-      position: fixed;
-      top: max(14px, env(safe-area-inset-top));
-      right: 16px;
-      z-index: 40;
-      display: none;
-      opacity: 0.65;
-    }
-    body.cinema-mode #exit-cinema-btn { display: inline-flex; }
-    #exit-cinema-btn:hover { opacity: 1; }
-
-    /* =========================================================================
-       4. FLOATING BOTTOM PERFORMANCE DOCK
-       ========================================================================= */
-    #bottom-dock {
-      position: fixed;
-      bottom: max(14px, env(safe-area-inset-bottom));
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 25;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 10px;
-      border-radius: 26px;
-      background: var(--glass);
-      border: 1px solid var(--hairline);
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      box-shadow: var(--shadow-float);
-      max-width: calc(100vw - 20px);
-    }
-
-    .dock-play {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: linear-gradient(145deg, #f3d092 0%, #d49a4e 100%);
-      color: #0b0d12;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-      box-shadow: 0 6px 22px rgba(232, 184, 109, 0.35);
-      transition: transform 0.14s ease, filter 0.14s ease;
-    }
-
-    .dock-play:hover { filter: brightness(1.07); }
-    .dock-play:active { transform: scale(0.94); }
-
-    .dock-divider {
-      width: 1px;
-      height: 24px;
-      background: var(--hairline);
-      flex-shrink: 0;
-    }
-
-    .viz-cycler {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 0 4px;
-      height: 36px;
-      border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.045);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      flex-shrink: 0;
-    }
-
-    .viz-arrow {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-size: 14px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: color 0.14s ease, background 0.14s ease;
-    }
-
-    .viz-arrow:hover {
-      color: #fff;
-      background: rgba(255, 255, 255, 0.09);
-    }
-
-    #dock-viz-name {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-      color: var(--ink);
-      min-width: 112px;
-      text-align: center;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-
-    .dock-lpf {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 0 10px;
-      height: 36px;
-      border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      flex-shrink: 0;
-    }
-
-    .dock-lpf span {
-      font-size: 9.5px;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    .dock-lpf strong {
-      font-size: 10px;
-      color: var(--accent);
-      min-width: 46px;
-      text-align: right;
-    }
-
-    .dock-lpf input[type="range"] {
-      width: 82px;
-    }
-
-    .dock-icons {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .dock-icon-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--muted);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: all 0.16s ease;
-      flex-shrink: 0;
-    }
-
-    .dock-icon-btn:hover {
-      color: #fff;
-      background: rgba(255, 255, 255, 0.08);
-    }
-
-    .dock-icon-btn.active {
-      color: #fff;
-      background: rgba(232, 184, 109, 0.18);
-      border-color: rgba(232, 184, 109, 0.5);
-    }
-
-    /* =========================================================================
-       5. REFINED SPLASH ENTRY OVERLAY
-       ========================================================================= */
-    #splash {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: radial-gradient(circle at 50% 42%, rgba(8, 12, 20, 0.28) 0%, rgba(4, 6, 10, 0.82) 76%);
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.6s ease;
-    }
-
-    #splash.hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .splash-panel {
-      width: 100%;
-      max-width: 440px;
-      padding: 34px 28px 28px;
-      border-radius: 28px;
-      background: rgba(11, 13, 19, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 18px;
-    }
-
-    .splash-brand {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .splash-brand-text {
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: 0.18em;
-      line-height: 1;
-    }
-
-    .splash-brand-text .prio { color: #eef3fa; }
-    .splash-brand-text .vex { color: var(--cyan); }
-
-    .splash-brand-sub {
-      font-size: 9.5px;
-      letter-spacing: 0.44em;
-      color: var(--muted);
-      margin-right: -0.44em;
-    }
-
-    .splash-title {
-      margin: 0;
-      font-size: 28px;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      color: #fff;
-    }
-
-    .splash-subtitle {
-      margin: 6px 0 0;
-      font-size: 12.5px;
-      color: var(--muted);
-      letter-spacing: 0.04em;
-      line-height: 1.5;
-    }
-
-    .entry-presets {
-      width: 100%;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .preset-choice {
-      padding: 11px 10px;
-      border-radius: 14px;
-      border: 1px solid var(--hairline);
-      background: rgba(255, 255, 255, 0.03);
-      color: var(--muted);
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      transition: all 0.18s ease;
-    }
-
-    .preset-choice strong {
-      font-size: 11.5px;
-      color: var(--ink);
-      font-weight: 700;
-    }
-
-    .preset-choice span {
-      font-size: 10px;
-      color: var(--muted);
-    }
-
-    .preset-choice.selected {
-      border-color: rgba(232, 184, 109, 0.7);
-      background: rgba(232, 184, 109, 0.12);
-    }
-
-    .preset-choice.selected.trop {
-      border-color: rgba(227, 139, 91, 0.72);
-      background: linear-gradient(135deg, rgba(227, 139, 91, 0.16), rgba(56, 178, 155, 0.14));
-    }
-
-    .enter-cta {
-      width: 100%;
-      height: 50px;
-      border-radius: 16px;
-      border: none;
-      background: linear-gradient(135deg, #f3d092 0%, #d49a4e 100%);
-      color: #090b10;
-      font-size: 12.5px;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      cursor: pointer;
-      box-shadow: 0 14px 36px rgba(232, 184, 109, 0.3);
-      transition: transform 0.14s ease, filter 0.14s ease;
-    }
-
-    .enter-cta:hover { filter: brightness(1.06); }
-    .enter-cta:active { transform: scale(0.98); }
-
-    .splash-hint {
-      font-size: 10.5px;
-      color: rgba(139, 149, 165, 0.8);
-      letter-spacing: 0.04em;
-    }
-
-    /* =========================================================================
-       6. SLIDE-OVER STUDIO GLASS DRAWERS
-       ========================================================================= */
-    #drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 45;
-      background: rgba(3, 5, 9, 0.45);
-      backdrop-filter: none;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
-    }
-
-    #drawer-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .drawer {
-      position: fixed;
-      top: 10px;
-      right: 10px;
-      bottom: 10px;
-      z-index: 50;
-      width: min(410px, calc(100vw - 20px));
-      border-radius: 22px;
-      background: var(--glass-strong);
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      border: 1px solid var(--hairline);
-      box-shadow: var(--shadow-float);
-      display: flex;
-      flex-direction: column;
-      transform: translateX(calc(100% + 24px));
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-      overflow: hidden;
-    }
-
-    .drawer.open { transform: translateX(0); }
-
-    .drawer-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 16px 18px 14px;
-      border-bottom: 1px solid var(--hairline);
-    }
-
-    .drawer-head h2 {
-      margin: 0;
-      font-size: 12.5px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #fff;
-    }
-
-    .drawer-head small {
-      display: block;
-      font-size: 10.5px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .drawer-body {
-      flex: 1;
-      overflow-y: auto;
-      padding: 14px 16px 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .sec-card {
-      padding: 13px;
-      border-radius: var(--radius-card);
-      background: var(--glass-card);
-      border: 1px solid rgba(255, 255, 255, 0.075);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .sec-title {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent);
-    }
-
-    .sec-title span:last-child {
-      color: var(--muted);
-      letter-spacing: 0.06em;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 6px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-
-    .ctrl-btn {
-      min-height: 36px;
-      padding: 6px 9px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      background: rgba(255, 255, 255, 0.03);
-      color: var(--ink);
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: center;
-      transition: all 0.15s ease;
-    }
-
-    .ctrl-btn:hover {
-      background: var(--glass-hover);
-      border-color: var(--hairline-hi);
-    }
-
-    .ctrl-btn.active {
-      border-color: rgba(232, 184, 109, 0.72);
-      background: rgba(232, 184, 109, 0.17);
-      color: #fff;
-    }
-
-    .ctrl-btn.primary {
-      border-color: rgba(232, 184, 109, 0.75);
-      background: linear-gradient(135deg, rgba(232, 184, 109, 0.28), rgba(212, 154, 78, 0.22));
-      color: #fff;
-    }
-
-    .ctrl-btn.danger {
-      border-color: rgba(239, 83, 80, 0.55);
-      background: rgba(239, 83, 80, 0.15);
-      color: #ffd5d5;
-    }
-
-    /* Sliders */
-    .slider-row {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .slider-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .slider-head strong {
-      color: var(--ink);
-      font-weight: 600;
-    }
-
-    input[type="range"] {
-      touch-action: none;
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 4px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      outline: none;
-      cursor: pointer;
-    }
-
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: var(--accent);
-      border: 2px solid #0b0d12;
-      box-shadow: 0 0 10px rgba(232, 184, 109, 0.55);
-    }
-
-    /* Stem Mixer */
-    .stem-row {
-      display: grid;
-      grid-template-columns: 1fr auto auto;
-      gap: 6px;
-      align-items: center;
-      padding: 8px 10px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    .stem-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .stem-label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 11px;
-      font-weight: 600;
-    }
-
-    .sm-btn {
-      width: 26px;
-      height: 26px;
-      border-radius: 7px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.03);
-      color: var(--muted);
-      font-size: 10px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .sm-btn.solo-on {
-      border-color: var(--accent);
-      background: rgba(232, 184, 109, 0.25);
-      color: #fff;
-    }
-
-    .sm-btn.mute-on {
-      border-color: var(--danger);
-      background: rgba(239, 83, 80, 0.25);
-      color: #fff;
-    }
-
-    /* Touch XY Pad */
-    #xy-pad {
-      position: relative;
-      width: 100%;
-      height: 144px;
-      border-radius: 14px;
-      border: 1px solid rgba(232, 184, 109, 0.32);
-      background:
-        radial-gradient(circle at 50% 50%, rgba(232, 184, 109, 0.12), rgba(6, 8, 14, 0.92)),
-        linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px),
-        linear-gradient(0deg, rgba(255,255,255,0.035) 1px, transparent 1px);
-      background-size: 100% 100%, 24px 24px, 24px 24px;
-      touch-action: none;
-      overflow: hidden;
-      cursor: crosshair;
-    }
-
-    #xy-dot {
-      position: absolute;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: radial-gradient(circle, #fff 18%, var(--accent) 70%, transparent 100%);
-      box-shadow: 0 0 18px var(--accent);
-      transform: translate(-50%, -50%);
-      left: 78%;
-      top: 78%;
-      pointer-events: none;
-    }
-
-    .xy-lbl {
-      position: absolute;
-      font-size: 9px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.45);
-      pointer-events: none;
-    }
-
-    /* Waveform & Cues */
-    #waveform-canvas {
-      width: 100%;
-      height: 76px;
-      display: block;
-      border-radius: 10px;
-      background: rgba(4, 6, 10, 0.9);
-      border: 1px solid var(--hairline);
-      touch-action: none;
-      cursor: pointer;
-    }
-
-    .cue-pad {
-      position: relative;
-      min-height: 46px;
-      border-radius: 10px;
-      border: 1px dashed rgba(255, 255, 255, 0.18);
-      background: rgba(255, 255, 255, 0.025);
-      color: var(--muted);
-      font-size: 10px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-    }
-
-    .cue-pad.set {
-      border-style: solid;
-      border-color: rgba(232, 184, 109, 0.7);
-      background: rgba(232, 184, 109, 0.14);
-      color: #fff;
-    }
-
-    .cue-clear {
-      position: absolute;
-      top: 3px;
-      right: 4px;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(0, 0, 0, 0.55);
-      color: #ffd5d5;
-      font-size: 11px;
-      line-height: 1;
-      cursor: pointer;
-    }
-
-    .sample-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 8px 10px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      cursor: pointer;
-    }
-
-    .sample-row.active {
-      border-color: rgba(232, 184, 109, 0.65);
-      background: rgba(232, 184, 109, 0.12);
-    }
-
-    /* Recorder Meter */
-    .meter-track {
-      width: 100%;
-      height: 8px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      overflow: hidden;
-    }
-
-    #rec-meter-fill {
-      width: 0%;
-      height: 100%;
-      background: linear-gradient(90deg, #38b29b 0%, #e8b86d 70%, #ef5350 100%);
-      transition: width 0.06s linear;
-    }
-
-    #rec-preview-wrap video,
-    #rec-preview-wrap audio {
-      width: 100%;
-      border-radius: 10px;
-      background: #000;
-      max-height: 185px;
-    }
-
-    /* Toast */
-    #toast {
-      position: fixed;
-      top: max(62px, calc(env(safe-area-inset-top) + 54px));
-      left: 50%;
-      transform: translateX(-50%) translateY(-10px);
-      z-index: 80;
-      padding: 8px 16px;
-      border-radius: var(--radius-pill);
-      background: rgba(12, 15, 22, 0.92);
-      border: 1px solid rgba(232, 184, 109, 0.55);
-      backdrop-filter: none;
-      color: #fff;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.22s ease;
-      white-space: nowrap;
-      box-shadow: var(--shadow-float);
-    }
-
-    #toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    /* Mobile Responsive Refinements */
-    #bottom-dock {
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-    }
-    #bottom-dock::-webkit-scrollbar { display: none; }
-
-    @media (max-width: 760px) {
-      .telemetry-pill { display: none; }
-      #top-bar { padding: max(10px, env(safe-area-inset-top)) 10px 8px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-      #top-bar::-webkit-scrollbar { display: none; }
-      .glass-pill { height: 34px; padding: 0 10px; font-size: 10.5px; }
-      .glass-pill .pill-lbl-hide-sm { display: none; }
-      #bottom-dock { padding: 6px 9px; gap: 6px; max-width: calc(100vw - 12px); }
-      .dock-lpf { padding: 0 8px; gap: 6px; }
-      .dock-lpf input[type="range"] { width: 58px; }
-      #dock-viz-name { min-width: 94px; font-size: 10.5px; }
-    }
-  
-  @media (max-width: 680px) { .top-bar, .top-hud, #top-bar { gap: 4px !important; } }
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+ <meta name="theme-color" content="#050609" />
+ <title>VELVET VOLTAGE — 3D Binaural Cello &amp; Organic Electronic Sanctuary | PRIOVEX LABS</title>
+ <meta name="description" content="Binaural Cello and organic electronic audio-visual sanctuary with 8 gallery art installations, Tropical Dusk mode, Trip mode, Master LPF, Sample Vault, and Dual A+V / 24-bit WAV studio recording." />
+ <link rel="canonical" href="https://labs.priovex.app/velvet-voltage.html" />
+ <link rel="icon" type="image/png" href="./favicon.png" />
+ <style>
+  /* =========================================================================
+    1. LUXURY STUDIO DESIGN TOKENS (OBSIDIAN GLASS & HAIRLINE TELEMETRY)
+    ========================================================================= */
+  :root {
+   --bg: #050609;
+   --glass: rgba(10, 13, 20, 0.90);
+   --glass-strong: rgba(9, 12, 19, 0.96);
+   --glass-card: rgba(255, 255, 255, 0.038);
+   --glass-hover: rgba(255, 255, 255, 0.085);
+   --hairline: rgba(255, 255, 255, 0.1);
+   --hairline-hi: rgba(255, 255, 255, 0.24);
+   --ink: #f3f5f8;
+   --muted: #8b95a5;
+   --accent: #e8b86d;
+   --cyan: #58c9ec;
+   --tropical: #e38b5b;
+   --jade: #38b29b;
+   --trip: #b983ff;
+   --danger: #ef5350;
+   --radius-pill: 999px;
+   --radius-card: 16px;
+   --shadow-float: 0 24px 64px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
+   --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  * {
+   box-sizing: border-box;
+   -webkit-tap-highlight-color: transparent;
+   user-select: none;
+  }
+
+  html, body {
+   margin: 0;
+   padding: 0;
+   width: 100%;
+   height: 100%;
+   overflow: hidden;
+   background: var(--bg);
+   color: var(--ink);
+   font-family: var(--font-sans);
+   -webkit-font-smoothing: antialiased;
+  }
+
+  button, input, select {
+   font-family: inherit;
+   color: inherit;
+  }
+
+  a {
+   color: inherit;
+   text-decoration: none;
+  }
+
+  .mono {
+   font-family: var(--font-mono);
+   font-variant-numeric: tabular-nums;
+  }
+
+  /* =========================================================================
+    2. FULL-BLEED 60FPS CANVAS & ATMOSPHERIC OVERLAYS
+    ========================================================================= */
+  #viz-canvas {
+   position: fixed;
+   inset: 0;
+   width: 100%;
+   height: 100%;
+   display: block;
+   z-index: 1;
+   touch-action: none;
+   background: var(--bg);
+  }
+
+  #flash-overlay {
+   position: fixed;
+   inset: 0;
+   z-index: 5;
+   pointer-events: none;
+   opacity: 0;
+   transition: opacity 0.35s ease-out;
+  }
+
+  /* =========================================================================
+    3. AUTO-HIDING ZEN CHROME (TOP HEADER + FLOATING BOTTOM DOCK)
+    ========================================================================= */
+  .chrome-layer {
+   transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  body.zen-idle .chrome-layer {
+   opacity: 0.08;
+  }
+
+  body.zen-idle .chrome-layer:hover {
+   opacity: 1;
+  }
+
+  body.cinema-mode .chrome-layer {
+   opacity: 0 !important;
+   pointer-events: none !important;
+   transform: translateY(-12px);
+  }
+
+  body.cinema-mode #bottom-dock {
+   transform: translateX(-50%) translateY(20px);
+  }
+
+  /* TOP HEADER */
+  #top-bar {
+   position: fixed;
+   top: 0;
+   left: 0;
+   right: 0;
+   z-index: 25;
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 10px;
+   padding: max(12px, env(safe-area-inset-top)) 16px 12px;
+   pointer-events: none;
+  }
+
+  .top-left, .top-right {
+   display: flex;
+   align-items: center;
+   gap: 8px;
+   pointer-events: auto;
+  }
+
+  .brand-link {
+   display: inline-flex;
+   align-items: center;
+   gap: 9px;
+   padding: 6px 13px 6px 8px;
+   border-radius: var(--radius-pill);
+   background: var(--glass);
+   border: 1px solid var(--hairline);
+   backdrop-filter: none;
+   -webkit-backdrop-filter: none;
+   box-shadow: var(--shadow-float);
+   transition: border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .brand-link:hover {
+   border-color: var(--hairline-hi);
+   background: rgba(18, 22, 32, 0.85);
+  }
+
+  .brand-wordmark {
+   display: flex;
+   flex-direction: column;
+   line-height: 1.05;
+  }
+
+  .brand-wordmark strong {
+   font-size: 11px;
+   font-weight: 800;
+   letter-spacing: 0.16em;
+  }
+
+  .brand-wordmark .prio { color: #e6ecf5; }
+  .brand-wordmark .vex { color: var(--cyan); }
+
+  .brand-wordmark span {
+   font-size: 8.5px;
+   letter-spacing: 0.28em;
+   color: var(--muted);
+   font-weight: 600;
+  }
+
+  .telemetry-pill {
+   display: inline-flex;
+   align-items: center;
+   gap: 8px;
+   padding: 6px 12px;
+   border-radius: var(--radius-pill);
+   background: var(--glass);
+   border: 1px solid var(--hairline);
+   backdrop-filter: none;
+   -webkit-backdrop-filter: none;
+   font-size: 10.5px;
+   letter-spacing: 0.06em;
+   color: var(--muted);
+  }
+
+  .pulse-led {
+   width: 6px;
+   height: 6px;
+   border-radius: 50%;
+   background: var(--accent);
+   box-shadow: 0 0 10px var(--accent);
+   transition: transform 0.08s ease;
+  }
+
+  .glass-pill {
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   gap: 6px;
+   height: 36px;
+   padding: 0 13px;
+   border-radius: var(--radius-pill);
+   background: var(--glass);
+   border: 1px solid var(--hairline);
+   backdrop-filter: none;
+   -webkit-backdrop-filter: none;
+   color: var(--ink);
+   font-size: 11px;
+   font-weight: 600;
+   letter-spacing: 0.04em;
+   cursor: pointer;
+   white-space: nowrap;
+   transition: all 0.18s ease;
+   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+  }
+
+  .glass-pill:hover {
+   border-color: var(--hairline-hi);
+   background: rgba(24, 28, 40, 0.85);
+  }
+
+  .glass-pill:active { transform: scale(0.96); }
+
+  .glass-pill.active {
+   border-color: rgba(232, 184, 109, 0.65);
+   background: rgba(232, 184, 109, 0.16);
+   color: #fff;
+  }
+
+  .glass-pill.tropical-on {
+   border-color: rgba(227, 139, 91, 0.72);
+   background: linear-gradient(135deg, rgba(227, 139, 91, 0.24), rgba(56, 178, 155, 0.22));
+   color: #fff8f0;
+  }
+
+  .glass-pill.trip-on {
+   border-color: rgba(185, 131, 255, 0.72);
+   background: linear-gradient(135deg, rgba(185, 131, 255, 0.24), rgba(88, 201, 236, 0.2));
+   color: #fff;
+  }
+
+  .glass-pill.rec-on {
+   border-color: rgba(239, 83, 80, 0.85);
+   background: rgba(239, 83, 80, 0.24);
+   color: #fff;
+  }
+
+  .rec-dot {
+   width: 7px;
+   height: 7px;
+   border-radius: 50%;
+   background: var(--danger);
+   display: inline-block;
+  }
+
+  .glass-pill.rec-on .rec-dot {
+   animation: recBlink 1s ease-in-out infinite;
+  }
+
+  @keyframes recBlink {
+   0%, 100% { opacity: 1; transform: scale(1); }
+   50% { opacity: 0.35; transform: scale(0.8); }
+  }
+
+  /* Exit Fullscreen floating button */
+  #exit-cinema-btn {
+   position: fixed;
+   top: max(14px, env(safe-area-inset-top));
+   right: 16px;
+   z-index: 40;
+   display: none;
+   opacity: 0.65;
+  }
+  body.cinema-mode #exit-cinema-btn { display: inline-flex; }
+  #exit-cinema-btn:hover { opacity: 1; }
+
+  /* =========================================================================
+    4. FLOATING BOTTOM PERFORMANCE DOCK
+    ========================================================================= */
+  #bottom-dock {
+   position: fixed;
+   bottom: max(14px, env(safe-area-inset-bottom));
+   left: 50%;
+   transform: translateX(-50%);
+   z-index: 25;
+   display: flex;
+   align-items: center;
+   gap: 8px;
+   padding: 7px 10px;
+   border-radius: 26px;
+   background: var(--glass);
+   border: 1px solid var(--hairline);
+   backdrop-filter: none;
+   -webkit-backdrop-filter: none;
+   box-shadow: var(--shadow-float);
+   max-width: calc(100vw - 20px);
+  }
+
+  .dock-play {
+   width: 42px;
+   height: 42px;
+   border-radius: 50%;
+   border: 1px solid rgba(255, 255, 255, 0.22);
+   background: linear-gradient(145deg, #f3d092 0%, #d49a4e 100%);
+   color: #0b0d12;
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   cursor: pointer;
+   flex-shrink: 0;
+   box-shadow: 0 6px 22px rgba(232, 184, 109, 0.35);
+   transition: transform 0.14s ease, filter 0.14s ease;
+  }
+
+  .dock-play:hover { filter: brightness(1.07); }
+  .dock-play:active { transform: scale(0.94); }
+
+  .dock-divider {
+   width: 1px;
+   height: 24px;
+   background: var(--hairline);
+   flex-shrink: 0;
+  }
+
+  .viz-cycler {
+   display: inline-flex;
+   align-items: center;
+   gap: 4px;
+   padding: 0 4px;
+   height: 36px;
+   border-radius: var(--radius-pill);
+   background: rgba(255, 255, 255, 0.045);
+   border: 1px solid rgba(255, 255, 255, 0.07);
+   flex-shrink: 0;
+  }
+
+  .viz-arrow {
+   width: 26px;
+   height: 26px;
+   border-radius: 50%;
+   border: none;
+   background: transparent;
+   color: var(--muted);
+   font-size: 14px;
+   cursor: pointer;
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   transition: color 0.14s ease, background 0.14s ease;
+  }
+
+  .viz-arrow:hover {
+   color: #fff;
+   background: rgba(255, 255, 255, 0.09);
+  }
+
+  #dock-viz-name {
+   font-size: 11px;
+   font-weight: 600;
+   letter-spacing: 0.03em;
+   color: var(--ink);
+   min-width: 112px;
+   text-align: center;
+   white-space: nowrap;
+   cursor: pointer;
+  }
+
+  .dock-lpf {
+   display: flex;
+   align-items: center;
+   gap: 8px;
+   padding: 0 10px;
+   height: 36px;
+   border-radius: var(--radius-pill);
+   background: rgba(255, 255, 255, 0.04);
+   border: 1px solid rgba(255, 255, 255, 0.07);
+   flex-shrink: 0;
+  }
+
+  .dock-lpf span {
+   font-size: 9.5px;
+   letter-spacing: 0.08em;
+   color: var(--muted);
+   font-weight: 700;
+  }
+
+  .dock-lpf strong {
+   font-size: 10px;
+   color: var(--accent);
+   min-width: 46px;
+   text-align: right;
+  }
+
+  .dock-lpf input[type="range"] {
+   width: 82px;
+  }
+
+  .dock-icons {
+   display: flex;
+   align-items: center;
+   gap: 4px;
+  }
+
+  .dock-icon-btn {
+   width: 36px;
+   height: 36px;
+   border-radius: 50%;
+   border: 1px solid transparent;
+   background: transparent;
+   color: var(--muted);
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   cursor: pointer;
+   transition: all 0.16s ease;
+   flex-shrink: 0;
+  }
+
+  .dock-icon-btn:hover {
+   color: #fff;
+   background: rgba(255, 255, 255, 0.08);
+  }
+
+  .dock-icon-btn.active {
+   color: #fff;
+   background: rgba(232, 184, 109, 0.18);
+   border-color: rgba(232, 184, 109, 0.5);
+  }
+
+  /* =========================================================================
+    5. REFINED SPLASH ENTRY OVERLAY
+    ========================================================================= */
+  #splash {
+   position: fixed;
+   inset: 0;
+   z-index: 60;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   padding: 20px;
+   background: radial-gradient(circle at 50% 42%, rgba(8, 12, 20, 0.28) 0%, rgba(4, 6, 10, 0.82) 76%);
+   backdrop-filter: none;
+   -webkit-backdrop-filter: none;
+   transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.6s ease;
+  }
+
+  #splash.hidden {
+   opacity: 0;
+   visibility: hidden;
+   pointer-events: none;
+  }
+
+  .splash-panel {
+   width: 100%;
+   max-width: 440px;
+   padding: 34px 28px 28px;
+   border-radius: 28px;
+   background: rgba(11, 13, 19, 0.78);
+   border: 1px solid rgba(255, 255, 255, 0.12);
+   box-shadow: 0 32px 90px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+   text-align: center;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   gap: 18px;
+  }
+
+  .splash-brand {
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   gap: 6px;
+  }
+
+  .splash-brand-text {
+   font-size: 18px;
+   font-weight: 800;
+   letter-spacing: 0.18em;
+   line-height: 1;
+  }
+
+  .splash-brand-text .prio { color: #eef3fa; }
+  .splash-brand-text .vex { color: var(--cyan); }
+
+  .splash-brand-sub {
+   font-size: 9.5px;
+   letter-spacing: 0.44em;
+   color: var(--muted);
+   margin-right: -0.44em;
+  }
+
+  .splash-title {
+   margin: 0;
+   font-size: 28px;
+   font-weight: 700;
+   letter-spacing: 0.18em;
+   color: #fff;
+  }
+
+  .splash-subtitle {
+   margin: 6px 0 0;
+   font-size: 12.5px;
+   color: var(--muted);
+   letter-spacing: 0.04em;
+   line-height: 1.5;
+  }
+
+  .entry-presets {
+   width: 100%;
+   display: grid;
+   grid-template-columns: 1fr 1fr;
+   gap: 8px;
+  }
+
+  .preset-choice {
+   padding: 11px 10px;
+   border-radius: 14px;
+   border: 1px solid var(--hairline);
+   background: rgba(255, 255, 255, 0.03);
+   color: var(--muted);
+   cursor: pointer;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   gap: 3px;
+   transition: all 0.18s ease;
+  }
+
+  .preset-choice strong {
+   font-size: 11.5px;
+   color: var(--ink);
+   font-weight: 700;
+  }
+
+  .preset-choice span {
+   font-size: 10px;
+   color: var(--muted);
+  }
+
+  .preset-choice.selected {
+   border-color: rgba(232, 184, 109, 0.7);
+   background: rgba(232, 184, 109, 0.12);
+  }
+
+  .preset-choice.selected.trop {
+   border-color: rgba(227, 139, 91, 0.72);
+   background: linear-gradient(135deg, rgba(227, 139, 91, 0.16), rgba(56, 178, 155, 0.14));
+  }
+
+  .enter-cta {
+   width: 100%;
+   height: 50px;
+   border-radius: 16px;
+   border: none;
+   background: linear-gradient(135deg, #f3d092 0%, #d49a4e 100%);
+   color: #090b10;
+   font-size: 12.5px;
+   font-weight: 800;
+   letter-spacing: 0.14em;
+   text-transform: uppercase;
+   cursor: pointer;
+   box-shadow: 0 14px 36px rgba(232, 184, 109, 0.3);
+   transition: transform 0.14s ease, filter 0.14s ease;
+  }
+
+  .enter-cta:hover { filter: brightness(1.06); }
+  .enter-cta:active { transform: scale(0.98); }
+
+  .splash-hint {
+   font-size: 10.5px;
+   color: rgba(139, 149, 165, 0.8);
+   letter-spacing: 0.04em;
+  }
+
+  /* =========================================================================
+    6. SLIDE-OVER STUDIO GLASS DRAWERS
+    ========================================================================= */
+  #drawer-backdrop {
+   position: fixed;
+   inset: 0;
+   z-index: 45;
+   background: rgba(3, 5, 9, 0.45);
+   backdrop-filter: none;
+   opacity: 0;
+   pointer-events: none;
+   transition: opacity 0.25s ease;
+  }
+
+  #drawer-backdrop.open {
+   opacity: 1;
+   pointer-events: auto;
+  }
+
+  .drawer {
+   position: fixed;
+   top: 10px;
+   right: 10px;
+   bottom: 10px;
+   z-index: 50;
+   width: min(410px, calc(100vw - 20px));
+   border-radius: 22px;
+   background: var(--glass-strong);
+   backdrop-filter: none;
+   -webkit-backdrop-filter: none;
+   border: 1px solid var(--hairline);
+   box-shadow: var(--shadow-float);
+   display: flex;
+   flex-direction: column;
+   transform: translateX(calc(100% + 24px));
+   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+   overflow: hidden;
+  }
+
+  .drawer.open { transform: translateX(0); }
+
+  .drawer-head {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   padding: 16px 18px 14px;
+   border-bottom: 1px solid var(--hairline);
+  }
+
+  .drawer-head h2 {
+   margin: 0;
+   font-size: 12.5px;
+   font-weight: 700;
+   letter-spacing: 0.14em;
+   text-transform: uppercase;
+   color: #fff;
+  }
+
+  .drawer-head small {
+   display: block;
+   font-size: 10.5px;
+   color: var(--muted);
+   margin-top: 2px;
+  }
+
+  .drawer-body {
+   flex: 1;
+   overflow-y: auto;
+   padding: 14px 16px 22px;
+   display: flex;
+   flex-direction: column;
+   gap: 12px;
+  }
+
+  .sec-card {
+   padding: 13px;
+   border-radius: var(--radius-card);
+   background: var(--glass-card);
+   border: 1px solid rgba(255, 255, 255, 0.075);
+   display: flex;
+   flex-direction: column;
+   gap: 10px;
+  }
+
+  .sec-title {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   font-size: 10px;
+   font-weight: 700;
+   letter-spacing: 0.14em;
+   text-transform: uppercase;
+   color: var(--accent);
+  }
+
+  .sec-title span:last-child {
+   color: var(--muted);
+   letter-spacing: 0.06em;
+  }
+
+  .grid-2 {
+   display: grid;
+   grid-template-columns: repeat(2, 1fr);
+   gap: 6px;
+  }
+
+  .grid-3 {
+   display: grid;
+   grid-template-columns: repeat(3, 1fr);
+   gap: 6px;
+  }
+
+  .ctrl-btn {
+   min-height: 36px;
+   padding: 6px 9px;
+   border-radius: 10px;
+   border: 1px solid rgba(255, 255, 255, 0.09);
+   background: rgba(255, 255, 255, 0.03);
+   color: var(--ink);
+   font-size: 11px;
+   font-weight: 600;
+   cursor: pointer;
+   text-align: center;
+   transition: all 0.15s ease;
+  }
+
+  .ctrl-btn:hover {
+   background: var(--glass-hover);
+   border-color: var(--hairline-hi);
+  }
+
+  .ctrl-btn.active {
+   border-color: rgba(232, 184, 109, 0.72);
+   background: rgba(232, 184, 109, 0.17);
+   color: #fff;
+  }
+
+  .ctrl-btn.primary {
+   border-color: rgba(232, 184, 109, 0.75);
+   background: linear-gradient(135deg, rgba(232, 184, 109, 0.28), rgba(212, 154, 78, 0.22));
+   color: #fff;
+  }
+
+  .ctrl-btn.danger {
+   border-color: rgba(239, 83, 80, 0.55);
+   background: rgba(239, 83, 80, 0.15);
+   color: #ffd5d5;
+  }
+
+  /* Sliders */
+  .slider-row {
+   display: flex;
+   flex-direction: column;
+   gap: 5px;
+  }
+
+  .slider-head {
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   font-size: 11px;
+   color: var(--muted);
+  }
+
+  .slider-head strong {
+   color: var(--ink);
+   font-weight: 600;
+  }
+
+  input[type="range"] {
+   touch-action: none;
+   -webkit-appearance: none;
+   appearance: none;
+   width: 100%;
+   height: 4px;
+   border-radius: 999px;
+   background: rgba(255, 255, 255, 0.14);
+   outline: none;
+   cursor: pointer;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+   -webkit-appearance: none;
+   appearance: none;
+   width: 14px;
+   height: 14px;
+   border-radius: 50%;
+   background: var(--accent);
+   border: 2px solid #0b0d12;
+   box-shadow: 0 0 10px rgba(232, 184, 109, 0.55);
+  }
+
+  /* Stem Mixer */
+  .stem-row {
+   display: grid;
+   grid-template-columns: 1fr auto auto;
+   gap: 6px;
+   align-items: center;
+   padding: 8px 10px;
+   border-radius: 10px;
+   background: rgba(255, 255, 255, 0.025);
+   border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .stem-meta {
+   display: flex;
+   flex-direction: column;
+   gap: 5px;
+  }
+
+  .stem-label {
+   display: flex;
+   justify-content: space-between;
+   font-size: 11px;
+   font-weight: 600;
+  }
+
+  .sm-btn {
+   width: 26px;
+   height: 26px;
+   border-radius: 7px;
+   border: 1px solid rgba(255, 255, 255, 0.12);
+   background: rgba(255, 255, 255, 0.03);
+   color: var(--muted);
+   font-size: 10px;
+   font-weight: 700;
+   cursor: pointer;
+  }
+
+  .sm-btn.solo-on {
+   border-color: var(--accent);
+   background: rgba(232, 184, 109, 0.25);
+   color: #fff;
+  }
+
+  .sm-btn.mute-on {
+   border-color: var(--danger);
+   background: rgba(239, 83, 80, 0.25);
+   color: #fff;
+  }
+
+  /* Touch XY Pad */
+  #xy-pad {
+   position: relative;
+   width: 100%;
+   height: 144px;
+   border-radius: 14px;
+   border: 1px solid rgba(232, 184, 109, 0.32);
+   background:
+    radial-gradient(circle at 50% 50%, rgba(232, 184, 109, 0.12), rgba(6, 8, 14, 0.92)),
+    linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+   background-size: 100% 100%, 24px 24px, 24px 24px;
+   touch-action: none;
+   overflow: hidden;
+   cursor: crosshair;
+  }
+
+  #xy-dot {
+   position: absolute;
+   width: 20px;
+   height: 20px;
+   border-radius: 50%;
+   background: radial-gradient(circle, #fff 18%, var(--accent) 70%, transparent 100%);
+   box-shadow: 0 0 18px var(--accent);
+   transform: translate(-50%, -50%);
+   left: 78%;
+   top: 78%;
+   pointer-events: none;
+  }
+
+  .xy-lbl {
+   position: absolute;
+   font-size: 9px;
+   letter-spacing: 0.1em;
+   text-transform: uppercase;
+   color: rgba(255, 255, 255, 0.45);
+   pointer-events: none;
+  }
+
+  /* Waveform & Cues */
+  #waveform-canvas {
+   width: 100%;
+   height: 76px;
+   display: block;
+   border-radius: 10px;
+   background: rgba(4, 6, 10, 0.9);
+   border: 1px solid var(--hairline);
+   touch-action: none;
+   cursor: pointer;
+  }
+
+  .cue-pad {
+   position: relative;
+   min-height: 46px;
+   border-radius: 10px;
+   border: 1px dashed rgba(255, 255, 255, 0.18);
+   background: rgba(255, 255, 255, 0.025);
+   color: var(--muted);
+   font-size: 10px;
+   font-weight: 700;
+   cursor: pointer;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   justify-content: center;
+   gap: 2px;
+  }
+
+  .cue-pad.set {
+   border-style: solid;
+   border-color: rgba(232, 184, 109, 0.7);
+   background: rgba(232, 184, 109, 0.14);
+   color: #fff;
+  }
+
+  .cue-clear {
+   position: absolute;
+   top: 3px;
+   right: 4px;
+   width: 16px;
+   height: 16px;
+   border-radius: 50%;
+   border: none;
+   background: rgba(0, 0, 0, 0.55);
+   color: #ffd5d5;
+   font-size: 11px;
+   line-height: 1;
+   cursor: pointer;
+  }
+
+  .sample-row {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 8px;
+   padding: 8px 10px;
+   border-radius: 10px;
+   background: rgba(255, 255, 255, 0.03);
+   border: 1px solid rgba(255, 255, 255, 0.08);
+   cursor: pointer;
+  }
+
+  .sample-row.active {
+   border-color: rgba(232, 184, 109, 0.65);
+   background: rgba(232, 184, 109, 0.12);
+  }
+
+  /* Recorder Meter */
+  .meter-track {
+   width: 100%;
+   height: 8px;
+   border-radius: 999px;
+   background: rgba(255, 255, 255, 0.08);
+   overflow: hidden;
+  }
+
+  #rec-meter-fill {
+   width: 0%;
+   height: 100%;
+   background: linear-gradient(90deg, #38b29b 0%, #e8b86d 70%, #ef5350 100%);
+   transition: width 0.06s linear;
+  }
+
+  #rec-preview-wrap video,
+  #rec-preview-wrap audio {
+   width: 100%;
+   border-radius: 10px;
+   background: #000;
+   max-height: 185px;
+  }
+
+  /* Toast */
+  #toast {
+   position: fixed;
+   top: max(62px, calc(env(safe-area-inset-top) + 54px));
+   left: 50%;
+   transform: translateX(-50%) translateY(-10px);
+   z-index: 80;
+   padding: 8px 16px;
+   border-radius: var(--radius-pill);
+   background: rgba(12, 15, 22, 0.92);
+   border: 1px solid rgba(232, 184, 109, 0.55);
+   backdrop-filter: none;
+   color: #fff;
+   font-size: 11px;
+   font-weight: 600;
+   letter-spacing: 0.08em;
+   text-transform: uppercase;
+   opacity: 0;
+   pointer-events: none;
+   transition: opacity 0.22s ease, transform 0.22s ease;
+   white-space: nowrap;
+   box-shadow: var(--shadow-float);
+  }
+
+  #toast.show {
+   opacity: 1;
+   transform: translateX(-50%) translateY(0);
+  }
+
+  /* Mobile Responsive Refinements */
+  #bottom-dock {
+   overflow-x: auto;
+   -webkit-overflow-scrolling: touch;
+   scrollbar-width: none;
+  }
+  #bottom-dock::-webkit-scrollbar { display: none; }
+
+  @media (max-width: 760px) {
+   .telemetry-pill { display: none; }
+   #top-bar { padding: max(10px, env(safe-area-inset-top)) 10px 8px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+   #top-bar::-webkit-scrollbar { display: none; }
+   .glass-pill { height: 34px; padding: 0 10px; font-size: 10.5px; }
+   .glass-pill .pill-lbl-hide-sm { display: none; }
+   #bottom-dock { padding: 6px 9px; gap: 6px; max-width: calc(100vw - 12px); }
+   .dock-lpf { padding: 0 8px; gap: 6px; }
+   .dock-lpf input[type="range"] { width: 58px; }
+   #dock-viz-name { min-width: 94px; font-size: 10.5px; }
+  }
+ 
+ @media (max-width: 680px) { .top-bar, .top-hud, #top-bar { gap: 4px !important; } }
 </style>
 </head>
 <body>
 
-  <!-- =========================================================================
-       FULL-BLEED 60FPS CANVAS
-       ========================================================================= -->
-  <canvas id="viz-canvas"></canvas>
-  <div id="flash-overlay"></div>
+ <!-- =========================================================================
+    FULL-BLEED 60FPS CANVAS
+    ========================================================================= -->
+ <canvas id="viz-canvas"></canvas>
+ <div id="flash-overlay"></div>
 
-  <!-- =========================================================================
-       MINIMAL TOP HEADER (AUTO-HIDING ZEN CHROME)
-       ========================================================================= -->
-  <header id="top-bar" class="chrome-layer">
-    <div class="top-left">
-      <a href="./index.html" target="_top" rel="noopener noreferrer" class="brand-link" id="brand-home-link" title="PRIOVEX | LABS" style="padding:5px 12px;"><img data-pvx-logo="wide" src="./priovex-logo-wide.webp" alt="PRIOVEX | LABS" style="height:24px;width:auto;display:block;" /></a>
+ <!-- =========================================================================
+    MINIMAL TOP HEADER (AUTO-HIDING ZEN CHROME)
+    ========================================================================= -->
+ <header id="top-bar" class="chrome-layer">
+  <div class="top-left">
+   <a href="./index.html" target="_top" rel="noopener noreferrer" class="brand-link" id="brand-home-link" title="PRIOVEX | LABS" style="padding:5px 12px;"><img data-pvx-logo="wide" src="./priovex-logo-wide.webp" alt="PRIOVEX | LABS" style="height:24px;width:auto;display:block;" /></a>
 
-      <div class="telemetry-pill mono" id="telemetry-pill">
-        <span class="pulse-led" id="pulse-led"></span>
-        <span id="tel-bpm">118 BPM</span>
-        <span>·</span>
-        <span id="tel-phase">PULSE</span>
-      </div>
-    </div>
+   <div class="telemetry-pill mono" id="telemetry-pill">
+    <span class="pulse-led" id="pulse-led"></span>
+    <span id="tel-bpm">118 BPM</span>
+    <span>·</span>
+    <span id="tel-phase">PULSE</span>
+   </div>
+  </div>
 
-    <div class="top-right">
-      <button type="button" class="glass-pill" id="btn-new-seed" title="Generate Fresh VEXORA™ Musical + Visual Seed">&#8635; <span>New Seed</span></button>
-      <button type="button" class="glass-pill" id="btn-tropical" title="Tropical Dusk Sanctuary">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V10"/><path d="M12 10C12 5 7 3 3 5c2 3 5 5 9 5Z"/><path d="M12 10c0-5 5-7 9-5-2 3-5 5-9 5Z"/><path d="M12 14c-4 0-7 2-8 5 3-1 6-1 8-5Z"/></svg>
-        <span>Tropical</span>
-      </button>
+  <div class="top-right">
+   <button type="button" class="glass-pill" id="btn-new-seed" title="Generate Fresh Musical + Visual Seed">&#8635; <span>New Seed</span></button>
+   <button type="button" class="glass-pill" id="btn-tropical" title="Tropical Dusk Sanctuary">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V10"/><path d="M12 10C12 5 7 3 3 5c2 3 5 5 9 5Z"/><path d="M12 10c0-5 5-7 9-5-2 3-5 5-9 5Z"/><path d="M12 14c-4 0-7 2-8 5 3-1 6-1 8-5Z"/></svg>
+    <span>Tropical</span>
+   </button>
 
-      <button type="button" class="glass-pill" id="btn-trip" title="Psychedelic Optical Trails">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/></svg>
-        <span>Trip</span>
-      </button>
+   <button type="button" class="glass-pill" id="btn-trip" title="Psychedelic Optical Trails">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/></svg>
+    <span>Trip</span>
+   </button>
 
-      <button type="button" class="glass-pill" id="btn-rec-top" title="Studio Recorder">
-        <span class="rec-dot"></span>
-        <span id="rec-top-lbl" class="mono">Rec</span>
-      </button>
+   <button type="button" class="glass-pill" id="btn-rec-top" title="Studio Recorder">
+    <span class="rec-dot"></span>
+    <span id="rec-top-lbl" class="mono">Rec</span>
+   </button>
 
-      <button type="button" class="glass-pill" id="btn-full" title="Fullscreen Cinema Mode (F)">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
-        <span class="pill-lbl-hide-sm">Full</span>
-      </button>
-      <div id="priovexCoreSlot"></div>
-    </div>
-  </header>
+   <button type="button" class="glass-pill" id="btn-full" title="Fullscreen Cinema Mode (F)">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+    <span class="pill-lbl-hide-sm">Full</span>
+   </button>
+   <div id="priovexCoreSlot"></div>
+  </div>
+ </header>
 
-  <button type="button" class="glass-pill" id="exit-cinema-btn">✕ Exit Fullscreen</button>
+ <button type="button" class="glass-pill" id="exit-cinema-btn">✕ Exit Fullscreen</button>
 
-  <!-- =========================================================================
-       FLOATING BOTTOM PERFORMANCE DOCK (AUTO-HIDING ZEN CHROME)
-       ========================================================================= -->
-  <nav id="bottom-dock" class="chrome-layer" aria-label="Performance Dock">
-    <button type="button" class="dock-play" id="dock-play-btn" aria-label="Play or Pause">
-      <svg id="play-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+ <!-- =========================================================================
+    FLOATING BOTTOM PERFORMANCE DOCK (AUTO-HIDING ZEN CHROME)
+    ========================================================================= -->
+ <nav id="bottom-dock" class="chrome-layer" aria-label="Performance Dock">
+  <button type="button" class="dock-play" id="dock-play-btn" aria-label="Play or Pause">
+   <svg id="play-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+  </button>
+
+  <div class="viz-cycler">
+   <button type="button" class="viz-arrow" id="viz-prev-btn" aria-label="Previous Visual">‹</button>
+   <span id="dock-viz-name" title="Open Visuals Drawer">Silk Resonance</span>
+   <button type="button" class="viz-arrow" id="viz-next-btn" aria-label="Next Visual">›</button>
+  </div>
+
+  <div class="dock-lpf">
+   <span class="mono">LPF</span>
+   <input type="range" id="dock-lpf-rng" min="0" max="1" step="0.002" value="1" aria-label="Master Low-Pass Cutoff" />
+   <strong id="dock-lpf-val" class="mono">20.0k</strong>
+  </div>
+
+  <div class="dock-divider"></div>
+
+  <div class="dock-icons">
+   <button type="button" class="glass-pill" style="height:34px;padding:0 11px;font-size:11px;" data-drawer="drawer-visuals" title="Visuals & Worlds">Visuals</button>
+   <button type="button" class="glass-pill" style="height:34px;padding:0 11px;font-size:11px;" data-drawer="drawer-sound" title="Sound, Stems, LPF & FX">Sound &amp; FX</button>
+   <button type="button" class="glass-pill" style="height:34px;padding:0 11px;font-size:11px;" data-drawer="drawer-rec" title="Rec Studio & Sample Vault">Rec &amp; Vault</button>
+  </div>
+ </nav>
+
+ <div id="toast" class="mono">READY</div>
+
+ <!-- =========================================================================
+    REFINED SPLASH OVERLAY
+    ========================================================================= -->
+ <section id="splash" aria-label="Velvet Voltage Sanctuary">
+  <div class="splash-panel">
+   <div class="splash-brand">
+    <svg width="68" height="68" viewBox="0 0 100 100" fill="none" aria-label="PRIOVEX LABS Logo">
+     <defs>
+      <linearGradient id="pxSplashGrad" x1="12" y1="6" x2="88" y2="94" gradientUnits="userSpaceOnUse">
+       <stop offset="0%" stop-color="#C4F5FF"/>
+       <stop offset="50%" stop-color="#58C9EC"/>
+       <stop offset="100%" stop-color="#196E9E"/>
+      </linearGradient>
+     </defs>
+     <polygon points="50,6 88,28 88,72 50,94 12,72 12,28" stroke="url(#pxSplashGrad)" stroke-width="6.5" fill="rgba(10,18,30,0.6)" stroke-linejoin="round"/>
+     <path d="M36 25 A26 26 0 0 1 64 25" stroke="url(#pxSplashGrad)" stroke-width="4.5" stroke-linecap="round"/>
+     <path d="M41 32 A17 17 0 0 1 59 32" stroke="url(#pxSplashGrad)" stroke-width="4" stroke-linecap="round"/>
+     <path d="M26 36 A28 28 0 0 0 28 67" stroke="url(#pxSplashGrad)" stroke-width="4.5" stroke-linecap="round"/>
+     <path d="M33 41 A20 20 0 0 0 35 61" stroke="url(#pxSplashGrad)" stroke-width="4" stroke-linecap="round"/>
+     <path d="M74 36 A28 28 0 0 1 72 67" stroke="url(#pxSplashGrad)" stroke-width="4.5" stroke-linecap="round"/>
+     <path d="M67 41 A20 20 0 0 1 65 61" stroke="url(#pxSplashGrad)" stroke-width="4" stroke-linecap="round"/>
+     <path d="M34 36 L44 36 L50 58 L56 36 L66 36 L54 73 L46 73 Z" fill="url(#pxSplashGrad)"/>
+    </svg>
+    <div class="splash-brand-text"><span class="prio">PRIO</span><span class="vex">VEX</span></div>
+    <div class="splash-brand-sub">LABS</div>
+   </div>
+
+   <div>
+    <h1 class="splash-title">VELVET VOLTAGE</h1>
+    <p class="splash-subtitle">Binaural Cello &amp; Organic Electronic Sanctuary</p><div style="margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;"></div>
+   </div>
+
+   <div class="entry-presets">
+    <button type="button" class="preset-choice selected" id="entry-velvet">
+     <strong>Deep Velvet Groove</strong>
+     <span class="mono">118 BPM · Silk Resonance</span>
     </button>
+    <button type="button" class="preset-choice trop" id="entry-tropical">
+     <strong>Tropical Dusk Sanctuary</strong>
+     <span class="mono">108 BPM · Bioluminescent Cove</span>
+    </button>
+   </div>
 
-    <div class="viz-cycler">
-      <button type="button" class="viz-arrow" id="viz-prev-btn" aria-label="Previous Visual">‹</button>
-      <span id="dock-viz-name" title="Open Visuals Drawer">Silk Resonance</span>
-      <button type="button" class="viz-arrow" id="viz-next-btn" aria-label="Next Visual">›</button>
+   <button type="button" class="enter-cta" id="enter-btn">Enter Experience</button>
+   <div class="splash-hint" id="splash-seed-line">Best with headphones &middot; Drag canvas to bow harmonic ripples</div>
+  </div>
+ </section>
+
+ <!-- =========================================================================
+    DRAWER BACKDROP & 5 STUDIO SLIDE-OVER DRAWERS
+    ========================================================================= -->
+ <div id="drawer-backdrop"></div>
+
+ <!-- 1. VISUALS & WORLDS DRAWER -->
+ <aside class="drawer" id="drawer-visuals" aria-hidden="true">
+  <div class="drawer-head">
+   <div>
+    <h2>Visuals &amp; Worlds</h2>
+    <small>8 Gallery Installations · 6 Art Palettes</small>
+   </div>
+   <button type="button" class="glass-pill" data-close-drawer>Done</button>
+  </div>
+  <div class="drawer-body">
+   <div class="sec-card">
+    <div class="sec-title"><span> &amp; Art Installations</span><span id="lbl-viz-cur">Living Canvas</span></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;"><button type="button" class="ctrl-btn primary" id="btn-mutate-" style="flex:1;min-height:32px;">&#8635; 🎲 Shuffle Visuals</button><span id="lbl--dna" class="mono" style="font-size:10px;color:#c084fc;"></span></div>
+    <div class="grid-2" id="viz-grid"></div>
+   </div>
+
+   <div class="sec-card">
+    <div class="sec-title"><span>Color Worlds</span><span id="lbl-world-cur">Velvet Obsidian</span></div>
+    <div class="grid-2" id="world-grid"></div>
+   </div>
+
+   <div class="sec-card">
+    <div class="sec-title"><span>Optical FX &amp; Trip Controls</span></div>
+    <div class="grid-2">
+     <button type="button" class="ctrl-btn" id="tog-hue">Chromatic Drift: OFF</button>
+     <button type="button" class="ctrl-btn" id="tog-echo">Optical Echo: OFF</button>
+     <button type="button" class="ctrl-btn" id="tog-mirror">Kaleido Mirror: OFF</button>
+     <button type="button" class="ctrl-btn" id="tog-autoviz">Auto-Cycle: OFF</button>
     </div>
-
-    <div class="dock-lpf">
-      <span class="mono">LPF</span>
-      <input type="range" id="dock-lpf-rng" min="0" max="1" step="0.002" value="1" aria-label="Master Low-Pass Cutoff" />
-      <strong id="dock-lpf-val" class="mono">20.0k</strong>
+    <div class="slider-row">
+     <div class="slider-head"><span>Bloom Intensity</span><strong id="val-bloom" class="mono">1.00</strong></div>
+     <input type="range" id="rng-bloom" min="0" max="2" step="0.05" value="1" />
     </div>
-
-    <div class="dock-divider"></div>
-
-    <div class="dock-icons">
-      <button type="button" class="glass-pill" style="height:34px;padding:0 11px;font-size:11px;" data-drawer="drawer-visuals" title="Visuals & Worlds">Visuals</button>
-      <button type="button" class="glass-pill" style="height:34px;padding:0 11px;font-size:11px;" data-drawer="drawer-sound" title="Sound, Stems, LPF & FX">Sound &amp; FX</button>
-      <button type="button" class="glass-pill" style="height:34px;padding:0 11px;font-size:11px;" data-drawer="drawer-rec" title="Rec Studio & Sample Vault">Rec &amp; Vault</button>
+    <div class="slider-row">
+     <div class="slider-head"><span>Motion Flow Speed</span><strong id="val-speed" class="mono">1.00x</strong></div>
+     <input type="range" id="rng-speed" min="0.3" max="2.2" step="0.05" value="1" />
     </div>
-  </nav>
-
-  <div id="toast" class="mono">READY</div>
-
-  <!-- =========================================================================
-       REFINED SPLASH OVERLAY
-       ========================================================================= -->
-  <section id="splash" aria-label="Velvet Voltage Sanctuary">
-    <div class="splash-panel">
-      <div class="splash-brand">
-        <svg width="68" height="68" viewBox="0 0 100 100" fill="none" aria-label="PRIOVEX LABS Logo">
-          <defs>
-            <linearGradient id="pxSplashGrad" x1="12" y1="6" x2="88" y2="94" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#C4F5FF"/>
-              <stop offset="50%" stop-color="#58C9EC"/>
-              <stop offset="100%" stop-color="#196E9E"/>
-            </linearGradient>
-          </defs>
-          <polygon points="50,6 88,28 88,72 50,94 12,72 12,28" stroke="url(#pxSplashGrad)" stroke-width="6.5" fill="rgba(10,18,30,0.6)" stroke-linejoin="round"/>
-          <path d="M36 25 A26 26 0 0 1 64 25" stroke="url(#pxSplashGrad)" stroke-width="4.5" stroke-linecap="round"/>
-          <path d="M41 32 A17 17 0 0 1 59 32" stroke="url(#pxSplashGrad)" stroke-width="4" stroke-linecap="round"/>
-          <path d="M26 36 A28 28 0 0 0 28 67" stroke="url(#pxSplashGrad)" stroke-width="4.5" stroke-linecap="round"/>
-          <path d="M33 41 A20 20 0 0 0 35 61" stroke="url(#pxSplashGrad)" stroke-width="4" stroke-linecap="round"/>
-          <path d="M74 36 A28 28 0 0 1 72 67" stroke="url(#pxSplashGrad)" stroke-width="4.5" stroke-linecap="round"/>
-          <path d="M67 41 A20 20 0 0 1 65 61" stroke="url(#pxSplashGrad)" stroke-width="4" stroke-linecap="round"/>
-          <path d="M34 36 L44 36 L50 58 L56 36 L66 36 L54 73 L46 73 Z" fill="url(#pxSplashGrad)"/>
-        </svg>
-        <div class="splash-brand-text"><span class="prio">PRIO</span><span class="vex">VEX</span></div>
-        <div class="splash-brand-sub">LABS</div>
-      </div>
-
-      <div>
-        <h1 class="splash-title">VELVET VOLTAGE</h1>
-        <p class="splash-subtitle">Binaural Cello &amp; Organic Electronic Sanctuary</p><div style="margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;"><span class="vexora-badge-pill" data-vexora-info role="button" tabindex="0"><span class="vx-kicker">AUDIO .021</span><span class="vx-name">VEXORA&trade;</span><span class="vexora-q-btn" aria-hidden="true">?</span></span><span class="lumavex-badge-pill" data-lumavex-info role="button" tabindex="0"><span class="lx-kicker">VISUALS .021</span><span class="lx-name">LUMAVEX&trade;</span><span class="lumavex-q-btn" aria-hidden="true">?</span></span></div>
-      </div>
-
-      <div class="entry-presets">
-        <button type="button" class="preset-choice selected" id="entry-velvet">
-          <strong>Deep Velvet Groove</strong>
-          <span class="mono">118 BPM · Silk Resonance</span>
-        </button>
-        <button type="button" class="preset-choice trop" id="entry-tropical">
-          <strong>Tropical Dusk Sanctuary</strong>
-          <span class="mono">108 BPM · Bioluminescent Cove</span>
-        </button>
-      </div>
-
-      <button type="button" class="enter-cta" id="enter-btn">Enter Experience</button>
-      <div class="splash-hint" id="splash-seed-line">Best with headphones &middot; Drag canvas to bow harmonic ripples</div>
+    <div class="slider-row">
+     <div class="slider-head"><span>Audio Reactivity</span><strong id="val-react" class="mono">1.00x</strong></div>
+     <input type="range" id="rng-react" min="0.3" max="2.0" step="0.05" value="1" />
     </div>
-  </section>
-
-  <!-- =========================================================================
-       DRAWER BACKDROP & 5 STUDIO SLIDE-OVER DRAWERS
-       ========================================================================= -->
-  <div id="drawer-backdrop"></div>
-
-  <!-- 1. VISUALS & WORLDS DRAWER -->
-  <aside class="drawer" id="drawer-visuals" aria-hidden="true">
-    <div class="drawer-head">
-      <div>
-        <h2>Visuals &amp; Worlds</h2>
-        <small>8 Gallery Installations · 6 Art Palettes</small>
-      </div>
-      <button type="button" class="glass-pill" data-close-drawer>Done</button>
+    <div class="slider-row">
+     <div class="slider-head"><span>Silk Trail Persistence</span><strong id="val-trail" class="mono">0.84</strong></div>
+     <input type="range" id="rng-trail" min="0.55" max="0.96" step="0.01" value="0.84" />
     </div>
-    <div class="drawer-body">
-      <div class="sec-card">
-        <div class="sec-title"><span>LUMAVEX&trade; &amp; Art Installations</span><span id="lbl-viz-cur">LUMAVEX&trade; Algorithmic</span></div>
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;"><button type="button" class="ctrl-btn primary" id="btn-mutate-lumavex" style="flex:1;min-height:32px;">&#8635; Mutate LUMAVEX&trade; Visual</button><span id="lbl-lumavex-dna" class="mono" style="font-size:10px;color:#c084fc;"></span></div>
-        <div class="grid-2" id="viz-grid"></div>
-      </div>
-
-      <div class="sec-card">
-        <div class="sec-title"><span>Color Worlds</span><span id="lbl-world-cur">Velvet Obsidian</span></div>
-        <div class="grid-2" id="world-grid"></div>
-      </div>
-
-      <div class="sec-card">
-        <div class="sec-title"><span>Optical FX &amp; Trip Controls</span></div>
-        <div class="grid-2">
-          <button type="button" class="ctrl-btn" id="tog-hue">Chromatic Drift: OFF</button>
-          <button type="button" class="ctrl-btn" id="tog-echo">Optical Echo: OFF</button>
-          <button type="button" class="ctrl-btn" id="tog-mirror">Kaleido Mirror: OFF</button>
-          <button type="button" class="ctrl-btn" id="tog-autoviz">Auto-Cycle: OFF</button>
-        </div>
-        <div class="slider-row">
-          <div class="slider-head"><span>Bloom Intensity</span><strong id="val-bloom" class="mono">1.00</strong></div>
-          <input type="range" id="rng-bloom" min="0" max="2" step="0.05" value="1" />
-        </div>
-        <div class="slider-row">
-          <div class="slider-head"><span>Motion Flow Speed</span><strong id="val-speed" class="mono">1.00x</strong></div>
-          <input type="range" id="rng-speed" min="0.3" max="2.2" step="0.05" value="1" />
-        </div>
-        <div class="slider-row">
-          <div class="slider-head"><span>Audio Reactivity</span><strong id="val-react" class="mono">1.00x</strong></div>
-          <input type="range" id="rng-react" min="0.3" max="2.0" step="0.05" value="1" />
-        </div>
-        <div class="slider-row">
-          <div class="slider-head"><span>Silk Trail Persistence</span><strong id="val-trail" class="mono">0.84</strong></div>
-          <input type="range" id="rng-trail" min="0.55" max="0.96" step="0.01" value="0.84" />
-        </div>
-        <div class="slider-row">
-          <div class="slider-head"><span>Particle Density</span><strong id="val-particles" class="mono">80%</strong></div>
-          <input type="range" id="rng-particles" min="0" max="1" step="0.05" value="0.8" />
-        </div>
-        <div class="slider-row">
-          <div class="slider-head"><span>Symmetry Folds</span><strong id="val-sym" class="mono">10</strong></div>
-          <input type="range" id="rng-sym" min="4" max="16" step="2" value="10" />
-        </div>
-        <div class="grid-3" id="detail-grid">
-          <button type="button" class="ctrl-btn" data-detail="1">Eco</button>
-          <button type="button" class="ctrl-btn active" data-detail="2">Balanced</button>
-          <button type="button" class="ctrl-btn" data-detail="3">Ultra</button>
-        </div>
-      </div>
+    <div class="slider-row">
+     <div class="slider-head"><span>Particle Density</span><strong id="val-particles" class="mono">80%</strong></div>
+     <input type="range" id="rng-particles" min="0" max="1" step="0.05" value="0.8" />
     </div>
-  </aside>
-
-  <!-- 2. SOUND & GROOVE DRAWER -->
-  <aside class="drawer" id="drawer-sound" aria-hidden="true">
-    <div class="drawer-head">
-      <div>
-        <h2>Sound &amp; FX Studio</h2>
-        <div style="display:flex;gap:5px;margin-top:6px;"><button type="button" class="ctrl-btn active" style="min-height:26px;padding:2px 9px;font-size:10px;" data-vv-open-drawer="drawer-sound">Groove &amp; Stems</button><button type="button" class="ctrl-btn" style="min-height:26px;padding:2px 9px;font-size:10px;" data-vv-open-drawer="drawer-fx">LPF, XY &amp; FX</button></div>
-      </div>
-      <button type="button" class="glass-pill" data-close-drawer>Done</button>
+    <div class="slider-row">
+     <div class="slider-head"><span>Symmetry Folds</span><strong id="val-sym" class="mono">10</strong></div>
+     <input type="range" id="rng-sym" min="4" max="16" step="2" value="10" />
     </div>
-    <div class="drawer-body">
-      <div class="sec-card">
-        <div class="sec-title"><span>Groove Kits</span><span id="lbl-kit-cur">Deep Velvet</span></div>
-        <div class="grid-2" id="kit-grid"></div>
-      </div>
-
-      <div class="sec-card">
-        <div class="sec-title"><span>Musical Scale</span><span id="lbl-scale-cur">D Minor Velvet</span></div>
-        <div class="grid-2" id="scale-grid"></div>
-      </div>
-
-      <div class="sec-card">
-        <div class="sec-title"><span>Arrangement Phase</span><span id="lbl-phase-cur">Pulse</span></div>
-        <div class="grid-3" id="phase-grid">
-          <button type="button" class="ctrl-btn active" data-phase="auto">Auto</button>
-          <button type="button" class="ctrl-btn" data-phase="0">Pulse</button>
-          <button type="button" class="ctrl-btn" data-phase="1">Bloom</button>
-          <button type="button" class="ctrl-btn" data-phase="2">Euphoria</button>
-          <button type="button" class="ctrl-btn" data-phase="3">Drift</button>
-        </div>
-      </div>
-
-      <div class="sec-card">
-        <div class="sec-title"><span>Tempo, Feel &amp; Acoustics</span></div>
-        <div class="slider-row">
-          <div class="slider-head"><span>Tempo</span><strong id="val-bpm" class="mono">118 BPM</strong></div>
-          <input type="range" id="rng-bpm" min="75" max="155" step="1" value="118" />
-        </div>
-        <div class="slider-row">
-          <div class="slider-head"><span>Organic Swing</span><strong id="val-swing" class="mono">58%</strong></div>
-          <input type="range" id="rng-swing" min="50" max="68" step="1" value="58" />
-        </div>
-        <div class="slider-row">
-          <div class="slider-head"><span>High Softener</span><strong id="val-softener" class="mono">3.2 kHz</strong></div>
-          <input type="range" id="rng-softener" min="0" max="1" step="0.01" value="0.4" />
-        </div>
-        <div class="grid-2" id="room-grid"></div>
-        <div class="slider-row">
-          <div class="slider-head"><span>Reverb Space</span><strong id="val-reverb" class="mono">38%</strong></div>
-          <input type="range" id="rng-reverb" min="0" max="0.9" step="0.01" value="0.38" />
-        </div>
-        <div class="slider-row">
-          <div class="slider-head"><span>Stereo Width</span><strong id="val-width" class="mono">115%</strong></div>
-          <input type="range" id="rng-width" min="0" max="1.5" step="0.05" value="1.15" />
-        </div>
-        <div class="slider-row">
-          <div class="slider-head"><span>Warmth / Air Tilt</span><strong id="val-warmth" class="mono">+2.0 dB</strong></div>
-          <input type="range" id="rng-warmth" min="-6" max="6" step="0.5" value="2" />
-        </div>
-      </div>
-
-      <div class="sec-card">
-        <div class="sec-title"><span>8-Stem Binaural Mixer</span><span>S = Solo · M = Mute</span></div>
-        <div id="stem-list" style="display:flex;flex-direction:column;gap:6px;"></div>
-      </div>
+    <div class="grid-3" id="detail-grid">
+     <button type="button" class="ctrl-btn" data-detail="1">Eco</button>
+     <button type="button" class="ctrl-btn active" data-detail="2">Balanced</button>
+     <button type="button" class="ctrl-btn" data-detail="3">Ultra</button>
     </div>
-  </aside>
+   </div>
+  </div>
+ </aside>
 
-  <!-- 3. EDM FX & XY PAD DRAWER -->
-  <aside class="drawer" id="drawer-fx" aria-hidden="true">
-    <div class="drawer-head">
-      <div>
-        <h2>Sound &amp; FX Studio</h2>
-        <div style="display:flex;gap:5px;margin-top:6px;"><button type="button" class="ctrl-btn" style="min-height:26px;padding:2px 9px;font-size:10px;" data-vv-open-drawer="drawer-sound">Groove &amp; Stems</button><button type="button" class="ctrl-btn active" style="min-height:26px;padding:2px 9px;font-size:10px;">LPF, XY &amp; FX</button></div>
-      </div>
-      <button type="button" class="glass-pill" data-close-drawer>Done</button>
+ <!-- 2. SOUND & GROOVE DRAWER -->
+ <aside class="drawer" id="drawer-sound" aria-hidden="true">
+  <div class="drawer-head">
+   <div>
+    <h2>Sound &amp; FX Studio</h2>
+    <div style="display:flex;gap:5px;margin-top:6px;"><button type="button" class="ctrl-btn active" style="min-height:26px;padding:2px 9px;font-size:10px;" data-vv-open-drawer="drawer-sound">Groove &amp; Stems</button><button type="button" class="ctrl-btn" style="min-height:26px;padding:2px 9px;font-size:10px;" data-vv-open-drawer="drawer-fx">LPF, XY &amp; FX</button></div>
+   </div>
+   <button type="button" class="glass-pill" data-close-drawer>Done</button>
+  </div>
+  <div class="drawer-body">
+   <div class="sec-card">
+    <div class="sec-title"><span>Groove Kits</span><span id="lbl-kit-cur">Deep Velvet</span></div>
+    <div class="grid-2" id="kit-grid"></div>
+   </div>
+
+   <div class="sec-card">
+    <div class="sec-title"><span>Musical Scale</span><span id="lbl-scale-cur">D Minor Velvet</span></div>
+    <div class="grid-2" id="scale-grid"></div>
+   </div>
+
+   <div class="sec-card">
+    <div class="sec-title"><span>Arrangement Phase</span><span id="lbl-phase-cur">Pulse</span></div>
+    <div class="grid-3" id="phase-grid">
+     <button type="button" class="ctrl-btn active" data-phase="auto">Auto</button>
+     <button type="button" class="ctrl-btn" data-phase="0">Pulse</button>
+     <button type="button" class="ctrl-btn" data-phase="1">Bloom</button>
+     <button type="button" class="ctrl-btn" data-phase="2">Euphoria</button>
+     <button type="button" class="ctrl-btn" data-phase="3">Drift</button>
     </div>
-    <div class="drawer-body">
-      <div class="sec-card">
-        <div class="sec-title"><span>Master Low-Pass Filter (L)</span><strong id="lpf-readout" class="mono" style="color:#fff;">20.0 kHz</strong></div>
-        <div class="grid-2">
-          <button type="button" class="ctrl-btn active" id="lpf-enable-btn">LPF: ON</button>
-          <button type="button" class="ctrl-btn" id="lpf-lfo-btn">Auto-Sweep: OFF</button>
-        </div>
-        <div class="slider-row">
-          <div class="slider-head"><span>Cutoff Frequency ([ / ])</span><strong id="val-lpf-cut" class="mono">20.0 kHz</strong></div>
-          <input type="range" id="rng-lpf-cut" min="0" max="1" step="0.002" value="1" />
-        </div>
-        <div class="slider-row">
-          <div class="slider-head"><span>Resonance (Q)</span><strong id="val-lpf-q" class="mono">1.2 Q</strong></div>
-          <input type="range" id="rng-lpf-q" min="0.5" max="14" step="0.1" value="1.2" />
-        </div>
-        <div class="slider-row">
-          <div class="slider-head"><span>Auto-Sweep Rate</span><strong id="val-lpf-rate" class="mono">0.25 Hz</strong></div>
-          <input type="range" id="rng-lpf-rate" min="0.05" max="2.5" step="0.05" value="0.25" />
-        </div>
-        <div class="grid-2">
-          <button type="button" class="ctrl-btn" data-lpf-preset="open">Open (20k)</button>
-          <button type="button" class="ctrl-btn" data-lpf-preset="velvet">Velvet (2.1k)</button>
-          <button type="button" class="ctrl-btn" data-lpf-preset="club">Deep Club (620Hz)</button>
-          <button type="button" class="ctrl-btn" data-lpf-preset="submerged">Submerged (210Hz)</button>
-        </div>
-      </div>
+   </div>
 
-      <div class="sec-card">
-        <div class="sec-title"><span>Touch XY FX Pad</span><span>Filter × Dub Echo</span></div>
-        <div id="xy-pad">
-          <div id="xy-dot"></div>
-          <span class="xy-lbl" style="bottom:7px;left:9px;">Submerged LPF</span>
-          <span class="xy-lbl" style="bottom:7px;right:9px;">Open</span>
-          <span class="xy-lbl" style="top:7px;left:9px;">Dub Echo + Q</span>
-        </div>
-      </div>
-
-      <div class="sec-card">
-        <div class="sec-title"><span>Performance Triggers</span></div>
-        <div class="grid-2">
-          <button type="button" class="ctrl-btn primary" id="btn-riser">Hold: Riser (R)</button>
-          <button type="button" class="ctrl-btn primary" id="btn-drop">⚡ Beat Drop (D)</button>
-          <button type="button" class="ctrl-btn" id="btn-stutter">Hold: Stutter (S)</button>
-          <button type="button" class="ctrl-btn" id="btn-washout">Hold: Washout (W)</button>
-          <button type="button" class="ctrl-btn" id="btn-tapestop">Tape Stop (T)</button>
-          <button type="button" class="ctrl-btn" id="tog-phaser">6-Stage Phaser: OFF</button>
-          <button type="button" class="ctrl-btn active" id="tog-sidechain">Sidechain: ON</button>
-          <button type="button" class="ctrl-btn" id="tog-subboost">Sub Boost: OFF</button>
-          <button type="button" class="ctrl-btn" id="tog-gater">Trance Gate: OFF</button>
-        </div>
-      </div>
-
-      <div class="sec-card">
-        <div class="sec-title"><span>6 Playable One-Shot Pads</span></div>
-        <div class="grid-2">
-          <button type="button" class="ctrl-btn" id="os-boom">808 Sub Drop</button>
-          <button type="button" class="ctrl-btn" id="os-swell">Ocean / Air Swell</button>
-          <button type="button" class="ctrl-btn" id="os-pizz">Cello Pizzicato</button>
-          <button type="button" class="ctrl-btn" id="os-rim">Warm Rim Fill</button>
-          <button type="button" class="ctrl-btn" id="os-bloom">Orchestral Bloom</button>
-          <button type="button" class="ctrl-btn" id="os-crowd">Hold: Crowd Swell</button>
-        </div>
-      </div>
+   <div class="sec-card">
+    <div class="sec-title"><span>Tempo, Feel &amp; Acoustics</span></div>
+    <div class="slider-row">
+     <div class="slider-head"><span>Tempo</span><strong id="val-bpm" class="mono">118 BPM</strong></div>
+     <input type="range" id="rng-bpm" min="75" max="155" step="1" value="118" />
     </div>
-  </aside>
-
-  <!-- 4. SAMPLE VAULT DRAWER -->
-  <aside class="drawer" id="drawer-samples" aria-hidden="true">
-    <input type="file" id="sample-file-input" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac,.aac" multiple style="display:none;" />
-    <div class="drawer-head">
-      <div>
-        <h2>Capture &amp; Vault</h2>
-        <div style="display:flex;gap:5px;margin-top:6px;"><button type="button" class="ctrl-btn" style="min-height:26px;padding:2px 9px;font-size:10px;" data-vv-open-drawer="drawer-rec">Rec Studio</button><button type="button" class="ctrl-btn active" style="min-height:26px;padding:2px 9px;font-size:10px;">Sample Vault</button></div>
-      </div>
-      <button type="button" class="glass-pill" data-close-drawer>Done</button>
+    <div class="slider-row">
+     <div class="slider-head"><span>Organic Swing</span><strong id="val-swing" class="mono">58%</strong></div>
+     <input type="range" id="rng-swing" min="50" max="68" step="1" value="58" />
     </div>
-    <div class="drawer-body">
-      <div class="sec-card">
-        <div class="grid-2">
-          <button type="button" class="ctrl-btn primary" id="smp-import-btn">+ Import Audio</button>
-          <button type="button" class="ctrl-btn" id="smp-demo-btn">Generate Test Pad</button>
-        </div>
-        <canvas id="waveform-canvas"></canvas>
-        <div class="grid-3">
-          <button type="button" class="ctrl-btn primary" id="smp-play-btn">▶ Play</button>
-          <button type="button" class="ctrl-btn" id="smp-stop-btn">■ Stop</button>
-          <button type="button" class="ctrl-btn" id="smp-loop-btn">Loop: OFF</button>
-        </div>
-      </div>
-
-      <div class="sec-card">
-        <div class="sec-title">
-          <span>6 Hot-Cue Pads (1–6)</span>
-          <button type="button" class="ctrl-btn" id="smp-editcue-btn" style="min-height:24px;padding:2px 8px;font-size:9.5px;">Set Mode: OFF</button>
-        </div>
-        <div class="grid-3" id="cue-grid"></div>
-      </div>
-
-      <div class="sec-card">
-        <div class="sec-title"><span>Sample FX &amp; Bus Routing</span></div>
-        <div class="grid-2">
-          <button type="button" class="ctrl-btn" id="smp-pa-btn">1963 PA FX: OFF</button>
-          <button type="button" class="ctrl-btn" id="smp-orbit-btn">3D Orbit: OFF</button>
-          <button type="button" class="ctrl-btn active" id="smp-rev-btn">Reverb: ON</button>
-          <button type="button" class="ctrl-btn active" id="smp-lpf-btn">Route LPF/FX: ON</button>
-        </div>
-        <div class="slider-row">
-          <div class="slider-head"><span>Sample Volume</span><strong id="val-smp-vol" class="mono">90%</strong></div>
-          <input type="range" id="rng-smp-vol" min="0" max="1.4" step="0.02" value="0.9" />
-        </div>
-        <div class="slider-row">
-          <div class="slider-head"><span>Pitch / Speed</span><strong id="val-smp-pitch" class="mono">1.00x</strong></div>
-          <input type="range" id="rng-smp-pitch" min="0.5" max="1.6" step="0.02" value="1" />
-        </div>
-      </div>
-
-      <div class="sec-card">
-        <div class="sec-title"><span>Stored Samples</span><span id="smp-count-badge" class="mono">0</span></div>
-        <div id="smp-list" style="display:flex;flex-direction:column;gap:6px;"></div>
-      </div>
+    <div class="slider-row">
+     <div class="slider-head"><span>High Softener</span><strong id="val-softener" class="mono">3.2 kHz</strong></div>
+     <input type="range" id="rng-softener" min="0" max="1" step="0.01" value="0.4" />
     </div>
-  </aside>
-
-  <!-- 5. STUDIO RECORDER DRAWER -->
-  <aside class="drawer" id="drawer-rec" aria-hidden="true">
-    <div class="drawer-head">
-      <div>
-        <h2>Capture &amp; Vault</h2>
-        <div style="display:flex;gap:5px;margin-top:6px;"><button type="button" class="ctrl-btn active" style="min-height:26px;padding:2px 9px;font-size:10px;">Rec Studio</button><button type="button" class="ctrl-btn" style="min-height:26px;padding:2px 9px;font-size:10px;" data-vv-open-drawer="drawer-samples">Sample Vault</button></div>
-      </div>
-      <button type="button" class="glass-pill" data-close-drawer>Done</button>
+    <div class="grid-2" id="room-grid"></div>
+    <div class="slider-row">
+     <div class="slider-head"><span>Reverb Space</span><strong id="val-reverb" class="mono">38%</strong></div>
+     <input type="range" id="rng-reverb" min="0" max="0.9" step="0.01" value="0.38" />
     </div>
-    <div class="drawer-body">
-      <div class="sec-card">
-        <div class="sec-title"><span>Capture Mode</span><strong id="rec-timer" class="mono" style="color:#fff;">00:00</strong></div>
-        <div class="grid-3" id="rec-mode-grid">
-          <button type="button" class="ctrl-btn active" data-recmode="dual">Dual A+V</button>
-          <button type="button" class="ctrl-btn" data-recmode="audio">Audio WAV</button>
-          <button type="button" class="ctrl-btn" data-recmode="visual">Visual Only</button>
-        </div>
-        <button type="button" class="ctrl-btn active" id="rec-logo-btn">PRIOVEX LABS Stamp: ON</button>
-        <div class="slider-row">
-          <div class="slider-head"><span>Output Level</span><strong id="rec-status-lbl" class="mono">Standby</strong></div>
-          <div class="meter-track"><div id="rec-meter-fill"></div></div>
-        </div>
-        <button type="button" class="ctrl-btn danger" id="rec-toggle-btn" style="min-height:44px;letter-spacing:0.1em;">● START RECORDING</button>
-      </div>
-
-      <div class="sec-card" id="rec-preview-card" style="display:none;">
-        <div class="sec-title"><span>Latest Take</span><span id="rec-meta-lbl" class="mono">—</span></div>
-        <div id="rec-preview-wrap"></div>
-        <div class="grid-2">
-          <button type="button" class="ctrl-btn primary" id="rec-download-btn">⬇ Download</button>
-          <button type="button" class="ctrl-btn" id="rec-save-vault-btn">+ Save to Vault</button>
-        </div>
-      </div>
+    <div class="slider-row">
+     <div class="slider-head"><span>Stereo Width</span><strong id="val-width" class="mono">115%</strong></div>
+     <input type="range" id="rng-width" min="0" max="1.5" step="0.05" value="1.15" />
     </div>
-  </aside>
+    <div class="slider-row">
+     <div class="slider-head"><span>Warmth / Air Tilt</span><strong id="val-warmth" class="mono">+2.0 dB</strong></div>
+     <input type="range" id="rng-warmth" min="-6" max="6" step="0.5" value="2" />
+    </div>
+   </div>
 
-  <script src="./priovex-core.js?v=0.11" data-pvx-app="velvet-voltage"></script>
-  <script>
+   <div class="sec-card">
+    <div class="sec-title"><span>8-Stem Binaural Mixer</span><span>S = Solo · M = Mute</span></div>
+    <div id="stem-list" style="display:flex;flex-direction:column;gap:6px;"></div>
+   </div>
+  </div>
+ </aside>
+
+ <!-- 3. EDM FX & XY PAD DRAWER -->
+ <aside class="drawer" id="drawer-fx" aria-hidden="true">
+  <div class="drawer-head">
+   <div>
+    <h2>Sound &amp; FX Studio</h2>
+    <div style="display:flex;gap:5px;margin-top:6px;"><button type="button" class="ctrl-btn" style="min-height:26px;padding:2px 9px;font-size:10px;" data-vv-open-drawer="drawer-sound">Groove &amp; Stems</button><button type="button" class="ctrl-btn active" style="min-height:26px;padding:2px 9px;font-size:10px;">LPF, XY &amp; FX</button></div>
+   </div>
+   <button type="button" class="glass-pill" data-close-drawer>Done</button>
+  </div>
+  <div class="drawer-body">
+   <div class="sec-card">
+    <div class="sec-title"><span>Master Low-Pass Filter (L)</span><strong id="lpf-readout" class="mono" style="color:#fff;">20.0 kHz</strong></div>
+    <div class="grid-2">
+     <button type="button" class="ctrl-btn active" id="lpf-enable-btn">LPF: ON</button>
+     <button type="button" class="ctrl-btn" id="lpf-lfo-btn">Auto-Sweep: OFF</button>
+    </div>
+    <div class="slider-row">
+     <div class="slider-head"><span>Cutoff Frequency ([ / ])</span><strong id="val-lpf-cut" class="mono">20.0 kHz</strong></div>
+     <input type="range" id="rng-lpf-cut" min="0" max="1" step="0.002" value="1" />
+    </div>
+    <div class="slider-row">
+     <div class="slider-head"><span>Resonance (Q)</span><strong id="val-lpf-q" class="mono">1.2 Q</strong></div>
+     <input type="range" id="rng-lpf-q" min="0.5" max="14" step="0.1" value="1.2" />
+    </div>
+    <div class="slider-row">
+     <div class="slider-head"><span>Auto-Sweep Rate</span><strong id="val-lpf-rate" class="mono">0.25 Hz</strong></div>
+     <input type="range" id="rng-lpf-rate" min="0.05" max="2.5" step="0.05" value="0.25" />
+    </div>
+    <div class="grid-2">
+     <button type="button" class="ctrl-btn" data-lpf-preset="open">Open (20k)</button>
+     <button type="button" class="ctrl-btn" data-lpf-preset="velvet">Velvet (2.1k)</button>
+     <button type="button" class="ctrl-btn" data-lpf-preset="club">Deep Club (620Hz)</button>
+     <button type="button" class="ctrl-btn" data-lpf-preset="submerged">Submerged (210Hz)</button>
+    </div>
+   </div>
+
+   <div class="sec-card">
+    <div class="sec-title"><span>Touch XY FX Pad</span><span>Filter × Dub Echo</span></div>
+    <div id="xy-pad">
+     <div id="xy-dot"></div>
+     <span class="xy-lbl" style="bottom:7px;left:9px;">Submerged LPF</span>
+     <span class="xy-lbl" style="bottom:7px;right:9px;">Open</span>
+     <span class="xy-lbl" style="top:7px;left:9px;">Dub Echo + Q</span>
+    </div>
+   </div>
+
+   <div class="sec-card">
+    <div class="sec-title"><span>Performance Triggers</span></div>
+    <div class="grid-2">
+     <button type="button" class="ctrl-btn primary" id="btn-riser">Hold: Riser (R)</button>
+     <button type="button" class="ctrl-btn primary" id="btn-drop">⚡ Beat Drop (D)</button>
+     <button type="button" class="ctrl-btn" id="btn-stutter">Hold: Stutter (S)</button>
+     <button type="button" class="ctrl-btn" id="btn-washout">Hold: Washout (W)</button>
+     <button type="button" class="ctrl-btn" id="btn-tapestop">Tape Stop (T)</button>
+     <button type="button" class="ctrl-btn" id="tog-phaser">6-Stage Phaser: OFF</button>
+     <button type="button" class="ctrl-btn active" id="tog-sidechain">Sidechain: ON</button>
+     <button type="button" class="ctrl-btn" id="tog-subboost">Sub Boost: OFF</button>
+     <button type="button" class="ctrl-btn" id="tog-gater">Trance Gate: OFF</button>
+    </div>
+   </div>
+
+   <div class="sec-card">
+    <div class="sec-title"><span>6 Playable One-Shot Pads</span></div>
+    <div class="grid-2">
+     <button type="button" class="ctrl-btn" id="os-boom">808 Sub Drop</button>
+     <button type="button" class="ctrl-btn" id="os-swell">Ocean / Air Swell</button>
+     <button type="button" class="ctrl-btn" id="os-pizz">Cello Pizzicato</button>
+     <button type="button" class="ctrl-btn" id="os-rim">Warm Rim Fill</button>
+     <button type="button" class="ctrl-btn" id="os-bloom">Orchestral Bloom</button>
+     <button type="button" class="ctrl-btn" id="os-crowd">Hold: Crowd Swell</button>
+    </div>
+   </div>
+  </div>
+ </aside>
+
+ <!-- 4. SAMPLE VAULT DRAWER -->
+ <aside class="drawer" id="drawer-samples" aria-hidden="true">
+  <input type="file" id="sample-file-input" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac,.aac" multiple style="display:none;" />
+  <div class="drawer-head">
+   <div>
+    <h2>Capture &amp; Vault</h2>
+    <div style="display:flex;gap:5px;margin-top:6px;"><button type="button" class="ctrl-btn" style="min-height:26px;padding:2px 9px;font-size:10px;" data-vv-open-drawer="drawer-rec">Rec Studio</button><button type="button" class="ctrl-btn active" style="min-height:26px;padding:2px 9px;font-size:10px;">Sample Vault</button></div>
+   </div>
+   <button type="button" class="glass-pill" data-close-drawer>Done</button>
+  </div>
+  <div class="drawer-body">
+   <div class="sec-card">
+    <div class="grid-2">
+     <button type="button" class="ctrl-btn primary" id="smp-import-btn">+ Import Audio</button>
+     <button type="button" class="ctrl-btn" id="smp-demo-btn">Generate Test Pad</button>
+    </div>
+    <canvas id="waveform-canvas"></canvas>
+    <div class="grid-3">
+     <button type="button" class="ctrl-btn primary" id="smp-play-btn">▶ Play</button>
+     <button type="button" class="ctrl-btn" id="smp-stop-btn">■ Stop</button>
+     <button type="button" class="ctrl-btn" id="smp-loop-btn">Loop: OFF</button>
+    </div>
+   </div>
+
+   <div class="sec-card">
+    <div class="sec-title">
+     <span>6 Hot-Cue Pads (1–6)</span>
+     <button type="button" class="ctrl-btn" id="smp-editcue-btn" style="min-height:24px;padding:2px 8px;font-size:9.5px;">Set Mode: OFF</button>
+    </div>
+    <div class="grid-3" id="cue-grid"></div>
+   </div>
+
+   <div class="sec-card">
+    <div class="sec-title"><span>Sample FX &amp; Bus Routing</span></div>
+    <div class="grid-2">
+     <button type="button" class="ctrl-btn" id="smp-pa-btn">1963 PA FX: OFF</button>
+     <button type="button" class="ctrl-btn" id="smp-orbit-btn">3D Orbit: OFF</button>
+     <button type="button" class="ctrl-btn active" id="smp-rev-btn">Reverb: ON</button>
+     <button type="button" class="ctrl-btn active" id="smp-lpf-btn">Route LPF/FX: ON</button>
+    </div>
+    <div class="slider-row">
+     <div class="slider-head"><span>Sample Volume</span><strong id="val-smp-vol" class="mono">90%</strong></div>
+     <input type="range" id="rng-smp-vol" min="0" max="1.4" step="0.02" value="0.9" />
+    </div>
+    <div class="slider-row">
+     <div class="slider-head"><span>Pitch / Speed</span><strong id="val-smp-pitch" class="mono">1.00x</strong></div>
+     <input type="range" id="rng-smp-pitch" min="0.5" max="1.6" step="0.02" value="1" />
+    </div>
+   </div>
+
+   <div class="sec-card">
+    <div class="sec-title"><span>Stored Samples</span><span id="smp-count-badge" class="mono">0</span></div>
+    <div id="smp-list" style="display:flex;flex-direction:column;gap:6px;"></div>
+   </div>
+  </div>
+ </aside>
+
+ <!-- 5. STUDIO RECORDER DRAWER -->
+ <aside class="drawer" id="drawer-rec" aria-hidden="true">
+  <div class="drawer-head">
+   <div>
+    <h2>Capture &amp; Vault</h2>
+    <div style="display:flex;gap:5px;margin-top:6px;"><button type="button" class="ctrl-btn active" style="min-height:26px;padding:2px 9px;font-size:10px;">Rec Studio</button><button type="button" class="ctrl-btn" style="min-height:26px;padding:2px 9px;font-size:10px;" data-vv-open-drawer="drawer-samples">Sample Vault</button></div>
+   </div>
+   <button type="button" class="glass-pill" data-close-drawer>Done</button>
+  </div>
+  <div class="drawer-body">
+   <div class="sec-card">
+    <div class="sec-title"><span>Capture Mode</span><strong id="rec-timer" class="mono" style="color:#fff;">00:00</strong></div>
+    <div class="grid-3" id="rec-mode-grid">
+     <button type="button" class="ctrl-btn active" data-recmode="dual">Dual A+V</button>
+     <button type="button" class="ctrl-btn" data-recmode="audio">Audio WAV</button>
+     <button type="button" class="ctrl-btn" data-recmode="visual">Visual Only</button>
+    </div>
+    <button type="button" class="ctrl-btn active" id="rec-logo-btn">PRIOVEX LABS Stamp: ON</button>
+    <div class="slider-row">
+     <div class="slider-head"><span>Output Level</span><strong id="rec-status-lbl" class="mono">Standby</strong></div>
+     <div class="meter-track"><div id="rec-meter-fill"></div></div>
+    </div>
+    <button type="button" class="ctrl-btn danger" id="rec-toggle-btn" style="min-height:44px;letter-spacing:0.1em;">● START RECORDING</button>
+   </div>
+
+   <div class="sec-card" id="rec-preview-card" style="display:none;">
+    <div class="sec-title"><span>Latest Take</span><span id="rec-meta-lbl" class="mono">—</span></div>
+    <div id="rec-preview-wrap"></div>
+    <div class="grid-2">
+     <button type="button" class="ctrl-btn primary" id="rec-download-btn">⬇ Download</button>
+     <button type="button" class="ctrl-btn" id="rec-save-vault-btn">+ Save to Vault</button>
+    </div>
+   </div>
+  </div>
+ </aside>
+
+ <script src="./priovex-core.js?v=0.12" data-pvx-app="velvet-voltage"></script>
+ <script>
     (function () {
       'use strict';
 
@@ -1450,7 +1450,7 @@
          1. ART INSTALLATIONS, COLOR WORLDS, KITS, SCALES, ROOMS & STEMS
          ======================================================================= */
       const VISUALIZERS = [
-        { id: 'lumavex',   name: 'LUMAVEX™ Algorithmic' },
+        { id: 'lumavex',   name: 'Living Canvas' },
         { id: 'silk',      name: 'Silk Resonance' },
         { id: 'cove',      name: 'Bioluminescent Cove' },
         { id: 'nebula',    name: 'Fluid Nebula' },
@@ -2301,7 +2301,7 @@
          ======================================================================= */
       
       /* =======================================================================
-         PRIOVEX VEXORA™ ENGINE
+         PRIOVEX  ENGINE
          Music-theory Markov voice-leading + graceful melodic intro + unique
          randomized Audio/Visual Seed on every startup!
          ======================================================================= */
@@ -2381,13 +2381,13 @@
         if ($('val-bpm')) $('val-bpm').textContent = state.bpm + ' BPM';
         setScale(activeSeed.scale);
         setRoom(activeSeed.room);
-        // Roll a fresh LUMAVEX™ Algorithmic Visual Genome alongside VEXORA™ Audio!
+        // Roll a fresh Living Canvas Visual Genome alongside  Audio!
         mutateLumavexVisual(true);
         setVisualizer(0, false);
         updateTelemetry();
         const lxTag = activeLumavexSeed ? (' · ' + activeLumavexSeed.geometry + ' [' + activeLumavexSeed.hash + ']') : '';
         if ($('splash-seed-line')) $('splash-seed-line').textContent = 'Seed: ' + activeSeed.name + ' (' + state.bpm + ' BPM)' + lxTag + ' · Best with headphones';
-        if (!silent) showToast('VEXORA™ ' + activeSeed.name + ' (' + state.bpm + ' BPM)' + lxTag);
+        if (!silent) showToast(' ' + activeSeed.name + ' (' + state.bpm + ' BPM)' + lxTag);
       }
 
       let activeLumavexSeed = null;
@@ -2405,7 +2405,7 @@
         const dna = $('lbl-lumavex-dna');
         if (dna) dna.textContent = activeLumavexSeed.hash + ' · ' + activeLumavexSeed.harmony;
         if (VISUALIZERS[state.vizIdx]?.id !== 'lumavex') setVisualizer(0, false);
-        if (!silent) showToast('LUMAVEX™ ' + activeLumavexSeed.geometry + ' · ' + activeLumavexSeed.harmony + ' [' + activeLumavexSeed.hash + ']');
+        if (!silent) showToast(' ' + activeLumavexSeed.geometry + ' · ' + activeLumavexSeed.harmony + ' [' + activeLumavexSeed.hash + ']');
       }
 
       let visualKickImpact = 0;
@@ -2487,7 +2487,7 @@
           }
         }
 
-        // 5. EXPRESSIVE VELVET SOLO CELLO (VEXORA™ Markov Melodic Motif — warm singing register)
+        // 5. EXPRESSIVE VELVET SOLO CELLO ( Markov Melodic Motif — warm singing register)
         const motifIdx = activeSeed && activeSeed.motif ? activeSeed.motif[state.barCount % activeSeed.motif.length] : (state.barCount % sc.cello.length);
         if (step === 0) {
           const f = sc.cello[motifIdx % sc.cello.length] * (state.barCount === 0 ? 2 : 1);
@@ -3809,7 +3809,7 @@
         ctx.fillText('PRIOVEX LABS', W - pad, H - pad - 11);
         ctx.font = '500 9px ui-monospace, monospace';
         ctx.fillStyle = 'rgba(243,245,248,0.72)';
-        ctx.fillText('VELVET VOLTAGE · VEXORA™ + LUMAVEX™', W - pad, H - pad);
+        ctx.fillText('VELVET VOLTAGE · Audio & Visuals', W - pad, H - pad);
         ctx.restore();
       }
 
@@ -4561,6 +4561,47 @@
       if (document.readyState === 'complete' || document.readyState === 'interactive') setTimeout(boot, 0);
     })();
   </script>
+
+<style>
+ #pvxStudioVocalBtn {
+  position: fixed; bottom: max(12px, env(safe-area-inset-bottom)); left: 12px; z-index: 99982;
+  appearance: none; border: 1px solid rgba(56, 189, 248, 0.44); background: rgba(9, 15, 28, 0.92);
+  color: #e2f3ff; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 11px; font-weight: 800; padding: 6px 12px; border-radius: 999px; cursor: pointer;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45); touch-action: manipulation;
+ }
+ #pvxStudioVocalBtn.on { background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(168, 85, 247, 0.28)); border-color: #7dd3fc; color: #fff; }
+</style>
+<button type="button" id="pvxStudioVocalBtn" aria-pressed="false" title="Toggle natural genre-matched vocals">&#127908; Soul Vocals: OFF</button>
+<script>
+(() => {
+  "use strict";
+  let vAc = null, vEng = null, vOn = false;
+  const btn = document.getElementById("pvxStudioVocalBtn");
+  if (!btn) return;
+  const NOTES = [50, 52, 55, 57, 60, 62, 64];
+  let idx = 0;
+  btn.addEventListener("click", () => {
+    if (!window.PRIOVEX_VEXORA || !window.PRIOVEX_VEXORA.createVocalEngine) return;
+    if (!vAc) {
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      vAc = new AC({ latencyHint: "interactive" });
+      vEng = window.PRIOVEX_VEXORA.createVocalEngine(vAc, vAc.destination, "soul");
+    }
+    if (vAc.state === "suspended" || vAc.state === "interrupted") vAc.resume().catch(() => {});
+    vOn = !vOn;
+    vEng.setEnabled(vOn, () => {
+      const m = NOTES[(idx++) % NOTES.length];
+      return { midi: m };
+    });
+    btn.classList.toggle("on", vOn);
+    btn.setAttribute("aria-pressed", String(vOn));
+    btn.innerHTML = vOn ? "&#127908; Soul Vocals: ON" : "&#127908; Soul Vocals: OFF";
+    if (window.PRIOVEX_HAPTICS) window.PRIOVEX_HAPTICS.trigger("tap");
+  });
+})();
+</script>
+
 </body>
 </html>
 ```

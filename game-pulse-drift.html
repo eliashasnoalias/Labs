@@ -5,123 +5,123 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <meta name="theme-color" content="#050811" />
 <title>PULSE DRIFT — Tactile Harmonic Reflex Game | PRIOVEX | LABS</title>
-<meta name="description" content="Guide a luminous Resonance Core through a living LUMAVEX™ algorithmic field, chain harmonic orbs powered by VEXORA™ adaptive audio, dodge Fracture Shards, and detonate Phase Bursts." />
+<meta name="description" content="Guide a luminous Resonance Core through a living algorithmic field, chain harmonic orbs powered by adaptive audio, dodge Fracture Shards, and detonate Phase Bursts." />
 <link rel="canonical" href="https://labs.priovex.app/game-pulse-drift.html" />
 <link rel="icon" type="image/png" href="./favicon.png" />
 <style>
-  :root {
-    --bg: #050811;
-    --panel: rgba(9, 15, 28, 0.94);
-    --border: rgba(56, 189, 248, 0.28);
-    --ink: #f1f5f9;
-    --muted: #94a3b8;
-    --accent: #38bdf8;
-    --gold: #f5a642;
-    --rose: #fb7185;
-    --font: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
-    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
-  html, body {
-    width: 100%; height: 100%; height: 100dvh; overflow: hidden;
-    background: var(--bg); color: var(--ink); font-family: var(--font);
-    touch-action: none;
-  }
-  #gameCanvas {
-    position: fixed; inset: 0; width: 100%; height: 100%; display: block;
-    z-index: 1; touch-action: none; cursor: crosshair;
-  }
-  .top-hud {
-    position: fixed; top: max(8px, env(safe-area-inset-top)); left: 10px; right: 10px; z-index: 20;
-    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-    padding: 7px 11px; border-radius: 14px; background: var(--panel); border: 1px solid var(--border);
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
-  }
-  .hud-left { display: flex; align-items: center; gap: 10px; }
-  .brand-a { display: inline-flex; align-items: center; text-decoration: none; }
-  .brand-a img { height: 24px; width: auto; display: block; }
-  .game-title { font-size: 12.5px; font-weight: 900; letter-spacing: 0.14em; color: var(--accent); }
-  .hud-stats { display: flex; align-items: center; gap: 7px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  .hud-stats::-webkit-scrollbar { display: none; }
-  .stat-chip {
-    display: inline-flex; align-items: baseline; gap: 5px; padding: 4px 10px; border-radius: 999px;
-    background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.10);
-    font-family: var(--mono); font-size: 10.5px; color: var(--muted); white-space: nowrap;
-  }
-  .stat-chip strong { color: #fff; font-size: 12.5px; }
-  .stat-chip.combo strong { color: var(--gold); }
-  .hud-btn {
-    appearance: none; border: 1px solid var(--border); background: rgba(14, 24, 44, 0.94);
-    color: var(--ink); font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px;
-    cursor: pointer; white-space: nowrap; touch-action: manipulation;
-  }
-  .hud-btn:hover { border-color: var(--accent); color: #fff; }
-  .hud-btn.rec { border-color: rgba(251, 113, 133, 0.55); color: #fecdd3; }
+ :root {
+  --bg: #050811;
+  --panel: rgba(9, 15, 28, 0.94);
+  --border: rgba(56, 189, 248, 0.28);
+  --ink: #f1f5f9;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --gold: #f5a642;
+  --rose: #fb7185;
+  --font: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+ }
+ * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
+ html, body {
+  width: 100%; height: 100%; height: 100dvh; overflow: hidden;
+  background: var(--bg); color: var(--ink); font-family: var(--font);
+  touch-action: none;
+ }
+ #gameCanvas {
+  position: fixed; inset: 0; width: 100%; height: 100%; display: block;
+  z-index: 1; touch-action: none; cursor: crosshair;
+ }
+ .top-hud {
+  position: fixed; top: max(8px, env(safe-area-inset-top)); left: 10px; right: 10px; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 7px 11px; border-radius: 14px; background: var(--panel); border: 1px solid var(--border);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+ }
+ .hud-left { display: flex; align-items: center; gap: 10px; }
+ .brand-a { display: inline-flex; align-items: center; text-decoration: none; }
+ .brand-a img { height: 24px; width: auto; display: block; }
+ .game-title { font-size: 12.5px; font-weight: 900; letter-spacing: 0.14em; color: var(--accent); }
+ .hud-stats { display: flex; align-items: center; gap: 7px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+ .hud-stats::-webkit-scrollbar { display: none; }
+ .stat-chip {
+  display: inline-flex; align-items: baseline; gap: 5px; padding: 4px 10px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.10);
+  font-family: var(--mono); font-size: 10.5px; color: var(--muted); white-space: nowrap;
+ }
+ .stat-chip strong { color: #fff; font-size: 12.5px; }
+ .stat-chip.combo strong { color: var(--gold); }
+ .hud-btn {
+  appearance: none; border: 1px solid var(--border); background: rgba(14, 24, 44, 0.94);
+  color: var(--ink); font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px;
+  cursor: pointer; white-space: nowrap; touch-action: manipulation;
+ }
+ .hud-btn:hover { border-color: var(--accent); color: #fff; }
+ .hud-btn.rec { border-color: rgba(251, 113, 133, 0.55); color: #fecdd3; }
 
-  .bottom-bar {
-    position: fixed; left: 50%; bottom: max(12px, env(safe-area-inset-bottom)); transform: translateX(-50%);
-    z-index: 20; display: flex; align-items: center; gap: 10px;
-    padding: 7px 12px; border-radius: 999px; background: var(--panel); border: 1px solid var(--border);
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55); max-width: calc(100vw - 20px);
-  }
-  .burst-btn {
-    appearance: none; border: 1px solid rgba(56, 189, 248, 0.45); background: rgba(56, 189, 248, 0.12);
-    color: var(--muted); font-family: var(--mono); font-size: 11px; font-weight: 800; letter-spacing: 0.06em;
-    padding: 7px 14px; border-radius: 999px; cursor: pointer; white-space: nowrap;
-    transition: transform 0.12s ease, background 0.16s ease, color 0.16s ease;
-  }
-  .burst-btn.ready {
-    background: linear-gradient(135deg, #38bdf8, #c084fc); border-color: #e9d5ff; color: #04101d;
-    box-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
-  }
-  .burst-track { width: 96px; height: 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.10); overflow: hidden; }
-  #burstFill { width: 0%; height: 100%; background: linear-gradient(90deg, #38bdf8, #f5a642, #c084fc); transition: width 0.1s linear; }
-  .seed-tag { font-family: var(--mono); font-size: 10px; color: var(--muted); white-space: nowrap; }
+ .bottom-bar {
+  position: fixed; left: 50%; bottom: max(12px, env(safe-area-inset-bottom)); transform: translateX(-50%);
+  z-index: 20; display: flex; align-items: center; gap: 10px;
+  padding: 7px 12px; border-radius: 999px; background: var(--panel); border: 1px solid var(--border);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55); max-width: calc(100vw - 20px);
+ }
+ .burst-btn {
+  appearance: none; border: 1px solid rgba(56, 189, 248, 0.45); background: rgba(56, 189, 248, 0.12);
+  color: var(--muted); font-family: var(--mono); font-size: 11px; font-weight: 800; letter-spacing: 0.06em;
+  padding: 7px 14px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+  transition: transform 0.12s ease, background 0.16s ease, color 0.16s ease;
+ }
+ .burst-btn.ready {
+  background: linear-gradient(135deg, #38bdf8, #c084fc); border-color: #e9d5ff; color: #04101d;
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
+ }
+ .burst-track { width: 96px; height: 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.10); overflow: hidden; }
+ #burstFill { width: 0%; height: 100%; background: linear-gradient(90deg, #38bdf8, #f5a642, #c084fc); transition: width 0.1s linear; }
+ .seed-tag { font-family: var(--mono); font-size: 10px; color: var(--muted); white-space: nowrap; }
 
-  .overlay {
-    position: fixed; inset: 0; z-index: 40; display: flex; align-items: center; justify-content: center;
-    padding: 20px; background: radial-gradient(circle at 50% 42%, rgba(12, 22, 42, 0.84), rgba(4, 7, 15, 0.94));
-    transition: opacity 0.3s ease, visibility 0.3s ease;
-  }
-  .overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-  .panel {
-    width: min(460px, 100%); padding: 26px 24px 22px; border-radius: 22px;
-    background: var(--panel); border: 1px solid rgba(56, 189, 248, 0.36);
-    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72); text-align: center;
-    display: flex; flex-direction: column; align-items: center; gap: 14px;
-  }
-  .panel h1 {
-    font-size: clamp(26px, 6vw, 40px); font-weight: 900; letter-spacing: 0.14em;
-    background: linear-gradient(90deg, #eef6ff 0%, #38bdf8 50%, #c084fc 100%);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
-  .panel p { font-size: 13.5px; color: var(--muted); line-height: 1.55; max-width: 38ch; }
-  .engine-row { display: flex; gap: 7px; flex-wrap: wrap; justify-content: center; }
-  .play-cta {
-    width: 100%; height: 48px; border-radius: 14px; border: none; cursor: pointer;
-    background: linear-gradient(135deg, #38bdf8, #0ea5e9); color: #04101d;
-    font-size: 14px; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase;
-    box-shadow: 0 12px 30px rgba(14, 165, 233, 0.34);
-  }
-  .play-cta:active { transform: scale(0.98); }
-  .seed-preview { font-family: var(--mono); font-size: 11px; color: #7dd3fc; }
-  .subtle-cue { font-size: 11px; color: var(--muted); opacity: 0.82; }
-  .score-summary {
-    display: none; width: 100%; grid-template-columns: repeat(3, 1fr); gap: 8px;
-    padding: 10px; border-radius: 12px; background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.08); font-family: var(--mono);
-  }
-  .score-summary.show { display: grid; }
-  .score-summary span { display: block; font-size: 9.5px; color: var(--muted); }
-  .score-summary strong { font-size: 16px; color: #fff; }
-  #toast {
-    position: fixed; top: 64px; left: 50%; transform: translateX(-50%) translateY(-10px); z-index: 60;
-    background: var(--panel); border: 1px solid var(--accent); color: #fff;
-    padding: 7px 16px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
-    opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease;
-  }
-  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-  @media (max-width: 680px) { .seed-tag { display: none; } .game-title { font-size: 11px; } }
+ .overlay {
+  position: fixed; inset: 0; z-index: 40; display: flex; align-items: center; justify-content: center;
+  padding: 20px; background: radial-gradient(circle at 50% 42%, rgba(12, 22, 42, 0.84), rgba(4, 7, 15, 0.94));
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+ }
+ .overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+ .panel {
+  width: min(460px, 100%); padding: 26px 24px 22px; border-radius: 22px;
+  background: var(--panel); border: 1px solid rgba(56, 189, 248, 0.36);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72); text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+ }
+ .panel h1 {
+  font-size: clamp(26px, 6vw, 40px); font-weight: 900; letter-spacing: 0.14em;
+  background: linear-gradient(90deg, #eef6ff 0%, #38bdf8 50%, #c084fc 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+ }
+ .panel p { font-size: 13.5px; color: var(--muted); line-height: 1.55; max-width: 38ch; }
+ .engine-row { display: flex; gap: 7px; flex-wrap: wrap; justify-content: center; }
+ .play-cta {
+  width: 100%; height: 48px; border-radius: 14px; border: none; cursor: pointer;
+  background: linear-gradient(135deg, #38bdf8, #0ea5e9); color: #04101d;
+  font-size: 14px; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase;
+  box-shadow: 0 12px 30px rgba(14, 165, 233, 0.34);
+ }
+ .play-cta:active { transform: scale(0.98); }
+ .seed-preview { font-family: var(--mono); font-size: 11px; color: #7dd3fc; }
+ .subtle-cue { font-size: 11px; color: var(--muted); opacity: 0.82; }
+ .score-summary {
+  display: none; width: 100%; grid-template-columns: repeat(3, 1fr); gap: 8px;
+  padding: 10px; border-radius: 12px; background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08); font-family: var(--mono);
+ }
+ .score-summary.show { display: grid; }
+ .score-summary span { display: block; font-size: 9.5px; color: var(--muted); }
+ .score-summary strong { font-size: 16px; color: #fff; }
+ #toast {
+  position: fixed; top: 64px; left: 50%; transform: translateX(-50%) translateY(-10px); z-index: 60;
+  background: var(--panel); border: 1px solid var(--accent); color: #fff;
+  padding: 7px 16px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+  opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease;
+ }
+ #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+ @media (max-width: 680px) { .seed-tag { display: none; } .game-title { font-size: 11px; } }
 </style>
 </head>
 <body>
@@ -130,47 +130,45 @@
 <div id="toast" role="status" aria-live="polite"></div>
 
 <header class="top-hud">
-  <div class="hud-left">
-    <a href="./index.html" target="_top" class="brand-a" title="PRIOVEX | LABS Home"><img data-pvx-logo="wide" src="./priovex-logo-wide.webp" alt="PRIOVEX | LABS" /></a>
-    <span class="game-title">PULSE DRIFT</span>
-  </div>
-  <div class="hud-stats">
-    <span class="stat-chip">SCORE <strong id="scoreVal">0</strong></span>
-    <span class="stat-chip combo">COMBO <strong id="comboVal">x1</strong></span>
-    <span class="stat-chip">BEST <strong id="bestVal">0</strong></span>
-    <button type="button" id="muteBtn" class="hud-btn" style="background:rgba(56,189,248,0.18);border-color:#38bdf8;">Audio: ON</button>
-    <button type="button" id="rerollBtn" class="hud-btn" title="Roll Fresh VEXORA™ + LUMAVEX™ Seed">&#8635; Seed</button>
-    <button type="button" id="recBtn" class="hud-btn rec">&#9679; Rec</button>
-    <div id="priovexCoreSlot"></div>
-  </div>
+ <div class="hud-left">
+  <a href="./index.html" target="_top" class="brand-a" title="PRIOVEX | LABS Home"><img data-pvx-logo="wide" src="./priovex-logo-wide.webp" alt="PRIOVEX | LABS" /></a>
+  <span class="game-title">PULSE DRIFT</span>
+ </div>
+ <div class="hud-stats">
+  <span class="stat-chip">SCORE <strong id="scoreVal">0</strong></span>
+  <span class="stat-chip combo">COMBO <strong id="comboVal">x1</strong></span>
+  <span class="stat-chip">BEST <strong id="bestVal">0</strong></span>
+  <button type="button" id="pauseBtn" class="hud-btn" title="Instant Pause (P)">&#9646;&#9646; Pause</button>
+  <button type="button" id="muteBtn" class="hud-btn" style="background:rgba(56,189,248,0.18);border-color:#38bdf8;">Audio: ON</button>
+  <button type="button" id="rerollBtn" class="hud-btn" title="Roll Fresh Audio & Visuals Seed">&#127922; Shuffle</button>
+  <button type="button" id="recBtn" class="hud-btn rec">&#9679; Rec</button>
+  <div id="priovexCoreSlot"></div>
+ </div>
 </header>
 
 <div class="bottom-bar" aria-label="Phase Burst Controls">
-  <button type="button" id="burstBtn" class="burst-btn">PHASE BURST (0%)</button>
-  <div class="burst-track"><div id="burstFill"></div></div>
-  <span class="seed-tag" id="seedTag">LMX-0000</span>
+ <button type="button" id="burstBtn" class="burst-btn">PHASE BURST (0%)</button>
+ <div class="burst-track"><div id="burstFill"></div></div>
+ <span class="seed-tag" id="seedTag">READY</span>
 </div>
 
 <section id="overlay" class="overlay" aria-label="Pulse Drift Start Screen">
-  <div class="panel">
-    <div class="engine-row">
-      <span class="vexora-badge-pill" data-vexora-info role="button" tabindex="0"><span class="vx-kicker">AUDIO .021</span><span class="vx-name">VEXORA&trade;</span><span class="vexora-q-btn" aria-hidden="true">?</span></span>
-      <span class="lumavex-badge-pill" data-lumavex-info role="button" tabindex="0"><span class="lx-kicker">VISUALS .021</span><span class="lx-name">LUMAVEX&trade;</span><span class="lumavex-q-btn" aria-hidden="true">?</span></span>
-    </div>
-    <h1 id="overlayTitle">PULSE DRIFT</h1>
-    <p id="overlayDesc">Glide your Resonance Core with touch, mouse, or arrow keys. Thread glowing Harmonic Orbs to compose live melodies, dodge Fracture Shards, and fire Phase Bursts at 100% charge.</p>
-    <div class="score-summary" id="scoreSummary">
-      <div><span>RUN SCORE</span><strong id="endScore">0</strong></div>
-      <div><span>MAX COMBO</span><strong id="endCombo">x1</strong></div>
-      <div><span>BEST SCORE</span><strong id="endBest">0</strong></div>
-    </div>
-    <div class="seed-preview" id="overlaySeedLine">Rolling unique VEXORA™ + LUMAVEX™ world...</div>
-    <button type="button" id="startBtn" class="play-cta">Start Drift</button>
-    <div class="subtle-cue">Drag anywhere to steer &middot; Tap Phase Burst or Space when charged &middot; Best with headphones</div>
+ <div class="panel">
+  
+  <h1 id="overlayTitle">PULSE DRIFT</h1>
+  <p id="overlayDesc">Glide your Resonance Core with touch, mouse, or arrow keys. Thread glowing Harmonic Orbs to compose live melodies, dodge Fracture Shards, and fire Phase Bursts at 100% charge.</p>
+  <div class="score-summary" id="scoreSummary">
+   <div><span>RUN SCORE</span><strong id="endScore">0</strong></div>
+   <div><span>MAX COMBO</span><strong id="endCombo">x1</strong></div>
+   <div><span>BEST SCORE</span><strong id="endBest">0</strong></div>
   </div>
+  <div class="seed-preview" id="overlaySeedLine">Rolling unique Audio & Visuals world...</div>
+  <button type="button" id="startBtn" class="play-cta">Start Drift</button>
+  <div class="subtle-cue">Drag anywhere to steer &middot; Tap Phase Burst or Space when charged &middot; Best with headphones</div>
+ </div>
 </section>
 
-<script src="./priovex-core.js?v=0.11" data-pvx-app="pulse-drift"></script>
+<script src="./priovex-core.js?v=0.12" data-pvx-app="pulse-drift"></script>
 <script>
 (() => {
   "use strict";
@@ -270,8 +268,8 @@
   const pdVex = window.PRIOVEX_VEXORA ? window.PRIOVEX_VEXORA.createSession({ scope: "pulse-drift" }) : null;
 
   const game = {
-    running: false, score: 0, combo: 1, maxCombo: 1, charge: 0, time: 0, beatFlash: 0, burstWave: 0, seed: null,
-    player: { x: 0.5, y: 0.65, tx: 0.5, ty: 0.65, r: 14, trail: [] },
+    running: false, paused: false, score: 0, combo: 1, maxCombo: 1, charge: 0, time: 0, beatFlash: 0, burstWave: 0, seed: null,
+    player: { x: 0.5, y: 0.65, vx: 0, vy: 0, tx: 0.5, ty: 0.65, r: 14, trail: [] },
     orbs: [], shards: [], sparks: [], keys: {}
   };
 
@@ -289,9 +287,9 @@
     syncPadScale();
     const hash = game.seed ? game.seed.hash : "LMX-DRFT";
     const geom = game.seed ? game.seed.geometry : "Orbital Field";
-    const line = `${activeScale.name} · ${geom} [${hash}]`;
-    document.getElementById("seedTag").textContent = hash;
-    document.getElementById("overlaySeedLine").textContent = "Active Seed: " + line;
+    const line = `${activeScale.name} · ${game.seed ? game.seed.harmony : 'Nebula'}`;
+    document.getElementById("seedTag").textContent = game.seed ? game.seed.harmony : "READY";
+    document.getElementById("overlaySeedLine").textContent = line;
     if (!silent) showToast("New World: " + line);
   }
 
@@ -363,7 +361,7 @@
     if (pdVex) pdVex.stop();
     if (window.PRIOVEX_SCORES) { const r = window.PRIOVEX_SCORES.submit("pulse-drift", game.score, { level: 1 + Math.floor(game.score / 500), combo: game.maxCombo, seed: game.seed ? game.seed.hash : "DRFT" }); savedBest = r.best; } else if (game.score > savedBest) { savedBest = game.score; }
     document.getElementById("overlayTitle").textContent = "DRIFT COMPLETE";
-    document.getElementById("overlayDesc").textContent = "Every new drift rolls a fresh VEXORA™ harmonic scale and LUMAVEX™ algorithmic world.";
+    document.getElementById("overlayDesc").textContent = "Every new drift rolls a fresh  harmonic scale and  algorithmic world.";
     document.getElementById("endScore").textContent = String(game.score);
     document.getElementById("endCombo").textContent = "x" + game.maxCombo;
     document.getElementById("endBest").textContent = String(savedBest);
@@ -390,7 +388,8 @@
   function step(now) {
     if (document.hidden) { rafId = null; return; }
     rafId = requestAnimationFrame(step);
-    const dt = lastTs ? Math.min(0.05, (now - lastTs) / 1000) : 0.016;
+    if (game.paused) { lastTs = now; return; }
+    const dt = window.PRIOVEX_PHYSICS ? window.PRIOVEX_PHYSICS.clampDt(lastTs ? (now - lastTs) / 1000 : 0.016) : 0.016;
     lastTs = now; game.time += dt; game.beatFlash *= 0.90;
     if (game.burstWave > 0) game.burstWave = Math.max(0, game.burstWave - dt * 1.9);
 
@@ -400,9 +399,9 @@
     if (game.keys["ArrowUp"] || game.keys["w"]) game.player.ty = Math.max(0.08, game.player.ty - kSpd);
     if (game.keys["ArrowDown"] || game.keys["s"]) game.player.ty = Math.min(0.92, game.player.ty + kSpd);
 
-    const lk = Math.min(1, dt * 18);
-    game.player.x += (game.player.tx - game.player.x) * lk;
-    game.player.y += (game.player.ty - game.player.y) * lk;
+    const sx = window.PRIOVEX_PHYSICS.stepSpring(game.player.x, game.player.tx, game.player.vx || 0, 140, 18, dt);
+    const sy = window.PRIOVEX_PHYSICS.stepSpring(game.player.y, game.player.ty, game.player.vy || 0, 140, 18, dt);
+    game.player.x = sx.val; game.player.vx = sx.vel; game.player.y = sy.val; game.player.vy = sy.vel;
 
     const pal = game.seed ? game.seed.palette : { bg1: "#0c1428", bg2: "#050811", p1: "#38bdf8", p2: "#f5a642", p3: "#c084fc" };
     const px = game.player.x * W, py = game.player.y * H;
@@ -494,7 +493,23 @@
   window.addEventListener("keydown", (e) => { game.keys[e.key] = true; if (e.key === " " && game.running) { e.preventDefault(); triggerPhaseBurst(); } });
   window.addEventListener("keyup", (e) => { game.keys[e.key] = false; });
 
-  document.getElementById("startBtn").addEventListener("click", startRun);
+  document.getElementById("startBtn").addEventListener("click", () => { game.paused = false; startRun(); });
+
+  function setPaused(p) {
+    if (!game.running) return;
+    game.paused = !!p;
+    if (pdVex) pdVex.setPaused(game.paused);
+    if (masterGain && ac) masterGain.gain.setTargetAtTime((!game.paused && soundOn) ? 0.84 : 0.0001, ac.currentTime, 0.025);
+    const pb = document.getElementById("pvxPauseBackdrop"), btn = document.getElementById("pauseBtn");
+    if (pb) pb.style.display = game.paused ? "flex" : "none";
+    if (btn) { btn.innerHTML = game.paused ? "&#9654; Resume" : "&#9646;&#9646; Pause"; }
+    window.PRIOVEX_HAPTICS.trigger("pause");
+  }
+  document.getElementById("pauseBtn").addEventListener("click", () => setPaused(!game.paused));
+  document.getElementById("pvxResumeBtn").addEventListener("click", () => setPaused(false));
+  document.getElementById("pvxRestartBtn").addEventListener("click", () => { setPaused(false); rollWorldSeed(true); startRun(); });
+  window.addEventListener("keydown", (e) => { if ((e.key === "p" || e.key === "P" || e.key === "Escape") && game.running) { e.preventDefault(); setPaused(!game.paused); } });
+
   document.getElementById("burstBtn").addEventListener("click", triggerPhaseBurst);
   document.getElementById("rerollBtn").addEventListener("click", () => rollWorldSeed(false));
   document.getElementById("muteBtn").addEventListener("click", (e) => {
@@ -512,5 +527,16 @@
   rollWorldSeed(true); updateHud(); rafId = requestAnimationFrame(step);
 })();
 </script>
+
+<div id="pvxPauseBackdrop" style="position:fixed;inset:0;z-index:85;background:rgba(4,7,16,0.74);display:none;align-items:center;justify-content:center;padding:18px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+ <div style="width:min(360px,100%);background:rgba(9,14,26,0.96);border:1px solid rgba(56,189,248,0.45);border-radius:18px;padding:22px;text-align:center;color:#f8fafc;box-shadow:0 24px 60px rgba(0,0,0,0.75);display:flex;flex-direction:column;gap:12px;">
+  <div style="font-family:ui-monospace,monospace;font-size:10px;color:#38bdf8;letter-spacing:0.16em;">PAUSED</div>
+  <h2 style="font-size:24px;font-weight:900;letter-spacing:0.12em;">GAME PAUSED</h2>
+  <button type="button" id="pvxResumeBtn" style="height:44px;border-radius:12px;border:none;background:linear-gradient(135deg,#22d3ee,#0ea5e9);color:#04101d;font-weight:900;font-size:13px;cursor:pointer;">&#9654; Resume</button>
+  <button type="button" id="pvxRestartBtn" style="height:40px;border-radius:12px;border:1px solid rgba(56,189,248,0.4);background:rgba(56,189,248,0.12);color:#e2f3ff;font-weight:700;font-size:12px;cursor:pointer;">&#127922; Shuffle &amp; Restart</button>
+  <button type="button" data-pvx-exit="./games.html" style="height:38px;border-radius:12px;border:1px solid rgba(251,113,133,0.5);background:rgba(88,16,34,0.6);color:#ffe4e6;font-weight:700;font-size:12px;cursor:pointer;">&#10005; Exit to Games</button>
+ </div>
+</div>
+
 </body>
 </html>

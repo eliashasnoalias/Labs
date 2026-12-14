@@ -1,832 +1,833 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#04060c" />
-  <title>RESONANCE — PRIOVEX | LABS</title>
-  <style>
-    :root {
-      --bg: #04060c;
-      --glass: rgba(10, 14, 24, 0.72);
-      --glass-strong: rgba(8, 11, 20, 0.94);
-      --border: rgba(255, 255, 255, 0.14);
-      --border-hi: rgba(255, 255, 255, 0.28);
-      --text: #f4f7fb;
-      --muted: rgba(215, 226, 245, 0.66);
-      --accent: #22d3ee;
-      --accent-glow: rgba(34, 211, 238, 0.45);
-      --gold: #fbbf24;
-      --rose: #fb7185;
-      --emerald: #34d399;
-      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --pill: 999px;
-    }
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+ <meta name="theme-color" content="#04060c" />
+ <title>RESONANCE — PRIOVEX | LABS</title>
+ <style>
+  :root {
+   --bg: #04060c;
+   --glass: rgba(10, 14, 24, 0.72);
+   --glass-strong: rgba(8, 11, 20, 0.94);
+   --border: rgba(255, 255, 255, 0.14);
+   --border-hi: rgba(255, 255, 255, 0.28);
+   --text: #f4f7fb;
+   --muted: rgba(215, 226, 245, 0.66);
+   --accent: #22d3ee;
+   --accent-glow: rgba(34, 211, 238, 0.45);
+   --gold: #fbbf24;
+   --rose: #fb7185;
+   --emerald: #34d399;
+   --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+   --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+   --pill: 999px;
+  }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-      -webkit-touch-callout: none;
-      user-select: none;
-      -webkit-user-select: none;
-    }
+  * {
+   box-sizing: border-box;
+   margin: 0;
+   padding: 0;
+   -webkit-tap-highlight-color: transparent;
+   -webkit-touch-callout: none;
+   user-select: none;
+   -webkit-user-select: none;
+  }
 
-    /* Container-safe sizing (100% instead of 100vw so embedded PRIOVEX Audio Lab never clips!) */
-    html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--sans);
-      overscroll-behavior: none;
-      position: relative;
-    }
+  /* Container-safe sizing (100% instead of 100vw so embedded PRIOVEX Audio Lab never clips!) */
+  html, body {
+   width: 100%;
+   height: 100%;
+   overflow: hidden;
+   background: var(--bg);
+   color: var(--text);
+   font-family: var(--sans);
+   overscroll-behavior: none;
+   position: relative;
+  }
 
-    body.light-theme {
-      --glass: rgba(250, 248, 244, 0.84);
-      --glass-strong: rgba(246, 243, 236, 0.96);
-      --border: rgba(18, 22, 34, 0.16);
-      --border-hi: rgba(18, 22, 34, 0.30);
-      --text: #111827;
-      --muted: rgba(17, 24, 39, 0.64);
-    }
-    body.light-theme .chip-btn.active,
-    body.light-theme .prog-card.active,
-    body.light-theme .seg-btn.active {
-      background: rgba(17, 24, 39, 0.12);
-      color: #111827;
-    }
-    body.light-theme input[type="range"] { background: rgba(17, 24, 39, 0.18); }
-    body.light-theme input[type="range"]::-webkit-slider-thumb { background: #111827; }
-    body.light-theme select { background: rgba(17, 24, 39, 0.08); color: #111827; }
-    body.light-theme select option { background: #faf8f4; color: #111827; }
+  body.light-theme {
+   --glass: rgba(250, 248, 244, 0.84);
+   --glass-strong: rgba(246, 243, 236, 0.96);
+   --border: rgba(18, 22, 34, 0.16);
+   --border-hi: rgba(18, 22, 34, 0.30);
+   --text: #111827;
+   --muted: rgba(17, 24, 39, 0.64);
+  }
+  body.light-theme .chip-btn.active,
+  body.light-theme .prog-card.active,
+  body.light-theme .seg-btn.active {
+   background: rgba(17, 24, 39, 0.12);
+   color: #111827;
+  }
+  body.light-theme input[type="range"] { background: rgba(17, 24, 39, 0.18); }
+  body.light-theme input[type="range"]::-webkit-slider-thumb { background: #111827; }
+  body.light-theme select { background: rgba(17, 24, 39, 0.08); color: #111827; }
+  body.light-theme select option { background: #faf8f4; color: #111827; }
 
-    /* Full-bleed Canvas */
-    #stageCanvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-      touch-action: none;
-      z-index: 1;
-      cursor: crosshair;
-    }
+  /* Full-bleed Canvas */
+  #stageCanvas {
+   position: absolute;
+   inset: 0;
+   width: 100%;
+   height: 100%;
+   display: block;
+   touch-action: none;
+   z-index: 1;
+   cursor: crosshair;
+  }
 
-    /* Entry Overlay (Lightweight, no heavy blur over canvas) */
-    #entryOverlay {
-      position: absolute;
-      inset: 0;
-      z-index: 100;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      text-align: center;
-      background: radial-gradient(circle at 50% 45%, rgba(8, 12, 24, 0.42), rgba(3, 5, 11, 0.86));
-      cursor: pointer;
-    }
-    .entry-orb {
-      width: 96px;
-      height: 96px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.32);
-      background: radial-gradient(circle, rgba(34, 211, 238, 0.25), rgba(255, 255, 255, 0.02) 70%);
-      box-shadow: 0 0 46px var(--accent-glow);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 14px;
-      animation: breatheOrb 2.8s ease-in-out infinite;
-    }
-    @keyframes breatheOrb {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.06); }
-    }
-    .entry-kicker {
-      font-family: var(--mono);
-      font-size: 0.64rem;
-      letter-spacing: 0.22em;
-      color: var(--accent);
-      margin-bottom: 5px;
-      text-transform: uppercase;
-    }
-    .entry-title {
-      font-size: clamp(1.45rem, 5vw, 2.25rem);
-      font-weight: 300;
-      letter-spacing: 0.26em;
-      text-indent: 0.26em;
-      color: #fff;
-      margin-bottom: 8px;
-    }
-    .entry-sub {
-      font-size: 0.82rem;
-      color: rgba(232, 240, 255, 0.82);
-      max-width: 370px;
-      line-height: 1.48;
-      margin-bottom: 18px;
-    }
-    #enterBtn {
-      border: 1px solid rgba(255, 255, 255, 0.52);
-      background: linear-gradient(135deg, rgba(34, 211, 238, 0.34), rgba(99, 102, 241, 0.26));
-      color: #fff;
-      font-family: var(--mono);
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      padding: 13px 28px;
-      border-radius: var(--pill);
-      cursor: pointer;
-      box-shadow: 0 0 32px var(--accent-glow);
-    }
-    .entry-note {
-      margin-top: 12px;
-      font-family: var(--mono);
-      font-size: 0.62rem;
-      color: rgba(255, 255, 255, 0.56);
-    }
+  /* Entry Overlay (Lightweight, no heavy blur over canvas) */
+  #entryOverlay {
+   position: absolute;
+   inset: 0;
+   z-index: 100;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   justify-content: center;
+   padding: 20px;
+   text-align: center;
+   background: radial-gradient(circle at 50% 45%, rgba(8, 12, 24, 0.42), rgba(3, 5, 11, 0.86));
+   cursor: pointer;
+  }
+  .entry-orb {
+   width: 96px;
+   height: 96px;
+   border-radius: 50%;
+   border: 1px solid rgba(255, 255, 255, 0.32);
+   background: radial-gradient(circle, rgba(34, 211, 238, 0.25), rgba(255, 255, 255, 0.02) 70%);
+   box-shadow: 0 0 46px var(--accent-glow);
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   margin-bottom: 14px;
+   animation: breatheOrb 2.8s ease-in-out infinite;
+  }
+  @keyframes breatheOrb {
+   0%, 100% { transform: scale(1); }
+   50% { transform: scale(1.06); }
+  }
+  .entry-kicker {
+   font-family: var(--mono);
+   font-size: 0.64rem;
+   letter-spacing: 0.22em;
+   color: var(--accent);
+   margin-bottom: 5px;
+   text-transform: uppercase;
+  }
+  .entry-title {
+   font-size: clamp(1.45rem, 5vw, 2.25rem);
+   font-weight: 300;
+   letter-spacing: 0.26em;
+   text-indent: 0.26em;
+   color: #fff;
+   margin-bottom: 8px;
+  }
+  .entry-sub {
+   font-size: 0.82rem;
+   color: rgba(232, 240, 255, 0.82);
+   max-width: 370px;
+   line-height: 1.48;
+   margin-bottom: 18px;
+  }
+  #enterBtn {
+   border: 1px solid rgba(255, 255, 255, 0.52);
+   background: linear-gradient(135deg, rgba(34, 211, 238, 0.34), rgba(99, 102, 241, 0.26));
+   color: #fff;
+   font-family: var(--mono);
+   font-size: 0.74rem;
+   font-weight: 700;
+   letter-spacing: 0.18em;
+   text-transform: uppercase;
+   padding: 13px 28px;
+   border-radius: var(--pill);
+   cursor: pointer;
+   box-shadow: 0 0 32px var(--accent-glow);
+  }
+  .entry-note {
+   margin-top: 12px;
+   font-family: var(--mono);
+   font-size: 0.62rem;
+   color: rgba(255, 255, 255, 0.56);
+  }
 
-    /* =========================================================================
-       ZERO-OBSTRUCTION CORNER HUD (Leaves 100% of Center Stage Clear!)
-       ========================================================================= */
-    #hud {
-      position: absolute;
-      inset: 0;
-      z-index: 20;
-      pointer-events: none;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 10px 12px;
-      transition: opacity 0.35s ease;
-    }
-    #hud.idle-dim .corner-pill,
-    #hud.idle-dim .fab-wrap {
-      opacity: 0.48;
-    }
-    #hud.idle-dim .corner-pill:hover,
-    #hud.idle-dim .fab-wrap:hover,
-    #hud.drawer-open .corner-pill {
-      opacity: 1;
-    }
-    body.cinema-mode #hud .hide-in-cinema {
-      opacity: 0 !important;
-      pointer-events: none !important;
-      transform: translateY(-6px);
-    }
+  /* =========================================================================
+    ZERO-OBSTRUCTION CORNER HUD (Leaves 100% of Center Stage Clear!)
+    ========================================================================= */
+  #hud {
+   position: absolute;
+   inset: 0;
+   z-index: 20;
+   pointer-events: none;
+   display: flex;
+   flex-direction: column;
+   justify-content: space-between;
+   padding: 10px 12px;
+   transition: opacity 0.35s ease;
+  }
+  #hud.idle-dim .corner-pill,
+  #hud.idle-dim .fab-wrap {
+   opacity: 0.48;
+  }
+  #hud.idle-dim .corner-pill:hover,
+  #hud.idle-dim .fab-wrap:hover,
+  #hud.drawer-open .corner-pill {
+   opacity: 1;
+  }
+  body.cinema-mode #hud .hide-in-cinema {
+   opacity: 0 !important;
+   pointer-events: none !important;
+   transform: translateY(-6px);
+  }
 
-    .hud-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      width: 100%;
-      pointer-events: none;
-    }
+  .hud-top {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 8px;
+   width: 100%;
+   pointer-events: none;
+  }
 
-    .hud-group {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      min-width: 0;
-      pointer-events: none;
-    }
+  .hud-group {
+   display: flex;
+   align-items: center;
+   gap: 6px;
+   min-width: 0;
+   pointer-events: none;
+  }
 
-    .corner-pill {
-      pointer-events: auto;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      height: 32px;
-      padding: 0 11px;
-      border-radius: var(--pill);
-      border: 1px solid var(--border);
-      background: var(--glass);
-      color: var(--text);
-      font-family: var(--mono);
-      font-size: 0.62rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: opacity 0.25s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.14s ease;
-    }
-    .corner-pill:hover,
-    .corner-pill.active {
-      border-color: var(--accent);
-      box-shadow: 0 0 14px var(--accent-glow);
-    }
-    .corner-pill:active { transform: scale(0.96); }
+  .corner-pill {
+   pointer-events: auto;
+   display: inline-flex;
+   align-items: center;
+   gap: 7px;
+   height: 32px;
+   padding: 0 11px;
+   border-radius: var(--pill);
+   border: 1px solid var(--border);
+   background: var(--glass);
+   color: var(--text);
+   font-family: var(--mono);
+   font-size: 0.62rem;
+   font-weight: 700;
+   letter-spacing: 0.08em;
+   text-transform: uppercase;
+   cursor: pointer;
+   white-space: nowrap;
+   transition: opacity 0.25s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.14s ease;
+  }
+  .corner-pill:hover,
+  .corner-pill.active {
+   border-color: var(--accent);
+   box-shadow: 0 0 14px var(--accent-glow);
+  }
+  .corner-pill:active { transform: scale(0.96); }
 
-    .beat-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 10px var(--accent);
-      flex-shrink: 0;
-      transition: transform 0.08s ease;
-    }
+  .beat-dot {
+   width: 7px;
+   height: 7px;
+   border-radius: 50%;
+   background: var(--accent);
+   box-shadow: 0 0 10px var(--accent);
+   flex-shrink: 0;
+   transition: transform 0.08s ease;
+  }
 
-    /* Quick Program Popover Menu (Opens cleanly under Top-Left pill, never blocks center) */
-    #progMenu {
-      position: absolute;
-      top: 48px;
-      left: 12px;
-      width: min(290px, calc(100% - 24px));
-      z-index: 45;
-      background: var(--glass-strong);
-      border: 1px solid var(--border-hi);
-      border-radius: 16px;
-      padding: 10px;
-      display: none;
-      flex-direction: column;
-      gap: 8px;
-      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.62);
-      pointer-events: auto;
-    }
-    #progMenu.open { display: flex; }
+  /* Quick Program Popover Menu (Opens cleanly under Top-Left pill, never blocks center) */
+  #progMenu {
+   position: absolute;
+   top: 48px;
+   left: 12px;
+   width: min(290px, calc(100% - 24px));
+   z-index: 45;
+   background: var(--glass-strong);
+   border: 1px solid var(--border-hi);
+   border-radius: 16px;
+   padding: 10px;
+   display: none;
+   flex-direction: column;
+   gap: 8px;
+   box-shadow: 0 18px 46px rgba(0, 0, 0, 0.62);
+   pointer-events: auto;
+  }
+  #progMenu.open { display: flex; }
 
-    .prog-sec-lbl {
-      font-family: var(--mono);
-      font-size: 0.58rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent);
-      padding: 2px 4px;
-    }
-    .prog-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 5px;
-    }
-    .prog-card {
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 8px 4px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      text-align: center;
-      transition: all 0.15s ease;
-    }
-    .prog-card b {
-      font-family: var(--mono);
-      font-size: 0.60rem;
-      letter-spacing: 0.05em;
-    }
-    .prog-card span {
-      font-size: 0.54rem;
-      color: var(--muted);
-    }
-    .prog-card.active {
-      border-color: var(--accent);
-      background: rgba(34, 211, 238, 0.16);
-      box-shadow: 0 0 12px var(--accent-glow);
-    }
+  .prog-sec-lbl {
+   font-family: var(--mono);
+   font-size: 0.58rem;
+   font-weight: 700;
+   letter-spacing: 0.14em;
+   text-transform: uppercase;
+   color: var(--accent);
+   padding: 2px 4px;
+  }
+  .prog-grid {
+   display: grid;
+   grid-template-columns: repeat(3, 1fr);
+   gap: 5px;
+  }
+  .prog-card {
+   border: 1px solid var(--border);
+   background: rgba(255, 255, 255, 0.04);
+   color: var(--text);
+   border-radius: 10px;
+   padding: 8px 4px;
+   cursor: pointer;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   gap: 2px;
+   text-align: center;
+   transition: all 0.15s ease;
+  }
+  .prog-card b {
+   font-family: var(--mono);
+   font-size: 0.60rem;
+   letter-spacing: 0.05em;
+  }
+  .prog-card span {
+   font-size: 0.54rem;
+   color: var(--muted);
+  }
+  .prog-card.active {
+   border-color: var(--accent);
+   background: rgba(34, 211, 238, 0.16);
+   box-shadow: 0 0 12px var(--accent-glow);
+  }
 
-    /* Beautiful Reactive 5-Bar FFT Audio ON/OFF Pill */
-    .audio-reactive-btn {
-      pointer-events: auto;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      height: 32px;
-      padding: 0 11px 0 9px;
-      border-radius: var(--pill);
-      border: 1px solid var(--border-hi);
-      background: var(--glass);
-      color: var(--muted);
-      cursor: pointer;
-      font-family: var(--mono);
-      font-size: 0.62rem;
-      font-weight: 700;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      transition: all 0.22s ease;
-      white-space: nowrap;
-    }
-    .audio-reactive-btn:active { transform: scale(0.95); }
-    .audio-reactive-btn.is-on {
-      color: var(--text);
-      border-color: var(--accent);
-      background: linear-gradient(135deg, rgba(34, 211, 238, 0.22), rgba(10, 14, 24, 0.80));
-      box-shadow: 0 0 18px var(--accent-glow);
-    }
-    body.light-theme .audio-reactive-btn.is-on {
-      background: linear-gradient(135deg, rgba(79, 70, 229, 0.16), rgba(255, 255, 255, 0.90));
-      color: #111827;
-    }
-    .rx-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.28);
-      transition: all 0.2s ease;
-    }
-    .audio-reactive-btn.is-on .rx-dot {
-      background: var(--emerald);
-      box-shadow: 0 0 8px var(--emerald);
-    }
-    .rx-bars {
-      display: inline-flex;
-      align-items: center;
-      gap: 2px;
-      height: 14px;
-      width: 20px;
-    }
-    .rx-bar {
-      width: 2.5px;
-      height: 3.5px;
-      border-radius: 99px;
-      background: var(--muted);
-      will-change: height;
-    }
-    .audio-reactive-btn.is-on .rx-bar {
-      background: var(--accent);
-      box-shadow: 0 0 6px var(--accent-glow);
-    }
-    .audio-reactive-btn:not(.is-on) .rx-bar {
-      height: 3.5px !important;
-      opacity: 0.45;
-    }
+  /* Beautiful Reactive 5-Bar FFT Audio ON/OFF Pill */
+  .audio-reactive-btn {
+   pointer-events: auto;
+   display: inline-flex;
+   align-items: center;
+   gap: 7px;
+   height: 32px;
+   padding: 0 11px 0 9px;
+   border-radius: var(--pill);
+   border: 1px solid var(--border-hi);
+   background: var(--glass);
+   color: var(--muted);
+   cursor: pointer;
+   font-family: var(--mono);
+   font-size: 0.62rem;
+   font-weight: 700;
+   letter-spacing: 0.09em;
+   text-transform: uppercase;
+   transition: all 0.22s ease;
+   white-space: nowrap;
+  }
+  .audio-reactive-btn:active { transform: scale(0.95); }
+  .audio-reactive-btn.is-on {
+   color: var(--text);
+   border-color: var(--accent);
+   background: linear-gradient(135deg, rgba(34, 211, 238, 0.22), rgba(10, 14, 24, 0.80));
+   box-shadow: 0 0 18px var(--accent-glow);
+  }
+  body.light-theme .audio-reactive-btn.is-on {
+   background: linear-gradient(135deg, rgba(79, 70, 229, 0.16), rgba(255, 255, 255, 0.90));
+   color: #111827;
+  }
+  .rx-dot {
+   width: 6px;
+   height: 6px;
+   border-radius: 50%;
+   background: rgba(255, 255, 255, 0.28);
+   transition: all 0.2s ease;
+  }
+  .audio-reactive-btn.is-on .rx-dot {
+   background: var(--emerald);
+   box-shadow: 0 0 8px var(--emerald);
+  }
+  .rx-bars {
+   display: inline-flex;
+   align-items: center;
+   gap: 2px;
+   height: 14px;
+   width: 20px;
+  }
+  .rx-bar {
+   width: 2.5px;
+   height: 3.5px;
+   border-radius: 99px;
+   background: var(--muted);
+   will-change: height;
+  }
+  .audio-reactive-btn.is-on .rx-bar {
+   background: var(--accent);
+   box-shadow: 0 0 6px var(--accent-glow);
+  }
+  .audio-reactive-btn:not(.is-on) .rx-bar {
+   height: 3.5px !important;
+   opacity: 0.45;
+  }
 
-    /* Tiny Corner Bottom Row (Zero center obstruction!) */
-    .hud-bottom {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 8px;
-      width: 100%;
-      pointer-events: none;
-    }
+  /* Tiny Corner Bottom Row (Zero center obstruction!) */
+  .hud-bottom {
+   display: flex;
+   align-items: flex-end;
+   justify-content: space-between;
+   gap: 8px;
+   width: 100%;
+   pointer-events: none;
+  }
 
-    .fab-wrap {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
-    }
+  .fab-wrap {
+   display: flex;
+   align-items: center;
+   gap: 6px;
+   pointer-events: none;
+   transition: opacity 0.25s ease;
+  }
 
-    .hold-pill {
-      pointer-events: auto;
-      position: relative;
-      overflow: hidden;
-      height: 34px;
-      padding: 0 14px;
-      border-radius: var(--pill);
-      border: 1px solid var(--border-hi);
-      background: var(--glass);
-      color: var(--text);
-      font-family: var(--mono);
-      font-size: 0.62rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      cursor: pointer;
-      touch-action: none;
-      white-space: nowrap;
-    }
-    .hold-pill.holding,
-    .hold-pill.gold {
-      border-color: var(--gold);
-      box-shadow: 0 0 18px rgba(251, 191, 36, 0.5);
-      color: #fef3c7;
-    }
-    .hold-fill {
-      position: absolute;
-      inset: 0;
-      width: 0%;
-      background: linear-gradient(90deg, rgba(251, 191, 36, 0.36), rgba(236, 72, 153, 0.54));
-      pointer-events: none;
-    }
-    .hold-pill span { position: relative; z-index: 1; }
+  .hold-pill {
+   pointer-events: auto;
+   position: relative;
+   overflow: hidden;
+   height: 34px;
+   padding: 0 14px;
+   border-radius: var(--pill);
+   border: 1px solid var(--border-hi);
+   background: var(--glass);
+   color: var(--text);
+   font-family: var(--mono);
+   font-size: 0.62rem;
+   font-weight: 700;
+   letter-spacing: 0.1em;
+   text-transform: uppercase;
+   cursor: pointer;
+   touch-action: none;
+   white-space: nowrap;
+  }
+  .hold-pill.holding,
+  .hold-pill.gold {
+   border-color: var(--gold);
+   box-shadow: 0 0 18px rgba(251, 191, 36, 0.5);
+   color: #fef3c7;
+  }
+  .hold-fill {
+   position: absolute;
+   inset: 0;
+   width: 0%;
+   background: linear-gradient(90deg, rgba(251, 191, 36, 0.36), rgba(236, 72, 153, 0.54));
+   pointer-events: none;
+  }
+  .hold-pill span { position: relative; z-index: 1; }
 
-    /* Telemetry Pill */
-    #telemetryPill {
-      position: absolute;
-      top: 48px;
-      left: 50%;
-      transform: translateX(-50%);
-      padding: 4px 12px;
-      border-radius: var(--pill);
-      background: var(--glass-strong);
-      border: 1px solid var(--border-hi);
-      font-family: var(--mono);
-      font-size: 0.63rem;
-      letter-spacing: 0.06em;
-      color: var(--text);
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.18s ease;
-      white-space: nowrap;
-      z-index: 26;
-    }
-    #telemetryPill.visible { opacity: 1; }
+  /* Telemetry Pill */
+  #telemetryPill {
+   position: absolute;
+   top: 48px;
+   left: 50%;
+   transform: translateX(-50%);
+   padding: 4px 12px;
+   border-radius: var(--pill);
+   background: var(--glass-strong);
+   border: 1px solid var(--border-hi);
+   font-family: var(--mono);
+   font-size: 0.63rem;
+   letter-spacing: 0.06em;
+   color: var(--text);
+   pointer-events: none;
+   opacity: 0;
+   transition: opacity 0.18s ease;
+   white-space: nowrap;
+   z-index: 26;
+  }
+  #telemetryPill.visible { opacity: 1; }
 
-    /* =========================================================================
-       SIDE-DOCKED CONTROLS & 3D EQ DRAWER
-       When open, the 3D Canvas dynamically reframes into the clear open space!
-       ========================================================================= */
-    #controlsDrawer {
-      position: absolute;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      width: min(320px, 86%);
-      z-index: 40;
-      background: var(--glass-strong);
-      border-left: 1px solid var(--border-hi);
-      padding: 12px 14px 18px;
-      overflow-y: auto;
-      scrollbar-width: none;
-      transform: translateX(104%);
-      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
-      pointer-events: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-      box-shadow: -14px 0 40px rgba(0, 0, 0, 0.55);
-    }
-    #controlsDrawer.open { transform: translateX(0); }
-    #controlsDrawer::-webkit-scrollbar { display: none; }
+  /* =========================================================================
+    SIDE-DOCKED CONTROLS & 3D EQ DRAWER
+    When open, the 3D Canvas dynamically reframes into the clear open space!
+    ========================================================================= */
+  #controlsDrawer {
+   position: absolute;
+   top: 0;
+   right: 0;
+   bottom: 0;
+   width: min(320px, 86%);
+   z-index: 40;
+   background: var(--glass-strong);
+   border-left: 1px solid var(--border-hi);
+   padding: 12px 14px 18px;
+   overflow-y: auto;
+   scrollbar-width: none;
+   transform: translateX(104%);
+   transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+   pointer-events: auto;
+   display: flex;
+   flex-direction: column;
+   gap: 11px;
+   box-shadow: -14px 0 40px rgba(0, 0, 0, 0.55);
+  }
+  #controlsDrawer.open { transform: translateX(0); }
+  #controlsDrawer::-webkit-scrollbar { display: none; }
 
-    .drawer-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
-      font-family: var(--mono);
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.13em;
-      text-transform: uppercase;
-    }
+  .drawer-head {
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   padding-bottom: 8px;
+   border-bottom: 1px solid var(--border);
+   font-family: var(--mono);
+   font-size: 0.68rem;
+   font-weight: 700;
+   letter-spacing: 0.13em;
+   text-transform: uppercase;
+  }
 
-    .sec {
-      padding-top: 9px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-    .sec-h {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: var(--mono);
-      font-size: 0.60rem;
-      font-weight: 700;
-      letter-spacing: 0.10em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-    .sec-h b { color: var(--accent); }
+  .sec {
+   padding-top: 9px;
+   border-top: 1px solid var(--border);
+   display: flex;
+   flex-direction: column;
+   gap: 7px;
+  }
+  .sec-h {
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   font-family: var(--mono);
+   font-size: 0.60rem;
+   font-weight: 700;
+   letter-spacing: 0.10em;
+   text-transform: uppercase;
+   color: var(--muted);
+  }
+  .sec-h b { color: var(--accent); }
 
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; }
-    .flex-wrap { display: flex; flex-wrap: wrap; gap: 5px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; }
+  .flex-wrap { display: flex; flex-wrap: wrap; gap: 5px; }
 
-    .chip-btn, .seg-btn {
-      pointer-events: auto;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--muted);
-      font-family: var(--mono);
-      font-size: 0.60rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 7px 6px;
-      border-radius: 9px;
-      cursor: pointer;
-      text-align: center;
-    }
-    .chip-btn.active, .seg-btn.active {
-      background: rgba(255, 255, 255, 0.16);
-      color: var(--text);
-      border-color: var(--accent);
-      box-shadow: 0 0 10px var(--accent-glow);
-    }
+  .chip-btn, .seg-btn {
+   pointer-events: auto;
+   border: 1px solid var(--border);
+   background: rgba(255, 255, 255, 0.05);
+   color: var(--muted);
+   font-family: var(--mono);
+   font-size: 0.60rem;
+   font-weight: 700;
+   letter-spacing: 0.06em;
+   text-transform: uppercase;
+   padding: 7px 6px;
+   border-radius: 9px;
+   cursor: pointer;
+   text-align: center;
+  }
+  .chip-btn.active, .seg-btn.active {
+   background: rgba(255, 255, 255, 0.16);
+   color: var(--text);
+   border-color: var(--accent);
+   box-shadow: 0 0 10px var(--accent-glow);
+  }
 
-    input[type="range"] {
-      pointer-events: auto;
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 5px;
-      border-radius: var(--pill);
-      background: rgba(255, 255, 255, 0.16);
-      outline: none;
-      cursor: pointer;
-    }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: #fff;
-      border: 2px solid var(--accent);
-      box-shadow: 0 0 8px var(--accent-glow);
-    }
+  input[type="range"] {
+   pointer-events: auto;
+   -webkit-appearance: none;
+   appearance: none;
+   width: 100%;
+   height: 5px;
+   border-radius: var(--pill);
+   background: rgba(255, 255, 255, 0.16);
+   outline: none;
+   cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+   -webkit-appearance: none;
+   appearance: none;
+   width: 16px;
+   height: 16px;
+   border-radius: 50%;
+   background: #fff;
+   border: 2px solid var(--accent);
+   box-shadow: 0 0 8px var(--accent-glow);
+  }
 
-    .eq-box {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 4px;
-      padding: 8px 4px 6px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-    }
-    .eq-col { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-    .eq-db { font-family: var(--mono); font-size: 0.56rem; color: var(--accent); font-weight: 700; }
-    .eq-vw { height: 64px; width: 20px; display: flex; align-items: center; justify-content: center; }
-    .eq-vs { width: 60px !important; height: 5px !important; transform: rotate(-90deg); }
-    .eq-hz { font-family: var(--mono); font-size: 0.54rem; color: var(--muted); }
+  .eq-box {
+   display: grid;
+   grid-template-columns: repeat(5, 1fr);
+   gap: 4px;
+   padding: 8px 4px 6px;
+   border-radius: 12px;
+   background: rgba(255, 255, 255, 0.04);
+   border: 1px solid var(--border);
+  }
+  .eq-col { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .eq-db { font-family: var(--mono); font-size: 0.56rem; color: var(--accent); font-weight: 700; }
+  .eq-vw { height: 64px; width: 20px; display: flex; align-items: center; justify-content: center; }
+  .eq-vs { width: 60px !important; height: 5px !important; transform: rotate(-90deg); }
+  .eq-hz { font-family: var(--mono); font-size: 0.54rem; color: var(--muted); }
 
-    select {
-      width: 100%;
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 7px 8px;
-      font-family: var(--mono);
-      font-size: 0.65rem;
-      font-weight: 600;
-      outline: none;
-    }
-    select option { background: #0c101d; color: #f4f7fb; }
+  select {
+   width: 100%;
+   background: rgba(255, 255, 255, 0.08);
+   color: var(--text);
+   border: 1px solid var(--border);
+   border-radius: 9px;
+   padding: 7px 8px;
+   font-family: var(--mono);
+   font-size: 0.65rem;
+   font-weight: 600;
+   outline: none;
+  }
+  select option { background: #0c101d; color: #f4f7fb; }
 
-    #blindOverlay {
-      position: absolute;
-      inset: 0;
-      z-index: 80;
-      background: #000;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-    #blindOverlay.active { display: flex; }
-    .blind-txt {
-      font-family: var(--mono);
-      font-size: 0.70rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.24);
-      text-align: center;
-      line-height: 1.9;
-    }
+  #blindOverlay {
+   position: absolute;
+   inset: 0;
+   z-index: 80;
+   background: #000;
+   display: none;
+   align-items: center;
+   justify-content: center;
+   cursor: pointer;
+  }
+  #blindOverlay.active { display: flex; }
+  .blind-txt {
+   font-family: var(--mono);
+   font-size: 0.70rem;
+   letter-spacing: 0.18em;
+   text-transform: uppercase;
+   color: rgba(255, 255, 255, 0.24);
+   text-align: center;
+   line-height: 1.9;
+  }
 
-    #toast {
-      position: absolute;
-      top: 48px;
-      left: 50%;
-      transform: translate(-50%, -6px);
-      background: rgba(10, 14, 24, 0.95);
-      border: 1px solid var(--accent);
-      color: #fff;
-      font-family: var(--mono);
-      font-size: 0.65rem;
-      font-weight: 700;
-      padding: 6px 13px;
-      border-radius: var(--pill);
-      z-index: 120;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      white-space: nowrap;
-    }
-    #toast.show { opacity: 1; transform: translate(-50%, 0); }
+  #toast {
+   position: absolute;
+   top: 48px;
+   left: 50%;
+   transform: translate(-50%, -6px);
+   background: rgba(10, 14, 24, 0.95);
+   border: 1px solid var(--accent);
+   color: #fff;
+   font-family: var(--mono);
+   font-size: 0.65rem;
+   font-weight: 700;
+   padding: 6px 13px;
+   border-radius: var(--pill);
+   z-index: 120;
+   opacity: 0;
+   pointer-events: none;
+   transition: opacity 0.2s ease, transform 0.2s ease;
+   white-space: nowrap;
+  }
+  #toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-    @media (max-width: 520px) {
-      .hide-xs { display: none; }
-      .corner-pill { padding: 0 9px; font-size: 0.58rem; height: 30px; }
-      .audio-reactive-btn { padding: 0 9px 0 8px; font-size: 0.58rem; height: 30px; }
-    }
+  @media (max-width: 520px) {
+   .hide-xs { display: none; }
+   .corner-pill { padding: 0 9px; font-size: 0.58rem; height: 30px; }
+   .audio-reactive-btn { padding: 0 9px 0 8px; font-size: 0.58rem; height: 30px; }
+  }
+ 
+  #hud { top: 44px !important; }
+  #controlsDrawer { top: 44px !important; }
+  #entryOverlay { top: 42px !important; }
+  @media (max-width: 680px) {
+   #hud { top: 40px !important; padding: 6px 8px !important; }
+   #controlsDrawer { top: 40px !important; width: min(300px, 92vw) !important; }
+   #entryOverlay { top: 38px !important; }
+   .corner-pill, .audio-reactive-btn { padding: 5px 8px !important; font-size: 10px !important; }
+  }
   
-    #hud { top: 44px !important; }
-    #controlsDrawer { top: 44px !important; }
-    #entryOverlay { top: 42px !important; }
-    @media (max-width: 680px) {
-      #hud { top: 40px !important; padding: 6px 8px !important; }
-      #controlsDrawer { top: 40px !important; width: min(300px, 92vw) !important; }
-      #entryOverlay { top: 38px !important; }
-      .corner-pill, .audio-reactive-btn { padding: 5px 8px !important; font-size: 10px !important; }
-    }
-    
-  </style>
-  <link rel="icon" type="image/png" href="./favicon.png" />
+ </style>
+ <link rel="icon" type="image/png" href="./favicon.png" />
 </head>
 <body>
 
 <style>
-  #pvxUnifiedBar {
-    position: fixed; top: 0; left: 0; right: 0; height: 42px; z-index: 99985;
-    display: flex; align-items: center; justify-content: space-between; gap: 6px;
-    padding: 0 10px; padding-top: env(safe-area-inset-top, 0px);
-    background: rgba(5, 8, 17, 0.95); border-bottom: 1px solid rgba(56, 189, 248, 0.24);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  }
-  #pvxUnifiedBar .ub-l { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-  #pvxUnifiedBar .ub-l a { display: inline-flex; align-items: center; text-decoration: none; }
-  #pvxUnifiedBar .ub-l img { height: 21px; width: auto; display: block; }
-  #pvxUnifiedBar .ub-title { font-family: ui-monospace, monospace; font-size: 11px; font-weight: 800; letter-spacing: 0.12em; color: #38bdf8; }
-  #pvxUnifiedBar .ub-r { display: flex; align-items: center; gap: 5px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  #pvxUnifiedBar .ub-r::-webkit-scrollbar { display: none; }
-  #pvxUnifiedBar .ub-r > * { flex-shrink: 0; }
-  #pvxUnifiedBar .ub-btn {
-    appearance: none; border: 1px solid rgba(56, 189, 248, 0.34); background: rgba(11, 20, 38, 0.94);
-    color: #e2f3ff; font-size: 10.5px; font-weight: 700; height: 26px; padding: 0 9px; border-radius: 999px;
-    cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
-  }
-  #pvxUnifiedBar .ub-btn.on { background: rgba(56, 189, 248, 0.22); border-color: #38bdf8; color: #fff; }
-  #pvxUnifiedBar .ub-btn.exit { border-color: rgba(251, 113, 133, 0.55); background: rgba(88, 16, 34, 0.85); color: #ffe4e6; }
-  #pvxUnifiedBar .ub-btn.exit:hover { background: #e11d48; color: #fff; }
-  @media (max-width: 680px) {
-    #pvxUnifiedBar { height: 38px; padding: 0 7px; }
-    #pvxUnifiedBar .ub-title, #pvxUnifiedBar .ub-hide-sm { display: none !important; }
-    #pvxUnifiedBar .ub-btn { height: 25px; padding: 0 7px; font-size: 10px; }
-  }
+ #pvxUnifiedBar {
+  position: fixed; top: 0; left: 0; right: 0; height: 42px; z-index: 99985;
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  padding: 0 10px; padding-top: env(safe-area-inset-top, 0px);
+  background: rgba(5, 8, 17, 0.95); border-bottom: 1px solid rgba(56, 189, 248, 0.24);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+ }
+ #pvxUnifiedBar .ub-l { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+ #pvxUnifiedBar .ub-l a { display: inline-flex; align-items: center; text-decoration: none; }
+ #pvxUnifiedBar .ub-l img { height: 21px; width: auto; display: block; }
+ #pvxUnifiedBar .ub-title { font-family: ui-monospace, monospace; font-size: 11px; font-weight: 800; letter-spacing: 0.12em; color: #38bdf8; }
+ #pvxUnifiedBar .ub-r { display: flex; align-items: center; gap: 5px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+ #pvxUnifiedBar .ub-r::-webkit-scrollbar { display: none; }
+ #pvxUnifiedBar .ub-r > * { flex-shrink: 0; }
+ #pvxUnifiedBar .ub-btn {
+  appearance: none; border: 1px solid rgba(56, 189, 248, 0.34); background: rgba(11, 20, 38, 0.94);
+  color: #e2f3ff; font-size: 10.5px; font-weight: 700; height: 26px; padding: 0 9px; border-radius: 999px;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+ }
+ #pvxUnifiedBar .ub-btn.on { background: rgba(56, 189, 248, 0.22); border-color: #38bdf8; color: #fff; }
+ #pvxUnifiedBar .ub-btn.exit { border-color: rgba(251, 113, 133, 0.55); background: rgba(88, 16, 34, 0.85); color: #ffe4e6; }
+ #pvxUnifiedBar .ub-btn.exit:hover { background: #e11d48; color: #fff; }
+ @media (max-width: 680px) {
+  #pvxUnifiedBar { height: 38px; padding: 0 7px; }
+  #pvxUnifiedBar .ub-title, #pvxUnifiedBar .ub-hide-sm { display: none !important; }
+  #pvxUnifiedBar .ub-btn { height: 25px; padding: 0 7px; font-size: 10px; }
+ }
 </style>
 <div id="pvxUnifiedBar" role="navigation" aria-label="PRIOVEX App Bar">
-  <div class="ub-l">
-    <a href="./index.html" target="_top" title="PRIOVEX | LABS Home"><img data-pvx-logo="wide" src="./priovex-logo-wide.webp" alt="PRIOVEX | LABS" /></a>
-    <span class="ub-title">RESONANCE</span>
-    <span class="vexora-badge-pill ub-hide-sm" data-vexora-info role="button" tabindex="0" style="padding:2px 5px 2px 8px;font-size:9.5px;"><span class="vx-name">VEXORA&trade;</span><span class="vexora-q-btn" style="width:15px;height:15px;font-size:9.5px;">?</span></span>
-    <span class="lumavex-badge-pill ub-hide-sm" data-lumavex-info role="button" tabindex="0" style="padding:2px 5px 2px 8px;font-size:9.5px;"><span class="lx-name">LUMAVEX&trade;</span><span class="lumavex-q-btn" style="width:15px;height:15px;font-size:9.5px;">?</span></span>
-  </div>
-  <div class="ub-r">
-    <button type="button" id="pvxQuickAudioBtn" class="ub-btn" aria-pressed="false">Audio: OFF</button>
-    <span id="priovexLangSlot"></span>
-    <button type="button" id="pvxUbGuideBtn" class="ub-btn" title="Quick Guide">? Guide</button>
-    <button type="button" class="ub-btn" data-pvx-fullscreen title="Toggle Fullscreen">&#x26F6; Full</button>
-    <button type="button" class="ub-btn exit" data-pvx-exit="./playground.html" title="Exit to Playground">&#10005; Exit</button>
-  </div>
+ <div class="ub-l">
+  <a href="./index.html" target="_top" title="PRIOVEX | LABS Home"><img data-pvx-logo="wide" src="./priovex-logo-wide.webp" alt="PRIOVEX | LABS" /></a>
+  <span class="ub-title">RESONANCE</span>
+  
+  
+ </div>
+ <div class="ub-r">
+  <button type="button" id="pvxQuickAudioBtn" class="ub-btn" aria-pressed="false">Audio: OFF</button>
+  <span id="priovexLangSlot"></span>
+  <button type="button" class="ub-btn" data-pvx-haptics="1" data-compact="1" title="Toggle Haptic Feedback">📳 ON</button>
+  <button type="button" id="pvxUbGuideBtn" class="ub-btn" title="Quick Guide">? Guide</button>
+  <button type="button" class="ub-btn" data-pvx-fullscreen title="Toggle Fullscreen">&#x26F6; Full</button>
+  <button type="button" class="ub-btn exit" data-pvx-exit="./playground.html" title="Exit to Playground">&#10005; Exit</button>
+ </div>
 </div>
 
-  <canvas id="stageCanvas"></canvas>
+ <canvas id="stageCanvas"></canvas>
 
-  <div id="entryOverlay" role="button" tabindex="0">
-    <div class="entry-orb">
-      <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.3">
-        <circle cx="12" cy="12" r="9.5" opacity="0.45"></circle>
-        <ellipse cx="12" cy="12" rx="9.5" ry="3.8" opacity="0.8"></ellipse>
-        <ellipse cx="12" cy="12" rx="3.8" ry="9.5" opacity="0.8"></ellipse>
-        <circle cx="12" cy="12" r="2" fill="#22d3ee" stroke="none"></circle>
-      </svg>
-    </div>
-    <div class="entry-kicker">PRIOVEX | LABS · VEXORA™ + LUMAVEX™</div>
-    <h1 class="entry-title">RESONANCE</h1>
-    <p class="entry-sub">Drag 6 luminous 3D HRTF sound orbs around your head, morph Genre Currents, and sculpt drops — unobstructed full-canvas stage.</p>
-    <button id="enterBtn" type="button">START 3D AUDIO</button>
-    <div class="entry-note">Neutral tones to start · Tap Audio ON/OFF anytime · Best with headphones</div>
+ <div id="entryOverlay" role="button" tabindex="0">
+  <div class="entry-orb">
+   <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.3">
+    <circle cx="12" cy="12" r="9.5" opacity="0.45"></circle>
+    <ellipse cx="12" cy="12" rx="9.5" ry="3.8" opacity="0.8"></ellipse>
+    <ellipse cx="12" cy="12" rx="3.8" ry="9.5" opacity="0.8"></ellipse>
+    <circle cx="12" cy="12" r="2" fill="#22d3ee" stroke="none"></circle>
+   </svg>
+  </div>
+  <div class="entry-kicker">PRIOVEX | LABS · Audio & Visuals</div>
+  <h1 class="entry-title">RESONANCE</h1>
+  <p class="entry-sub">Drag 6 luminous 3D HRTF sound orbs around your head, morph Genre Currents, and sculpt drops — unobstructed full-canvas stage.</p>
+  <button id="enterBtn" type="button">START 3D AUDIO</button>
+  <div class="entry-note">Neutral tones to start · Tap Audio ON/OFF anytime · Best with headphones</div>
+ </div>
+
+ <div id="hud">
+  <div class="hud-top">
+   <div class="hud-group">
+     <div class="corner-pill hide-in-cinema" id="progPickerBtn">
+      <span class="beat-dot" id="beatDot"></span>
+      <span id="progBtnLbl">RESONANCE</span>
+     </div>
+    <button type="button" class="corner-pill hide-in-cinema hide-xs" id="bpmPill">78 BPM</button>
+   </div>
+
+   <div class="hud-group">
+    <button type="button" class="audio-reactive-btn" id="topAudioBtn" aria-pressed="false" title="Toggle 3D Reactive Audio">
+     <span class="rx-dot"></span>
+     <span class="rx-bars" aria-hidden="true"><span class="rx-bar"></span><span class="rx-bar"></span><span class="rx-bar"></span><span class="rx-bar"></span><span class="rx-bar"></span></span>
+     <span class="rx-label">AUDIO OFF</span>
+    </button>
+
+    <button type="button" class="corner-pill" id="cinemaBtn" title="Pure Visuals Mode">PURE</button>
+    <button type="button" class="corner-pill hide-in-cinema" id="drawerBtn" title="Open Controls &amp; 3D EQ">CONTROLS</button>
+   </div>
   </div>
 
-  <div id="hud">
-    <div class="hud-top">
-      <div class="hud-group">
-          <div class="corner-pill hide-in-cinema" id="progPickerBtn">
-            <span class="beat-dot" id="beatDot"></span>
-            <span id="progBtnLbl">RESONANCE</span>
-          </div>
-        <button type="button" class="corner-pill hide-in-cinema hide-xs" id="bpmPill">78 BPM</button>
-      </div>
-
-      <div class="hud-group">
-        <button type="button" class="audio-reactive-btn" id="topAudioBtn" aria-pressed="false" title="Toggle 3D Reactive Audio">
-          <span class="rx-dot"></span>
-          <span class="rx-bars" aria-hidden="true"><span class="rx-bar"></span><span class="rx-bar"></span><span class="rx-bar"></span><span class="rx-bar"></span><span class="rx-bar"></span></span>
-          <span class="rx-label">AUDIO OFF</span>
-        </button>
-
-        <button type="button" class="corner-pill" id="cinemaBtn" title="Pure Visuals Mode">PURE</button>
-        <button type="button" class="corner-pill hide-in-cinema" id="drawerBtn" title="Open Controls &amp; 3D EQ">CONTROLS</button>
-      </div>
-    </div>
-
-    <div class="hud-bottom">
-      <div class="fab-wrap hide-in-cinema">
-        <button type="button" class="corner-pill" id="bwQuickBtn">COLOR</button>
-        <button type="button" class="corner-pill hide-xs" id="blindBtn">OLED</button>
-      </div>
-      <div class="fab-wrap hide-in-cinema" id="fabSlot"></div>
-    </div>
+  <div class="hud-bottom">
+   <div class="fab-wrap hide-in-cinema">
+    <button type="button" class="corner-pill" id="bwQuickBtn">COLOR</button>
+    <button type="button" class="corner-pill hide-xs" id="blindBtn">OLED</button>
+   </div>
+   <div class="fab-wrap hide-in-cinema" id="fabSlot"></div>
   </div>
-  
+ </div>
+ 
 
-  <div id="telemetryPill"></div>
+ <div id="telemetryPill"></div>
 
-  <aside id="controlsDrawer" role="region" aria-label="PRIOVEX Audio Lab Controls">
-    <div class="drawer-head">
-      <span>PRIOVEX | LABS · v0.11</span>
-      <button type="button" class="chip-btn" id="closeDrawerBtn" style="padding:5px 10px;">HIDE ✕</button>
-    </div>
-
-    <div class="sec" style="border-top:none;padding-top:0;" id="progSpecificSec"></div>
-
-    <div class="sec">
-      <div class="sec-h"><span>3D Binaural Engine</span><b id="spatialLbl">HRTF MAX</b></div>
-      <div class="grid-3" id="spatialGrid">
-        <button type="button" class="chip-btn active" data-spatial="hrtf_max">HRTF Max</button>
-        <button type="button" class="chip-btn" data-spatial="hrtf_nat">HRTF Pure</button>
-        <button type="button" class="chip-btn" data-spatial="speaker">Speaker</button>
-      </div>
-      <div class="grid-2" style="margin-top:2px;">
-        <button type="button" class="chip-btn active" id="test3dBtn">Test 360° Orbit</button>
-        <button type="button" class="chip-btn" id="drawerAudioBtn">Audio: OFF</button>
-      </div>
-    </div>
-
-    <div class="sec">
-      <div class="sec-h"><span>Master Volume</span><b id="volLbl">88%</b></div>
-      <input type="range" id="volSlider" min="0" max="100" value="88" />
-      <div class="sec-h" style="margin-top:3px;"><span>3D Space / Reverb</span><b id="spaceLbl">62%</b></div>
-      <input type="range" id="spaceSlider" min="0" max="100" value="62" />
-    </div>
-
-    <div class="sec">
-      <div class="sec-h"><span>Tempo &amp; Scale</span><b id="bpmLbl">AUTO (78)</b></div>
-      <div style="display:flex;gap:6px;align-items:center;">
-        <input type="range" id="bpmSlider" min="52" max="176" value="78" />
-        <button type="button" class="chip-btn active" id="bpmAutoBtn" style="padding:6px 9px;">AUTO</button>
-      </div>
-      <div class="grid-2" style="margin-top:4px;">
-        <select id="selScale" aria-label="Scale">
-          <option value="minor">Natural Minor</option>
-          <option value="dorian">Dorian</option>
-          <option value="pentatonic">Pentatonic</option>
-          <option value="hirajoshi">Hirajoshi</option>
-          <option value="lydian">Lydian</option>
-          <option value="phrygian">Phrygian</option>
-        </select>
-        <select id="selRoot" aria-label="Root Note">
-          <option value="45">A (Deep)</option>
-          <option value="48" selected>C (Warm)</option>
-          <option value="50">D (Open)</option>
-          <option value="52">E (Lush)</option>
-          <option value="53">F (Sub)</option>
-          <option value="55">G (Bright)</option>
-        </select>
-      </div>
-    </div>
-
-    <div class="sec">
-      <div class="sec-h"><span>5-Band Graphic EQ</span><b id="eqLbl">STUDIO HP</b></div>
-      <div class="grid-3" id="eqPresetGrid">
-        <button type="button" class="chip-btn" data-eq="flat">Flat</button>
-        <button type="button" class="chip-btn active" data-eq="headphones">Studio HP</button>
-        <button type="button" class="chip-btn" data-eq="deepsub">Deep Sub</button>
-        <button type="button" class="chip-btn" data-eq="airy">Airy 3D</button>
-        <button type="button" class="chip-btn" data-eq="warm">Warm Dub</button>
-        <button type="button" class="chip-btn" data-eq="club">Club Punch</button>
-      </div>
-      <div class="eq-box">
-        <div class="eq-col"><span class="eq-db" id="eqDb0">+2</span><div class="eq-vw"><input type="range" class="eq-vs" data-band="0" min="-12" max="12" step="0.5" value="2" /></div><span class="eq-hz">60Hz</span></div>
-        <div class="eq-col"><span class="eq-db" id="eqDb1">-1.5</span><div class="eq-vw"><input type="range" class="eq-vs" data-band="1" min="-12" max="12" step="0.5" value="-1.5" /></div><span class="eq-hz">250Hz</span></div>
-        <div class="eq-col"><span class="eq-db" id="eqDb2">0</span><div class="eq-vw"><input type="range" class="eq-vs" data-band="2" min="-12" max="12" step="0.5" value="0" /></div><span class="eq-hz">1kHz</span></div>
-        <div class="eq-col"><span class="eq-db" id="eqDb3">+1.5</span><div class="eq-vw"><input type="range" class="eq-vs" data-band="3" min="-12" max="12" step="0.5" value="1.5" /></div><span class="eq-hz">4kHz</span></div>
-        <div class="eq-col"><span class="eq-db" id="eqDb4">+2.5</span><div class="eq-vw"><input type="range" class="eq-vs" data-band="4" min="-12" max="12" step="0.5" value="2.5" /></div><span class="eq-hz">12kHz</span></div>
-      </div>
-    </div>
-
-    <div class="sec">
-      <div class="sec-h"><span>Visual Theme</span><b id="palLbl">SUNSET MIRAGE</b></div>
-      <div class="grid-3" id="palGrid">
-        <button type="button" class="chip-btn active" data-pal="0">Sunset</button>
-        <button type="button" class="chip-btn" data-pal="1">Biolum</button>
-        <button type="button" class="chip-btn" data-pal="2">Nebula</button>
-        <button type="button" class="chip-btn" data-pal="3">Emerald</button>
-        <button type="button" class="chip-btn" data-pal="4">Crimson</button>
-        <button type="button" class="chip-btn" data-pal="5">Ivory Day</button>
-      </div>
-    </div>
-  </aside>
-
-  <div id="blindOverlay" role="button" tabindex="0">
-    <div class="blind-txt">OLED BLIND MODE · PURE 3D BINAURAL AUDIO<br>Tap anywhere to restore visuals</div>
+ <aside id="controlsDrawer" role="region" aria-label="PRIOVEX Audio Lab Controls">
+  <div class="drawer-head">
+   <span>PRIOVEX | LABS · v0.12</span>
+   <button type="button" class="chip-btn" id="closeDrawerBtn" style="padding:5px 10px;">HIDE ✕</button>
   </div>
-  <div id="toast"></div>
 
-  <script src="./priovex-core.js?v=0.11" data-pvx-app="pg-resonance"></script>
-  <script>
+  <div class="sec" style="border-top:none;padding-top:0;" id="progSpecificSec"></div>
+
+  <div class="sec">
+   <div class="sec-h"><span>3D Binaural Engine</span><b id="spatialLbl">HRTF MAX</b></div>
+   <div class="grid-3" id="spatialGrid">
+    <button type="button" class="chip-btn active" data-spatial="hrtf_max">HRTF Max</button>
+    <button type="button" class="chip-btn" data-spatial="hrtf_nat">HRTF Pure</button>
+    <button type="button" class="chip-btn" data-spatial="speaker">Speaker</button>
+   </div>
+   <div class="grid-2" style="margin-top:2px;">
+    <button type="button" class="chip-btn active" id="test3dBtn">Test 360° Orbit</button>
+    <button type="button" class="chip-btn" id="drawerAudioBtn">Audio: OFF</button>
+   </div>
+  </div>
+
+  <div class="sec">
+   <div class="sec-h"><span>Master Volume</span><b id="volLbl">88%</b></div>
+   <input type="range" id="volSlider" min="0" max="100" value="88" />
+   <div class="sec-h" style="margin-top:3px;"><span>3D Space / Reverb</span><b id="spaceLbl">62%</b></div>
+   <input type="range" id="spaceSlider" min="0" max="100" value="62" />
+  </div>
+
+  <div class="sec">
+   <div class="sec-h"><span>Tempo &amp; Scale</span><b id="bpmLbl">AUTO (78)</b></div>
+   <div style="display:flex;gap:6px;align-items:center;">
+    <input type="range" id="bpmSlider" min="52" max="176" value="78" />
+    <button type="button" class="chip-btn active" id="bpmAutoBtn" style="padding:6px 9px;">AUTO</button>
+   </div>
+   <div class="grid-2" style="margin-top:4px;">
+    <select id="selScale" aria-label="Scale">
+     <option value="minor">Natural Minor</option>
+     <option value="dorian">Dorian</option>
+     <option value="pentatonic">Pentatonic</option>
+     <option value="hirajoshi">Hirajoshi</option>
+     <option value="lydian">Lydian</option>
+     <option value="phrygian">Phrygian</option>
+    </select>
+    <select id="selRoot" aria-label="Root Note">
+     <option value="45">A (Deep)</option>
+     <option value="48" selected>C (Warm)</option>
+     <option value="50">D (Open)</option>
+     <option value="52">E (Lush)</option>
+     <option value="53">F (Sub)</option>
+     <option value="55">G (Bright)</option>
+    </select>
+   </div>
+  </div>
+
+  <div class="sec">
+   <div class="sec-h"><span>5-Band Graphic EQ</span><b id="eqLbl">STUDIO HP</b></div>
+   <div class="grid-3" id="eqPresetGrid">
+    <button type="button" class="chip-btn" data-eq="flat">Flat</button>
+    <button type="button" class="chip-btn active" data-eq="headphones">Studio HP</button>
+    <button type="button" class="chip-btn" data-eq="deepsub">Deep Sub</button>
+    <button type="button" class="chip-btn" data-eq="airy">Airy 3D</button>
+    <button type="button" class="chip-btn" data-eq="warm">Warm Dub</button>
+    <button type="button" class="chip-btn" data-eq="club">Club Punch</button>
+   </div>
+   <div class="eq-box">
+    <div class="eq-col"><span class="eq-db" id="eqDb0">+2</span><div class="eq-vw"><input type="range" class="eq-vs" data-band="0" min="-12" max="12" step="0.5" value="2" /></div><span class="eq-hz">60Hz</span></div>
+    <div class="eq-col"><span class="eq-db" id="eqDb1">-1.5</span><div class="eq-vw"><input type="range" class="eq-vs" data-band="1" min="-12" max="12" step="0.5" value="-1.5" /></div><span class="eq-hz">250Hz</span></div>
+    <div class="eq-col"><span class="eq-db" id="eqDb2">0</span><div class="eq-vw"><input type="range" class="eq-vs" data-band="2" min="-12" max="12" step="0.5" value="0" /></div><span class="eq-hz">1kHz</span></div>
+    <div class="eq-col"><span class="eq-db" id="eqDb3">+1.5</span><div class="eq-vw"><input type="range" class="eq-vs" data-band="3" min="-12" max="12" step="0.5" value="1.5" /></div><span class="eq-hz">4kHz</span></div>
+    <div class="eq-col"><span class="eq-db" id="eqDb4">+2.5</span><div class="eq-vw"><input type="range" class="eq-vs" data-band="4" min="-12" max="12" step="0.5" value="2.5" /></div><span class="eq-hz">12kHz</span></div>
+   </div>
+  </div>
+
+  <div class="sec">
+   <div class="sec-h"><span>Visual Theme</span><b id="palLbl">SUNSET MIRAGE</b></div>
+   <div class="grid-3" id="palGrid">
+    <button type="button" class="chip-btn active" data-pal="0">Sunset</button>
+    <button type="button" class="chip-btn" data-pal="1">Biolum</button>
+    <button type="button" class="chip-btn" data-pal="2">Nebula</button>
+    <button type="button" class="chip-btn" data-pal="3">Emerald</button>
+    <button type="button" class="chip-btn" data-pal="4">Crimson</button>
+    <button type="button" class="chip-btn" data-pal="5">Ivory Day</button>
+   </div>
+  </div>
+ </aside>
+
+ <div id="blindOverlay" role="button" tabindex="0">
+  <div class="blind-txt">OLED BLIND MODE · PURE 3D BINAURAL AUDIO<br>Tap anywhere to restore visuals</div>
+ </div>
+ <div id="toast"></div>
+
+ <script src="./priovex-core.js?v=0.12" data-pvx-app="pg-resonance"></script>
+ <script>
     (() => {
       'use strict';
       const IS_HUB = false;
@@ -2455,6 +2456,47 @@
       requestAnimationFrame(frame);
     })();
   </script>
+
+
+<style>
+ #pvxStudioVocalBtn {
+  position: fixed; bottom: max(12px, env(safe-area-inset-bottom)); left: 12px; z-index: 99982;
+  appearance: none; border: 1px solid rgba(56, 189, 248, 0.44); background: rgba(9, 15, 28, 0.92);
+  color: #e2f3ff; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 11px; font-weight: 800; padding: 6px 12px; border-radius: 999px; cursor: pointer;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45); touch-action: manipulation;
+ }
+ #pvxStudioVocalBtn.on { background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(168, 85, 247, 0.28)); border-color: #7dd3fc; color: #fff; }
+</style>
+<button type="button" id="pvxStudioVocalBtn" aria-pressed="false" title="Toggle natural genre-matched vocals">&#127908; Vocals: OFF</button>
+<script>
+(() => {
+  "use strict";
+  let vAc = null, vEng = null, vOn = false;
+  const btn = document.getElementById("pvxStudioVocalBtn");
+  if (!btn) return;
+  const NOTES = [50, 52, 55, 57, 60, 62, 64];
+  let idx = 0;
+  btn.addEventListener("click", () => {
+    if (!window.PRIOVEX_VEXORA || !window.PRIOVEX_VEXORA.createVocalEngine) return;
+    if (!vAc) {
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      vAc = new AC({ latencyHint: "interactive" });
+      vEng = window.PRIOVEX_VEXORA.createVocalEngine(vAc, vAc.destination, "soul");
+    }
+    if (vAc.state === "suspended" || vAc.state === "interrupted") vAc.resume().catch(() => {});
+    vOn = !vOn;
+    vEng.setEnabled(vOn, () => {
+      const m = NOTES[(idx++) % NOTES.length];
+      return { midi: m };
+    });
+    btn.classList.toggle("on", vOn);
+    btn.setAttribute("aria-pressed", String(vOn));
+    btn.innerHTML = vOn ? "&#127908; Vocals: ON" : "&#127908; Vocals: OFF";
+    if (window.PRIOVEX_HAPTICS) window.PRIOVEX_HAPTICS.trigger("tap");
+  });
+})();
+</script>
 
 </body>
 </html>

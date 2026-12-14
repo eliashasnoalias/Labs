@@ -5,140 +5,140 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <meta name="theme-color" content="#050814" />
 <title>AETHER — 3D Hyperspace Flight | PRIOVEX | LABS</title>
-<meta name="description" content="Pilot a 3D Delta Craft through multi-level LUMAVEX™ v0.021 cosmic warp tunnels, ignite Turbo Starry Dust, ride VEXORA™ v0.021 rhythms, and climb the PRIOVEX Sitewide High Score Leaderboard." />
+<meta name="description" content="Pilot a 3D Delta Craft through multi-level v0.021 cosmic warp tunnels, ignite Turbo Starry Dust, ride v0.021 rhythms, and climb the PRIOVEX Sitewide High Score Leaderboard." />
 <link rel="canonical" href="https://labs.priovex.app/game-aether.html" />
 <link rel="icon" type="image/png" href="./favicon.png" />
 <style>
-  :root {
-    --bg: #050814; --panel: rgba(8, 13, 26, 0.90); --border: rgba(56, 189, 248, 0.32);
-    --ink: #f8fafc; --muted: #94a3b8; --cyan: #22d3ee; --gold: #f5a642; --violet: #c084fc; --rose: #fb7185;
-    --font: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
-    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
-  html, body { width: 100%; height: 100%; height: 100dvh; overflow: hidden; background: var(--bg); color: var(--ink); font-family: var(--font); touch-action: none; }
-  #aetherCanvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 1; touch-action: none; cursor: crosshair; }
+ :root {
+  --bg: #050814; --panel: rgba(8, 13, 26, 0.90); --border: rgba(56, 189, 248, 0.32);
+  --ink: #f8fafc; --muted: #94a3b8; --cyan: #22d3ee; --gold: #f5a642; --violet: #c084fc; --rose: #fb7185;
+  --font: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+ }
+ * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
+ html, body { width: 100%; height: 100%; height: 100dvh; overflow: hidden; background: var(--bg); color: var(--ink); font-family: var(--font); touch-action: none; }
+ #aetherCanvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 1; touch-action: none; cursor: crosshair; }
 
-  /* Compact Integrated Top HUD */
-  .top-hud {
-    position: fixed; top: max(8px, env(safe-area-inset-top)); left: 10px; right: 10px; z-index: 25;
-    display: flex; align-items: center; justify-content: space-between; gap: 6px;
-    padding: 6px 10px; border-radius: 13px; background: var(--panel); border: 1px solid var(--border);
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48);
-  }
-  .hud-l { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-  .hud-l img { height: 22px; width: auto; display: block; }
-  .g-title { font-family: var(--mono); font-size: 12px; font-weight: 900; letter-spacing: 0.16em; color: var(--cyan); }
-  .hud-r { display: flex; align-items: center; gap: 5px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  .hud-r::-webkit-scrollbar { display: none; }
-  .hud-r > * { flex-shrink: 0; }
-  .chip {
-    display: inline-flex; align-items: baseline; gap: 4px; padding: 3px 8px; border-radius: 999px;
-    background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(255, 255, 255, 0.10);
-    font-family: var(--mono); font-size: 10px; color: var(--muted); white-space: nowrap;
-  }
-  .chip strong { color: #fff; font-size: 12px; }
-  .chip.lvl strong { color: var(--violet); }
-  .chip.combo strong { color: var(--gold); }
-  .hbtn {
-    appearance: none; border: 1px solid var(--border); background: rgba(12, 22, 42, 0.94);
-    color: var(--ink); font-size: 10.5px; font-weight: 700; height: 28px; padding: 0 9px; border-radius: 999px;
-    cursor: pointer; white-space: nowrap; touch-action: manipulation;
-  }
-  .hbtn:hover { border-color: var(--cyan); color: #fff; }
-  .hbtn.on { background: rgba(34, 211, 238, 0.22); border-color: var(--cyan); color: #e0f2fe; }
-  .hbtn.rec { border-color: rgba(251, 113, 133, 0.55); color: #fecdd3; }
+ /* Compact Integrated Top HUD */
+ .top-hud {
+  position: fixed; top: max(8px, env(safe-area-inset-top)); left: 10px; right: 10px; z-index: 25;
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  padding: 6px 10px; border-radius: 13px; background: var(--panel); border: 1px solid var(--border);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48);
+ }
+ .hud-l { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+ .hud-l img { height: 22px; width: auto; display: block; }
+ .g-title { font-family: var(--mono); font-size: 12px; font-weight: 900; letter-spacing: 0.16em; color: var(--cyan); }
+ .hud-r { display: flex; align-items: center; gap: 5px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+ .hud-r::-webkit-scrollbar { display: none; }
+ .hud-r > * { flex-shrink: 0; }
+ .chip {
+  display: inline-flex; align-items: baseline; gap: 4px; padding: 3px 8px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(255, 255, 255, 0.10);
+  font-family: var(--mono); font-size: 10px; color: var(--muted); white-space: nowrap;
+ }
+ .chip strong { color: #fff; font-size: 12px; }
+ .chip.lvl strong { color: var(--violet); }
+ .chip.combo strong { color: var(--gold); }
+ .hbtn {
+  appearance: none; border: 1px solid var(--border); background: rgba(12, 22, 42, 0.94);
+  color: var(--ink); font-size: 10.5px; font-weight: 700; height: 28px; padding: 0 9px; border-radius: 999px;
+  cursor: pointer; white-space: nowrap; touch-action: manipulation;
+ }
+ .hbtn:hover { border-color: var(--cyan); color: #fff; }
+ .hbtn.on { background: rgba(34, 211, 238, 0.22); border-color: var(--cyan); color: #e0f2fe; }
+ .hbtn.rec { border-color: rgba(251, 113, 133, 0.55); color: #fecdd3; }
 
-  /* Bottom Flight Deck (Shields + Turbo Starry Dust + Phase Drop) */
-  .flight-dock {
-    position: fixed; left: 50%; bottom: max(10px, env(safe-area-inset-bottom)); transform: translateX(-50%);
-    z-index: 25; display: flex; align-items: center; gap: 8px; padding: 6px 11px; border-radius: 999px;
-    background: var(--panel); border: 1px solid var(--border); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.56);
-    max-width: calc(100vw - 16px);
-  }
-  .shields { font-family: var(--mono); font-size: 11px; color: var(--cyan); letter-spacing: 0.1em; white-space: nowrap; }
-  .act-btn {
-    appearance: none; border: 1px solid rgba(56, 189, 248, 0.45); background: rgba(56, 189, 248, 0.14);
-    color: #e2f3ff; font-family: var(--mono); font-size: 10.5px; font-weight: 800; letter-spacing: 0.06em;
-    padding: 6px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap; touch-action: none;
-  }
-  .act-btn.turbo-on {
-    background: linear-gradient(135deg, #f5a642, #ec4899); border-color: #fef08a; color: #050814;
-    box-shadow: 0 0 20px rgba(245, 166, 66, 0.58);
-  }
-  .act-btn.drop-ready {
-    background: linear-gradient(135deg, #22d3ee, #a855f7); border-color: #f3e8ff; color: #040814;
-    box-shadow: 0 0 18px rgba(34, 211, 238, 0.55);
-  }
-  .bar-track { width: 74px; height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.10); overflow: hidden; }
-  #dropFill { width: 0%; height: 100%; background: linear-gradient(90deg, #22d3ee, #c084fc, #f5a642); }
-  .seed-mini { font-family: var(--mono); font-size: 9.5px; color: var(--muted); white-space: nowrap; }
+ /* Bottom Flight Deck (Shields + Turbo Starry Dust + Phase Drop) */
+ .flight-dock {
+  position: fixed; left: 50%; bottom: max(10px, env(safe-area-inset-bottom)); transform: translateX(-50%);
+  z-index: 25; display: flex; align-items: center; gap: 8px; padding: 6px 11px; border-radius: 999px;
+  background: var(--panel); border: 1px solid var(--border); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.56);
+  max-width: calc(100vw - 16px);
+ }
+ .shields { font-family: var(--mono); font-size: 11px; color: var(--cyan); letter-spacing: 0.1em; white-space: nowrap; }
+ .act-btn {
+  appearance: none; border: 1px solid rgba(56, 189, 248, 0.45); background: rgba(56, 189, 248, 0.14);
+  color: #e2f3ff; font-family: var(--mono); font-size: 10.5px; font-weight: 800; letter-spacing: 0.06em;
+  padding: 6px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap; touch-action: none;
+ }
+ .act-btn.turbo-on {
+  background: linear-gradient(135deg, #f5a642, #ec4899); border-color: #fef08a; color: #050814;
+  box-shadow: 0 0 20px rgba(245, 166, 66, 0.58);
+ }
+ .act-btn.drop-ready {
+  background: linear-gradient(135deg, #22d3ee, #a855f7); border-color: #f3e8ff; color: #040814;
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.55);
+ }
+ .bar-track { width: 74px; height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.10); overflow: hidden; }
+ #dropFill { width: 0%; height: 100%; background: linear-gradient(90deg, #22d3ee, #c084fc, #f5a642); }
+ .seed-mini { font-family: var(--mono); font-size: 9.5px; color: var(--muted); white-space: nowrap; }
 
-  /* Sector / Level Up Center Banner */
-  #sectorBanner {
-    position: fixed; top: 68px; left: 50%; transform: translateX(-50%) scale(0.92); z-index: 30;
-    padding: 7px 18px; border-radius: 999px; background: rgba(6, 12, 26, 0.88);
-    border: 1px solid rgba(245, 166, 66, 0.65); color: #fef08a;
-    font-family: var(--mono); font-size: 11.5px; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase;
-    opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease;
-  }
-  #sectorBanner.show { opacity: 1; transform: translateX(-50%) scale(1); }
+ /* Sector / Level Up Center Banner */
+ #sectorBanner {
+  position: fixed; top: 68px; left: 50%; transform: translateX(-50%) scale(0.92); z-index: 30;
+  padding: 7px 18px; border-radius: 999px; background: rgba(6, 12, 26, 0.88);
+  border: 1px solid rgba(245, 166, 66, 0.65); color: #fef08a;
+  font-family: var(--mono); font-size: 11.5px; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase;
+  opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease;
+ }
+ #sectorBanner.show { opacity: 1; transform: translateX(-50%) scale(1); }
 
-  /* Translucent Start / Finish Overlay (Live 3D Tunnel Renders Behind It on Frame 0!) */
-  .overlay {
-    position: fixed; inset: 0; z-index: 40; display: flex; align-items: center; justify-content: center;
-    padding: 18px; background: radial-gradient(circle at 50% 45%, rgba(6, 14, 30, 0.26), rgba(4, 7, 16, 0.68));
-    transition: opacity 0.28s ease, visibility 0.28s ease;
-  }
-  .overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-  .panel {
-    width: min(460px, 100%); padding: 24px 22px 20px; border-radius: 22px;
-    background: rgba(8, 13, 26, 0.86); border: 1px solid rgba(56, 189, 248, 0.42);
-    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.68); text-align: center;
-    display: flex; flex-direction: column; align-items: center; gap: 12px;
-  }
-  .panel h1 {
-    font-size: clamp(28px, 6.5vw, 44px); font-weight: 900; letter-spacing: 0.2em; line-height: 1.05;
-    background: linear-gradient(90deg, #fff8e7 0%, #22d3ee 48%, #c084fc 100%);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
-  .panel p { font-size: 13px; color: #cbd5e1; line-height: 1.5; max-width: 40ch; }
-  .eng-row { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
-  .cta-row { display: flex; gap: 8px; width: 100%; }
-  .cta-main {
-    flex: 1.5; height: 46px; border-radius: 13px; border: none; cursor: pointer;
-    background: linear-gradient(135deg, #22d3ee, #0ea5e9 55%, #a855f7); color: #040a14;
-    font-family: var(--mono); font-size: 13.5px; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase;
-    box-shadow: 0 10px 28px rgba(34, 211, 238, 0.38);
-  }
-  .cta-sub {
-    flex: 1; height: 46px; border-radius: 13px; border: 1px solid rgba(245, 166, 66, 0.5);
-    background: rgba(245, 166, 66, 0.14); color: #fde68a;
-    font-family: var(--mono); font-size: 11.5px; font-weight: 800; cursor: pointer;
-  }
-  .seed-box { font-family: var(--mono); font-size: 10.5px; color: #7dd3fc; }
-  .end-grid {
-    display: none; width: 100%; grid-template-columns: repeat(4, 1fr); gap: 6px;
-    padding: 9px; border-radius: 12px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.09);
-    font-family: var(--mono);
-  }
-  .end-grid.show { display: grid; }
-  .end-grid span { display: block; font-size: 8.5px; color: var(--muted); }
-  .end-grid strong { font-size: 14px; color: #fff; }
+ /* Translucent Start / Finish Overlay (Live 3D Tunnel Renders Behind It on Frame 0!) */
+ .overlay {
+  position: fixed; inset: 0; z-index: 40; display: flex; align-items: center; justify-content: center;
+  padding: 18px; background: radial-gradient(circle at 50% 45%, rgba(6, 14, 30, 0.26), rgba(4, 7, 16, 0.68));
+  transition: opacity 0.28s ease, visibility 0.28s ease;
+ }
+ .overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+ .panel {
+  width: min(460px, 100%); padding: 24px 22px 20px; border-radius: 22px;
+  background: rgba(8, 13, 26, 0.86); border: 1px solid rgba(56, 189, 248, 0.42);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.68); text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+ }
+ .panel h1 {
+  font-size: clamp(28px, 6.5vw, 44px); font-weight: 900; letter-spacing: 0.2em; line-height: 1.05;
+  background: linear-gradient(90deg, #fff8e7 0%, #22d3ee 48%, #c084fc 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+ }
+ .panel p { font-size: 13px; color: #cbd5e1; line-height: 1.5; max-width: 40ch; }
+ .eng-row { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+ .cta-row { display: flex; gap: 8px; width: 100%; }
+ .cta-main {
+  flex: 1.5; height: 46px; border-radius: 13px; border: none; cursor: pointer;
+  background: linear-gradient(135deg, #22d3ee, #0ea5e9 55%, #a855f7); color: #040a14;
+  font-family: var(--mono); font-size: 13.5px; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase;
+  box-shadow: 0 10px 28px rgba(34, 211, 238, 0.38);
+ }
+ .cta-sub {
+  flex: 1; height: 46px; border-radius: 13px; border: 1px solid rgba(245, 166, 66, 0.5);
+  background: rgba(245, 166, 66, 0.14); color: #fde68a;
+  font-family: var(--mono); font-size: 11.5px; font-weight: 800; cursor: pointer;
+ }
+ .seed-box { font-family: var(--mono); font-size: 10.5px; color: #7dd3fc; }
+ .end-grid {
+  display: none; width: 100%; grid-template-columns: repeat(4, 1fr); gap: 6px;
+  padding: 9px; border-radius: 12px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.09);
+  font-family: var(--mono);
+ }
+ .end-grid.show { display: grid; }
+ .end-grid span { display: block; font-size: 8.5px; color: var(--muted); }
+ .end-grid strong { font-size: 14px; color: #fff; }
 
-  #toast {
-    position: fixed; top: 54px; left: 50%; transform: translateX(-50%) translateY(-8px); z-index: 60;
-    background: var(--panel); border: 1px solid var(--cyan); color: #fff; padding: 6px 14px; border-radius: 999px;
-    font-size: 11px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s;
-  }
-  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+ #toast {
+  position: fixed; top: 54px; left: 50%; transform: translateX(-50%) translateY(-8px); z-index: 60;
+  background: var(--panel); border: 1px solid var(--cyan); color: #fff; padding: 6px 14px; border-radius: 999px;
+  font-size: 11px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s;
+ }
+ #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-  @media (max-width: 720px) {
-    .top-hud { padding: 5px 8px; }
-    .g-title, .seed-mini { display: none; }
-    .hbtn { height: 26px; padding: 0 7px; font-size: 10px; }
-    .bar-track { width: 52px; }
-  }
+ @media (max-width: 720px) {
+  .top-hud { padding: 5px 8px; }
+  .g-title, .seed-mini { display: none; }
+  .hbtn { height: 26px; padding: 0 7px; font-size: 10px; }
+  .bar-track { width: 52px; }
+ }
 </style>
 </head>
 <body>
@@ -148,54 +148,52 @@
 <div id="toast" role="status" aria-live="polite"></div>
 
 <header class="top-hud">
-  <div class="hud-l">
-    <a href="./index.html" target="_top" title="PRIOVEX | LABS Home"><img data-pvx-logo="wide" src="./priovex-logo-wide.webp" alt="PRIOVEX | LABS" /></a>
-    <span class="g-title">AETHER</span>
-  </div>
-  <div class="hud-r">
-    <span class="chip"><span data-i18n="lbl_score">SCORE</span> <strong id="scVal">0</strong></span>
-    <span class="chip lvl"><span data-i18n="lbl_level">LVL</span> <strong id="lvVal">1</strong></span>
-    <span class="chip combo"><span data-i18n="lbl_combo">COMBO</span> <strong id="cbVal">x1</strong></span>
-    <span class="chip"><span data-i18n="lbl_best">BEST</span> <strong id="bsVal">0</strong></span>
-    <button type="button" id="audioBtn" class="hbtn on">Audio: ON</button>
-    <button type="button" id="seedBtn" class="hbtn" title="Roll Fresh VEXORA™ + LUMAVEX™ v0.021 Seed">&#8635; Seed</button>
-    <button type="button" id="recBtn" class="hbtn rec">&#9679; Rec</button>
-    <div id="priovexCoreSlot"></div>
-  </div>
+ <div class="hud-l">
+  <a href="./index.html" target="_top" title="PRIOVEX | LABS Home"><img data-pvx-logo="wide" src="./priovex-logo-wide.webp" alt="PRIOVEX | LABS" /></a>
+  <span class="g-title">AETHER</span>
+ </div>
+ <div class="hud-r">
+  <span class="chip"><span data-i18n="lbl_score">SCORE</span> <strong id="scVal">0</strong></span>
+  <span class="chip lvl"><span data-i18n="lbl_level">LVL</span> <strong id="lvVal">1</strong></span>
+  <span class="chip combo"><span data-i18n="lbl_combo">COMBO</span> <strong id="cbVal">x1</strong></span>
+  <span class="chip"><span data-i18n="lbl_best">BEST</span> <strong id="bsVal">0</strong></span>
+  <button type="button" id="pauseBtn" class="hbtn" title="Instant Pause (P)">&#9646;&#9646; Pause</button>
+  <button type="button" id="audioBtn" class="hbtn on">Audio: ON</button>
+  <button type="button" id="seedBtn" class="hbtn" title="Roll Fresh Audio & Visuals v0.021 Seed">&#127922; Shuffle</button>
+  <button type="button" id="recBtn" class="hbtn rec">&#9679; Rec</button>
+  <div id="priovexCoreSlot"></div>
+ </div>
 </header>
 
 <div class="flight-dock" aria-label="Aether Flight Controls">
-  <span class="shields" id="shieldEl">SHIELD ◆◆◆</span>
-  <button type="button" id="turboBtn" class="act-btn" title="Hold for Turbo Starry Dust (Shift)">&#9889; TURBO</button>
-  <button type="button" id="dropBtn" class="act-btn" title="Fire Phase Drop at 100% (Space / Double-Tap)">DROP 0%</button>
-  <div class="bar-track"><div id="dropFill"></div></div>
-  <span class="seed-mini" id="seedMini">VXR / LMX</span>
+ <span class="shields" id="shieldEl">SHIELD ◆◆◆</span>
+ <button type="button" id="turboBtn" class="act-btn" title="Hold for Turbo Starry Dust (Shift)">&#9889; TURBO</button>
+ <button type="button" id="dropBtn" class="act-btn" title="Fire Phase Drop at 100% (Space / Double-Tap)">DROP 0%</button>
+ <div class="bar-track"><div id="dropFill"></div></div>
+ <span class="seed-mini" id="seedMini">SHUFFLE</span>
 </div>
 
 <section id="overlay" class="overlay" aria-label="Aether Launch">
-  <div class="panel">
-    <div class="eng-row">
-      <span class="vexora-badge-pill" data-vexora-info role="button" tabindex="0"><span class="vx-kicker">AUDIO .021</span><span class="vx-name">VEXORA&trade;</span><span class="vexora-q-btn" aria-hidden="true">?</span></span>
-      <span class="lumavex-badge-pill" data-lumavex-info role="button" tabindex="0"><span class="lx-kicker">VISUALS .021</span><span class="lx-name">LUMAVEX&trade;</span><span class="lumavex-q-btn" aria-hidden="true">?</span></span>
-    </div>
-    <h1 id="ovTitle">AETHER</h1>
-    <p id="ovDesc">Thread luminous 3D Harmonic Rings, skim past Fracture Barriers for Graze multipliers, hold TURBO to ignite hyperspace Starry Dust, and climb 8+ cosmic sectors.</p>
-    <div class="end-grid" id="endGrid">
-      <div><span>SCORE</span><strong id="eSc">0</strong></div>
-      <div><span>LEVEL</span><strong id="eLv">1</strong></div>
-      <div><span>MAX COMBO</span><strong id="eCb">x1</strong></div>
-      <div><span>BEST</span><strong id="eBs">0</strong></div>
-    </div>
-    <div class="seed-box" id="seedReadout">VEXORA™ v0.021 + LUMAVEX™ v0.021 Ready</div>
-    <div class="cta-row">
-      <button type="button" id="startBtn" class="cta-main">&#9654; Launch Flight</button>
-      <button type="button" class="cta-sub" data-pvx-scores="aether">&#127942; Scores</button>
-    </div>
-    <div style="font-size:10.5px;color:var(--muted);">Drag / WASD / Arrows to bank &middot; Hold TURBO or Shift for Starry Dust &middot; Best with headphones</div>
+ <div class="panel">
+  
+  <h1 id="ovTitle">AETHER</h1>
+  <p id="ovDesc">Thread luminous 3D Harmonic Rings, skim past Fracture Barriers for Graze multipliers, hold TURBO to ignite hyperspace Starry Dust, and climb 8+ cosmic sectors.</p>
+  <div class="end-grid" id="endGrid">
+   <div><span>SCORE</span><strong id="eSc">0</strong></div>
+   <div><span>LEVEL</span><strong id="eLv">1</strong></div>
+   <div><span>MAX COMBO</span><strong id="eCb">x1</strong></div>
+   <div><span>BEST</span><strong id="eBs">0</strong></div>
   </div>
+  <div class="seed-box" id="seedReadout">Audio & Visual World Ready</div>
+  <div class="cta-row">
+   <button type="button" id="startBtn" class="cta-main">&#9654; Launch Flight</button>
+   <button type="button" class="cta-sub" data-pvx-scores="aether">&#127942; Scores</button>
+  </div>
+  <div style="font-size:10.5px;color:var(--muted);">Drag / WASD / Arrows to bank &middot; Hold TURBO or Shift for Starry Dust &middot; Best with headphones</div>
+ </div>
 </section>
 
-<script src="./priovex-core.js?v=0.11" data-pvx-app="aether"></script>
+<script src="./priovex-core.js?v=0.12" data-pvx-app="aether"></script>
 <script>
 (() => {
   "use strict";
@@ -211,13 +209,13 @@
     { name: "SINGULARITY PRIME",  sides: 8,  speedBase: 132, threshold: 13200 }
   ];
 
-  // VEXORA™ v0.021 Adaptive Session
+  //  v0.021 Adaptive Session
   const vexora = window.PRIOVEX_VEXORA.createSession({ scope: "aether" });
   let lxSeed = window.PRIOVEX_LUMAVEX.createSeed();
   const starryDust = window.PRIOVEX_LUMAVEX.createStarfield(240);
 
   const st = {
-    running: false,
+    running: false, paused: false,
     score: 0,
     level: 1,
     combo: 1,
@@ -251,9 +249,9 @@
 
   function syncSeedLabels() {
     const g = vexora.getGenome();
-    const txt = `${g.rootName} ${g.mode.name} · ${g.rhythm.name} (${g.bpm} BPM) · ${lxSeed.harmony} [${lxSeed.hash}]`;
+    const txt = `${g.rootName} ${g.mode.name} · ${g.rhythm.name} (${g.bpm} BPM) · ${lxSeed.harmony}`;
     document.getElementById("seedReadout").textContent = txt;
-    document.getElementById("seedMini").textContent = `${g.bpm} BPM · ${lxSeed.hash}`;
+    document.getElementById("seedMini").textContent = `${g.bpm} BPM · ${lxSeed.harmony}`;
   }
 
   function rerollAll(silent) {
@@ -262,7 +260,7 @@
     syncSeedLabels();
     if (!silent) {
       const g = vexora.getGenome();
-      showToast(`VEXORA™ ${g.rhythm.name} (${g.bpm}) · LUMAVEX™ ${lxSeed.harmony}`);
+      showToast(` ${g.rhythm.name} (${g.bpm}) ·  ${lxSeed.harmony}`);
     }
   }
 
@@ -371,7 +369,7 @@
     });
     document.getElementById("ovTitle").textContent = res.isNewBest ? "NEW RECORD!" : "FLIGHT COMPLETE";
     document.getElementById("ovDesc").textContent = res.isNewBest
-      ? `Rank #${res.rank} saved to the PRIOVEX Sitewide Leaderboard! Ready for a brand-new VEXORA™ + LUMAVEX™ sector.`
+      ? `Rank #${res.rank} saved to the PRIOVEX Sitewide Leaderboard! Ready for a brand-new Audio & Visuals sector.`
       : `Reached Sector ${st.level} (${getSector(st.level).name}). Every launch rolls a fresh music & visual universe.`;
     document.getElementById("eSc").textContent = Math.round(st.score).toLocaleString();
     document.getElementById("eLv").textContent = String(st.level);
@@ -410,7 +408,8 @@
   function renderFrame(now) {
     if (document.hidden) { rafId = null; return; }
     rafId = requestAnimationFrame(renderFrame);
-    const dt = lastTs ? Math.min(0.05, (now - lastTs) / 1000) : 0.016;
+    if (st.paused) { lastTs = now; return; }
+    const dt = window.PRIOVEX_PHYSICS ? window.PRIOVEX_PHYSICS.clampDt(lastTs ? (now - lastTs) / 1000 : 0.016) : 0.016;
     lastTs = now;
     st.time += dt;
 
@@ -724,7 +723,22 @@
   const endTurbo = () => { st.turboHeld = false; syncHud(); };
   tb.addEventListener("pointerup", endTurbo); tb.addEventListener("pointercancel", endTurbo); tb.addEventListener("pointerleave", endTurbo);
 
-  document.getElementById("startBtn").addEventListener("click", startFlight);
+  document.getElementById("startBtn").addEventListener("click", () => { st.paused = false; startFlight(); });
+
+  function setPaused(p) {
+    if (!st.running) return;
+    st.paused = !!p;
+    vexora.setPaused(st.paused);
+    const pb = document.getElementById("pvxPauseBackdrop"), btn = document.getElementById("pauseBtn");
+    if (pb) pb.style.display = st.paused ? "flex" : "none";
+    if (btn) { btn.innerHTML = st.paused ? "&#9654; Resume" : "&#9646;&#9646; Pause"; btn.classList.toggle("on", st.paused); }
+    window.PRIOVEX_HAPTICS.trigger("pause");
+  }
+  document.getElementById("pauseBtn").addEventListener("click", () => setPaused(!st.paused));
+  document.getElementById("pvxResumeBtn").addEventListener("click", () => setPaused(false));
+  document.getElementById("pvxRestartBtn").addEventListener("click", () => { setPaused(false); rerollAll(true); startFlight(); });
+  window.addEventListener("keydown", (e) => { if ((e.key === "p" || e.key === "P" || e.key === "Escape") && st.running) { e.preventDefault(); setPaused(!st.paused); } });
+
   document.getElementById("dropBtn").addEventListener("click", firePhaseDrop);
   document.getElementById("seedBtn").addEventListener("click", () => rerollAll(false));
   document.getElementById("audioBtn").addEventListener("click", (e) => {
@@ -749,5 +763,16 @@
   rafId = requestAnimationFrame(renderFrame);
 })();
 </script>
+
+<div id="pvxPauseBackdrop" style="position:fixed;inset:0;z-index:85;background:rgba(4,7,16,0.74);display:none;align-items:center;justify-content:center;padding:18px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+ <div style="width:min(360px,100%);background:rgba(9,14,26,0.96);border:1px solid rgba(56,189,248,0.45);border-radius:18px;padding:22px;text-align:center;color:#f8fafc;box-shadow:0 24px 60px rgba(0,0,0,0.75);display:flex;flex-direction:column;gap:12px;">
+  <div style="font-family:ui-monospace,monospace;font-size:10px;color:#38bdf8;letter-spacing:0.16em;">PAUSED</div>
+  <h2 style="font-size:24px;font-weight:900;letter-spacing:0.12em;">GAME PAUSED</h2>
+  <button type="button" id="pvxResumeBtn" style="height:44px;border-radius:12px;border:none;background:linear-gradient(135deg,#22d3ee,#0ea5e9);color:#04101d;font-weight:900;font-size:13px;cursor:pointer;">&#9654; Resume</button>
+  <button type="button" id="pvxRestartBtn" style="height:40px;border-radius:12px;border:1px solid rgba(56,189,248,0.4);background:rgba(56,189,248,0.12);color:#e2f3ff;font-weight:700;font-size:12px;cursor:pointer;">&#127922; Shuffle &amp; Restart</button>
+  <button type="button" data-pvx-exit="./games.html" style="height:38px;border-radius:12px;border:1px solid rgba(251,113,133,0.5);background:rgba(88,16,34,0.6);color:#ffe4e6;font-weight:700;font-size:12px;cursor:pointer;">&#10005; Exit to Games</button>
+ </div>
+</div>
+
 </body>
 </html>

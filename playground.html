@@ -28,10 +28,10 @@
     .hp-note { font-size:11px; color:var(--muted); opacity:0.8; }
     h1 { font-size:clamp(26px,5vw,42px); margin:10px 0 8px; }
     h1 span { color:var(--accent); }
-    .pg-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:15px; margin-top:16px; }
+    .pg-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(255px,1fr)); gap:15px; margin-top:16px; }
     .pg-card { background:var(--surface); border:1px solid var(--border); border-radius:16px; overflow:hidden; display:flex; flex-direction:column; transition:transform 0.16s ease, border-color 0.16s ease; }
     .pg-card:hover { transform:translateY(-2px); border-color:var(--border-hi); }
-    .pg-vis { position:relative; height:142px; background:#040710; border-bottom:1px solid var(--border); display:block; text-decoration:none; }
+    .pg-vis { position:relative; height:126px; background:#040710; border-bottom:1px solid var(--border); display:block; text-decoration:none; }
     .pg-vis canvas { width:100%; height:100%; display:block; }
     .pg-num { position:absolute; top:9px; left:9px; font-family:ui-monospace,monospace; font-size:10.5px; font-weight:800; padding:3px 8px; border-radius:999px; background:rgba(5,8,17,0.88); border:1px solid var(--border); }
     .pg-body { padding:14px 15px 15px; display:flex; flex-direction:column; gap:7px; flex:1; }
@@ -54,14 +54,15 @@
         <a href="./playground.html" class="nav-pill active" data-i18n="nav_pg">Playground (8)</a>
         <a href="./apps.html" class="nav-pill" data-i18n="nav_all">All Apps</a>
         <span id="priovexLangSlot"></span>
+        <button type="button" class="nav-pill" data-pvx-haptics="1" data-compact="1" title="Toggle Haptic Feedback">&#128243; ON</button>
         <button type="button" class="nav-pill" data-pvx-fullscreen title="Toggle Fullscreen">&#x26F6; Full</button>
         <button type="button" class="nav-pill exit" data-pvx-exit="./index.html" title="Exit to Home">&#10005; Exit</button>
       </nav>
     </header>
     <section class="hero">
       <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
-        <span class="vexora-badge-pill" data-vexora-info role="button" tabindex="0"><span class="vx-kicker">AUDIO .021</span><span class="vx-name">VEXORA&trade;</span><span class="vexora-q-btn" aria-hidden="true">?</span></span>
-        <span class="lumavex-badge-pill" data-lumavex-info role="button" tabindex="0"><span class="lx-kicker">VISUALS .021</span><span class="lx-name">LUMAVEX&trade;</span><span class="lumavex-q-btn" aria-hidden="true">?</span></span>
+        <span class="vexora-badge-pill" data-vexora-info role="button" tabindex="0"><span class="vx-kicker">AUDIO .031</span><span class="vx-name">VEXORA&trade;</span><span class="vexora-q-btn" aria-hidden="true">?</span></span>
+        <span class="lumavex-badge-pill" data-lumavex-info role="button" tabindex="0"><span class="lx-kicker">VISUALS .031</span><span class="lx-name">LUMAVEX&trade;</span><span class="lumavex-q-btn" aria-hidden="true">?</span></span>
         <span class="hp-note" data-i18n="hp_note">Best with headphones</span>
       </div>
       <h1>PRIOVEX <span data-i18n="sec_pg">Sound Playground</span></h1>
@@ -69,14 +70,14 @@
     </section>
     <section id="pgGrid" class="pg-grid" aria-label="Sound Playground Instruments"></section>
     <footer>
-      <span>&copy; 2026 PRIOVEX&trade; / PRIOVEX | LABS&trade; &middot; v0.11</span>
+      <span>&copy; 2026 PRIOVEX&trade; / PRIOVEX | LABS&trade; &middot; v0.12</span>
       <div style="display:flex;gap:12px;">
         <a href="./games.html" style="color:#a855f7;text-decoration:none;font-weight:700;" data-i18n="nav_games">Games (3)</a>
         <a href="./privacy.html" style="color:var(--muted);text-decoration:none;" data-i18n="lbl_privacy">Privacy</a>
       </div>
     </footer>
   </div>
-  <script src="./priovex-core.js?v=0.11" data-pvx-app="hub"></script>
+  <script src="./priovex-core.js?v=0.12" data-pvx-app="hub"></script>
   <script>
     (function () {
       "use strict";
@@ -91,9 +92,10 @@
         { num: "08", title: "SONIC ATLAS", kind: "Binaural Focus Mixer", file: "./pg-sonic-atlas.html", theme: "velvet", accent: "#10b981", accent2: "#38bdf8", desc: "Precision ambient focus soundscape mixing filtered pink rain, neutral sub-drone, and binaural bands." }
       ];
       const grid = document.getElementById("pgGrid");
-      ITEMS.forEach((it) => {
+      const rankedPg = window.PRIOVEX_RANK ? window.PRIOVEX_RANK.sortByHeat(ITEMS.map((x,i)=>({...x,id:x.title.toLowerCase().replace(/\s+/g,"-"),baseHeat:84+(i%5)*2}))) : ITEMS;
+      rankedPg.forEach((it, rIdx) => {
         const card = document.createElement("article"); card.className = "pg-card";
-        card.innerHTML = `<a class="pg-vis" href="${it.file}"><canvas></canvas><span class="pg-num" style="color:${it.accent};">${it.num}</span></a><div class="pg-body"><div style="font-size:10.5px;color:var(--accent);font-weight:700;text-transform:uppercase;">${it.kind}</div><h2 style="font-size:18px;">${it.title}</h2><p style="font-size:13px;color:var(--muted);">${it.desc}</p><a class="pg-cta" href="${it.file}">Launch ${it.title} &rarr;</a></div>`;
+        card.innerHTML = `<a class="pg-vis" href="${it.file}"><canvas></canvas><span class="pg-num" style="color:${it.accent};">#${rIdx + 1} &#128293; ${it._heat || 86}</span></a><div class="pg-body"><div style="font-size:10.5px;color:var(--accent);font-weight:700;text-transform:uppercase;">${it.kind}</div><h2 style="font-size:18px;">${it.title}</h2><p style="font-size:13px;color:var(--muted);">${it.desc}</p><a class="pg-cta" href="${it.file}">Launch ${it.title} &rarr;</a></div>`;
         grid.appendChild(card);
         if (window.PRIOVEX_PREVIEW) window.PRIOVEX_PREVIEW.attach(card.querySelector("canvas"), it.theme, it.accent, it.accent2);
       });

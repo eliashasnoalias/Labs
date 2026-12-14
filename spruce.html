@@ -8,153 +8,153 @@
 <meta name="description" content="Step inside the resonant amber soundbox of a concert cello with real-time physical modeling, 4 procedural stereo convolver rooms, 120Hz mono-sub mastering, touch string strumming, and universal HD recording." />
 <link rel="icon" type="image/png" href="./favicon.png" />
 <style>
-  :root {
-    --bg-deep: #0b0704;
-    --glass-bg: rgba(16, 10, 6, 0.94);
-    --glass-border: rgba(245, 185, 105, 0.28);
-    --amber: #f5a642;
-    --amber-bright: #ffd085;
-    --rose: #e05a47;
-    --teal: #49b6a8;
-    --text-main: #f7efe6;
-    --text-muted: #b5a392;
-    --radius: 14px;
-    --radius-sm: 9px;
-    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  }
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
-  html, body {
-    margin: 0; padding: 0; width: 100%; height: 100%; height: 100dvh;
-    overflow: hidden; background: var(--bg-deep); color: var(--text-main);
-    font-family: var(--font-sans); touch-action: manipulation;
-  }
-  #stage { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 1; touch-action: none; cursor: crosshair; }
+ :root {
+  --bg-deep: #0b0704;
+  --glass-bg: rgba(16, 10, 6, 0.94);
+  --glass-border: rgba(245, 185, 105, 0.28);
+  --amber: #f5a642;
+  --amber-bright: #ffd085;
+  --rose: #e05a47;
+  --teal: #49b6a8;
+  --text-main: #f7efe6;
+  --text-muted: #b5a392;
+  --radius: 14px;
+  --radius-sm: 9px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+ }
+ * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+ html, body {
+  margin: 0; padding: 0; width: 100%; height: 100%; height: 100dvh;
+  overflow: hidden; background: var(--bg-deep); color: var(--text-main);
+  font-family: var(--font-sans); touch-action: manipulation;
+ }
+ #stage { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 1; touch-action: none; cursor: crosshair; }
 
-  /* Start / Audio Unlock Overlay */
-  #unlock-overlay {
-    position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column;
-    align-items: center; justify-content: center;
-    background: radial-gradient(circle at 50% 42%, rgba(56, 30, 10, 0.90), rgba(9, 5, 2, 0.97));
-    padding: 24px; text-align: center; transition: opacity 0.45s ease, visibility 0.45s ease;
-  }
-  #unlock-overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-  .unlock-badge {
-    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
-    color: var(--amber-bright); border: 1px solid rgba(255, 208, 133, 0.45); padding: 6px 14px;
-    border-radius: 999px; margin-bottom: 16px; background: rgba(245, 166, 66, 0.14); font-weight: 700;
-  }
-  .unlock-title {
-    font-size: clamp(28px, 6vw, 52px); font-weight: 700; letter-spacing: 0.14em; margin: 0 0 12px 0;
-    background: linear-gradient(135deg, #fff5e6 0%, #f5b969 48%, #c96f1d 100%);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  }
-  .unlock-sub { max-width: 520px; font-size: 14px; line-height: 1.6; color: var(--text-muted); margin: 0 0 24px 0; }
-  .btn-enter {
-    appearance: none; border: 1px solid rgba(255, 208, 133, 0.6);
-    background: linear-gradient(135deg, rgba(245, 166, 66, 0.34), rgba(168, 86, 18, 0.54));
-    color: #fff8ee; font-size: 15px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
-    padding: 15px 34px; border-radius: 999px; cursor: pointer;
-    box-shadow: 0 10px 30px rgba(245, 166, 66, 0.25); transition: transform 0.15s ease;
-  }
-  .btn-enter:active { transform: scale(0.97); }
+ /* Start / Audio Unlock Overlay */
+ #unlock-overlay {
+  position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  background: radial-gradient(circle at 50% 42%, rgba(56, 30, 10, 0.90), rgba(9, 5, 2, 0.97));
+  padding: 24px; text-align: center; transition: opacity 0.45s ease, visibility 0.45s ease;
+ }
+ #unlock-overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+ .unlock-badge {
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--amber-bright); border: 1px solid rgba(255, 208, 133, 0.45); padding: 6px 14px;
+  border-radius: 999px; margin-bottom: 16px; background: rgba(245, 166, 66, 0.14); font-weight: 700;
+ }
+ .unlock-title {
+  font-size: clamp(28px, 6vw, 52px); font-weight: 700; letter-spacing: 0.14em; margin: 0 0 12px 0;
+  background: linear-gradient(135deg, #fff5e6 0%, #f5b969 48%, #c96f1d 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+ }
+ .unlock-sub { max-width: 520px; font-size: 14px; line-height: 1.6; color: var(--text-muted); margin: 0 0 24px 0; }
+ .btn-enter {
+  appearance: none; border: 1px solid rgba(255, 208, 133, 0.6);
+  background: linear-gradient(135deg, rgba(245, 166, 66, 0.34), rgba(168, 86, 18, 0.54));
+  color: #fff8ee; font-size: 15px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 15px 34px; border-radius: 999px; cursor: pointer;
+  box-shadow: 0 10px 30px rgba(245, 166, 66, 0.25); transition: transform 0.15s ease;
+ }
+ .btn-enter:active { transform: scale(0.97); }
 
-  #toast {
-    position: fixed; top: 68px; left: 50%; transform: translateX(-50%) translateY(-16px); z-index: 90;
-    background: rgba(20, 12, 6, 0.95); border: 1px solid var(--amber); color: var(--amber-bright);
-    padding: 8px 18px; border-radius: 999px; font-size: 12px; opacity: 0; pointer-events: none;
-    transition: opacity 0.2s ease, transform 0.2s ease;
-  }
-  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+ #toast {
+  position: fixed; top: 68px; left: 50%; transform: translateX(-50%) translateY(-16px); z-index: 90;
+  background: rgba(20, 12, 6, 0.95); border: 1px solid var(--amber); color: var(--amber-bright);
+  padding: 8px 18px; border-radius: 999px; font-size: 12px; opacity: 0; pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+ }
+ #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-  /* Top Transport HUD */
-  .top-hud {
-    position: fixed; top: max(8px, env(safe-area-inset-top)); left: 10px; right: 10px; z-index: 20;
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
-    padding: 7px 12px; background: var(--glass-bg); border: 1px solid var(--glass-border);
-    border-radius: var(--radius); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
-  }
-  .brand-group { display: flex; align-items: center; gap: 10px; }
-  .brand-home-a { display: inline-flex; align-items: center; text-decoration: none; }
-  .brand-home-a img { height: 24px; width: auto; display: block; }
-  .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 10px var(--amber); }
-  .brand-title { font-size: 12.5px; font-weight: 800; letter-spacing: 0.14em; color: var(--amber-bright); }
-  .transport-controls { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  .transport-controls::-webkit-scrollbar { display: none; }
-  .transport-controls > * { flex-shrink: 0; }
-  .pill-btn {
-    appearance: none; border: 1px solid var(--glass-border); background: rgba(255, 255, 255, 0.05);
-    color: var(--text-main); font-size: 11.5px; font-weight: 700; padding: 6px 11px; border-radius: 999px;
-    cursor: pointer; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
-  }
-  .pill-btn:hover { background: rgba(245, 166, 66, 0.16); border-color: rgba(245, 166, 66, 0.55); }
-  .pill-btn.active { background: linear-gradient(135deg, rgba(245, 166, 66, 0.36), rgba(189, 98, 22, 0.48)); border-color: var(--amber-bright); color: #fff; }
-  .select-styled {
-    appearance: none; background: rgba(28, 18, 10, 0.96); border: 1px solid var(--glass-border);
-    color: var(--amber-bright); font-size: 11.5px; font-weight: 600; padding: 6px 11px; border-radius: 999px; cursor: pointer; outline: none;
-  }
-  .hud-metric {
-    display: flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 10.5px;
-    color: var(--text-muted); background: rgba(0, 0, 0, 0.34); padding: 5px 9px; border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-  }
-  .hud-metric input[type="range"] { width: 60px; }
-  input[type="range"] { -webkit-appearance: none; appearance: none; background: rgba(255, 255, 255, 0.14); height: 4px; border-radius: 4px; outline: none; touch-action: none; }
-  input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--amber-bright); border: 2px solid #2b1606; cursor: pointer; }
+ /* Top Transport HUD */
+ .top-hud {
+  position: fixed; top: max(8px, env(safe-area-inset-top)); left: 10px; right: 10px; z-index: 20;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 7px 12px; background: var(--glass-bg); border: 1px solid var(--glass-border);
+  border-radius: var(--radius); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+ }
+ .brand-group { display: flex; align-items: center; gap: 10px; }
+ .brand-home-a { display: inline-flex; align-items: center; text-decoration: none; }
+ .brand-home-a img { height: 24px; width: auto; display: block; }
+ .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 10px var(--amber); }
+ .brand-title { font-size: 12.5px; font-weight: 800; letter-spacing: 0.14em; color: var(--amber-bright); }
+ .transport-controls { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+ .transport-controls::-webkit-scrollbar { display: none; }
+ .transport-controls > * { flex-shrink: 0; }
+ .pill-btn {
+  appearance: none; border: 1px solid var(--glass-border); background: rgba(255, 255, 255, 0.05);
+  color: var(--text-main); font-size: 11.5px; font-weight: 700; padding: 6px 11px; border-radius: 999px;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+ }
+ .pill-btn:hover { background: rgba(245, 166, 66, 0.16); border-color: rgba(245, 166, 66, 0.55); }
+ .pill-btn.active { background: linear-gradient(135deg, rgba(245, 166, 66, 0.36), rgba(189, 98, 22, 0.48)); border-color: var(--amber-bright); color: #fff; }
+ .select-styled {
+  appearance: none; background: rgba(28, 18, 10, 0.96); border: 1px solid var(--glass-border);
+  color: var(--amber-bright); font-size: 11.5px; font-weight: 600; padding: 6px 11px; border-radius: 999px; cursor: pointer; outline: none;
+ }
+ .hud-metric {
+  display: flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 10.5px;
+  color: var(--text-muted); background: rgba(0, 0, 0, 0.34); padding: 5px 9px; border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+ }
+ .hud-metric input[type="range"] { width: 60px; }
+ input[type="range"] { -webkit-appearance: none; appearance: none; background: rgba(255, 255, 255, 0.14); height: 4px; border-radius: 4px; outline: none; touch-action: none; }
+ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--amber-bright); border: 2px solid #2b1606; cursor: pointer; }
 
-  /* Bottom Collapsible Studio Drawer */
-  .studio-drawer {
-    position: fixed; left: 10px; right: 10px; bottom: max(8px, env(safe-area-inset-bottom)); z-index: 25;
-    background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: var(--radius);
-    box-shadow: 0 -10px 36px rgba(0, 0, 0, 0.6); display: flex; flex-direction: column;
-    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); max-height: 44vh;
-  }
-  .studio-drawer.collapsed { transform: translateY(calc(100% - 44px)); }
-  .drawer-header { display: flex; align-items: center; justify-content: space-between; padding: 6px 10px; border-bottom: 1px solid rgba(245, 185, 105, 0.16); gap: 8px; min-height: 44px; }
-  .tab-bar { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
-  .tab-bar::-webkit-scrollbar { display: none; }
-  .tab-btn { appearance: none; border: 1px solid transparent; background: transparent; color: var(--text-muted); font-size: 11.5px; font-weight: 700; padding: 6px 11px; border-radius: var(--radius-sm); cursor: pointer; white-space: nowrap; }
-  .tab-btn.active { background: rgba(245, 166, 66, 0.20); border-color: rgba(245, 166, 66, 0.45); color: var(--amber-bright); }
-  .drawer-body { padding: 10px 12px; overflow-y: auto; flex: 1; }
-  .tab-panel { display: none; }
-  .tab-panel.active { display: block; }
+ /* Bottom Collapsible Studio Drawer */
+ .studio-drawer {
+  position: fixed; left: 10px; right: 10px; bottom: max(8px, env(safe-area-inset-bottom)); z-index: 25;
+  background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: var(--radius);
+  box-shadow: 0 -10px 36px rgba(0, 0, 0, 0.6); display: flex; flex-direction: column;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); max-height: 44vh;
+ }
+ .studio-drawer.collapsed { transform: translateY(calc(100% - 44px)); }
+ .drawer-header { display: flex; align-items: center; justify-content: space-between; padding: 6px 10px; border-bottom: 1px solid rgba(245, 185, 105, 0.16); gap: 8px; min-height: 44px; }
+ .tab-bar { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+ .tab-bar::-webkit-scrollbar { display: none; }
+ .tab-btn { appearance: none; border: 1px solid transparent; background: transparent; color: var(--text-muted); font-size: 11.5px; font-weight: 700; padding: 6px 11px; border-radius: var(--radius-sm); cursor: pointer; white-space: nowrap; }
+ .tab-btn.active { background: rgba(245, 166, 66, 0.20); border-color: rgba(245, 166, 66, 0.45); color: var(--amber-bright); }
+ .drawer-body { padding: 10px 12px; overflow-y: auto; flex: 1; }
+ .tab-panel { display: none; }
+ .tab-panel.active { display: block; }
 
-  .mixer-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 7px; }
-  .stem-card { background: rgba(0, 0, 0, 0.36); border: 1px solid rgba(255, 210, 145, 0.14); border-radius: var(--radius-sm); padding: 7px; display: flex; flex-direction: column; gap: 5px; }
-  .stem-top { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
-  .stem-name { font-size: 10.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .stem-val { font-family: var(--font-mono); font-size: 10px; color: var(--amber); }
-  .stem-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
-  .mini-btn { appearance: none; border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.04); color: var(--text-muted); font-size: 10px; font-weight: 700; padding: 4px 2px; border-radius: 6px; cursor: pointer; text-align: center; }
-  .mini-btn.m-on { background: rgba(224, 90, 71, 0.35); border-color: var(--rose); color: #fff; }
-  .mini-btn.s-on { background: rgba(245, 166, 66, 0.35); border-color: var(--amber); color: #fff; }
-  .mini-btn.o-on { background: rgba(73, 182, 168, 0.32); border-color: var(--teal); color: #fff; }
+ .mixer-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 7px; }
+ .stem-card { background: rgba(0, 0, 0, 0.36); border: 1px solid rgba(255, 210, 145, 0.14); border-radius: var(--radius-sm); padding: 7px; display: flex; flex-direction: column; gap: 5px; }
+ .stem-top { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+ .stem-name { font-size: 10.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+ .stem-val { font-family: var(--font-mono); font-size: 10px; color: var(--amber); }
+ .stem-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+ .mini-btn { appearance: none; border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.04); color: var(--text-muted); font-size: 10px; font-weight: 700; padding: 4px 2px; border-radius: 6px; cursor: pointer; text-align: center; }
+ .mini-btn.m-on { background: rgba(224, 90, 71, 0.35); border-color: var(--rose); color: #fff; }
+ .mini-btn.s-on { background: rgba(245, 166, 66, 0.35); border-color: var(--amber); color: #fff; }
+ .mini-btn.o-on { background: rgba(73, 182, 168, 0.32); border-color: var(--teal); color: #fff; }
 
-  .fx-layout { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 10px; }
-  @media (max-width: 860px) { .fx-layout { grid-template-columns: 1fr; } }
-  .panel-box { background: rgba(0, 0, 0, 0.34); border: 1px solid rgba(255, 210, 145, 0.14); border-radius: var(--radius-sm); padding: 9px; display: flex; flex-direction: column; gap: 7px; }
-  .box-title { font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber); display: flex; justify-content: space-between; align-items: center; }
-  #xy-pad { width: 100%; height: 146px; border-radius: var(--radius-sm); background: radial-gradient(circle at center, rgba(245, 166, 66, 0.12), rgba(10, 6, 3, 0.88)); border: 1px solid rgba(245, 166, 66, 0.35); touch-action: none; cursor: crosshair; display: block; }
-  .control-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--text-muted); }
-  .control-row input[type="range"] { flex: 1; max-width: 140px; }
-  .oneshot-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
-  .pad-btn { appearance: none; border: 1px solid rgba(245, 185, 105, 0.28); background: linear-gradient(145deg, rgba(245, 166, 66, 0.14), rgba(20, 12, 6, 0.78)); color: var(--text-main); font-size: 11px; font-weight: 600; padding: 10px 8px; border-radius: var(--radius-sm); cursor: pointer; text-align: center; }
-  .pad-btn:active, .pad-btn.hit { transform: scale(0.96); border-color: var(--amber-bright); background: rgba(245, 166, 66, 0.34); }
-  .rooms-layout, .vault-layout { display: grid; grid-template-columns: 1.05fr 1fr; gap: 10px; }
-  @media (max-width: 780px) { .rooms-layout, .vault-layout { grid-template-columns: 1fr; } }
-  .room-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
-  .room-card { appearance: none; text-align: left; border: 1px solid rgba(255, 210, 145, 0.16); background: rgba(255, 255, 255, 0.03); color: var(--text-main); padding: 9px; border-radius: var(--radius-sm); cursor: pointer; }
-  .room-card.active { background: rgba(245, 166, 66, 0.22); border-color: var(--amber-bright); }
-  .room-card strong { display: block; font-size: 11.5px; color: var(--amber-bright); margin-bottom: 2px; }
-  .room-card span { font-size: 10px; color: var(--text-muted); }
-  #meter-canvas { width: 100%; height: 74px; border-radius: 8px; background: rgba(6, 4, 2, 0.85); border: 1px solid rgba(255, 210, 145, 0.16); display: block; }
-  .sample-list { display: flex; flex-direction: column; gap: 6px; max-height: 140px; overflow-y: auto; }
-  .sample-item { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 7px 10px; border-radius: 8px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); font-size: 11.5px; cursor: pointer; }
-  .sample-item.active { border-color: var(--amber); background: rgba(245, 166, 66, 0.16); }
-  .hotcue-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-  .empty-vault { font-size: 11.5px; color: var(--text-muted); padding: 14px; text-align: center; border: 1px dashed rgba(245, 185, 105, 0.25); border-radius: var(--radius-sm); }
+ .fx-layout { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 10px; }
+ @media (max-width: 860px) { .fx-layout { grid-template-columns: 1fr; } }
+ .panel-box { background: rgba(0, 0, 0, 0.34); border: 1px solid rgba(255, 210, 145, 0.14); border-radius: var(--radius-sm); padding: 9px; display: flex; flex-direction: column; gap: 7px; }
+ .box-title { font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber); display: flex; justify-content: space-between; align-items: center; }
+ #xy-pad { width: 100%; height: 146px; border-radius: var(--radius-sm); background: radial-gradient(circle at center, rgba(245, 166, 66, 0.12), rgba(10, 6, 3, 0.88)); border: 1px solid rgba(245, 166, 66, 0.35); touch-action: none; cursor: crosshair; display: block; }
+ .control-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--text-muted); }
+ .control-row input[type="range"] { flex: 1; max-width: 140px; }
+ .oneshot-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+ .pad-btn { appearance: none; border: 1px solid rgba(245, 185, 105, 0.28); background: linear-gradient(145deg, rgba(245, 166, 66, 0.14), rgba(20, 12, 6, 0.78)); color: var(--text-main); font-size: 11px; font-weight: 600; padding: 10px 8px; border-radius: var(--radius-sm); cursor: pointer; text-align: center; }
+ .pad-btn:active, .pad-btn.hit { transform: scale(0.96); border-color: var(--amber-bright); background: rgba(245, 166, 66, 0.34); }
+ .rooms-layout, .vault-layout { display: grid; grid-template-columns: 1.05fr 1fr; gap: 10px; }
+ @media (max-width: 780px) { .rooms-layout, .vault-layout { grid-template-columns: 1fr; } }
+ .room-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+ .room-card { appearance: none; text-align: left; border: 1px solid rgba(255, 210, 145, 0.16); background: rgba(255, 255, 255, 0.03); color: var(--text-main); padding: 9px; border-radius: var(--radius-sm); cursor: pointer; }
+ .room-card.active { background: rgba(245, 166, 66, 0.22); border-color: var(--amber-bright); }
+ .room-card strong { display: block; font-size: 11.5px; color: var(--amber-bright); margin-bottom: 2px; }
+ .room-card span { font-size: 10px; color: var(--text-muted); }
+ #meter-canvas { width: 100%; height: 74px; border-radius: 8px; background: rgba(6, 4, 2, 0.85); border: 1px solid rgba(255, 210, 145, 0.16); display: block; }
+ .sample-list { display: flex; flex-direction: column; gap: 6px; max-height: 140px; overflow-y: auto; }
+ .sample-item { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 7px 10px; border-radius: 8px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); font-size: 11.5px; cursor: pointer; }
+ .sample-item.active { border-color: var(--amber); background: rgba(245, 166, 66, 0.16); }
+ .hotcue-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+ .empty-vault { font-size: 11.5px; color: var(--text-muted); padding: 14px; text-align: center; border: 1px dashed rgba(245, 185, 105, 0.25); border-radius: var(--radius-sm); }
 
-  @media (max-width: 680px) { .top-bar, .top-hud, #top-bar { gap: 4px !important; } }
+ @media (max-width: 680px) { .top-bar, .top-hud, #top-bar { gap: 4px !important; } }
 </style>
 </head>
 <body>
@@ -163,157 +163,157 @@
 <div id="toast">Ready</div>
 
 <div id="unlock-overlay">
-  <div style="display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:16px;"><div class="unlock-badge" style="margin-bottom:0;">Best with headphones &middot; 3D Acoustic Chamber</div><span class="vexora-badge-pill" data-vexora-info role="button" tabindex="0"><span class="vx-kicker">AUDIO .021</span><span class="vx-name">VEXORA&trade;</span><span class="vexora-q-btn" aria-hidden="true">?</span></span><span class="lumavex-badge-pill" data-lumavex-info role="button" tabindex="0"><span class="lx-kicker">VISUALS .021</span><span class="lx-name">LUMAVEX&trade;</span><span class="lumavex-q-btn" aria-hidden="true">?</span></span></div>
-  <h1 class="unlock-title">INSIDE THE SPRUCE</h1>
-  <p class="unlock-sub">
-    Step inside the resonant amber soundbox of a concert cello. Touch or swipe directly across the 4 glowing strings to bow live harmonics, explore 4 procedural stereo wood chambers, and record Dual A+V or Lossless 24-bit WAV.
-  </p>
-  <button id="btn-enter" class="btn-enter">Enter the Soundbox</button>
+ <div style="display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:16px;"><div class="unlock-badge" style="margin-bottom:0;">Best with headphones &middot; 3D Acoustic Chamber</div></div>
+ <h1 class="unlock-title">INSIDE THE SPRUCE</h1>
+ <p class="unlock-sub">
+  Step inside the resonant amber soundbox of a concert cello. Touch or swipe directly across the 4 glowing strings to bow live harmonics, explore 4 procedural stereo wood chambers, and record Dual A+V or Lossless 24-bit WAV.
+ </p>
+ <button id="btn-enter" class="btn-enter">Enter the Soundbox</button>
 </div>
 
 <header class="top-hud">
-  <div class="brand-group">
-    <a href="./index.html" target="_top" class="brand-home-a" title="PRIOVEX | LABS Home"><img data-pvx-logo="wide" src="./priovex-logo-wide.webp" alt="PRIOVEX | LABS" /></a>
-    <div class="brand-dot" id="beat-dot"></div>
-    <span class="brand-title">INSIDE THE SPRUCE</span>
+ <div class="brand-group">
+  <a href="./index.html" target="_top" class="brand-home-a" title="PRIOVEX | LABS Home"><img data-pvx-logo="wide" src="./priovex-logo-wide.webp" alt="PRIOVEX | LABS" /></a>
+  <div class="brand-dot" id="beat-dot"></div>
+  <span class="brand-title">INSIDE THE SPRUCE</span>
+ </div>
+ <div class="transport-controls">
+  <button id="btn-play" class="pill-btn">&#9654; Play</button>
+  <button id="recStudioDrawerBtn" type="button" class="pill-btn" style="border-color:rgba(251,113,133,0.55);color:#fecdd3;">&#9679; Rec Studio</button>
+  <button id="exportPngBtn" type="button" class="pill-btn">PNG</button>
+  <button id="lxMutateStudioBtn" type="button" class="pill-btn" title="Roll Fresh Audio + Visual Seed">&#127922; Shuffle</button>
+  <select id="kit-select" class="select-styled" aria-label="Groove Kit">
+   <option value="0">Deep Organic House (120)</option>
+   <option value="1">Warm Afro-House (122)</option>
+   <option value="2">Dusty Downtempo Dub (96)</option>
+   <option value="3">Cinematic Progressive (126)</option>
+  </select>
+  <div class="hud-metric">
+   <span>BPM</span>
+   <input type="range" id="bpm-slider" min="75" max="142" value="120">
+   <span id="bpm-val">120</span>
   </div>
-  <div class="transport-controls">
-    <button id="btn-play" class="pill-btn">&#9654; Play</button>
-    <button id="recStudioDrawerBtn" type="button" class="pill-btn" style="border-color:rgba(251,113,133,0.55);color:#fecdd3;">&#9679; Rec Studio</button>
-    <button id="exportPngBtn" type="button" class="pill-btn">PNG</button>
-    <button id="lxMutateStudioBtn" type="button" class="pill-btn" title="Roll Fresh VEXORA™ Audio + LUMAVEX™ Visual Seed">&#8635; Seed</button>
-    <select id="kit-select" class="select-styled" aria-label="Groove Kit">
-      <option value="0">Deep Organic House (120)</option>
-      <option value="1">Warm Afro-House (122)</option>
-      <option value="2">Dusty Downtempo Dub (96)</option>
-      <option value="3">Cinematic Progressive (126)</option>
-    </select>
-    <div class="hud-metric">
-      <span>BPM</span>
-      <input type="range" id="bpm-slider" min="75" max="142" value="120">
-      <span id="bpm-val">120</span>
-    </div>
-    <div class="hud-metric">
-      <span>VOL</span>
-      <input type="range" id="master-vol" min="0" max="100" value="84">
-    </div>
-    <div id="priovexCoreSlot"></div>
+  <div class="hud-metric">
+   <span>VOL</span>
+   <input type="range" id="master-vol" min="0" max="100" value="84">
   </div>
+  <div id="priovexCoreSlot"></div>
+ </div>
 </header>
 
 <section class="studio-drawer" id="studio-drawer">
-  <div class="drawer-header">
-    <div class="tab-bar">
-      <button class="tab-btn active" data-tab="mixer">Mixer (10 Stems)</button>
-      <button class="tab-btn" data-tab="fx">FX &amp; XY Pad</button>
-      <button class="tab-btn" data-tab="rooms">Rooms &amp; Master</button>
-      <button class="tab-btn" data-tab="vault">Sample Vault</button>
+ <div class="drawer-header">
+  <div class="tab-bar">
+   <button class="tab-btn active" data-tab="mixer">Mixer (10 Stems)</button>
+   <button class="tab-btn" data-tab="fx">FX &amp; XY Pad</button>
+   <button class="tab-btn" data-tab="rooms">Rooms &amp; Master</button>
+   <button class="tab-btn" data-tab="vault">Sample Vault</button>
+  </div>
+  <button id="btn-collapse" class="pill-btn" style="padding:5px 10px;font-size:11px;">Hide Dock</button>
+ </div>
+
+ <div class="drawer-body">
+  <div class="tab-panel active" id="tab-mixer"><div class="mixer-grid" id="mixer-grid"></div></div>
+
+  <div class="tab-panel" id="tab-fx">
+   <div class="fx-layout">
+    <div class="panel-box">
+     <div class="box-title">
+      <span>Touch XY Pad (Latched)</span>
+      <select id="xy-mode" class="select-styled" style="padding:3px 8px;font-size:10px;">
+       <option value="filter">Filter &amp; Reverb Bloom</option>
+       <option value="formant">Beat-Repeat &amp; Formant</option>
+       <option value="doppler">Doppler Orbit &amp; Width</option>
+      </select>
+     </div>
+     <canvas id="xy-pad"></canvas>
+     <div class="control-row" style="font-family:var(--font-mono);font-size:10px;">
+      <span id="xy-readout-x">X: 0.50</span>
+      <span id="xy-readout-y">Y: 0.50</span>
+     </div>
     </div>
-    <button id="btn-collapse" class="pill-btn" style="padding:5px 10px;font-size:11px;">Hide Dock</button>
+
+    <div class="panel-box">
+     <div class="box-title">
+      <span>Acoustic &amp; EDM FX Rack</span>
+      <button id="btn-stutter" class="mini-btn" style="padding:4px 8px;">STUTTER</button>
+     </div>
+     <div class="control-row"><span>Tape Delay Wet</span><input type="range" id="fx-delay-wet" min="0" max="100" value="28"><span id="fx-delay-wet-v">28%</span></div>
+     <div class="control-row"><span>Tape Delay Fdbk</span><input type="range" id="fx-delay-fb" min="0" max="85" value="42"><span id="fx-delay-fb-v">42%</span></div>
+     <div class="control-row"><span>Convolver Wet</span><input type="range" id="fx-rev-wet" min="0" max="100" value="36"><span id="fx-rev-wet-v">36%</span></div>
+     <div class="control-row"><span>Stereo Phaser</span><input type="range" id="fx-phaser" min="0" max="100" value="18"><span id="fx-phaser-v">18%</span></div>
+     <div class="control-row"><span>Wood Warmth</span><input type="range" id="fx-warmth" min="0" max="100" value="20"><span id="fx-warmth-v">20%</span></div>
+     <div class="control-row" style="margin-top:4px;"><button id="btn-freeze" class="pill-btn" style="width:100%;justify-content:center;">&#10052; Convolver Bloom Freeze</button></div>
+    </div>
+
+    <div class="panel-box">
+     <div class="box-title"><span>6 One-Shot Pads</span></div>
+     <div class="oneshot-grid">
+      <button class="pad-btn" data-shot="0">1. Sub-808 Impact</button>
+      <button class="pad-btn" data-shot="1">2. Col Legno Strike</button>
+      <button class="pad-btn" data-shot="2">3. Rosin Riser Swell</button>
+      <button class="pad-btn" data-shot="3">4. Reverse Spruce Snap</button>
+      <button class="pad-btn" data-shot="4">5. Dub Chord Stab</button>
+      <button class="pad-btn" data-shot="5">6. Binaural Fly-By</button>
+     </div>
+    </div>
+   </div>
   </div>
 
-  <div class="drawer-body">
-    <div class="tab-panel active" id="tab-mixer"><div class="mixer-grid" id="mixer-grid"></div></div>
-
-    <div class="tab-panel" id="tab-fx">
-      <div class="fx-layout">
-        <div class="panel-box">
-          <div class="box-title">
-            <span>Touch XY Pad (Latched)</span>
-            <select id="xy-mode" class="select-styled" style="padding:3px 8px;font-size:10px;">
-              <option value="filter">Filter &amp; Reverb Bloom</option>
-              <option value="formant">Beat-Repeat &amp; Formant</option>
-              <option value="doppler">Doppler Orbit &amp; Width</option>
-            </select>
-          </div>
-          <canvas id="xy-pad"></canvas>
-          <div class="control-row" style="font-family:var(--font-mono);font-size:10px;">
-            <span id="xy-readout-x">X: 0.50</span>
-            <span id="xy-readout-y">Y: 0.50</span>
-          </div>
-        </div>
-
-        <div class="panel-box">
-          <div class="box-title">
-            <span>Acoustic &amp; EDM FX Rack</span>
-            <button id="btn-stutter" class="mini-btn" style="padding:4px 8px;">STUTTER</button>
-          </div>
-          <div class="control-row"><span>Tape Delay Wet</span><input type="range" id="fx-delay-wet" min="0" max="100" value="28"><span id="fx-delay-wet-v">28%</span></div>
-          <div class="control-row"><span>Tape Delay Fdbk</span><input type="range" id="fx-delay-fb" min="0" max="85" value="42"><span id="fx-delay-fb-v">42%</span></div>
-          <div class="control-row"><span>Convolver Wet</span><input type="range" id="fx-rev-wet" min="0" max="100" value="36"><span id="fx-rev-wet-v">36%</span></div>
-          <div class="control-row"><span>Stereo Phaser</span><input type="range" id="fx-phaser" min="0" max="100" value="18"><span id="fx-phaser-v">18%</span></div>
-          <div class="control-row"><span>Wood Warmth</span><input type="range" id="fx-warmth" min="0" max="100" value="20"><span id="fx-warmth-v">20%</span></div>
-          <div class="control-row" style="margin-top:4px;"><button id="btn-freeze" class="pill-btn" style="width:100%;justify-content:center;">&#10052; Convolver Bloom Freeze</button></div>
-        </div>
-
-        <div class="panel-box">
-          <div class="box-title"><span>6 One-Shot Pads</span></div>
-          <div class="oneshot-grid">
-            <button class="pad-btn" data-shot="0">1. Sub-808 Impact</button>
-            <button class="pad-btn" data-shot="1">2. Col Legno Strike</button>
-            <button class="pad-btn" data-shot="2">3. Rosin Riser Swell</button>
-            <button class="pad-btn" data-shot="3">4. Reverse Spruce Snap</button>
-            <button class="pad-btn" data-shot="4">5. Dub Chord Stab</button>
-            <button class="pad-btn" data-shot="5">6. Binaural Fly-By</button>
-          </div>
-        </div>
-      </div>
+  <div class="tab-panel" id="tab-rooms">
+   <div class="rooms-layout">
+    <div class="panel-box">
+     <div class="box-title"><span>4 Procedural Stereo Convolver Rooms</span></div>
+     <div class="room-grid" id="room-grid">
+      <button class="room-card active" data-room="0"><strong>1. Inside the Soundbox</strong><span>0.45s &middot; Tight warm spruce reflections</span></button>
+      <button class="room-card" data-room="1"><strong>2. Luthier's Cedar Workshop</strong><span>1.10s &middot; Intimate asymmetric wood chamber</span></button>
+      <button class="room-card" data-room="2"><strong>3. Stradivari Recital Hall</strong><span>2.40s &middot; Golden concert hall diffusion</span></button>
+      <button class="room-card" data-room="3"><strong>4. Alpine Spruce Forest</strong><span>4.20s &middot; Wide outdoor canopy shimmer</span></button>
+     </div>
     </div>
-
-    <div class="tab-panel" id="tab-rooms">
-      <div class="rooms-layout">
-        <div class="panel-box">
-          <div class="box-title"><span>4 Procedural Stereo Convolver Rooms</span></div>
-          <div class="room-grid" id="room-grid">
-            <button class="room-card active" data-room="0"><strong>1. Inside the Soundbox</strong><span>0.45s &middot; Tight warm spruce reflections</span></button>
-            <button class="room-card" data-room="1"><strong>2. Luthier's Cedar Workshop</strong><span>1.10s &middot; Intimate asymmetric wood chamber</span></button>
-            <button class="room-card" data-room="2"><strong>3. Stradivari Recital Hall</strong><span>2.40s &middot; Golden concert hall diffusion</span></button>
-            <button class="room-card" data-room="3"><strong>4. Alpine Spruce Forest</strong><span>4.20s &middot; Wide outdoor canopy shimmer</span></button>
-          </div>
-        </div>
-        <div class="panel-box">
-          <div class="box-title"><span>120Hz Mono-Sub Mastering &amp; M/S Width</span><span id="width-val" style="font-family:var(--font-mono);">115%</span></div>
-          <div class="control-row"><span>Stereo Width (&gt;120Hz)</span><input type="range" id="stereo-width" min="0" max="200" value="115"></div>
-          <div class="control-row"><span>3D Orbit Speed</span><input type="range" id="orbit-speed" min="0" max="200" value="65"><span id="orbit-speed-v">0.65x</span></div>
-          <canvas id="meter-canvas"></canvas>
-        </div>
-      </div>
+    <div class="panel-box">
+     <div class="box-title"><span>120Hz Mono-Sub Mastering &amp; M/S Width</span><span id="width-val" style="font-family:var(--font-mono);">115%</span></div>
+     <div class="control-row"><span>Stereo Width (&gt;120Hz)</span><input type="range" id="stereo-width" min="0" max="200" value="115"></div>
+     <div class="control-row"><span>3D Orbit Speed</span><input type="range" id="orbit-speed" min="0" max="200" value="65"><span id="orbit-speed-v">0.65x</span></div>
+     <canvas id="meter-canvas"></canvas>
     </div>
-
-    <div class="tab-panel" id="tab-vault">
-      <div class="vault-layout">
-        <div class="panel-box">
-          <div class="box-title">
-            <span>VelvetVoltageSampleVault</span>
-            <label class="pill-btn" style="padding:4px 10px;font-size:10px;cursor:pointer;">+ Import Audio<input type="file" id="sample-import" accept="audio/*" style="display:none;"></label>
-          </div>
-          <div id="sample-list" class="sample-list"><div class="empty-vault">Import any WAV/MP3/OGG or save recordings from Rec Studio into Stem 10.</div></div>
-        </div>
-        <div class="panel-box">
-          <div class="box-title">
-            <span id="active-sample-name">Stem 10 Deck — No Sample Selected</span>
-            <button id="btn-set-cue-mode" class="mini-btn" style="padding:4px 8px;">SET CUE</button>
-          </div>
-          <div style="display:flex;gap:6px;">
-            <button id="btn-sample-play" class="pill-btn" style="flex:1;justify-content:center;">&#9654; Play Stem 10</button>
-            <button id="btn-sample-stop" class="pill-btn">&#9632; Stop</button>
-            <button id="btn-sample-del" class="pill-btn" style="color:var(--rose);">&#10005;</button>
-          </div>
-          <div class="hotcue-grid" id="hotcue-grid">
-            <button class="pad-btn" data-cue="0">Cue 1<br><small>--</small></button>
-            <button class="pad-btn" data-cue="1">Cue 2<br><small>--</small></button>
-            <button class="pad-btn" data-cue="2">Cue 3<br><small>--</small></button>
-            <button class="pad-btn" data-cue="3">Cue 4<br><small>--</small></button>
-          </div>
-          <div class="control-row"><span>Sample Vol</span><input type="range" id="sample-vol" min="0" max="150" value="90"><span id="sample-vol-v">90%</span></div>
-          <div class="control-row"><span>Pitch / Rate</span><input type="range" id="sample-pitch" min="50" max="150" value="100"><span id="sample-pitch-v">1.00x</span></div>
-        </div>
-      </div>
-    </div>
+   </div>
   </div>
+
+  <div class="tab-panel" id="tab-vault">
+   <div class="vault-layout">
+    <div class="panel-box">
+     <div class="box-title">
+      <span>VelvetVoltageSampleVault</span>
+      <label class="pill-btn" style="padding:4px 10px;font-size:10px;cursor:pointer;">+ Import Audio<input type="file" id="sample-import" accept="audio/*" style="display:none;"></label>
+     </div>
+     <div id="sample-list" class="sample-list"><div class="empty-vault">Import any WAV/MP3/OGG or save recordings from Rec Studio into Stem 10.</div></div>
+    </div>
+    <div class="panel-box">
+     <div class="box-title">
+      <span id="active-sample-name">Stem 10 Deck — No Sample Selected</span>
+      <button id="btn-set-cue-mode" class="mini-btn" style="padding:4px 8px;">SET CUE</button>
+     </div>
+     <div style="display:flex;gap:6px;">
+      <button id="btn-sample-play" class="pill-btn" style="flex:1;justify-content:center;">&#9654; Play Stem 10</button>
+      <button id="btn-sample-stop" class="pill-btn">&#9632; Stop</button>
+      <button id="btn-sample-del" class="pill-btn" style="color:var(--rose);">&#10005;</button>
+     </div>
+     <div class="hotcue-grid" id="hotcue-grid">
+      <button class="pad-btn" data-cue="0">Cue 1<br><small>--</small></button>
+      <button class="pad-btn" data-cue="1">Cue 2<br><small>--</small></button>
+      <button class="pad-btn" data-cue="2">Cue 3<br><small>--</small></button>
+      <button class="pad-btn" data-cue="3">Cue 4<br><small>--</small></button>
+     </div>
+     <div class="control-row"><span>Sample Vol</span><input type="range" id="sample-vol" min="0" max="150" value="90"><span id="sample-vol-v">90%</span></div>
+     <div class="control-row"><span>Pitch / Rate</span><input type="range" id="sample-pitch" min="50" max="150" value="100"><span id="sample-pitch-v">1.00x</span></div>
+    </div>
+   </div>
+  </div>
+ </div>
 </section>
 
-<script src="./priovex-core.js?v=0.11" data-pvx-app="inside-the-spruce"></script>
+<script src="./priovex-core.js?v=0.12" data-pvx-app="inside-the-spruce"></script>
 <script>
 (() => {
   'use strict';
@@ -1070,7 +1070,7 @@
       if (convolver && roomBuffers[rIdx]) convolver.buffer = roomBuffers[rIdx];
       if (delayNode && ctx) delayNode.delayTime.setTargetAtTime((60 / state.bpm) * 0.75, ctx.currentTime, 0.05);
       if (window.PRIOVEX_LUMAVEX) lxVar = window.PRIOVEX_LUMAVEX.createStudioVariation('inside-the-spruce');
-      if (!silent) showToast('VEXORA™ ' + KITS[kIdx].name + ' · LUMAVEX™ ' + lxVar.label);
+      if (!silent) showToast(' ' + KITS[kIdx].name + ' ·  ' + lxVar.label);
     }
     rollSpruceSeed(true);
     const lxB = document.getElementById('lxMutateStudioBtn');
@@ -1206,5 +1206,46 @@
   });
 })();
 </script>
+
+<style>
+ #pvxStudioVocalBtn {
+  position: fixed; bottom: max(12px, env(safe-area-inset-bottom)); left: 12px; z-index: 99982;
+  appearance: none; border: 1px solid rgba(56, 189, 248, 0.44); background: rgba(9, 15, 28, 0.92);
+  color: #e2f3ff; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 11px; font-weight: 800; padding: 6px 12px; border-radius: 999px; cursor: pointer;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45); touch-action: manipulation;
+ }
+ #pvxStudioVocalBtn.on { background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(168, 85, 247, 0.28)); border-color: #7dd3fc; color: #fff; }
+</style>
+<button type="button" id="pvxStudioVocalBtn" aria-pressed="false" title="Toggle natural genre-matched vocals">&#127908; Chamber Vocals: OFF</button>
+<script>
+(() => {
+  "use strict";
+  let vAc = null, vEng = null, vOn = false;
+  const btn = document.getElementById("pvxStudioVocalBtn");
+  if (!btn) return;
+  const NOTES = [50, 52, 55, 57, 60, 62, 64];
+  let idx = 0;
+  btn.addEventListener("click", () => {
+    if (!window.PRIOVEX_VEXORA || !window.PRIOVEX_VEXORA.createVocalEngine) return;
+    if (!vAc) {
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      vAc = new AC({ latencyHint: "interactive" });
+      vEng = window.PRIOVEX_VEXORA.createVocalEngine(vAc, vAc.destination, "chamber");
+    }
+    if (vAc.state === "suspended" || vAc.state === "interrupted") vAc.resume().catch(() => {});
+    vOn = !vOn;
+    vEng.setEnabled(vOn, () => {
+      const m = NOTES[(idx++) % NOTES.length];
+      return { midi: m };
+    });
+    btn.classList.toggle("on", vOn);
+    btn.setAttribute("aria-pressed", String(vOn));
+    btn.innerHTML = vOn ? "&#127908; Chamber Vocals: ON" : "&#127908; Chamber Vocals: OFF";
+    if (window.PRIOVEX_HAPTICS) window.PRIOVEX_HAPTICS.trigger("tap");
+  });
+})();
+</script>
+
 </body>
 </html>

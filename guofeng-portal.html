@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+ <meta name="theme-color" content="#06070c" />
+ <title>GUOFENG PORTAL (国风声景) — Chinese Acoustic Sanctuary | PRIOVEX | LABS</title>
+ <link rel="canonical" href="https://labs.priovex.app/guofeng-portal.html" />
+ <link rel="icon" type="image/png" href="./favicon.png" />
+ <style>
+  :root {
+   --bg:#06070c; --panel:rgba(10,12,18,0.92); --border:rgba(229,185,111,0.30);
+   --gold:#e5b96f; --jade:#4fd1a5; --cin:#d93829; --ink:#f3f4f6; --muted:#98a2b3;
+   --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+   --serif:"Songti SC","STSong","Noto Serif CJK SC",Georgia,serif;
+   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; user-select:none; }
+  html, body { width:100%; height:100%; height:100dvh; overflow:hidden; background:var(--bg); color:var(--ink); font-family:var(--font); font-size:12.5px; }
+  #gfCanvas { position:fixed; inset:0; width:100%; height:100%; display:block; z-index:1; touch-action:none; cursor:grab; }
+  button, a { touch-action:manipulation; }
+  input[type="range"] { touch-action:none; width:100%; accent-color:var(--gold); cursor:pointer; }
+
+  #entryOverlay {
+   position:fixed; inset:0; z-index:90; display:flex; align-items:center; justify-content:center; padding:18px;
+   background:radial-gradient(circle at 50% 44%, rgba(16,12,20,0.34), rgba(6,7,12,0.86));
+   transition:opacity 0.35s ease, visibility 0.35s ease;
+  }
+  #entryOverlay.hidden { opacity:0; visibility:hidden; pointer-events:none; }
+  .start-card {
+   max-width:440px; width:100%; background:rgba(10,12,18,0.94); border:1px solid var(--border);
+   border-radius:18px; padding:26px 22px; text-align:center; box-shadow:0 24px 64px rgba(0,0,0,0.82);
+  }
+  .seal { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:6px; background:linear-gradient(135deg,#e03e2f,#9e1c11); color:#fff; font-family:var(--serif); font-size:16px; font-weight:700; }
+  .start-card h1 { font-family:var(--serif); font-size:clamp(22px,5vw,30px); margin:8px 0; color:#fff; }
+  .start-card p { font-size:12.5px; color:var(--muted); line-height:1.55; margin-bottom:16px; }
+  .enter-btn {
+   width:100%; height:46px; border-radius:12px; border:none; cursor:pointer;
+   background:linear-gradient(135deg,#d93829,#c98f3a); color:#fff; font-size:13.5px; font-weight:800; letter-spacing:0.06em;
+  }
+
+  .top-bar {
+   position:fixed; top:max(8px,env(safe-area-inset-top)); left:10px; right:10px; z-index:30;
+   display:flex; align-items:center; justify-content:space-between; gap:6px;
+   padding:6px 10px; border-radius:12px; background:var(--panel); border:1px solid var(--border);
+  }
+  .bl { display:flex; align-items:center; gap:8px; flex-shrink:0; }
+  .bl img { height:21px; width:auto; display:block; }
+  .title-cn { font-family:var(--serif); font-size:13px; color:var(--gold); font-weight:700; }
+  .cr { display:flex; align-items:center; gap:5px; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; }
+  .cr::-webkit-scrollbar { display:none; }
+  .cr > * { flex-shrink:0; }
+  .hbtn {
+   appearance:none; border:1px solid rgba(255,255,255,0.14); background:rgba(18,22,34,0.92);
+   color:var(--ink); font-family:var(--mono); font-size:10.5px; font-weight:700;
+   height:28px; padding:0 9px; border-radius:999px; cursor:pointer; white-space:nowrap;
+  }
+  .hbtn:hover { border-color:var(--gold); color:#fff; }
+  .hbtn.on { background:rgba(229,185,111,0.18); border-color:var(--gold); color:var(--gold); }
+  .hbtn.prim { background:linear-gradient(135deg,#d93829,#a92317); border-color:rgba(255,196,178,0.45); color:#fff; }
+
+  /* Studio Drawer */
+  .drawer {
+   position:fixed; top:54px; right:10px; bottom:116px; width:328px; max-width:calc(100vw - 20px); z-index:26;
+   background:var(--panel); border:1px solid var(--border); border-radius:14px; display:flex; flex-direction:column; overflow:hidden;
+   transition:transform 0.22s ease, opacity 0.22s ease;
+  }
+  body.drawer-closed .drawer { transform:translateX(calc(100% + 20px)); opacity:0; pointer-events:none; }
+  .dtabs { display:grid; grid-template-columns:repeat(3,1fr); background:rgba(7,9,14,0.95); border-bottom:1px solid rgba(255,255,255,0.08); }
+  .dtab { border:none; background:none; color:var(--muted); font-family:var(--mono); font-size:10px; font-weight:800; padding:8px 4px; cursor:pointer; border-bottom:2px solid transparent; }
+  .dtab.active { color:var(--gold); border-bottom-color:var(--gold); }
+  .dbody { flex:1; overflow-y:auto; padding:11px; display:flex; flex-direction:column; gap:10px; }
+  .pane { display:none; flex-direction:column; gap:10px; }
+  .pane.active { display:flex; }
+  .g2 { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+  .sl-top { display:flex; justify-content:space-between; font-size:10.5px; color:var(--muted); font-family:var(--mono); margin-bottom:3px; }
+  .sl-top strong { color:var(--gold); }
+  select.sel { width:100%; background:#0d101b; border:1px solid rgba(255,255,255,0.14); color:#fff; padding:6px 8px; border-radius:8px; font-size:11px; }
+
+  /* 15-String Interactive Guzheng Ribbon */
+  .gz-dock { position:fixed; left:10px; right:10px; bottom:max(8px,env(safe-area-inset-bottom)); z-index:25; display:flex; flex-direction:column; align-items:center; pointer-events:none; }
+  .gz-toggle { pointer-events:auto; padding:4px 14px; border-radius:10px 10px 0 0; border:1px solid var(--border); border-bottom:none; background:var(--panel); color:var(--gold); font-size:11px; font-weight:700; cursor:pointer; }
+  .gz-tray { pointer-events:auto; width:100%; max-width:960px; padding:6px; border-radius:12px; background:var(--panel); border:1px solid var(--border); touch-action:none; }
+  .gz-tray.closed { display:none; }
+  .gz-grid { display:grid; grid-template-columns:repeat(15,minmax(0,1fr)); gap:4px; height:68px; touch-action:none; }
+  .gz-str {
+   display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding:4px 2px;
+   border-radius:7px; border:1px solid rgba(255,255,255,0.10); background:rgba(14,18,28,0.92); color:#e5e7eb; cursor:pointer; touch-action:none;
+  }
+  .gz-str.gong { border-color:rgba(79,209,165,0.45); background:rgba(79,209,165,0.12); }
+  .gz-wire { width:2px; flex:1; margin:2px 0; border-radius:99px; background:rgba(229,185,111,0.72); }
+  .gz-str.gong .gz-wire { background:var(--jade); }
+  .gz-str.plucked { border-color:var(--gold); background:rgba(229,185,111,0.32); transform:translateY(-2px); }
+  .gz-str.plucked .gz-wire { background:#fff; }
+  .gz-k { font-size:8px; font-family:var(--mono); color:var(--muted); }
+  .gz-cn { font-size:9px; font-family:var(--serif); color:var(--gold); }
+
+  #toast { position:fixed; top:56px; left:50%; transform:translateX(-50%); z-index:95; background:var(--panel); border:1px solid var(--gold); color:var(--gold); padding:6px 14px; border-radius:999px; font-size:11px; font-weight:700; opacity:0; pointer-events:none; transition:opacity 0.2s; }
+  #toast.show { opacity:1; }
+  @media (max-width:720px) { .title-cn { display:none; } .gz-grid { height:56px; gap:2px; } .gz-k { display:none; } .drawer { width:calc(100vw - 20px); bottom:100px; } }
+ </style>
+</head>
+<body class="drawer-closed">
+ <canvas id="gfCanvas"></canvas>
+ <div id="toast" role="status" aria-live="polite"></div>
+
+ <div id="entryOverlay">
+  <div class="start-card">
+   <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:8px;">
+    <span class="seal">声</span>
+    <span style="font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:0.14em;">PRIOVEX | LABS · NEW RELEASE</span>
+   </div>
+   <h1>国风声景 · Guofeng Portal</h1>
+   <p>Playable 15-string Guzheng, Guqin, Dizi flute, Erhu, Bianzhong bronze chimes, and silk falsetto vocals inside 6 serene 3D ink-wash sanctuaries.</p>
+   <button id="enterBtn" type="button" class="enter-btn">Enter Sanctuary · 开启声景</button>
+   <div style="margin-top:11px;font-size:11px;color:var(--muted);">Best with headphones &middot; Swipe the 15 strings or drag the sky to orbit</div>
+  </div>
+ </div>
+
+ <header class="top-bar">
+  <div class="bl">
+   <a href="./index.html" target="_top" title="PRIOVEX | LABS Home"><img data-pvx-logo="wide" src="./priovex-logo-wide.webp" alt="PRIOVEX | LABS" /></a>
+   <span class="title-cn">国风声景</span>
+  </div>
+  <div class="cr">
+   <button id="playBtn" type="button" class="hbtn prim">&#9654; Play</button>
+   <button id="vocalBtn" type="button" class="hbtn">&#127908; Vocals: OFF</button>
+   <button id="shuffleBtn" type="button" class="hbtn" title="Randomize scale, rhythm &amp; sanctuary">&#127922; Shuffle</button>
+   <button id="recBtn" type="button" class="hbtn">&#9679; Rec</button>
+   <button id="studioBtn" type="button" class="hbtn">Studio</button>
+   <div id="priovexCoreSlot"></div>
+  </div>
+ </header>
+
+ <aside class="drawer">
+  <nav class="dtabs">
+   <button type="button" class="dtab active" data-tab="music">ENSEMBLE</button>
+   <button type="button" class="dtab" data-tab="world">SANCTUARY</button>
+   <button type="button" class="dtab" data-tab="space">SPACE</button>
+  </nav>
+  <div class="dbody">
+   <div class="pane active" id="pane-music">
+    <div class="g2">
+     <div><div class="sl-top"><span>KEY</span></div><select id="keySel" class="sel"></select></div>
+     <div><div class="sl-top"><span>MODE</span></div><select id="modeSel" class="sel"></select></div>
+    </div>
+    <div><div class="sl-top"><span>TEMPO</span><strong id="bpmLbl">76 BPM</strong></div><input id="bpmSl" type="range" min="58" max="126" value="76" /></div>
+    <div><div class="sl-top"><span>SONG ARC</span><strong id="arcLbl">I · Mist</strong></div>
+     <div class="g2" id="arcBtns">
+      <button type="button" class="hbtn on" data-arc="0">I Mist</button>
+      <button type="button" class="hbtn" data-arc="1">II Theme</button>
+      <button type="button" class="hbtn" data-arc="2">III Dialogue</button>
+      <button type="button" class="hbtn" data-arc="3">IV Ascent</button>
+     </div>
+    </div>
+   </div>
+   <div class="pane" id="pane-world">
+    <div class="g2" id="worldBtns">
+     <button type="button" class="hbtn on" data-w="0">山水 Mountains</button>
+     <button type="button" class="hbtn" data-w="1">莲华 Lotus</button>
+     <button type="button" class="hbtn" data-w="2">游龙 Dragon Silk</button>
+     <button type="button" class="hbtn" data-w="3">编钟 Chimes</button>
+     <button type="button" class="hbtn" data-w="4">宝塔 Pagoda</button>
+     <button type="button" class="hbtn" data-w="5">太极 Taiji</button>
+    </div>
+   </div>
+   <div class="pane" id="pane-space">
+    <div><div class="sl-top"><span>TEMPLE SPACE</span><strong id="revLbl">44%</strong></div><input id="revSl" type="range" min="0" max="85" value="44" /></div>
+    <div><div class="sl-top"><span>WARM LP FILTER</span><strong id="cutLbl">8.6 kHz</strong></div><input id="cutSl" type="range" min="0" max="100" value="84" /></div>
+   </div>
+  </div>
+ </aside>
+
+ <section class="gz-dock">
+  <button id="gzToggle" type="button" class="gz-toggle">古筝十五弦 · 15-String Guzheng &#9660;</button>
+  <div id="gzTray" class="gz-tray"><div id="gzGrid" class="gz-grid"></div></div>
+ </section>
+
+ <script src="./priovex-core.js?v=0.12" data-pvx-app="guofeng-portal"></script>
+ <script>
+    (() => {
+      "use strict";
+      const VEX = window.PRIOVEX_VEXORA, LMX = window.PRIOVEX_LUMAVEX, RNG = window.PRIOVEX_RNG;
+      const KEYS = [{n:"C",m:48},{n:"D",m:50},{n:"E",m:52},{n:"F",m:53},{n:"G",m:55},{n:"A",m:57}];
+      const G_MODES = [
+        { n:"Gong Pentatonic (宫)", iv:[0,2,4,7,9] },
+        { n:"Shang Pentatonic (商)", iv:[0,2,5,7,10] },
+        { n:"Yu Pentatonic (羽)", iv:[0,3,5,7,10] },
+        { n:"Qingyue 7-Tone (清乐)", iv:[0,2,4,5,7,9,11] },
+        { n:"Hirajoshi Jade", iv:[0,2,3,7,8] }
+      ];
+      const WU_CN = ["宫","商","角","徵","羽"];
+      const KEY_MAP = ["a","s","d","f","g","h","j","k","l",";","z","x","c","v","b"];
+      const ARCS = ["I · Mist", "II · Flowing Theme", "III · Call & Response", "IV · Dragon Ascent"];
+
+      let ac = null, sumBus, lpFilt, masterOut, analyser, mediaDest, revSend, vocalEng = null;
+      const freqData = new Uint8Array(128);
+      const st = {
+        playing: false, vocals: false, keyIdx: 1, modeIdx: 0, bpm: 76, arc: 0, world: 0, bar: 0, step: 0, timer: null,
+        yaw: 0, pitch: 0.25, time: 0, rev: 0.44, cut: 0.84,
+        seed: LMX.createSeed(), stars: LMX.createStarfield(130), shockwaves: [], lanterns: []
+      };
+      for (let i = 0; i < 20; i++) st.lanterns.push({ x: Math.random(), y: Math.random(), spd: 0.015 + Math.random() * 0.025, ph: Math.random() * 6.28, sz: 6 + Math.random() * 6 });
+
+      let toastT = null;
+      function showToast(m) { const e = document.getElementById("toast"); e.textContent = m; e.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove("show"), 2000); }
+
+      function initAudio() {
+        if (ac) { if (ac.state === "suspended" || ac.state === "interrupted") ac.resume().catch(() => {}); return true; }
+        const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
+        ac = new AC({ latencyHint: "interactive" }); if (ac.state === "suspended" || ac.state === "interrupted") ac.resume().catch(() => {});
+        sumBus = ac.createGain(); sumBus.gain.value = 0.48;
+        const hpf = ac.createBiquadFilter(); hpf.type = "highpass"; hpf.frequency.value = 38; hpf.Q.value = 0.7071;
+        lpFilt = ac.createBiquadFilter(); lpFilt.type = "lowpass"; lpFilt.frequency.value = 8600; lpFilt.Q.value = 0.7071;
+        const lim = ac.createDynamicsCompressor(); lim.threshold.value = -2.2; lim.knee.value = 6; lim.ratio.value = 12; lim.attack.value = 0.003; lim.release.value = 0.12;
+        masterOut = ac.createGain(); masterOut.gain.value = 0.86;
+        analyser = ac.createAnalyser(); analyser.fftSize = 256;
+        if (ac.createMediaStreamDestination) mediaDest = ac.createMediaStreamDestination();
+        sumBus.connect(hpf).connect(lpFilt).connect(lim).connect(masterOut).connect(analyser).connect(ac.destination);
+        if (mediaDest) masterOut.connect(mediaDest);
+
+        // Stereo Temple Convolver
+        const sr = ac.sampleRate, len = Math.floor(sr * 2.6), ir = ac.createBuffer(2, len, sr);
+        for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); let lp = 0; for (let i = 0; i < len; i++) { lp += 0.08 * ((Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.3) - lp); d[i] = lp * 0.65; } }
+        revSend = ac.createGain(); revSend.gain.value = st.rev;
+        const conv = ac.createConvolver(); conv.buffer = ir;
+        revSend.connect(conv).connect(sumBus);
+
+        // Natural Silk Falsetto Vocal Engine
+        vocalEng = VEX.createVocalEngine(ac, sumBus, "guofeng");
+        vocalEng.setEnabled(st.vocals);
+        return true;
+      }
+
+      function noteFreq(idx, role) {
+        const iv = G_MODES[st.modeIdx].iv, oct = Math.floor(idx / iv.length), deg = ((idx % iv.length) + iv.length) % iv.length;
+        return VEX.midiToFreq(KEYS[st.keyIdx].m + oct * 12 + iv[deg], role || "melodic");
+      }
+
+      function playGuzheng(idx, vel) {
+        if (!initAudio()) return;
+        const now = ac.currentTime, f = noteFreq(idx, "melodic");
+        const o1 = ac.createOscillator(), o2 = ac.createOscillator(), lp = ac.createBiquadFilter(), g = ac.createGain();
+        o1.type = "triangle"; o2.type = "sine"; o1.frequency.setValueAtTime(f * 1.005, now); o1.frequency.exponentialRampToValueAtTime(f, now + 0.04);
+        o2.frequency.setValueAtTime(VEX.clampFreq(f * 2, "melodic"), now);
+        lp.type = "lowpass"; lp.frequency.setValueAtTime(Math.min(3000, f * 4.2), now); lp.frequency.exponentialRampToValueAtTime(Math.max(260, f * 1.1), now + 1.8);
+        g.gain.setValueAtTime(0.0005, now); g.gain.linearRampToValueAtTime((vel || 0.65) * 0.28, now + 0.01); g.gain.exponentialRampToValueAtTime(0.0006, now + 2.3);
+        const g2 = ac.createGain(); g2.gain.value = 0.22;
+        o1.connect(lp); o2.connect(g2).connect(lp); lp.connect(g);
+        let out = g; if (ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = ((idx / 14) - 0.5) * 1.1; g.connect(p); out = p; }
+        out.connect(sumBus); out.connect(revSend);
+        o1.start(now); o2.start(now); o1.stop(now + 2.4); o2.stop(now + 2.4);
+        st.shockwaves.push({ r: 16, a: 0.82 });
+      }
+
+      function playGuqin(idx) {
+        if (!ac) return;
+        const now = ac.currentTime, f = noteFreq(idx - 5, "bass");
+        const o = ac.createOscillator(), lp = ac.createBiquadFilter(), g = ac.createGain();
+        o.type = "triangle"; o.frequency.setValueAtTime(f * 0.92, now); o.frequency.exponentialRampToValueAtTime(f, now + 0.18);
+        lp.type = "lowpass"; lp.frequency.setValueAtTime(320, now); lp.frequency.exponentialRampToValueAtTime(160, now + 2.4);
+        g.gain.setValueAtTime(0.0005, now); g.gain.linearRampToValueAtTime(0.28, now + 0.025); g.gain.exponentialRampToValueAtTime(0.0006, now + 2.8);
+        o.connect(lp).connect(g).connect(sumBus); g.connect(revSend); o.start(now); o.stop(now + 2.9);
+      }
+
+      function playDizi(idx) {
+        if (!ac) return;
+        const now = ac.currentTime, f = noteFreq(idx + 5, "melodic");
+        const o = ac.createOscillator(), vib = ac.createOscillator(), vg = ac.createGain(), lp = ac.createBiquadFilter(), g = ac.createGain();
+        o.type = "sine"; o.frequency.setValueAtTime(f * 0.985, now); o.frequency.exponentialRampToValueAtTime(f, now + 0.22);
+        vib.frequency.value = 4.8; vg.gain.value = f * 0.008; vib.connect(vg).connect(o.frequency);
+        lp.type = "lowpass"; lp.frequency.value = 1750;
+        g.gain.setValueAtTime(0.0005, now); g.gain.linearRampToValueAtTime(0.14, now + 0.28); g.gain.exponentialRampToValueAtTime(0.0005, now + 2.2);
+        o.connect(lp).connect(g).connect(sumBus); g.connect(revSend); o.start(now); vib.start(now); o.stop(now + 2.3); vib.stop(now + 2.3);
+      }
+
+      function playTanggu(isWood) {
+        if (!ac) return;
+        const now = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+        o.type = "sine"; o.frequency.setValueAtTime(isWood ? 440 : 92, now); o.frequency.exponentialRampToValueAtTime(isWood ? 290 : 52, now + (isWood ? 0.05 : 0.2));
+        g.gain.setValueAtTime(0.0005, now); g.gain.linearRampToValueAtTime(isWood ? 0.14 : 0.34, now + 0.006); g.gain.exponentialRampToValueAtTime(0.0006, now + (isWood ? 0.12 : 0.55));
+        o.connect(g).connect(sumBus); o.start(now); o.stop(now + 0.6);
+      }
+
+      const gzBtns = [];
+      function pulseGz(i) { const b = gzBtns[i % gzBtns.length]; if (!b) return; b.classList.add("plucked"); setTimeout(() => b.classList.remove("plucked"), 180); }
+
+      function startPlay() {
+        if (!initAudio()) return;
+        st.playing = true; masterOut.gain.setTargetAtTime(0.86, ac.currentTime, 0.04);
+        document.getElementById("playBtn").innerHTML = "&#9646;&#9646; Pause";
+        const euc = VEX.euclidean(16, 5 + (st.arc * 2), 0);
+        const stepLoop = () => {
+          if (!st.playing) return;
+          const s = st.step++, beat = s % 8, bar = Math.floor(s / 8);
+          st.bar = bar;
+          if (beat === 0) {
+            playGuqin(bar % 5);
+            if (vocalEng && vocalEng.isEnabled() && bar % 2 === 0) {
+              const iv = G_MODES[st.modeIdx].iv;
+              vocalEng.singNote(VEX.clampMidi(KEYS[st.keyIdx].m + 12 + iv[(bar + 2) % iv.length], "vocal"));
+            }
+          }
+          if (euc[s % 16]) {
+            const idx = (bar * 2 + beat) % 12 + 2;
+            playGuzheng(idx, 0.58); pulseGz(idx);
+          }
+          if (bar >= 1 && beat === 4) playDizi((bar + 3) % 7);
+          if (bar >= 2 && (beat === 0 || (st.arc >= 2 && beat === 4))) playTanggu(beat === 4);
+          st.timer = setTimeout(stepLoop, Math.max(115, (60000 / st.bpm) * 0.5));
+        };
+        clearTimeout(st.timer); stepLoop();
+      }
+      function pausePlay() { st.playing = false; clearTimeout(st.timer); if (ac && masterOut) masterOut.gain.setTargetAtTime(0.0001, ac.currentTime, 0.04); document.getElementById("playBtn").innerHTML = "&#9654; Play"; }
+
+      function shuffleAll(silent) {
+        st.keyIdx = RNG.pickIndex(KEYS.length, "gf_k");
+        st.modeIdx = RNG.pickIndex(G_MODES.length, "gf_m");
+        st.world = RNG.pickIndex(6, "gf_w");
+        st.bpm = RNG.rangeInt(64, 108);
+        st.seed = LMX.createSeed();
+        syncUI();
+        if (!silent) { window.PRIOVEX_HAPTICS.trigger("shuffle"); showToast(`${KEYS[st.keyIdx].n} ${G_MODES[st.modeIdx].n.split(" ")[0]} · ${st.bpm} BPM`); }
+      }
+
+      // Zero-Dependency 3D Ink-Wash Sanctuary Renderer (6 Worlds, 60fps!)
+      const cv = document.getElementById("gfCanvas"), ctx = cv.getContext("2d", { alpha: false });
+      let W = 900, H = 640, rafId = null, lastTs = 0;
+      function resize() { const dpr = Math.min(window.devicePixelRatio || 1, 1.5); W = window.innerWidth; H = window.innerHeight; cv.width = Math.floor(W * dpr); cv.height = Math.floor(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+      resize(); window.addEventListener("resize", resize, { passive: true });
+
+      function proj(x, y, z) {
+        const cy = Math.cos(st.yaw), sy = Math.sin(st.yaw);
+        const rx = x * cy - z * sy, rz = x * sy + z * cy + 20;
+        const sc = (Math.min(W, H) * 0.62) / Math.max(2, rz);
+        return { x: W * 0.5 + rx * sc, y: H * 0.44 + (y + st.pitch * 4) * sc, s: sc };
+      }
+
+      function render(now) {
+        if (document.hidden) { rafId = null; return; }
+        rafId = requestAnimationFrame(render);
+        const dt = window.PRIOVEX_PHYSICS.clampDt(lastTs ? (now - lastTs) / 1000 : 0.016);
+        lastTs = now; st.time += dt; st.yaw += dt * 0.14;
+        let bass = 0.14, mid = 0.14;
+        if (analyser && st.playing) { analyser.getByteFrequencyData(freqData); let b=0,m=0; for(let i=0;i<10;i++)b+=freqData[i]; for(let i=10;i<44;i++)m+=freqData[i]; bass=b/(10*255); mid=m/(34*255); }
+
+        const pal = st.seed.palette;
+        const bg = ctx.createRadialGradient(W * 0.5, H * 0.36, 10, W * 0.5, H * 0.5, Math.max(W, H) * 0.82);
+        bg.addColorStop(0, pal.bg1); bg.addColorStop(1, "#05060b");
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+        LMX.renderStarryDust(ctx, W, H, dt, 0.18 + mid * 0.4, { p1: "#e5b96f", p2: "#4fd1a5", p3: "#d93829" }, st.stars, W * 0.5, H * 0.36);
+
+        // Full Golden Moon
+        const mR = Math.min(W, H) * (0.095 + bass * 0.02);
+        ctx.fillStyle = "rgba(229,185,111,0.16)"; ctx.beginPath(); ctx.arc(W * 0.5, H * 0.30, mR * 1.9, 0, 6.28); ctx.fill();
+        ctx.fillStyle = "#f2d69b"; ctx.beginPath(); ctx.arc(W * 0.5, H * 0.30, mR, 0, 6.28); ctx.fill();
+
+        // Floating Sky Lanterns
+        for (const l of st.lanterns) {
+          l.y -= l.spd * dt; if (l.y < -0.05) l.y = 1.05;
+          const lx = (l.x + Math.sin(st.time * 0.7 + l.ph) * 0.02) * W, ly = l.y * H;
+          ctx.fillStyle = "rgba(245,196,81,0.22)"; ctx.beginPath(); ctx.arc(lx, ly, l.sz * 2, 0, 6.28); ctx.fill();
+          ctx.fillStyle = "#f5c451"; ctx.fillRect(lx - l.sz * 0.4, ly - l.sz * 0.55, l.sz * 0.8, l.sz * 1.1);
+        }
+
+        // 6 Distinct 3D Sanctuary Sculptures
+        ctx.save(); ctx.globalCompositeOperation = "lighter";
+        if (st.world === 0) {
+          // Shan Shui Ink-Wash Mountains
+          for (let layer = 0; layer < 4; layer++) {
+            const baseY = H * (0.52 + layer * 0.08);
+            ctx.beginPath(); ctx.moveTo(0, H);
+            for (let x = 0; x <= W; x += 14) {
+              const nx = x / W;
+              const y = baseY - Math.sin(nx * (4 + layer * 1.6) + st.time * 0.12 + layer) * (42 + bass * 38) - Math.cos(nx * 11 - layer) * 18;
+              ctx.lineTo(x, y);
+            }
+            ctx.lineTo(W, H); ctx.closePath();
+            ctx.fillStyle = `rgba(14, 18, 28, ${(0.45 + layer * 0.14).toFixed(2)})`; ctx.fill();
+            ctx.strokeStyle = layer % 2 === 0 ? "rgba(229,185,111,0.55)" : "rgba(79,209,165,0.42)"; ctx.lineWidth = 1.5; ctx.stroke();
+          }
+        } else if (st.world === 1) {
+          // 3D Lotus Mandala
+          const cx = W * 0.5, cy = H * 0.45, r0 = Math.min(W, H) * (0.18 + mid * 0.08);
+          for (let ring = 0; ring < 3; ring++) {
+            const cnt = 8 + ring * 4;
+            for (let i = 0; i < cnt; i++) {
+              const a = (i / cnt) * 6.28 + st.time * (0.18 - ring * 0.05);
+              ctx.save(); ctx.translate(cx, cy); ctx.rotate(a);
+              ctx.strokeStyle = ring === 0 ? "#d93829" : (ring === 1 ? "#e5b96f" : "#4fd1a5"); ctx.lineWidth = 1.6;
+              ctx.beginPath(); ctx.ellipse(r0 * (0.6 + ring * 0.32), 0, r0 * 0.42, r0 * 0.16, 0, 0, 6.28); ctx.stroke();
+              ctx.restore();
+            }
+          }
+        } else if (st.world === 2) {
+          // Dragon Silk Ribbons
+          for (let r = 0; r < 4; r++) {
+            ctx.beginPath();
+            for (let i = 0; i <= 60; i++) {
+              const a = i * 0.18 + st.time * 0.7 + r * 1.57;
+              const p = proj(Math.cos(a) * (6 + r), Math.sin(i * 0.24 + st.time) * 3.5, Math.sin(a) * (6 + r));
+              i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y);
+            }
+            ctx.strokeStyle = r % 2 === 0 ? "#e5b96f" : "#4fd1a5"; ctx.lineWidth = 2.4; ctx.stroke();
+          }
+        } else if (st.world === 3) {
+          // 12 Bianzhong Bronze Chimes in 3D Orbit
+          for (let i = 0; i < 12; i++) {
+            const a = (i / 12) * 6.28 + st.time * 0.2;
+            const p = proj(Math.cos(a) * 8, -1.5, Math.sin(a) * 8);
+            const h = (26 + (i % 4) * 12) * (p.s * 0.04);
+            ctx.strokeStyle = "#e5b96f"; ctx.lineWidth = 2; ctx.strokeRect(p.x - h * 0.3, p.y, h * 0.6, h);
+          }
+        } else if (st.world === 4) {
+          // 6-Tier Pagoda Spire
+          for (let t = 0; t < 6; t++) {
+            const rad = 5.5 - t * 0.75, y = 4.2 - t * 1.8;
+            ctx.beginPath();
+            for (let s = 0; s <= 8; s++) {
+              const a = (s / 8) * 6.28 + st.time * 0.15, p = proj(Math.cos(a) * rad, y, Math.sin(a) * rad);
+              s === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y);
+            }
+            ctx.strokeStyle = t % 2 === 0 ? "#d93829" : "#e5b96f"; ctx.lineWidth = 2.0; ctx.stroke();
+          }
+        } else {
+          // Taiji Spiral Vortex
+          for (let arm = 0; arm < 2; arm++) {
+            ctx.beginPath();
+            for (let i = 0; i <= 70; i++) {
+              const a = i * 0.18 + st.time * 0.5 + arm * Math.PI, r = 1.0 + i * 0.14;
+              const p = proj(Math.cos(a) * r, Math.sin(i * 0.2) * 2.2, Math.sin(a) * r);
+              i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y);
+            }
+            ctx.strokeStyle = arm === 0 ? "#38bdf8" : "#e5b96f"; ctx.lineWidth = 2.4; ctx.stroke();
+          }
+        }
+
+        for (let i = st.shockwaves.length - 1; i >= 0; i--) {
+          const sw = st.shockwaves[i]; sw.r += 240 * dt; sw.a -= dt * 1.2;
+          if (sw.a <= 0) { st.shockwaves.splice(i, 1); continue; }
+          ctx.strokeStyle = "#e5b96f"; ctx.globalAlpha = sw.a; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.ellipse(W * 0.5, H * 0.52, sw.r, sw.r * 0.34, 0, 0, 6.28); ctx.stroke();
+        }
+        ctx.restore();
+        if (window.PRIOVEX_REC_STUDIO && window.PRIOVEX_REC_STUDIO.shouldStamp() && window.PRIOVEX_MEDIA) window.PRIOVEX_MEDIA.drawWatermark(ctx, W, H);
+      }
+
+      // Build 15-String Guzheng Ribbon + Coalesced Swipe Glissando
+      const gzGrid = document.getElementById("gzGrid");
+      for (let i = 0; i < 15; i++) {
+        const b = document.createElement("button"); b.type = "button";
+        b.className = "gz-str" + (i % 5 === 0 ? " gong" : ""); b.dataset.i = String(i);
+        b.innerHTML = `<span class="gz-k">${KEY_MAP[i].toUpperCase()}</span><div class="gz-wire"></div><span class="gz-cn">${WU_CN[i % 5]}</span>`;
+        gzGrid.appendChild(b); gzBtns.push(b);
+      }
+      let gDown = false, lastStr = -1;
+      function hitStr(x, y) {
+        const el = document.elementFromPoint(x, y), b = el && el.closest(".gz-str");
+        if (!b) return;
+        const idx = Number(b.dataset.i);
+        if (idx !== lastStr) { lastStr = idx; playGuzheng(idx, 0.72); pulseGz(idx); window.PRIOVEX_HAPTICS.trigger("pluck"); }
+      }
+      gzGrid.addEventListener("pointerdown", (e) => { e.preventDefault(); gDown = true; lastStr = -1; hitStr(e.clientX, e.clientY); });
+      gzGrid.addEventListener("pointermove", (e) => { if (!gDown) return; const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e]; evs.forEach((ev) => hitStr(ev.clientX, ev.clientY)); });
+      window.addEventListener("pointerup", () => { gDown = false; lastStr = -1; }, { passive: true });
+
+      // Stage orbit drag
+      let sDrag = false, slx = 0, sly = 0;
+      cv.addEventListener("pointerdown", (e) => { sDrag = true; slx = e.clientX; sly = e.clientY; });
+      window.addEventListener("pointermove", (e) => { if (!sDrag) return; st.yaw += (e.clientX - slx) * 0.006; st.pitch = Math.max(-0.8, Math.min(0.9, st.pitch + (e.clientY - sly) * 0.004)); slx = e.clientX; sly = e.clientY; }, { passive: true });
+      window.addEventListener("pointerup", () => { sDrag = false; }, { passive: true });
+
+      // Populate & Sync Controls
+      const kSel = document.getElementById("keySel"), mSel = document.getElementById("modeSel");
+      KEYS.forEach((k, i) => { const o = document.createElement("option"); o.value = i; o.textContent = k.n; kSel.appendChild(o); });
+      G_MODES.forEach((m, i) => { const o = document.createElement("option"); o.value = i; o.textContent = m.n; mSel.appendChild(o); });
+      function syncUI() {
+        kSel.value = st.keyIdx; mSel.value = st.modeIdx;
+        document.getElementById("bpmSl").value = st.bpm; document.getElementById("bpmLbl").textContent = st.bpm + " BPM";
+        document.getElementById("arcLbl").textContent = ARCS[st.arc];
+        document.querySelectorAll("#worldBtns button").forEach((b) => b.classList.toggle("on", Number(b.dataset.w) === st.world));
+        document.querySelectorAll("#arcBtns button").forEach((b) => b.classList.toggle("on", Number(b.dataset.arc) === st.arc));
+      }
+
+      document.getElementById("enterBtn").addEventListener("click", () => { document.getElementById("entryOverlay").classList.add("hidden"); startPlay(); });
+      document.getElementById("playBtn").addEventListener("click", () => { if (st.playing) pausePlay(); else startPlay(); });
+      document.getElementById("shuffleBtn").addEventListener("click", () => shuffleAll(false));
+      document.getElementById("vocalBtn").addEventListener("click", (e) => {
+        if (!initAudio()) return; st.vocals = !st.vocals;
+        if (vocalEng) vocalEng.setEnabled(st.vocals);
+        e.currentTarget.textContent = st.vocals ? "🎤 Vocals: ON" : "🎤 Vocals: OFF";
+        e.currentTarget.classList.toggle("on", st.vocals);
+      });
+      document.getElementById("studioBtn").addEventListener("click", () => document.body.classList.toggle("drawer-closed"));
+      document.querySelectorAll(".dtab").forEach((t) => t.addEventListener("click", () => {
+        document.querySelectorAll(".dtab").forEach((x) => x.classList.toggle("active", x === t));
+        document.querySelectorAll(".pane").forEach((p) => p.classList.toggle("active", p.id === "pane-" + t.dataset.tab));
+      }));
+      kSel.addEventListener("change", () => { st.keyIdx = Number(kSel.value); });
+      mSel.addEventListener("change", () => { st.modeIdx = Number(mSel.value); });
+      document.getElementById("bpmSl").addEventListener("input", (e) => { st.bpm = Number(e.target.value); document.getElementById("bpmLbl").textContent = st.bpm + " BPM"; });
+      document.querySelectorAll("#arcBtns button").forEach((b) => b.addEventListener("click", () => { st.arc = Number(b.dataset.arc); syncUI(); }));
+      document.querySelectorAll("#worldBtns button").forEach((b) => b.addEventListener("click", () => { st.world = Number(b.dataset.w); syncUI(); }));
+      document.getElementById("revSl").addEventListener("input", (e) => { st.rev = Number(e.target.value) / 100; document.getElementById("revLbl").textContent = e.target.value + "%"; if (ac && revSend) revSend.gain.setTargetAtTime(st.rev, ac.currentTime, 0.03); });
+      document.getElementById("cutSl").addEventListener("input", (e) => { const n = Number(e.target.value) / 100, f = 320 * Math.pow(36, n); document.getElementById("cutLbl").textContent = f >= 1000 ? (f / 1000).toFixed(1) + " kHz" : Math.round(f) + " Hz"; if (ac && lpFilt) lpFilt.frequency.setTargetAtTime(f, ac.currentTime, 0.02); });
+      document.getElementById("gzToggle").addEventListener("click", (e) => { const tr = document.getElementById("gzTray"); const c = tr.classList.toggle("closed"); e.currentTarget.innerHTML = c ? "古筝十五弦 · 15-String Guzheng &#9650;" : "古筝十五弦 · 15-String Guzheng &#9660;"; });
+      document.getElementById("recBtn").addEventListener("click", () => {
+        window.PRIOVEX_REC_STUDIO.register({ slug: "guofeng-portal", getCanvas: () => cv, ensureAudio: initAudio, getAudioCtx: () => ac, getMasterNode: () => masterOut, getAudioStream: () => mediaDest ? mediaDest.stream : null, getAnalyser: () => analyser, toast: showToast });
+        window.PRIOVEX_REC_STUDIO.open();
+      });
+      window.addEventListener("keydown", (e) => {
+        if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+        const idx = KEY_MAP.indexOf(e.key.toLowerCase());
+        if (idx !== -1 && !e.repeat) { playGuzheng(idx, 0.72); pulseGz(idx); }
+        else if (e.key.toLowerCase() === "p") { if (st.playing) pausePlay(); else startPlay(); }
+      });
+      document.addEventListener("visibilitychange", () => { if (!document.hidden && !rafId) { lastTs = 0; rafId = requestAnimationFrame(render); } });
+
+      shuffleAll(true);
+      rafId = requestAnimationFrame(render);
+    })();
+  </script>
+</body>
+</html>
