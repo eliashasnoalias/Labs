@@ -150,7 +150,7 @@
         <img data-pvx-logo="wide" src="./priovex-logo-wide.webp" alt="PRIOVEX | LABS" class="pvx-header-logo" />
       </a>
       <nav class="nav-links" aria-label="Hub Navigation">
-        <a href="./index.html" class="nav-pill">Live Stage</a>
+        <a href="./index.html" class="nav-pill">Home</a>
         <a href="./apps.html" class="nav-pill active">Featured Apps</a>
       </nav>
     </header>
@@ -169,8 +169,8 @@
     <main id="appsGrid" class="apps-grid" aria-live="polite"></main>
 
     <footer>
-      <span>&copy; 2026 PRIOVEX | LABS &mdash; Auto-Synced via apps-registry.json</span>
-      <span id="hubVersionTag">Core Patch Engine v0.01</span>
+      <span>&copy; 2026 PRIOVEX | LABS &middot; <a href="https://markets.priovex.app" target="_blank" rel="noopener noreferrer" style="color:var(--muted);text-decoration:none;">Markets &amp; Intelligence &#8599;</a></span>
+      <span style="display:inline-flex;align-items:center;gap:10px;"><button type="button" id="legalTriggerBtn" style="background:none;border:none;color:var(--muted);font-size:12px;font-weight:600;cursor:pointer;">Legal &amp; IP Notice</button><button type="button" id="telemetryTriggerBtn" style="background:none;border:none;color:var(--muted);font-size:12px;font-weight:600;cursor:pointer;">v0.01</button></span>
     </footer>
   </div>
 
@@ -306,7 +306,10 @@
 
       function onHubReady(registry) {
         allApps = (registry && registry.apps) ? registry.apps : [];
-        const verEl = document.getElementById("hubVersionTag");
+        const verEl = document.getElementById("telemetryTriggerBtn");
+        const legBtn = document.getElementById("legalTriggerBtn");
+        if (legBtn && !legBtn.dataset.bound) { legBtn.dataset.bound = "1"; legBtn.addEventListener("click", function () { if (window.PRIOVEX_TACTILE) window.PRIOVEX_TACTILE.openLegal(); }); }
+        if (verEl && !verEl.dataset.bound) { verEl.dataset.bound = "1"; verEl.addEventListener("click", function () { if (window.PRIOVEX_TACTILE) window.PRIOVEX_TACTILE.toggleTelemetry(); }); }
         if (verEl && registry && registry.hubVersion) {
           verEl.textContent = `Core Patch Engine v${registry.hubVersion} · ${allApps.length} Standalone Apps`;
         }

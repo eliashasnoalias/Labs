@@ -48,6 +48,7 @@
     inset: 0;
     width: 100%;
     height: 100%;
+    height: 100dvh;
     display: block;
     z-index: 0;
     cursor: grab;
@@ -386,6 +387,69 @@
     box-shadow: 0 6px 24px rgba(0, 0, 0, 0.65);
   }
   #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* Responsive Mobile Display Fix — Keeps 3D Canvas 80%+ Clear & Unclipped */
+  html, body, .studio-shell {
+    height: 100%;
+    height: 100dvh;
+  }
+
+  .console-dock {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  @media (max-width: 820px) {
+    .top-bar {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 6px;
+      padding: 6px 10px;
+    }
+
+    .brand, .nc-brand {
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .brand-sub, .nc-brand-sub, .badge-binaural {
+      display: none !important;
+    }
+
+    .priovex-official-link img {
+      height: 24px !important;
+    }
+
+    .transport-group {
+      flex-wrap: nowrap !important;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+      gap: 6px;
+    }
+
+    .transport-group::-webkit-scrollbar {
+      display: none;
+    }
+
+    .transport-group > * {
+      flex-shrink: 0;
+    }
+
+    .console-dock {
+      max-height: 44dvh;
+    }
+
+    .console-tabs {
+      padding: 5px 8px;
+    }
+
+    .tab-btn {
+      padding: 5px 9px;
+      font-size: 0.7rem;
+    }
+  }
+
 </style>
 </head>
 <body>
@@ -1930,10 +1994,11 @@
       if (ar.z <= 0.02) ar.z += 1.0;
 
       const persp = Math.pow(1 - ar.z, 2.2);
-      const halfW = 36 + persp * vw * 0.58;
-      const floorY = vy + 18 + persp * (vh * 0.62);
-      const springY = vy - 18 - persp * (vh * 0.24);
-      const apexY = vy - 55 - persp * (vh * 0.54);
+      const spanBase = Math.max(vw * 0.62, Math.min(vw, vh) * 0.72);
+      const halfW = 32 + persp * spanBase;
+      const floorY = vy + 18 + persp * (vh * 0.52);
+      const springY = vy - 14 - persp * (vh * 0.20);
+      const apexY = vy - 44 - persp * (vh * 0.44);
       const alpha = Math.min(0.85, 0.08 + persp * 0.65);
 
       // Pointed Gothic Ribbed Arch
@@ -2063,6 +2128,15 @@
       document.getElementById("collapseBtn").innerHTML = "&#9660; Dock";
     });
   });
+
+
+  // Auto-collapse bottom dock on mobile viewports so the 3D canvas is immediately clear
+  if (window.innerWidth <= 820) {
+    const _dock = document.getElementById("consoleDock");
+    const _cbtn = document.getElementById("collapseBtn");
+    if (_dock) _dock.classList.add("collapsed");
+    if (_cbtn) _cbtn.innerHTML = "&#9650; Dock";
+  }
 
   document.getElementById("collapseBtn").addEventListener("click", function () {
     const col = document.getElementById("consoleDock").classList.toggle("collapsed");

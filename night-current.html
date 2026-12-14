@@ -68,6 +68,7 @@
     inset: 0;
     width: 100%;
     height: 100%;
+    height: 100dvh;
     display: block;
     z-index: 0;
     cursor: grab;
@@ -815,6 +816,69 @@
   #nightCurrentOverlay #toast.show {
     opacity: 1;
     transform: translateX(-50%) translateY(0);
+  }
+
+
+  /* Responsive Mobile Display Fix — Keeps 3D Canvas 80%+ Clear & Unclipped */
+  html, body, .studio-shell {
+    height: 100%;
+    height: 100dvh;
+  }
+
+  .console-dock {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  @media (max-width: 820px) {
+    .top-bar {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 6px;
+      padding: 6px 10px;
+    }
+
+    .brand, .nc-brand {
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .brand-sub, .nc-brand-sub, .badge-binaural {
+      display: none !important;
+    }
+
+    .priovex-official-link img {
+      height: 24px !important;
+    }
+
+    .transport-group {
+      flex-wrap: nowrap !important;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+      gap: 6px;
+    }
+
+    .transport-group::-webkit-scrollbar {
+      display: none;
+    }
+
+    .transport-group > * {
+      flex-shrink: 0;
+    }
+
+    .console-dock {
+      max-height: 44dvh;
+    }
+
+    .console-tabs {
+      padding: 5px 8px;
+    }
+
+    .tab-btn {
+      padding: 5px 9px;
+      font-size: 0.7rem;
+    }
   }
 
 </style>
@@ -2734,6 +2798,15 @@
       document.getElementById("collapseBtn").innerHTML = "&#9660; Dock";
     });
   });
+
+
+  // Auto-collapse bottom dock on mobile viewports so the 3D canvas is immediately clear
+  if (window.innerWidth <= 820) {
+    const _dock = document.getElementById("consoleDock");
+    const _cbtn = document.getElementById("collapseBtn");
+    if (_dock) _dock.classList.add("collapsed");
+    if (_cbtn) _cbtn.innerHTML = "&#9650; Dock";
+  }
 
   document.getElementById("collapseBtn").addEventListener("click", function () {
     const dock = document.getElementById("consoleDock");

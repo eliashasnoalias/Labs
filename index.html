@@ -4,24 +4,24 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#050911" />
-  <title>PRIOVEX | LABS — Live Interactive Audio-Visual &amp; Binaural Studios</title>
-  <meta name="description" content="Play full-screen 3D HRTF binaural music-visual studios live on PRIOVEX | LABS with built-in 60fps HD video and 24/32-bit lossless WAV export." />
+  <title>PRIOVEX | LABS — Tactile Audio-Visual Software &amp; Binaural Studios</title>
+  <meta name="description" content="PRIOVEX | LABS crafts tactile 3D HRTF binaural instruments, standalone audio-visual studios, and quantitative intelligence software." />
   <link rel="icon" type="image/png" href="./favicon.png" />
   <style>
     :root {
       --bg: #050911;
       --bg-elevated: #0c1424;
-      --surface: rgba(11, 19, 34, 0.84);
+      --surface: rgba(11, 19, 34, 0.86);
       --border: rgba(56, 189, 248, 0.24);
-      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-subtle: rgba(148, 163, 184, 0.15);
       --text: #f1f5f9;
       --muted: #8ea6bf;
       --accent: #1d9bf0;
       --cyan: #38bdf8;
-      --violet: #818cf8;
-      --shadow: 0 24px 64px rgba(0, 0, 0, 0.56);
+      --shadow: 0 22px 54px rgba(0, 0, 0, 0.52);
       --radius: 20px;
       --pill: 9999px;
+      --spring: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     [data-theme="light"] {
@@ -34,7 +34,7 @@
       --muted: #475569;
       --accent: #0284c7;
       --cyan: #0ea5e9;
-      --shadow: 0 18px 46px rgba(15, 23, 42, 0.1);
+      --shadow: 0 18px 42px rgba(15, 23, 42, 0.08);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -49,23 +49,33 @@
     body {
       min-height: 100vh;
       background:
-        radial-gradient(circle at 14% 8%, rgba(34, 211, 238, 0.12), transparent 38%),
-        radial-gradient(circle at 86% 18%, rgba(129, 140, 248, 0.10), transparent 42%),
+        radial-gradient(circle at 16% 10%, rgba(34, 211, 238, 0.13), transparent 40%),
+        radial-gradient(circle at 84% 22%, rgba(129, 140, 248, 0.11), transparent 44%),
         var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.55;
       overflow-x: hidden;
+    }
+
+    /* Subtle Interactive Tactile Ripple Layer */
+    #tactileCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
     }
 
     .app-shell {
       position: relative;
       z-index: 1;
-      max-width: 1280px;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 0 18px 80px;
+      padding: 0 18px 84px;
     }
 
-    /* Crisp Single-Row Header */
+    /* Clean Single-Row Header */
     header {
       position: sticky;
       top: 0;
@@ -74,491 +84,230 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 12px 0;
+      padding: 13px 0;
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border-subtle);
     }
 
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      text-decoration: none;
-      flex-shrink: 0;
-    }
-
+    .brand { display: inline-flex; align-items: center; text-decoration: none; flex-shrink: 0; }
     .pvx-header-logo {
-      height: 34px;
-      width: auto;
-      display: block;
-      object-fit: contain;
+      height: 34px; width: auto; display: block; object-fit: contain;
       filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.55));
-      transition: transform 0.15s ease, filter 0.18s ease;
+      transition: transform 0.2s var(--spring), filter 0.2s ease;
     }
+    .pvx-header-logo:hover { transform: translateY(-1px) scale(1.015); filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.45)); }
 
-    .pvx-header-logo:hover {
-      transform: translateY(-1px);
-      filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.48));
-    }
-
-    .header-controls {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      flex-shrink: 0;
-    }
-
+    .header-controls { display: inline-flex; align-items: center; gap: 7px; flex-shrink: 0; }
     .icon-pill {
-      height: 36px;
-      min-width: 38px;
-      padding: 0 13px;
-      border-radius: var(--pill);
-      border: 1px solid var(--border-subtle);
-      background: var(--surface);
-      color: var(--text);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-      transition: border-color 0.16s ease, color 0.16s ease;
-      white-space: nowrap;
+      height: 36px; min-width: 38px; padding: 0 13px; border-radius: var(--pill);
+      border: 1px solid var(--border-subtle); background: var(--surface); color: var(--text);
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      font-size: 12.5px; font-weight: 700; cursor: pointer; text-decoration: none; white-space: nowrap;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 3px 10px rgba(0, 0, 0, 0.25);
+      transition: transform 0.14s var(--spring), border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
     }
-
     .icon-pill:hover, .icon-pill.active { border-color: var(--cyan); color: var(--cyan); }
+    .icon-pill:active { transform: translateY(1px) scale(0.96); }
 
     .nav-drawer {
-      display: none;
-      position: fixed;
-      top: 64px;
-      right: 18px;
-      width: min(290px, calc(100vw - 36px));
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 10px;
-      box-shadow: var(--shadow);
-      z-index: 60;
-      flex-direction: column;
-      gap: 4px;
+      display: none; position: fixed; top: 64px; right: 18px; width: min(300px, calc(100vw - 36px));
+      background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 16px;
+      padding: 10px; box-shadow: var(--shadow); z-index: 60; flex-direction: column; gap: 4px;
     }
-
     .nav-drawer.open { display: flex; }
     .nav-drawer a {
-      padding: 10px 14px;
-      border-radius: 10px;
-      color: var(--text);
-      font-size: 13.5px;
-      font-weight: 600;
-      text-decoration: none;
+      padding: 10px 14px; border-radius: 10px; color: var(--text); font-size: 13.5px;
+      font-weight: 600; text-decoration: none; display: flex; align-items: center; justify-content: space-between;
+      transition: background 0.14s ease, transform 0.14s var(--spring);
     }
-    .nav-drawer a:hover { background: rgba(56, 189, 248, 0.1); color: var(--cyan); }
+    .nav-drawer a:hover { background: rgba(56, 189, 248, 0.1); color: var(--cyan); transform: translateX(2px); }
+    .drawer-divider { height: 1px; background: var(--border-subtle); margin: 5px 8px; }
+    .drawer-section-label { font-size: 10px; font-weight: 800; color: var(--muted); letter-spacing: 0.14em; text-transform: uppercase; padding: 4px 14px 2px; }
+    .drawer-tag { font-size: 10px; font-weight: 700; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
 
-    /* Compact High-Impact Intro + Dynamic Switcher */
-    .stage-intro {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 22px 0 14px;
-    }
-
-    .intro-left { max-width: 640px; }
+    /* Hero */
+    .hero { padding: 46px 0 30px; max-width: 720px; }
     .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--cyan);
-      margin-bottom: 6px;
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: var(--pill);
+      border: 1px solid var(--border); background: rgba(56, 189, 248, 0.08); color: var(--cyan);
+      font-size: 10.5px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 18px;
     }
-    .eyebrow .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #22d3ee;
-      box-shadow: 0 0 10px #22d3ee;
-      animation: livePulse 2s ease-in-out infinite;
-    }
-    @keyframes livePulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+    .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
 
-    h1 {
-      font-size: clamp(1.55rem, 3.6vw, 2.35rem);
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      line-height: 1.1;
-    }
+    h1 { font-size: clamp(2.1rem, 5.4vw, 3.45rem); font-weight: 800; line-height: 1.07; letter-spacing: -0.03em; margin-bottom: 16px; }
     h1 span { color: var(--cyan); }
+    .hero-copy { font-size: 16px; color: var(--muted); max-width: 56ch; margin-bottom: 26px; }
 
-    /* Dynamic Studio Switcher Rail */
-    .switcher-rail {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .studio-tab {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border-subtle);
-      background: var(--surface);
-      color: var(--muted);
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .studio-tab:hover { color: var(--text); border-color: var(--border); }
-    .studio-tab.active {
-      color: #ffffff;
-      background: linear-gradient(145deg, rgba(16, 36, 66, 0.96), rgba(9, 19, 36, 0.96));
-      border-color: var(--tab-accent, #38bdf8);
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.24);
-    }
-
-    .tab-num {
-      font-family: ui-monospace, SFMono-Regular, monospace;
-      font-size: 10.5px;
-      color: var(--tab-accent, #38bdf8);
-      opacity: 0.9;
-    }
-
-    .tab-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--tab-accent, #38bdf8);
-      opacity: 0.35;
-    }
-    .studio-tab.active .tab-dot { opacity: 1; box-shadow: 0 0 8px var(--tab-accent, #38bdf8); }
-
-    .cycle-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      border: 1px solid var(--border-subtle);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .cycle-btn:hover { border-color: var(--cyan); color: var(--cyan); }
-
-    /* LIVE INTERACTIVE STUDIO STAGE */
-    .live-stage-wrap {
-      position: relative;
-      border-radius: 20px;
-      border: 1px solid var(--border);
-      background: #02050a;
-      box-shadow: var(--shadow), 0 0 40px rgba(34, 211, 238, 0.08);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      height: clamp(540px, 75vh, 820px);
-      transition: border-color 0.25s ease;
-    }
-
-    /* Edge-to-Edge Cinema Fullscreen Fallback (works even on iOS Safari!) */
-    .live-stage-wrap.pvx-cinema-full,
-    .live-stage-wrap:fullscreen {
-      position: fixed !important;
-      inset: 0 !important;
-      width: 100vw !important;
-      height: 100vh !important;
-      max-height: 100vh !important;
-      border-radius: 0 !important;
-      border: none !important;
-      z-index: 99999 !important;
-    }
-
-    .stage-chrome {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 9px 14px;
-      background: linear-gradient(180deg, rgba(8, 15, 28, 0.98) 0%, rgba(5, 10, 20, 0.94) 100%);
-      border-bottom: 1px solid rgba(56, 189, 248, 0.2);
-      flex-shrink: 0;
-    }
-
-    .stage-meta {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .live-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 3px 8px;
-      border-radius: var(--pill);
-      background: rgba(34, 211, 238, 0.12);
-      border: 1px solid rgba(34, 211, 238, 0.34);
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #22d3ee;
-    }
-
-    .stage-title {
-      font-size: 13.5px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #f8fafc;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .stage-bpm {
-      font-size: 11px;
-      font-family: ui-monospace, SFMono-Regular, monospace;
-      color: #94a3b8;
-    }
-
-    .stage-actions {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
-
-    .stage-btn {
-      appearance: none;
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      background: rgba(12, 24, 44, 0.88);
-      color: #e2f3ff;
-      padding: 6px 12px;
-      border-radius: 9px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
+    .cta-stack { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn-primary, .btn-secondary {
+      min-height: 48px; padding: 0 24px; border-radius: var(--pill); font-size: 14px; font-weight: 700;
+      border: 1px solid transparent; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      transition: all 0.15s ease;
+      transition: transform 0.16s var(--spring), box-shadow 0.2s ease, border-color 0.18s ease;
     }
-    .stage-btn:hover { border-color: #38bdf8; color: #ffffff; background: rgba(18, 38, 68, 0.96); }
-    .stage-btn.primary {
-      background: linear-gradient(135deg, #1d9bf0, #0ea5e9);
-      border-color: #38bdf8;
-      color: #ffffff;
-      box-shadow: 0 4px 16px rgba(29, 155, 240, 0.34);
+    .btn-primary {
+      background: linear-gradient(135deg, #1d9bf0, #0ea5e9); color: #fff;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.28), 0 10px 28px rgba(29, 155, 240, 0.34);
     }
-
-    .iframe-host {
-      position: relative;
-      flex: 1;
-      width: 100%;
-      background: #02050a;
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.34), 0 16px 36px rgba(56, 189, 248, 0.45); }
+    .btn-primary:active { transform: translateY(1px) scale(0.97); }
+    .btn-secondary {
+      background: var(--surface); color: var(--text); border-color: var(--border-subtle);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 6px 20px rgba(0, 0, 0, 0.28);
     }
+    .btn-secondary:hover { transform: translateY(-2px); border-color: var(--cyan); color: var(--cyan); }
+    .btn-secondary:active { transform: translateY(1px) scale(0.97); }
 
-    #liveStageFrame {
-      width: 100%;
-      height: 100%;
-      border: none;
-      display: block;
-      background: #02050a;
-      transition: opacity 0.22s ease;
-    }
-
-    #liveStageFrame.loading { opacity: 0.15; }
-
-    .stage-loader {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      background: rgba(2, 5, 10, 0.72);
-      color: #38bdf8;
-      font-size: 12.5px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.18s ease;
-    }
-    .stage-loader.show { opacity: 1; }
-
-    /* Interactive Studio Cards Grid Below Stage */
+    /* Tactile Studio Cards Grid */
     .section { margin-top: 38px; }
     .section-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+      gap: 12px; margin-bottom: 18px;
     }
-    .section-title { font-size: 19px; font-weight: 800; letter-spacing: -0.01em; }
-    .section-sub { font-size: 13px; color: var(--muted); }
-    .section-link { font-size: 12.5px; font-weight: 700; color: var(--cyan); text-decoration: none; }
+    .section-title { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
+    .section-sub { font-size: 13.5px; color: var(--muted); }
+    .section-link { font-size: 13px; font-weight: 700; color: var(--cyan); text-decoration: none; }
     .section-link:hover { text-decoration: underline; }
 
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 18px;
     }
 
     .studio-card {
       position: relative;
       background: var(--surface);
       border: 1px solid var(--border-subtle);
-      border-radius: 18px;
+      border-radius: var(--radius);
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 14px 34px rgba(0, 0, 0, 0.34);
+      transition: transform 0.22s var(--spring), border-color 0.2s ease, box-shadow 0.22s ease;
     }
-
-    .studio-card:hover,
-    .studio-card.active-card {
-      transform: translateY(-2px);
-      border-color: var(--c1, #38bdf8);
-      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.38);
-    }
-
-    .card-preview {
-      position: relative;
-      width: 100%;
-      height: 118px;
-      background: #040914;
-      border-bottom: 1px solid var(--border-subtle);
-      cursor: pointer;
-    }
-
-    .card-preview canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .preview-overlay {
+    /* Tactile pointer-tracking radial sheen */
+    .studio-card::before {
+      content: "";
       position: absolute;
       inset: 0;
-      padding: 10px 12px;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      background: linear-gradient(180deg, rgba(2, 6, 14, 0.55) 0%, transparent 50%, rgba(2, 6, 14, 0.65) 100%);
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 30%), rgba(56, 189, 248, 0.13), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
       pointer-events: none;
+      z-index: 2;
     }
+    .studio-card:hover::before { opacity: 1; }
+    .studio-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--c1, #38bdf8);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 22px 48px rgba(0, 0, 0, 0.48);
+    }
+    .studio-card:active { transform: translateY(-1px) scale(0.992); }
 
+    .card-preview {
+      position: relative; width: 100%; height: 156px; background: #040914;
+      border-bottom: 1px solid var(--border-subtle); display: block; text-decoration: none;
+    }
+    .card-preview canvas { width: 100%; height: 100%; display: block; }
+    .preview-overlay {
+      position: absolute; inset: 0; padding: 11px 13px;
+      display: flex; align-items: flex-start; justify-content: space-between;
+      background: linear-gradient(180deg, rgba(2, 6, 14, 0.55) 0%, transparent 50%, rgba(2, 6, 14, 0.65) 100%);
+    }
     .preview-badge {
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--c1, #38bdf8);
-      background: rgba(4, 10, 20, 0.78);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      padding: 3px 8px;
-      border-radius: 999px;
+      font-size: 10px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--c1, #38bdf8); background: rgba(4, 10, 20, 0.82); border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 3px 9px; border-radius: var(--pill);
     }
-
     .preview-bpm {
-      font-size: 10px;
-      font-family: ui-monospace, monospace;
-      color: #cbd5e1;
-      background: rgba(4, 10, 20, 0.78);
-      padding: 3px 8px;
-      border-radius: 999px;
+      font-size: 10.5px; font-family: ui-monospace, monospace; color: #cbd5e1;
+      background: rgba(4, 10, 20, 0.82); padding: 3px 9px; border-radius: var(--pill);
     }
 
-    .card-body {
-      padding: 16px 18px 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      flex: 1;
-      gap: 14px;
-    }
+    .card-body { position: relative; z-index: 3; padding: 18px 20px 20px; display: flex; flex-direction: column; justify-content: space-between; flex: 1; gap: 16px; }
+    .card-body h3 { font-size: 18px; font-weight: 800; margin-bottom: 3px; }
+    .card-sub { font-size: 12.5px; font-weight: 600; color: var(--c1, #38bdf8); margin-bottom: 10px; }
+    .card-desc { font-size: 13.5px; color: var(--muted); margin-bottom: 12px; }
 
-    .card-body h3 { font-size: 16.5px; font-weight: 800; margin-bottom: 3px; }
-    .card-sub { font-size: 12px; font-weight: 600; color: var(--c1, #38bdf8); margin-bottom: 8px; }
-    .card-desc { font-size: 13px; color: var(--muted); }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: 11px; font-weight: 600; color: var(--muted); padding: 4px 8px; border-radius: 7px; background: rgba(148, 163, 184, 0.08); border: 1px solid var(--border-subtle); }
 
-    .card-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border-subtle);
-    }
-
+    .card-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border-subtle); }
     .cbtn {
-      padding: 8px 12px;
-      border-radius: var(--pill);
-      border: 1px solid var(--border);
-      background: rgba(14, 165, 233, 0.08);
-      color: var(--cyan);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
+      padding: 9px 14px; border-radius: var(--pill); border: 1px solid var(--border);
+      background: rgba(14, 165, 233, 0.08); color: var(--cyan); font-size: 12.5px; font-weight: 700;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      transition: transform 0.14s var(--spring), background 0.16s ease, color 0.16s ease;
     }
     .cbtn.primary {
-      flex: 1;
-      background: linear-gradient(135deg, #1d9bf0, #0ea5e9);
-      border-color: #38bdf8;
-      color: #ffffff;
+      flex: 1; background: linear-gradient(135deg, #1d9bf0, #0ea5e9); border-color: #38bdf8; color: #ffffff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 6px 18px rgba(14, 165, 233, 0.28);
     }
     .cbtn:hover { background: var(--accent); color: #ffffff; }
+    .cbtn:active { transform: translateY(1px) scale(0.96); }
 
-    footer {
-      margin-top: 52px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border-subtle);
+    /* Subtle Sister Division Strip under PRIOVEX | LABS Umbrella */
+    .ecosystem-strip {
+      margin-top: 42px;
+      padding: 15px 18px;
+      border-radius: 16px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(11, 19, 34, 0.56);
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      font-size: 12px;
-      color: var(--muted);
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .ecosystem-strip:hover { border-color: var(--border); background: rgba(11, 19, 34, 0.78); }
+    .eco-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .eco-label {
+      font-size: 10px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--cyan); padding: 4px 9px; border-radius: 7px;
+      border: 1px solid rgba(56, 189, 248, 0.24); background: rgba(56, 189, 248, 0.08);
+    }
+    .eco-title { font-size: 13.5px; font-weight: 700; color: var(--text); }
+    .eco-desc { font-size: 12.5px; color: var(--muted); }
+    .eco-link {
+      font-size: 12.5px; font-weight: 700; color: var(--cyan); text-decoration: none;
+      padding: 8px 14px; border-radius: var(--pill); border: 1px solid var(--border-subtle);
+      background: rgba(56, 189, 248, 0.06); white-space: nowrap;
+      transition: transform 0.14s var(--spring), border-color 0.16s ease, background 0.16s ease;
+    }
+    .eco-link:hover { border-color: var(--cyan); background: rgba(56, 189, 248, 0.15); }
+    .eco-link:active { transform: scale(0.96); }
+
+    footer {
+      margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--border-subtle);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      font-size: 12px; color: var(--muted);
     }
 
-    @media (max-width: 640px) {
+    .footer-right { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .footer-action {
+      background: none; border: none; color: var(--muted); font-size: 12px; font-weight: 600;
+      cursor: pointer; text-decoration: none; padding: 3px 6px; border-radius: 6px;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+    .footer-action:hover { color: var(--cyan); background: rgba(56, 189, 248, 0.08); }
+    .sys-dot {
+      display: inline-block; width: 6px; height: 6px; border-radius: 50%;
+      background: #34d399; margin-right: 5px; vertical-align: middle; opacity: 0.7;
+    }
+
+    @media (max-width: 540px) {
       .pvx-header-logo { height: 25px; }
-      .live-stage-wrap { height: 70vh; min-height: 490px; }
-      .stage-bpm { display: none; }
-      .studio-tab { padding: 7px 10px; font-size: 11.5px; }
+      .cta-stack { flex-direction: column; }
+      .btn-primary, .btn-secondary { width: 100%; }
     }
   </style>
 </head>
 <body>
+  <canvas id="tactileCanvas" aria-hidden="true"></canvas>
+
   <div class="app-shell">
     <header>
       <a href="./index.html" class="brand" aria-label="PRIOVEX | LABS Home">
@@ -567,6 +316,7 @@
 
       <div class="header-controls">
         <a href="./apps.html" class="icon-pill">Featured Apps</a>
+        <button id="tactile-sfx-toggle" class="icon-pill" type="button" title="Toggle Tactile Click Sound" aria-pressed="false" style="padding:0 11px;">SFX</button>
         <button id="theme-toggle" class="icon-pill" type="button" aria-label="Toggle color theme" style="padding:0 10px;">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
@@ -584,70 +334,50 @@
     </header>
 
     <nav id="nav-drawer" class="nav-drawer" aria-label="Primary Navigation">
-      <a href="./index.html">Live Interactive Stage</a>
-      <a href="./apps.html">Featured Apps Catalog</a>
-      <a href="./sunken-nave.html">The Sunken Nave (Standalone)</a>
-      <a href="./night-current.html">Night Current (Standalone)</a>
-      <a href="./harmonic-field.html">Harmonic Field Studio (Standalone)</a>
+      <a href="./index.html">Home</a>
+      <a href="./apps.html">Featured Apps Hub</a>
+      <div class="drawer-divider"></div>
+      <div class="drawer-section-label">Audio-Visual Studios</div>
+      <div id="drawerAppsList"></div>
+      <div class="drawer-divider"></div>
+      <div class="drawer-section-label">PRIOVEX Divisions</div>
+      <div id="drawerEcoList"></div>
     </nav>
 
     <main>
-      <section class="stage-intro">
-        <div class="intro-left">
-          <div class="eyebrow"><span class="dot"></span><span>LIVE INTERACTIVE STUDIO STAGE &middot; v0.01</span></div>
-          <h1>Play Every <span>PRIOVEX Studio</span> Live.</h1>
-        </div>
-
-        <div class="switcher-rail" id="switcherRail" role="tablist" aria-label="Switch Live Studio"></div>
-      </section>
-
-      <!-- DYNAMIC LIVE STANDALONE STAGE -->
-      <section id="liveStageWrap" class="live-stage-wrap" aria-label="Live Standalone Studio Interface">
-        <div class="stage-chrome">
-          <div class="stage-meta">
-            <span class="live-pill">LIVE</span>
-            <span class="stage-title" id="stageTitle">THE SUNKEN NAVE</span>
-            <span class="stage-bpm" id="stageBpm">118&ndash;132 BPM</span>
-          </div>
-
-          <div class="stage-actions">
-            <button id="prevStudioBtn" type="button" class="stage-btn" title="Previous Studio">&lsaquo;</button>
-            <button id="nextStudioBtn" type="button" class="stage-btn" title="Next Studio">&rsaquo;</button>
-            <button id="stageGuideBtn" type="button" class="stage-btn" title="Open Built-In Tutorial">? Guide</button>
-            <a id="stageStandaloneLink" href="./sunken-nave.html" target="_blank" rel="noopener noreferrer" class="stage-btn" title="Open Dedicated Standalone Tab">&#8599; Standalone</a>
-            <button id="stageFullscreenBtn" type="button" class="stage-btn primary" title="Toggle Edge-to-Edge Full Screen">&#x26F6; Full Screen</button>
-          </div>
-        </div>
-
-        <div class="iframe-host">
-          <div id="stageLoader" class="stage-loader show">Loading Live Studio&hellip;</div>
-          <iframe
-            id="liveStageFrame"
-            title="Live Interactive PRIOVEX Studio"
-            src="./sunken-nave.html"
-            allow="autoplay; fullscreen; microphone"
-            allowfullscreen
-            loading="eager"
-          ></iframe>
+      <section class="hero">
+        <div class="eyebrow"><span class="dot"></span><span>TOUCH &middot; SOUND &middot; VISUALS</span></div>
+        <h1>Interactive <span>Audio-Visual</span> Software &amp; Binaural Studios.</h1>
+        <p class="hero-copy">
+          PRIOVEX | LABS&trade; builds zero-dependency 3D HRTF binaural instruments and standalone visual studios with built-in 60fps HD video, 24/32-bit lossless WAV, and PNG export.
+        </p>
+        <div class="cta-stack">
+          <a href="./sunken-nave.html" class="btn-primary">Launch The Sunken Nave &rarr;</a>
+          <a href="./apps.html" class="btn-secondary">Browse All Featured Apps</a>
         </div>
       </section>
 
-      <!-- INTERACTIVE LIVE-PREVIEW STUDIO DECK -->
-      <section class="section" aria-label="All Published Standalone Studios">
+      <section class="section" aria-label="Featured Standalone Studios">
         <div class="section-header">
           <div>
-            <h2 class="section-title">All Standalone Studios</h2>
-            <p class="section-sub">Click any live preview to load it instantly onto the stage, expand Full Screen, or launch as a pure standalone.</p>
+            <h2 class="section-title">Featured Standalone Studios</h2>
+            <p class="section-sub">Tap any studio to launch full-screen with its built-in guide, 3D audio engine, and HD export suite.</p>
           </div>
           <a href="./apps.html" class="section-link">Open Featured Apps Hub &rarr;</a>
         </div>
         <div id="studioCardsGrid" class="cards-grid"></div>
       </section>
+
+      <!-- Subtle Sister Division Strip (PRIOVEX Markets & Global Intelligence) -->
+      <section id="ecosystemContainer" aria-label="PRIOVEX Divisions"></section>
     </main>
 
     <footer>
-      <span>&copy; 2026 PRIOVEX | LABS &mdash; Touch &middot; Sound &middot; Visuals</span>
-      <span id="hubVersionFooter">PRIOVEX Hub v0.01 &middot; labs.priovex.app</span>
+      <span>&copy; 2026 PRIOVEX | LABS&trade; &mdash; All Rights Reserved.</span>
+      <div class="footer-right">
+        <button id="legalTriggerBtn" type="button" class="footer-action">Legal &amp; IP Notice</button>
+        <button id="telemetryTriggerBtn" type="button" class="footer-action" title="Developer Telemetry (Ctrl+Shift+T)"><span class="sys-dot"></span><span id="hubVersionFooter">v0.01</span></button>
+      </div>
     </footer>
   </div>
 
@@ -656,180 +386,155 @@
     (function () {
       "use strict";
 
-      let apps = [];
-      let activeIdx = 0;
+      // Tactile Touch Ripple Background (0% CPU when idle!)
+      const tCanvas = document.getElementById("tactileCanvas");
+      const tCtx = tCanvas.getContext("2d");
+      const ripples = [];
+      let tRaf = null;
 
-      const stageWrap = document.getElementById("liveStageWrap");
-      const stageFrame = document.getElementById("liveStageFrame");
-      const stageLoader = document.getElementById("stageLoader");
-      const stageTitle = document.getElementById("stageTitle");
-      const stageBpm = document.getElementById("stageBpm");
-      const stageStandaloneLink = document.getElementById("stageStandaloneLink");
-      const stageFullscreenBtn = document.getElementById("stageFullscreenBtn");
-      const switcherRail = document.getElementById("switcherRail");
-      const cardsGrid = document.getElementById("studioCardsGrid");
-
-      function updateFullscreenLabel() {
-        const isFull = !!(document.fullscreenElement || document.webkitFullscreenElement || stageWrap.classList.contains("pvx-cinema-full"));
-        stageFullscreenBtn.innerHTML = isFull ? "&times; Exit Full Screen" : "&#x26F6; Full Screen";
-        document.body.style.overflow = stageWrap.classList.contains("pvx-cinema-full") ? "hidden" : "";
+      function sizeTactile() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        tCanvas.width = Math.floor(window.innerWidth * dpr);
+        tCanvas.height = Math.floor(window.innerHeight * dpr);
+        tCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
+      sizeTactile();
+      window.addEventListener("resize", sizeTactile, { passive: true });
 
-      function toggleStageFullscreen() {
-        if (window.PRIOVEX_HUB) {
-          window.PRIOVEX_HUB.toggleFullscreen(stageWrap);
-        } else {
-          stageWrap.classList.toggle("pvx-cinema-full");
+      function drawRipples() {
+        if (!ripples.length) {
+          tCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+          tRaf = null;
+          return;
         }
-        setTimeout(updateFullscreenLabel, 80);
-      }
-
-      stageFullscreenBtn.addEventListener("click", toggleStageFullscreen);
-      document.addEventListener("fullscreenchange", updateFullscreenLabel);
-      document.addEventListener("webkitfullscreenchange", updateFullscreenLabel);
-      window.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && stageWrap.classList.contains("pvx-cinema-full")) {
-          stageWrap.classList.remove("pvx-cinema-full");
-          updateFullscreenLabel();
-        }
-      });
-
-      // Listen for Full Screen button clicks coming from inside the live embedded studio!
-      window.addEventListener("message", function (e) {
-        if (e.data && e.data.type === "PVX_TOGGLE_FULLSCREEN") {
-          toggleStageFullscreen();
-        }
-      });
-
-      stageFrame.addEventListener("load", function () {
-        stageFrame.classList.remove("loading");
-        stageLoader.classList.remove("show");
-      });
-
-      function selectStudio(index, opts) {
-        if (!apps.length) return;
-        activeIdx = ((index % apps.length) + apps.length) % apps.length;
-        const app = apps[activeIdx];
-
-        stageTitle.textContent = app.title;
-        stageBpm.textContent = app.bpm || "Interactive";
-        stageStandaloneLink.href = "./" + app.file;
-        stageWrap.style.borderColor = app.accent ? app.accent + "55" : "var(--border)";
-
-        const targetSrc = "./" + app.file;
-        if (!stageFrame.getAttribute("src") || !stageFrame.getAttribute("src").endsWith(app.file)) {
-          stageFrame.classList.add("loading");
-          stageLoader.classList.add("show");
-          stageFrame.src = targetSrc;
-        }
-
-        document.querySelectorAll("#switcherRail .studio-tab").forEach(function (btn, i) {
-          const on = i === activeIdx;
-          btn.classList.toggle("active", on);
-          btn.setAttribute("aria-selected", String(on));
-        });
-
-        document.querySelectorAll("#studioCardsGrid .studio-card").forEach(function (card, i) {
-          card.classList.toggle("active-card", i === activeIdx);
-        });
-
-        if (opts && opts.scroll) {
-          stageWrap.scrollIntoView({ behavior: "smooth", block: "center" });
-        }
-        if (opts && opts.fullscreen) {
-          setTimeout(toggleStageFullscreen, 120);
+        tRaf = requestAnimationFrame(drawRipples);
+        tCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          const r = ripples[i];
+          r.rad += 4.2;
+          r.alpha *= 0.92;
+          if (r.alpha < 0.015) { ripples.splice(i, 1); continue; }
+          tCtx.beginPath();
+          tCtx.arc(r.x, r.y, r.rad, 0, Math.PI * 2);
+          tCtx.strokeStyle = `rgba(56, 189, 248, ${r.alpha.toFixed(3)})`;
+          tCtx.lineWidth = 1.6;
+          tCtx.stroke();
         }
       }
 
-      document.getElementById("prevStudioBtn").addEventListener("click", function () { selectStudio(activeIdx - 1); });
-      document.getElementById("nextStudioBtn").addEventListener("click", function () { selectStudio(activeIdx + 1); });
-      document.getElementById("stageGuideBtn").addEventListener("click", function () {
-        const app = apps[activeIdx];
-        if (app && window.PRIOVEX_HUB) window.PRIOVEX_HUB.openTutorialFor(app.id);
-      });
+      document.addEventListener("pointerdown", function (e) {
+        ripples.push({ x: e.clientX, y: e.clientY, rad: 6, alpha: 0.42 });
+        if (!tRaf) tRaf = requestAnimationFrame(drawRipples);
+      }, { passive: true });
 
-      function buildStageUI(registry) {
-        apps = (registry && Array.isArray(registry.apps)) ? registry.apps.filter(function (a) { return a.featured; }) : [];
-        if (!apps.length) return;
-
+      function buildHome(registry) {
+        const apps = (registry && Array.isArray(registry.apps)) ? registry.apps.filter(function (a) { return a.featured; }) : [];
+        const eco = (registry && Array.isArray(registry.ecosystem)) ? registry.ecosystem : [];
         const ver = (registry && registry.hubVersion) ? registry.hubVersion : "0.01";
-        document.getElementById("hubVersionFooter").textContent = `PRIOVEX Hub v${ver} · ${apps.length} Standalone Studios · labs.priovex.app`;
 
-        // Build Switcher Rail
-        switcherRail.innerHTML = "";
-        apps.forEach(function (app, idx) {
-          const tab = document.createElement("button");
-          tab.type = "button";
-          tab.className = "studio-tab" + (idx === 0 ? " active" : "");
-          tab.setAttribute("role", "tab");
-          tab.setAttribute("aria-selected", String(idx === 0));
-          tab.style.setProperty("--tab-accent", app.accent || "#38bdf8");
-          tab.innerHTML = `<span class="tab-dot"></span><span class="tab-num">${app.num || ("0" + (idx + 1))}</span><span>${app.title}</span>`;
-          tab.addEventListener("click", function () { selectStudio(idx); });
-          switcherRail.appendChild(tab);
+        document.getElementById("hubVersionFooter").textContent = `v${ver}`;
+
+        const drawerApps = document.getElementById("drawerAppsList");
+        drawerApps.innerHTML = "";
+        apps.forEach(function (app) {
+          const a = document.createElement("a");
+          a.href = "./" + app.file;
+          a.innerHTML = `<span>${app.title}</span><span class="drawer-tag">Standalone</span>`;
+          drawerApps.appendChild(a);
         });
 
-        // Build Live-Preview Studio Cards
-        cardsGrid.innerHTML = "";
-        apps.forEach(function (app, idx) {
+        const drawerEco = document.getElementById("drawerEcoList");
+        drawerEco.innerHTML = "";
+        eco.forEach(function (item) {
+          const a = document.createElement("a");
+          a.href = item.url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.innerHTML = `<span>${item.shortLabel || item.label}</span><span class="drawer-tag">&#8599;</span>`;
+          drawerEco.appendChild(a);
+        });
+
+        const grid = document.getElementById("studioCardsGrid");
+        grid.innerHTML = "";
+        apps.forEach(function (app) {
           const card = document.createElement("article");
-          card.className = "studio-card" + (idx === 0 ? " active-card" : "");
+          card.className = "studio-card";
           card.style.setProperty("--c1", app.accent || "#38bdf8");
 
+          const tagsHtml = (app.tags || []).map(function (t) { return `<span class="tag">${t}</span>`; }).join("");
+
           card.innerHTML = `
-            <div class="card-preview" title="Load ${app.title} on Live Stage">
+            <a href="./${app.file}" class="card-preview" title="Launch ${app.title} Standalone">
               <canvas></canvas>
               <div class="preview-overlay">
                 <span class="preview-badge">${app.badge || app.category}</span>
                 <span class="preview-bpm">${app.bpm || "Standalone"}</span>
               </div>
-            </div>
+            </a>
             <div class="card-body">
               <div>
                 <h3>${app.title}</h3>
                 <div class="card-sub">${app.subtitle}</div>
                 <p class="card-desc">${app.description}</p>
+                <div class="tag-row">${tagsHtml}</div>
               </div>
               <div class="card-actions">
-                <button type="button" class="cbtn primary" data-stage-idx="${idx}">Play Live Here</button>
-                <button type="button" class="cbtn" data-full-idx="${idx}" title="Load in Full Screen">&#x26F6; Full</button>
-                <a href="./${app.file}" target="_blank" rel="noopener noreferrer" class="cbtn" title="Open Standalone Tab">&#8599;</a>
-                <button type="button" class="cbtn" data-guide-id="${app.id}" title="Open Tutorial">?</button>
+                <a href="./${app.file}" class="cbtn primary">Launch Standalone &rarr;</a>
+                <button type="button" class="cbtn" data-guide-id="${app.id}" title="Open Built-In Guide">? Guide</button>
               </div>
             </div>
           `;
 
-          const pvCanvas = card.querySelector("canvas");
           if (window.PRIOVEX_PREVIEW) {
-            window.PRIOVEX_PREVIEW.attach(pvCanvas, app.visualTheme, app.accent, app.accentSecondary);
+            window.PRIOVEX_PREVIEW.attach(card.querySelector("canvas"), app.visualTheme, app.accent, app.accentSecondary);
           }
 
-          card.querySelector(".card-preview").addEventListener("click", function () {
-            selectStudio(idx, { scroll: true });
-          });
-          card.querySelector(`[data-stage-idx="${idx}"]`).addEventListener("click", function () {
-            selectStudio(idx, { scroll: true });
-          });
-          card.querySelector(`[data-full-idx="${idx}"]`).addEventListener("click", function () {
-            selectStudio(idx, { scroll: false, fullscreen: true });
-          });
           card.querySelector(`[data-guide-id="${app.id}"]`).addEventListener("click", function () {
             if (window.PRIOVEX_HUB) window.PRIOVEX_HUB.openTutorialFor(app.id);
           });
 
-          cardsGrid.appendChild(card);
+          grid.appendChild(card);
         });
 
-        selectStudio(0);
+        const ecoWrap = document.getElementById("ecosystemContainer");
+        ecoWrap.innerHTML = "";
+        eco.forEach(function (item) {
+          const bar = document.createElement("div");
+          bar.className = "ecosystem-strip";
+          bar.innerHTML = `
+            <div class="eco-left">
+              <span class="eco-label">${item.division || "PRIOVEX LAB"}</span>
+              <div>
+                <div class="eco-title">${item.label}</div>
+                <div class="eco-desc">${item.description}</div>
+              </div>
+            </div>
+            <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="eco-link">Open Terminal &#8599;</a>
+          `;
+          ecoWrap.appendChild(bar);
+        });
       }
 
-      if (window.PRIOVEX_HUB && window.PRIOVEX_HUB.registry) {
-        buildStageUI(window.PRIOVEX_HUB.registry);
-      } else {
-        document.addEventListener("priovex:ready", function (e) { buildStageUI(e.detail); });
-      }
+      if (window.PRIOVEX_HUB && window.PRIOVEX_HUB.registry) buildHome(window.PRIOVEX_HUB.registry);
+      else document.addEventListener("priovex:ready", function (e) { buildHome(e.detail); });
 
-      // Header Theme & Drawer
+      const sfxBtn = document.getElementById("tactile-sfx-toggle");
+      sfxBtn.addEventListener("click", function () {
+        if (!window.PRIOVEX_TACTILE) return;
+        const on = window.PRIOVEX_TACTILE.setAudio(!window.PRIOVEX_TACTILE.isAudioOn());
+        sfxBtn.classList.toggle("active", on);
+        sfxBtn.setAttribute("aria-pressed", String(on));
+        if (on) window.PRIOVEX_TACTILE.pulse("heavy");
+      });
+
+      document.getElementById("legalTriggerBtn").addEventListener("click", function () {
+        if (window.PRIOVEX_TACTILE) window.PRIOVEX_TACTILE.openLegal();
+      });
+
+      document.getElementById("telemetryTriggerBtn").addEventListener("click", function () {
+        if (window.PRIOVEX_TACTILE) window.PRIOVEX_TACTILE.toggleTelemetry();
+      });
+
       document.getElementById("theme-toggle").addEventListener("click", function () {
         const html = document.documentElement;
         html.setAttribute("data-theme", html.getAttribute("data-theme") === "light" ? "dark" : "light");

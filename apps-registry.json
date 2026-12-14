@@ -5,6 +5,16 @@
     "url": "https://labs.priovex.app",
     "tagline": "Touch \u00b7 Sound \u00b7 Visuals"
   },
+  "ecosystem": [
+    {
+      "id": "quant-intel",
+      "division": "QUANT & INTELLIGENCE",
+      "label": "PRIOVEX Markets & Global Intelligence",
+      "shortLabel": "Markets & Intel Terminal",
+      "url": "https://markets.priovex.app",
+      "description": "Live equity & options screening, advanced charting, GDELT conflict radar, and real-time market intelligence."
+    }
+  ],
   "apps": [
     {
       "id": "sunken-nave",
@@ -35,7 +45,7 @@
         },
         {
           "title": "Steer the 3D Flooded Cathedral",
-          "body": "Drag across the cathedral canvas to glide through the gothic arches. Tap Zen to hide the HUD for pure visual immersion (press Esc or Show Studio HUD to return)."
+          "body": "Drag across the cathedral canvas to glide through the gothic arches. Tap any bottom console tab to open the mixer or FX deck, and tap Zen to hide the HUD for pure immersion."
         },
         {
           "title": "Shape Sound Across 4 Console Tabs",
@@ -85,47 +95,6 @@
         {
           "title": "Highest-Definition Recording & Export",
           "body": "Record 60fps 16Mbps HD Video + Audio, Lossless 24-bit PCM WAV, or 32-bit Float WAV directly from the top bar. Tap PNG for an ultra-HD watermarked frame export, and store takes in IndexedDB."
-        }
-      ]
-    },
-    {
-      "id": "harmonic-field",
-      "num": "03",
-      "title": "HARMONIC FIELD STUDIO",
-      "subtitle": "Tactile Stereo Binaural Frequency & Wave Engine",
-      "category": "Binaural Studio",
-      "file": "harmonic-field.html",
-      "visualTheme": "waveform",
-      "standalone": true,
-      "featured": true,
-      "badge": "Delta to Gamma \u00b7 Tactile",
-      "bpm": "Free-Flow",
-      "accent": "#38bdf8",
-      "accentSecondary": "#2dd4bf",
-      "description": "Full-screen standalone binaural frequency & tactile harmonic visualizer. Sculpt Delta (2 Hz) through Gamma (40 Hz) stereo entrainment fields with bowed string harmonics, touch ripples, 60fps HD Video, 24/32-bit WAV & PNG.",
-      "tags": [
-        "Binaural Beats",
-        "Touch Ripples",
-        "60fps HD",
-        "24/32-bit WAV",
-        "HD PNG"
-      ],
-      "tutorial": [
-        {
-          "title": "Welcome to Harmonic Field Studio",
-          "body": "Put on stereo headphones and tap PLAY (or touch anywhere on the wave field) to activate the live binaural carrier and spatial harmonic ripples."
-        },
-        {
-          "title": "Touch & Drag to Sculpt Harmonics",
-          "body": "Tap or drag horizontally across the full-screen canvas to play harmonic intervals, and vertically to shape tonal warmth and filter brightness."
-        },
-        {
-          "title": "Dial In Your Brainwave State",
-          "body": "Switch between Delta (2 Hz), Theta (6 Hz), Alpha (10 Hz), Beta (16 Hz), and Gamma (40 Hz) stereo phase offsets, adjust the carrier from 136 Hz to 432 Hz, and pick from 4 clean analog timbres."
-        },
-        {
-          "title": "HD Recording & Visual Export",
-          "body": "Record 60fps HD Video + Audio, Lossless 24-bit WAV, or 32-bit Float WAV directly from the top bar, or tap PNG to save a lossless high-resolution branded visual snapshot."
         }
       ]
     }
