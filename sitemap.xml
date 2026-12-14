@@ -1,12 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://labs.priovex.app/</loc><priority>1.0</priority></url>
-  <url><loc>https://labs.priovex.app/pulse-drift.html</loc><priority>0.95</priority></url>
+  <url><loc>https://labs.priovex.app/games.html</loc><priority>0.95</priority></url>
+  <url><loc>https://labs.priovex.app/playground.html</loc><priority>0.95</priority></url>
   <url><loc>https://labs.priovex.app/velvet-voltage.html</loc><priority>0.95</priority></url>
   <url><loc>https://labs.priovex.app/sunken-nave.html</loc><priority>0.9</priority></url>
   <url><loc>https://labs.priovex.app/night-current.html</loc><priority>0.9</priority></url>
   <url><loc>https://labs.priovex.app/spruce.html</loc><priority>0.9</priority></url>
-  <url><loc>https://labs.priovex.app/playground.html</loc><priority>0.9</priority></url>
+  <url><loc>https://labs.priovex.app/games/aether.html</loc><priority>0.9</priority></url>
+  <url><loc>https://labs.priovex.app/games/nullspace.html</loc><priority>0.9</priority></url>
+  <url><loc>https://labs.priovex.app/games/pulse-drift.html</loc><priority>0.9</priority></url>
   <url><loc>https://labs.priovex.app/apps.html</loc><priority>0.8</priority></url>
   <url><loc>https://labs.priovex.app/privacy.html</loc><priority>0.4</priority></url>
 </urlset>

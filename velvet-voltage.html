@@ -754,6 +754,7 @@
     }
 
     input[type="range"] {
+      touch-action: none;
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
@@ -1003,7 +1004,9 @@
       .dock-lpf input[type="range"] { width: 58px; }
       #dock-viz-name { min-width: 94px; font-size: 10.5px; }
     }
-  </style>
+  
+  @media (max-width: 680px) { .top-bar, .top-hud, #top-bar { gap: 4px !important; } }
+</style>
 </head>
 <body>
 
@@ -1130,7 +1133,7 @@
       </div>
 
       <button type="button" class="enter-cta" id="enter-btn">Enter Experience</button>
-      <div class="splash-hint" style="color:#58c9ec;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(88,201,236,0.12);border:1px solid rgba(88,201,236,0.34);">&#127911; PUT ON HEADPHONES FOR 3D BINAURAL DEPTH &middot; Every startup generates a unique musical &amp; visual world</div>
+      <div class="splash-hint" id="splash-seed-line">Best with headphones &middot; Drag canvas to bow harmonic ripples</div>
     </div>
   </section>
 
@@ -1436,7 +1439,7 @@
     </div>
   </aside>
 
-  <script src="./priovex-core.js" data-pvx-app="velvet-voltage"></script>
+  <script src="./priovex-core.js?v=0.08" data-pvx-app="velvet-voltage"></script>
   <script>
     (function () {
       'use strict';
@@ -2354,10 +2357,11 @@
         if (forceDifferent && activeSeed) {
           pool = VEXORA_SEEDS.filter(s => s.id !== activeSeed.id);
         }
-        const pick = pool[Math.floor(Math.random() * pool.length)] || VEXORA_SEEDS[0];
-        // Slight musical humanization of tempo & motif rotation per session
-        const bpmDrift = Math.floor(Math.random() * 7) - 3;
-        const rot = Math.floor(Math.random() * pick.motif.length);
+        const rng = window.PRIOVEX_RNG;
+        const pick = rng ? rng.pickItem(pool, 'vv_vexora_seed') : (pool[Math.floor(Math.random() * pool.length)] || VEXORA_SEEDS[0]);
+        // Cryptographic musical humanization of tempo & motif rotation per session
+        const bpmDrift = (rng ? (rng.u32() % 7) : Math.floor(Math.random() * 7)) - 3;
+        const rot = rng ? (rng.u32() % pick.motif.length) : Math.floor(Math.random() * pick.motif.length);
         const rotMotif = pick.motif.slice(rot).concat(pick.motif.slice(0, rot));
         activeSeed = {
           ...pick,
@@ -2381,6 +2385,7 @@
         setVisualizer(0, false);
         updateTelemetry();
         const lxTag = activeLumavexSeed ? (' · ' + activeLumavexSeed.geometry + ' [' + activeLumavexSeed.hash + ']') : '';
+        if ($('splash-seed-line')) $('splash-seed-line').textContent = 'Seed: ' + activeSeed.name + ' (' + state.bpm + ' BPM)' + lxTag + ' · Best with headphones';
         if (!silent) showToast('VEXORA™ ' + activeSeed.name + ' (' + state.bpm + ' BPM)' + lxTag);
       }
 
@@ -2935,7 +2940,8 @@
           const row = document.createElement('div');
           row.className = 'sample-row' + (rec.id === state.sample.activeId ? ' active' : '');
           const mb = ((rec.size || (rec.arrayBuffer ? rec.arrayBuffer.byteLength : 0)) / 1048576).toFixed(2);
-          row.innerHTML = `<div style="min-width:0;flex:1;"><div style="font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${rec.name}</div><div class="mono" style="font-size:10px;color:var(--muted);">${mb} MB</div></div><button type="button" class="ctrl-btn danger" style="min-height:26px;padding:2px 8px;font-size:10px;">Del</button>`;
+          const safeName = window.PRIOVEX_ESC ? window.PRIOVEX_ESC(rec.name) : String(rec.name).replace(/[<>]/g, "");
+          row.innerHTML = `<div style="min-width:0;flex:1;"><div style="font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${safeName}</div><div class="mono" style="font-size:10px;color:var(--muted);">${mb} MB</div></div><button type="button" class="ctrl-btn danger" style="min-height:26px;padding:2px 8px;font-size:10px;">Del</button>`;
           row.addEventListener('click', e => { if (e.target.tagName !== 'BUTTON') selectSampleById(rec.id); });
           row.querySelector('button').addEventListener('click', async () => {
             if (state.sample.activeId === rec.id) { stopSamplePlay(); state.sample.activeId = null; state.sample.buffer = null; }
@@ -4249,7 +4255,8 @@
         STEMS.forEach(s => {
           const row = document.createElement('div');
           row.className = 'stem-row';
-          row.innerHTML = `<div class="stem-meta"><div class="stem-label"><span>${s.name}</span><span class="mono sv">${Math.round(s.vol * 100)}%</span></div><input type="range" min="0" max="1.2" step="0.02" value="${s.vol}" /></div><button type="button" class="sm-btn" data-s="1">S</button><button type="button" class="sm-btn" data-m="1">M</button>`;
+          const sLbl = window.PRIOVEX_ESC ? window.PRIOVEX_ESC(s.name) : s.name;
+          row.innerHTML = `<div class="stem-meta"><div class="stem-label"><span>${sLbl}</span><span class="mono sv">${Math.round(s.vol * 100)}%</span></div><input type="range" min="0" max="1.2" step="0.02" value="${s.vol}" /></div><button type="button" class="sm-btn" data-s="1">S</button><button type="button" class="sm-btn" data-m="1">M</button>`;
           const rng = row.querySelector('input'), lbl = row.querySelector('.sv');
           const sb = row.querySelector('[data-s]'), mb = row.querySelector('[data-m]');
           rng.addEventListener('input', () => { state.stems[s.id].vol = parseFloat(rng.value); lbl.textContent = Math.round(state.stems[s.id].vol * 100) + '%'; });
@@ -4264,8 +4271,9 @@
         $('brand-home-link').addEventListener('click', e => {
           if (window.parent && window.parent !== window) {
             e.preventDefault();
-            window.parent.postMessage({ type: 'PRIOVEX_EXIT_STAGE' }, '*');
-            window.parent.postMessage({ type: 'priovex:closeStage' }, '*');
+            const _orig = (window.location.origin && window.location.origin !== 'null') ? window.location.origin : '*';
+            window.parent.postMessage({ type: 'PRIOVEX_EXIT_STAGE' }, _orig);
+            window.parent.postMessage({ type: 'priovex:closeStage' }, _orig);
           }
         });
 

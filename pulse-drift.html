@@ -138,7 +138,7 @@
     <span class="stat-chip">SCORE <strong id="scoreVal">0</strong></span>
     <span class="stat-chip combo">COMBO <strong id="comboVal">x1</strong></span>
     <span class="stat-chip">BEST <strong id="bestVal">0</strong></span>
-    <button type="button" id="muteBtn" class="hud-btn">Sound: ON</button>
+    <button type="button" id="muteBtn" class="hud-btn" style="background:rgba(56,189,248,0.18);border-color:#38bdf8;">Audio: ON</button>
     <button type="button" id="rerollBtn" class="hud-btn" title="Roll Fresh VEXORA™ + LUMAVEX™ Seed">&#8635; Seed</button>
     <button type="button" id="recBtn" class="hud-btn rec">&#9679; Rec</button>
     <div id="priovexCoreSlot"></div>
@@ -170,7 +170,7 @@
   </div>
 </section>
 
-<script src="./priovex-core.js?v=0.07" data-pvx-app="pulse-drift"></script>
+<script src="./priovex-core.js?v=0.08" data-pvx-app="pulse-drift"></script>
 <script>
 (() => {
   "use strict";
@@ -494,7 +494,7 @@
   document.getElementById("burstBtn").addEventListener("click", triggerPhaseBurst);
   document.getElementById("rerollBtn").addEventListener("click", () => rollWorldSeed(false));
   document.getElementById("muteBtn").addEventListener("click", (e) => {
-    soundOn = !soundOn; e.currentTarget.textContent = soundOn ? "Sound: ON" : "Sound: OFF";
+    soundOn = !soundOn; e.currentTarget.textContent = soundOn ? "Audio: ON" : "Audio: OFF";
     if (masterGain && ac) masterGain.gain.setTargetAtTime(soundOn ? 0.84 : 0.0001, ac.currentTime, 0.03);
   });
   document.getElementById("recBtn").addEventListener("click", () => {

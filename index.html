@@ -40,14 +40,24 @@
       padding: 11px 0; background: var(--bg); border-bottom: 1px solid var(--border); flex-wrap: wrap;
     }
     .brand { display: inline-flex; align-items: center; text-decoration: none; }
-    .pvx-header-logo { height: 32px; width: auto; display: block; transition: transform 0.16s var(--spring); }
+    .pvx-header-logo { height: 27px; width: auto; display: block; transition: transform 0.16s var(--spring); }
     .brand:hover .pvx-header-logo { transform: translateY(-1px); }
-    .header-controls { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .header-controls { display: flex; align-items: center; gap: 5px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .header-controls::-webkit-scrollbar { display: none; }
+    .header-controls > * { flex-shrink: 0; }
     .icon-pill {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 34px; padding: 0 13px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 28px; padding: 0 10px;
       border-radius: 999px; background: var(--surface); border: 1px solid var(--border);
-      color: var(--ink); font-size: 12px; font-weight: 700; text-decoration: none; cursor: pointer;
+      color: var(--ink); font-size: 11px; font-weight: 700; text-decoration: none; cursor: pointer; white-space: nowrap;
       transition: transform 0.14s var(--spring), border-color 0.14s ease, color 0.14s ease;
+    }
+    .icon-pill.gm { background: rgba(168, 85, 247, 0.16); border-color: rgba(168, 85, 247, 0.48); color: #e9d5ff; }
+    @media (max-width: 680px) {
+      header { padding: 8px 0; gap: 6px; }
+      .pvx-header-logo { height: 23px; }
+      .icon-pill { height: 26px; padding: 0 8px; font-size: 10.5px; }
+      .hero { padding: 16px 0 12px; }
+      .cta-stack .btn-primary, .cta-stack .btn-secondary { height: 38px; padding: 0 14px; font-size: 12px; }
     }
     .icon-pill:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
     .icon-pill.hi { background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.45); color: #7dd3fc; }
@@ -213,11 +223,13 @@
         <img data-pvx-logo="wide" src="./priovex-logo-wide.webp" alt="PRIOVEX | LABS" class="pvx-header-logo" />
       </a>
       <div class="header-controls">
-        <a href="./pulse-drift.html" class="icon-pill hi">Play Pulse Drift</a>
-        <a href="./playground.html" class="icon-pill">Sound Playground (9)</a>
-        <a href="./apps.html" class="icon-pill">All Apps</a>
+        <a href="./games.html" class="icon-pill gm" data-i18n="nav_games">Games (3)</a>
+        <a href="./playground.html" class="icon-pill hi" data-i18n="nav_pg">Playground (8)</a>
+        <a href="./apps.html" class="icon-pill" data-i18n="nav_all">All Apps</a>
+        <span id="priovexLangSlot"></span>
         <button id="tactile-sfx-toggle" class="icon-pill" type="button" aria-pressed="false" title="Toggle Tactile Click Sound">SFX</button>
         <button id="theme-toggle" class="icon-pill" type="button" aria-label="Toggle Theme">&#9788;</button>
+        <button type="button" class="icon-pill" data-pvx-fullscreen title="Toggle Fullscreen">&#x26F6; Full</button>
       </div>
     </header>
 
@@ -232,7 +244,7 @@
           </div>
           <span class="hp-subtle" title="Optional stereo headphones for 3D audio">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
-            <span>Best with headphones</span>
+            <span data-i18n="hp_note">Best with headphones</span>
           </span>
         </div>
         <h1>Tactile <span>3D Binaural</span> Studios &amp; Games.</h1>
@@ -240,9 +252,9 @@
           PRIOVEX | LABS&trade; engineers zero-distortion interactive studios, games, and algorithmic visual worlds — every launch rolls a unique VEXORA&trade; soundscape and LUMAVEX&trade; visual genome with instant touch response.
         </p>
         <div class="cta-stack">
-          <a href="./velvet-voltage.html" class="btn-primary">Launch Velvet Voltage &rarr;</a>
-          <a href="./pulse-drift.html" class="btn-secondary">Play Pulse Drift Game</a>
-          <a href="./playground.html" class="btn-secondary">Sound Playground (9)</a>
+          <a href="./velvet-voltage.html" class="btn-primary" data-i18n="cta_velvet">Launch Velvet Voltage &rarr;</a>
+          <a href="./games.html" class="btn-secondary" style="border-color:rgba(168,85,247,0.55);color:#e9d5ff;" data-i18n="cta_games">Enter Games Arcade (3)</a>
+          <a href="./playground.html" class="btn-secondary" data-i18n="cta_pg">Sound Playground (8)</a>
         </div>
       </section>
 
@@ -252,18 +264,26 @@
       <section class="section" aria-label="Featured Standalone Studios and Games">
         <div class="section-header">
           <div>
-            <h2 class="section-title">Flagship Standalone Apps &amp; Games</h2>
-            <p class="section-sub">5 standalone experiences — 4 3D binaural studios + Pulse Drift game — powered by VEXORA&trade; &amp; LUMAVEX&trade;.</p>
+            <h2 class="section-title" data-i18n="sec_studios">Flagship Standalone Studios</h2>
+            <p class="section-sub">4 full-screen 3D binaural instruments powered by VEXORA&trade; &amp; LUMAVEX&trade; with neutral entry tones and Universal Rec Studio.</p>
           </div>
           <a href="./apps.html" class="section-link">Full App Directory &rarr;</a>
         </div>
         <div id="studioCardsGrid" class="cards-grid"></div>
       </section>
 
+      <section class="pg-callout" style="background:linear-gradient(135deg,rgba(168,85,247,0.14),rgba(34,211,238,0.08));border-color:rgba(168,85,247,0.38);" aria-label="PRIOVEX Games Arcade">
+        <div>
+          <h2 style="color:#f3e8ff;" data-i18n="sec_games">PRIOVEX Games Arcade &mdash; Aether, Nullspace &amp; Pulse Drift</h2>
+          <p>Separate cyber-obsidian gaming wing with 3 standalone 60fps tactile games: 3D tunnel flight, gravity-slingshot void survival, and harmonic reflex arcade.</p>
+        </div>
+        <a href="./games.html" class="btn-primary" style="background:linear-gradient(135deg,#a855f7,#0ea5e9);color:#fff;" data-i18n="cta_games">Enter Games Arcade &rarr;</a>
+      </section>
+
       <section class="pg-callout" aria-label="PRIOVEX Sound Playground">
         <div>
-          <h2>PRIOVEX Sound Playground &mdash; 9 Interactive Experiments</h2>
-          <p>Explore Resonance, Aether, Chord Loom, Polyring, Gravity Well, Monolith, Flux, Pendulum Wave, and Sonic Atlas in a dedicated, focused 3D audio-visual playground.</p>
+          <h2>PRIOVEX Sound Playground &mdash; 8 Interactive Instruments</h2>
+          <p>Explore Resonance, Chord Loom, Polyring, Gravity Well, Monolith, Flux, Pendulum Wave, and Sonic Atlas — rebuilt with instant Audio ON/OFF, neutral tones, and clean Exit controls.</p>
         </div>
         <a href="./playground.html" class="btn-primary">Open Sound Playground &rarr;</a>
       </section>
@@ -323,14 +343,14 @@
     <footer>
       <span>&copy; 2026 PRIOVEX&trade; / PRIOVEX | LABS&trade; &middot; Powered by <button type="button" data-vexora-info style="background:none;border:none;color:var(--accent);font-weight:800;cursor:pointer;padding:0;font-size:12px;">VEXORA&trade; <span style="display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;border:1px solid rgba(56,189,248,0.55);font-size:10px;margin-left:1px;">?</span></button> &amp; <button type="button" data-lumavex-info style="background:none;border:none;color:#c084fc;font-weight:800;cursor:pointer;padding:0;font-size:12px;">LUMAVEX&trade; <span style="display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;border:1px solid rgba(192,132,252,0.55);font-size:10px;margin-left:1px;">?</span></button></span>
       <div class="footer-right">
-        <a href="./privacy.html" class="footer-action">Privacy</a>
-        <button id="legalTriggerBtn" type="button" class="footer-action">Legal &amp; IP</button>
-        <button id="telemetryTriggerBtn" type="button" class="footer-action" title="Developer Telemetry (Ctrl+Shift+T)"><span class="sys-dot"></span><span>v0.07</span></button>
+        <a href="./privacy.html" class="footer-action" data-i18n="lbl_privacy">Privacy</a>
+        <button id="legalTriggerBtn" type="button" class="footer-action" data-i18n="lbl_legal">Legal &amp; IP</button>
+        <button id="telemetryTriggerBtn" type="button" class="footer-action" title="Developer Telemetry (Ctrl+Shift+T)"><span class="sys-dot"></span><span>v0.08</span></button>
       </div>
     </footer>
   </div>
 
-  <script src="./priovex-core.js?v=0.07" data-pvx-app="hub"></script>
+  <script src="./priovex-core.js?v=0.08" data-pvx-app="hub"></script>
   <script>
     (function () {
       "use strict";

@@ -1,12 +1,12 @@
 {
-  "hubVersion": "0.07",
+  "hubVersion": "0.08",
   "brand": {
     "name": "PRIOVEX | LABS",
     "url": "./index.html",
     "canonicalOrigin": "https://labs.priovex.app",
     "socialHandle": "@priovexofficial",
     "socialUrl": "https://x.com/priovexofficial",
-    "tagline": "Touch · Sound · Visuals"
+    "tagline": "Touch · Sound · Visuals · Games"
   },
   "engine": {
     "name": "VEXORA™",
@@ -34,7 +34,7 @@
       "num": "01",
       "title": "VELVET VOLTAGE",
       "subtitle": "VEXORA™ Audio + LUMAVEX™ Algorithmic Visuals · 8 Classic Worlds",
-      "category": "Flagship 3D Studio",
+      "category": "Flagship Studio",
       "file": "velvet-voltage.html",
       "visualTheme": "velvet",
       "standalone": true,
@@ -43,7 +43,7 @@
       "bpm": "92–126 BPM",
       "accent": "#e8b86d",
       "accentSecondary": "#58c9ec",
-      "description": "Powered by VEXORA™ Audio & LUMAVEX™ Algorithmic Visuals: every launch composes a fresh, ear-pleasing musical progression and a brand-new multi-layer algorithmic visual world with 8 classic gallery installations, consolidated 3-tab dock, and Dual A+V / 24-bit WAV recording.",
+      "description": "Every launch composes a warm, neutral-entry musical progression and a brand-new multi-layer LUMAVEX™ visual world, plus 8 classic gallery installations, consolidated 3-tab dock, and Dual A+V / 24-bit WAV recording.",
       "tags": [
         "VEXORA™ Audio",
         "LUMAVEX™ Visuals",
@@ -53,15 +53,15 @@
       "tutorial": [
         {
           "title": "Unique Seed Every Startup",
-          "body": "Every launch rolls a unique VEXORA™ musical seed and LUMAVEX™ algorithmic visual genome. Tap '↻ New Seed' anytime to generate a brand-new world."
+          "body": "Rolls a fresh VEXORA™ musical seed and LUMAVEX™ algorithmic visual genome on every launch. Tap '↻ New Seed' anytime to generate a new world."
         },
         {
-          "title": "Touch & Play Directly on Canvas",
+          "title": "Touch Directly on Canvas",
           "body": "Tap or glide across the full-screen canvas to play luminous harmonics and spark ribbons with zero-lag coalesced touch."
         },
         {
           "title": "Consolidated 3-Tab Studio Dock",
-          "body": "All controls are streamlined into 3 hubs: Visuals, Sound & FX (Groove/Stems + Master LPF/XY Pad), and Rec & Vault."
+          "body": "Streamlined into 3 hubs: Visuals, Sound & FX (Groove/Stems + Master LPF/XY Pad), and Rec & Vault."
         }
       ]
     },
@@ -69,8 +69,8 @@
       "id": "sunken-nave",
       "num": "02",
       "title": "THE SUNKEN NAVE",
-      "subtitle": "Submerged Gothic Cathedral · Octobass-Cello & Hydro-Organ",
-      "category": "Flagship 3D Studio",
+      "subtitle": "Submerged Gothic Cathedral · Octobass & Hydro-Organ",
+      "category": "Flagship Studio",
       "file": "sunken-nave.html",
       "visualTheme": "cathedral",
       "standalone": true,
@@ -79,9 +79,9 @@
       "bpm": "118–132 BPM",
       "accent": "#22d3ee",
       "accentSecondary": "#818cf8",
-      "description": "3D submerged gothic cathedral powered by an Octobass-Cello hybrid & Hydro-Organ engine, 10 HRTF stems, distortion-free Butterworth Hydro Pressure filtering with Hold/Latch ON by default, 120 Hz LR4 mono sub, and Universal Rec Studio.",
+      "description": "3D submerged gothic cathedral with 10 HRTF stems, distortion-free Butterworth Hydro Pressure filtering, Hold/Latch ON by default, 120 Hz LR4 mono sub, and Universal Rec Studio.",
       "tags": [
-        "Octobass-Cello",
+        "Octobass",
         "Hydro-Organ",
         "LUMAVEX™ Seeds",
         "Latched XY"
@@ -89,15 +89,11 @@
       "tutorial": [
         {
           "title": "3D Cathedral Depth",
-          "body": "Tap PLAY to awaken the submerged gothic cathedral and its 10 mixable HRTF spatial stems. Drag across the canvas to steer through the flooded arches."
+          "body": "Tap PLAY to awaken the submerged gothic cathedral and its 10 mixable HRTF spatial stems. Drag across the canvas to steer through the arches."
         },
         {
           "title": "Clean Hydro Pressure & Latched XY",
-          "body": "Open FX & Touch XY to sweep the distortion-free Hydro Pressure filter and smooth beat-synced gate. Hold / Latch is ON by default."
-        },
-        {
-          "title": "Universal Rec Studio & Vault",
-          "body": "Tap Rec Studio to capture Dual A+V (60fps HD), Silent Video, or Lossless 24/32-bit WAV."
+          "body": "Open FX & Touch XY to sweep the distortion-free Hydro Pressure filter and smooth gate. Hold / Latch is ON by default."
         }
       ]
     },
@@ -106,7 +102,7 @@
       "num": "03",
       "title": "NIGHT CURRENT",
       "subtitle": "3D Binaural Doppler Velocity Studio · Liquid DnB & UKG",
-      "category": "Flagship 3D Studio",
+      "category": "Flagship Studio",
       "file": "night-current.html",
       "visualTheme": "highway",
       "standalone": true,
@@ -129,11 +125,7 @@
         },
         {
           "title": "3D Highway & Latched Doppler XY",
-          "body": "Drag the canvas to steer camera yaw/pitch. Open FX & Touch XY to lock Doppler fly-by speed and smooth beat slicing."
-        },
-        {
-          "title": "Universal Rec Studio",
-          "body": "Capture Dual A+V, Silent Video, or Lossless 24/32-bit WAV with instant preview and shared Vault saving."
+          "body": "Drag the canvas to steer camera yaw/pitch. Open FX & Touch XY to lock Doppler fly-by speed and smooth slicing."
         }
       ]
     },
@@ -142,7 +134,7 @@
       "num": "04",
       "title": "INSIDE THE SPRUCE",
       "subtitle": "3D Acoustic Soundbox · 4 Procedural Wood Chambers",
-      "category": "Flagship 3D Studio",
+      "category": "Flagship Studio",
       "file": "spruce.html",
       "visualTheme": "spruce",
       "standalone": true,
@@ -151,7 +143,7 @@
       "bpm": "96–126 BPM",
       "accent": "#f5a642",
       "accentSecondary": "#49b6a8",
-      "description": "Step inside a resonant amber acoustic soundbox. Swipe directly across the 4 glowing strings to play live harmonics, switch 4 procedural stereo wood convolver rooms, shape 10 HRTF stems, and capture Dual A+V or 24-bit WAV.",
+      "description": "Step inside a resonant amber acoustic soundbox. Swipe across the 4 glowing strings to play live harmonics, switch 4 procedural stereo wood convolver rooms, shape 10 HRTF stems, and capture Dual A+V or 24-bit WAV.",
       "tags": [
         "Touch Strings",
         "4 Wood Rooms",
@@ -165,48 +157,105 @@
         },
         {
           "title": "4 Procedural Acoustic Wood Rooms",
-          "body": "Open Rooms & Master to morph between Inside the Soundbox (0.45s), Luthier's Cedar Workshop (1.1s), Stradivari Recital Hall (2.4s), and Alpine Spruce Forest (4.2s)."
+          "body": "Open Rooms & Master to morph between Inside the Soundbox, Luthier's Cedar Workshop, Stradivari Recital Hall, and Alpine Spruce Forest."
+        }
+      ]
+    }
+  ],
+  "games": [
+    {
+      "id": "aether",
+      "num": "G1",
+      "title": "AETHER",
+      "subtitle": "3D Binaural Spatial Flight · Harmonic Rings & Ribbons",
+      "category": "3D Flight Game",
+      "file": "games/aether.html",
+      "visualTheme": "aether",
+      "standalone": true,
+      "featured": true,
+      "badge": "3D Tunnel Flight · VEXORA™",
+      "bpm": "Adaptive",
+      "accent": "#22d3ee",
+      "accentSecondary": "#a855f7",
+      "description": "Pilot through an infinite 3D audio-reactive tunnel. Thread luminous Harmonic Rings, ride HRTF Energy Ribbons, dodge barriers, and detonate bass drops with Zen Flow support and clean neutral audio startup.",
+      "tags": [
+        "3D Tunnel",
+        "Zen Flow",
+        "VEXORA™ Audio",
+        "LUMAVEX™ Visuals"
+      ],
+      "tutorial": [
+        {
+          "title": "Steer the 3D Tunnel",
+          "body": "Drag anywhere on the stage to glide through the 3D tunnel, thread glowing Harmonic Rings, and surf Energy Ribbons."
         },
         {
-          "title": "Universal Rec Studio & Vault",
-          "body": "Tap Rec Studio in the top bar for Dual A+V (60fps HD), Lossless 24/32-bit WAV, or Visual Only capture."
+          "title": "Drops & Audio Toggle",
+          "body": "Double-tap or tap the Drop button when charged to shatter barriers. Use Audio ON/OFF in the top bar anytime."
+        }
+      ]
+    },
+    {
+      "id": "nullspace",
+      "num": "G2",
+      "title": "NULLSPACE",
+      "subtitle": "3D Vector Void & Gravity-Slingshot Survival",
+      "category": "Void Strategy Game",
+      "file": "games/nullspace.html",
+      "visualTheme": "nullspace",
+      "standalone": true,
+      "featured": true,
+      "badge": "New · Gravity Void · LUMAVEX™",
+      "bpm": "Adaptive",
+      "accent": "#a855f7",
+      "accentSecondary": "#38bdf8",
+      "description": "Enter an algorithmic vector void. Tap or hold to place gravitational Singularity Wells that bend incoming Void Pulses into golden Harmonic Anchors, chain multi-kill slingshots, and survive escalating waves.",
+      "tags": [
+        "Gravity Physics",
+        "Anti-Repeat Seeds",
+        "VEXORA™ Audio",
+        "LUMAVEX™ Visuals"
+      ],
+      "tutorial": [
+        {
+          "title": "Bend Gravity in the Void",
+          "body": "Hold anywhere on the canvas to open a Gravity Well that curves Void Pulses away from your Core and slingshots them into golden targets."
+        },
+        {
+          "title": "Detonate Collapse Waves",
+          "body": "Release a charged well or tap Collapse (Space) at 100% energy to clear the void and boost your wave multiplier."
         }
       ]
     },
     {
       "id": "pulse-drift",
-      "num": "05",
+      "num": "G3",
       "title": "PULSE DRIFT",
       "subtitle": "Tactile Harmonic Reflex Game · VEXORA™ + LUMAVEX™",
-      "category": "Flagship Game",
-      "file": "pulse-drift.html",
+      "category": "Reflex Arcade Game",
+      "file": "games/pulse-drift.html",
       "visualTheme": "pulsedrift",
       "standalone": true,
       "featured": true,
-      "badge": "New Game · VEXORA™ + LUMAVEX™",
+      "badge": "Reflex Arcade · VEXORA™",
       "bpm": "Adaptive",
       "accent": "#38bdf8",
-      "accentSecondary": "#c084fc",
-      "description": "Standalone tactile reflex game built on the universal PRIOVEX architecture. Guide your Resonance Core to chain harmonic orbs, dodge Fracture Shards, and fire Phase Bursts inside a brand-new randomized LUMAVEX™ visual world and VEXORA™ musical scale every run.",
+      "accentSecondary": "#f5a642",
+      "description": "Guide your Resonance Core with direct touch, mouse, or keys to chain harmonic orbs, weave past Fracture Shards, and fire Phase Bursts inside a brand-new randomized LUMAVEX™ visual world and VEXORA™ scale every run.",
       "tags": [
-        "Standalone Game",
+        "Tactile Reflex",
         "Anti-Repeat Seeds",
         "VEXORA™ Audio",
-        "LUMAVEX™ Visuals",
         "60fps Touch"
       ],
       "tutorial": [
         {
           "title": "Every Run Rolls a Unique World",
-          "body": "Pulse Drift generates a fresh LUMAVEX™ visual genome and VEXORA™ musical scale on every launch. Tap '↻ Seed' anytime to roll a new palette and key."
+          "body": "Generates a fresh LUMAVEX™ visual genome and VEXORA™ scale on every launch. Tap '↻ Seed' anytime to reroll."
         },
         {
-          "title": "Direct Touch, Mouse, or Keys",
-          "body": "Drag anywhere on the canvas (or use WASD / Arrow keys) to steer your Resonance Core, collect glowing Harmonic Orbs to stack combos, and weave past rose Fracture Shards."
-        },
-        {
-          "title": "Fire Phase Bursts & Record Runs",
-          "body": "At 100% charge, tap Phase Burst (or double-tap / press Space) to shatter every shard on screen into points and harmonic chimes. Tap Rec anytime to capture 60fps HD gameplay."
+          "title": "Chain Orbs & Fire Phase Bursts",
+          "body": "Drag anywhere to steer, chain orbs up to x12 combo, and tap Phase Burst (or Space / double-tap) at 100% charge."
         }
       ]
     }

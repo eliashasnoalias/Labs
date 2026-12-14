@@ -3,77 +3,97 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Sound Playground — 9 Interactive 3D Audio-Visual Experiments | PRIOVEX | LABS</title>
+  <meta name="theme-color" content="#050811" />
+  <title>Sound Playground — 8 Interactive 3D Audio-Visual Instruments | PRIOVEX | LABS</title>
+  <meta name="description" content="Explore 8 interactive 3D binaural sculptures and acoustic instruments in the PRIOVEX | LABS Sound Playground powered by VEXORA™ and LUMAVEX™." />
   <link rel="canonical" href="https://labs.priovex.app/playground.html" />
   <link rel="icon" type="image/png" href="./favicon.png" />
   <style>
-    :root { --bg:#050811; --surface:#0c1424; --border:rgba(148,163,184,0.16); --border-hi:rgba(56,189,248,0.45); --ink:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; }
+    :root { --bg:#050811; --surface:#0c1424; --border:rgba(148,163,184,0.16); --border-hi:rgba(56,189,248,0.48); --ink:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; }
     * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
     body { background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; min-height:100vh; line-height:1.5; }
-    .shell { max-width:1180px; margin:0 auto; padding:0 18px 60px; }
-    header { position:sticky; top:0; z-index:40; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 0; background:var(--bg); border-bottom:1px solid var(--border); flex-wrap:wrap; }
-    .brand img { height:32px; width:auto; display:block; }
-    .nav { display:flex; gap:8px; flex-wrap:wrap; }
-    .nav-pill { padding:7px 14px; border-radius:999px; background:var(--surface); border:1px solid var(--border); color:var(--ink); text-decoration:none; font-size:12.5px; font-weight:700; }
-    .nav-pill:hover, .nav-pill.active { border-color:var(--accent); color:var(--accent); }
-    .hero { padding:28px 0 18px; }
+    .shell { max-width:1180px; margin:0 auto; padding:0 16px 56px; }
+    header { position:sticky; top:0; z-index:45; display:flex; align-items:center; justify-content:space-between; gap:8px; padding:9px 0; background:rgba(5,8,17,0.96); border-bottom:1px solid var(--border); flex-wrap:wrap; }
+    .brand { display:inline-flex; align-items:center; gap:8px; text-decoration:none; }
+    .brand img { height:26px; width:auto; display:block; }
+    .pg-badge { font-family:ui-monospace,monospace; font-size:9.5px; font-weight:800; letter-spacing:0.12em; color:#34d399; padding:2px 7px; border-radius:999px; border:1px solid rgba(52,211,153,0.45); background:rgba(52,211,153,0.10); }
+    .nav { display:flex; align-items:center; gap:5px; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; }
+    .nav::-webkit-scrollbar { display:none; }
+    .nav > * { flex-shrink:0; }
+    .nav-pill { height:28px; padding:0 10px; border-radius:999px; background:var(--surface); border:1px solid var(--border); color:var(--ink); text-decoration:none; font-size:11px; font-weight:700; display:inline-flex; align-items:center; gap:4px; cursor:pointer; white-space:nowrap; }
+    .nav-pill:hover, .nav-pill.active { border-color:var(--accent); color:var(--accent); background:rgba(56,189,248,0.12); }
+    .nav-pill.exit { border-color:rgba(251,113,133,0.5); color:#fecdd3; background:rgba(88,16,34,0.55); }
+    .nav-pill.exit:hover { background:#e11d48; color:#fff; }
+    .hero { padding:24px 0 16px; }
     .hp-note { font-size:11px; color:var(--muted); opacity:0.8; }
-    h1 { font-size:clamp(28px,5vw,44px); margin:10px 0 8px; }
+    h1 { font-size:clamp(26px,5vw,42px); margin:10px 0 8px; }
     h1 span { color:var(--accent); }
-    .pg-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); gap:16px; margin-top:18px; }
-    .pg-card { background:var(--surface); border:1px solid var(--border); border-radius:18px; overflow:hidden; display:flex; flex-direction:column; transition:transform 0.16s ease, border-color 0.16s ease; }
+    .pg-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:15px; margin-top:16px; }
+    .pg-card { background:var(--surface); border:1px solid var(--border); border-radius:16px; overflow:hidden; display:flex; flex-direction:column; transition:transform 0.16s ease, border-color 0.16s ease; }
     .pg-card:hover { transform:translateY(-2px); border-color:var(--border-hi); }
-    .pg-vis { position:relative; height:146px; background:#040710; border-bottom:1px solid var(--border); overflow:hidden; }
+    .pg-vis { position:relative; height:142px; background:#040710; border-bottom:1px solid var(--border); display:block; text-decoration:none; }
     .pg-vis canvas { width:100%; height:100%; display:block; }
-    .pg-num { position:absolute; top:10px; left:10px; font-family:ui-monospace,monospace; font-size:11px; font-weight:800; padding:3px 9px; border-radius:999px; background:rgba(5,8,17,0.85); border:1px solid var(--border); }
-    .pg-body { padding:15px 16px 16px; display:flex; flex-direction:column; gap:8px; flex:1; }
-    .pg-cta { margin-top:auto; display:inline-flex; justify-content:center; align-items:center; height:40px; border-radius:11px; text-decoration:none; font-size:13px; font-weight:800; background:rgba(56,189,248,0.14); border:1px solid rgba(56,189,248,0.42); color:#e2f3ff; }
+    .pg-num { position:absolute; top:9px; left:9px; font-family:ui-monospace,monospace; font-size:10.5px; font-weight:800; padding:3px 8px; border-radius:999px; background:rgba(5,8,17,0.88); border:1px solid var(--border); }
+    .pg-body { padding:14px 15px 15px; display:flex; flex-direction:column; gap:7px; flex:1; }
+    .pg-cta { margin-top:auto; display:inline-flex; justify-content:center; align-items:center; height:38px; border-radius:10px; text-decoration:none; font-size:12.5px; font-weight:800; background:rgba(56,189,248,0.14); border:1px solid rgba(56,189,248,0.42); color:#e2f3ff; }
     .pg-cta:hover { background:linear-gradient(135deg,#0ea5e9,#38bdf8); color:#04101d; }
-    footer { margin-top:40px; padding-top:16px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12px; color:var(--muted); }
+    footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12px; color:var(--muted); }
+    @media (max-width: 680px) { .pg-grid { grid-template-columns:1fr; } .pg-badge { display:none; } }
   </style>
 </head>
 <body>
   <div class="shell">
     <header>
-      <a href="./index.html" class="brand"><img data-pvx-logo="wide" src="./priovex-logo-wide.webp" alt="PRIOVEX | LABS" /></a>
-      <nav class="nav">
-        <a href="./index.html" class="nav-pill">&larr; Flagships</a>
-        <a href="./pulse-drift.html" class="nav-pill">Pulse Drift</a>
-        <a href="./playground.html" class="nav-pill active">Sound Playground (9)</a>
-        <a href="./apps.html" class="nav-pill">All Apps</a>
+      <a href="./index.html" class="brand" aria-label="PRIOVEX | LABS Home">
+        <img data-pvx-logo="wide" src="./priovex-logo-wide.webp" alt="PRIOVEX | LABS" />
+        <span class="pg-badge">SOUND PLAYGROUND</span>
+      </a>
+      <nav class="nav" aria-label="Sound Playground Navigation">
+        <a href="./index.html" class="nav-pill" data-i18n="nav_studios">Studios</a>
+        <a href="./games.html" class="nav-pill" data-i18n="nav_games">Games (3)</a>
+        <a href="./playground.html" class="nav-pill active" data-i18n="nav_pg">Playground (8)</a>
+        <a href="./apps.html" class="nav-pill" data-i18n="nav_all">All Apps</a>
+        <span id="priovexLangSlot"></span>
+        <button type="button" class="nav-pill" data-pvx-fullscreen title="Toggle Fullscreen">&#x26F6; Full</button>
+        <button type="button" class="nav-pill exit" data-pvx-exit="./index.html" title="Exit to Home">&#10005; Exit</button>
       </nav>
     </header>
     <section class="hero">
-      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
         <span class="vexora-badge-pill" data-vexora-info role="button" tabindex="0"><span class="vx-kicker">AUDIO</span><span class="vx-name">VEXORA&trade;</span><span class="vexora-q-btn" aria-hidden="true">?</span></span>
         <span class="lumavex-badge-pill" data-lumavex-info role="button" tabindex="0"><span class="lx-kicker">VISUALS</span><span class="lx-name">LUMAVEX&trade;</span><span class="lumavex-q-btn" aria-hidden="true">?</span></span>
-        <span class="hp-note">Best with headphones</span>
+        <span class="hp-note" data-i18n="hp_note">Best with headphones</span>
       </div>
-      <h1>PRIOVEX <span>Sound Playground</span></h1>
-      <p style="color:var(--muted);max-width:660px;font-size:14.5px;">Nine focused, touch-first 3D acoustic sculptures and spatial experiments.</p>
+      <h1>PRIOVEX <span data-i18n="sec_pg">Sound Playground</span></h1>
+      <p style="color:var(--muted);max-width:680px;font-size:14px;">Eight focused 3D acoustic sculptures and binaural sound instruments — rebuilt on the PRIOVEX VEXORA&trade; + LUMAVEX&trade; architecture with neutral startup tones, instant Audio ON/OFF, Fullscreen, and clean Exit controls.</p>
     </section>
-    <section id="pgGrid" class="pg-grid"></section>
-    <footer><span>&copy; 2026 PRIOVEX | LABS &middot; v0.07</span><a href="./privacy.html" style="color:var(--muted);text-decoration:none;">Privacy</a></footer>
+    <section id="pgGrid" class="pg-grid" aria-label="Sound Playground Instruments"></section>
+    <footer>
+      <span>&copy; 2026 PRIOVEX&trade; / PRIOVEX | LABS&trade; &middot; v0.08</span>
+      <div style="display:flex;gap:12px;">
+        <a href="./games.html" style="color:#a855f7;text-decoration:none;font-weight:700;" data-i18n="nav_games">Games (3)</a>
+        <a href="./privacy.html" style="color:var(--muted);text-decoration:none;" data-i18n="lbl_privacy">Privacy</a>
+      </div>
+    </footer>
   </div>
-  <script src="./priovex-core.js?v=0.07" data-pvx-app="hub"></script>
+  <script src="./priovex-core.js?v=0.08" data-pvx-app="hub"></script>
   <script>
     (function () {
       "use strict";
       const ITEMS = [
-        { num: "01", title: "RESONANCE", kind: "3D Spatial Sound Sculpture", file: "./playground/resonance.html", theme: "velvet", accent: "#fb923c", accent2: "#38bdf8", desc: "Drag 6 luminous 3D HRTF orbs around your head, morph Genre Currents, and sculpt drops." },
-        { num: "02", title: "AETHER", kind: "3D Binaural EDM Flight", file: "./playground/aether.html", theme: "pulsedrift", accent: "#22d3ee", accent2: "#a855f7", desc: "Glide through an infinite 3D audio-reactive tunnel, thread Harmonic Rings, and detonate drops." },
-        { num: "03", title: "CHORD LOOM", kind: "3D Kinetic Harp Matrix", file: "./playground/chord-loom.html", theme: "spruce", accent: "#fbbf24", accent2: "#f472b6", desc: "Swipe 10 tensioned 3D strings to strum catenary waves, hold to bow pads, or bend pitch pins." },
-        { num: "04", title: "POLYRING", kind: "3D Orbital Polyrhythm", file: "./playground/polyring.html", theme: "pulsedrift", accent: "#c084fc", accent2: "#22d3ee", desc: "Five tilted 3D gyroscopic Euclidean polyrhythm rings orbiting at distinct elevations." },
-        { num: "05", title: "GRAVITY WELL", kind: "3D Orbital Particle Swarm", file: "./playground/gravity-well.html", theme: "velvet", accent: "#34d399", accent2: "#38bdf8", desc: "Sculpt a Newtonian particle swarm triggering FM chimes on slingshots and Supernova bursts." },
-        { num: "06", title: "MONOLITH", kind: "3D Spectral Choir Cathedral", file: "./playground/monolith.html", theme: "cathedral", accent: "#fb7185", accent2: "#c084fc", desc: "Eight towering 3D vocal-formant choir monoliths revolving in a 360° acoustic cathedral." },
-        { num: "07", title: "FLUX", kind: "Fluid Binaural Hybrid", file: "./playground/flux.html", theme: "velvet", accent: "#38e8ff", accent2: "#34d399", desc: "Silk fluid dynamics paired with a warm ambient pad, harmonic chimes, and binaural depth." },
-        { num: "08", title: "PENDULUM WAVE", kind: "Acoustic Phase Sculpture", file: "./playground/pendulum-wave.html", theme: "spruce", accent: "#f59e0b", accent2: "#38bdf8", desc: "Twelve harmonic pendulums drifting through sine waves, helices, and standing waves." },
-        { num: "09", title: "SONIC ATLAS", kind: "Binaural Focus Mixer", file: "./playground/sonic-atlas.html", theme: "velvet", accent: "#10b981", accent2: "#38bdf8", desc: "Precision ambient focus soundscape mixing filtered pink rain, sub-drone, and binaural bands." }
+        { num: "01", title: "RESONANCE", kind: "3D Spatial Sound Sculpture", file: "./playground/resonance.html", theme: "velvet", accent: "#fb923c", accent2: "#38bdf8", desc: "Drag 6 luminous 3D HRTF orbs around your head, morph Genre Currents, and sculpt smooth drops." },
+        { num: "02", title: "CHORD LOOM", kind: "3D Kinetic Harp Matrix", file: "./playground/chord-loom.html", theme: "spruce", accent: "#fbbf24", accent2: "#f472b6", desc: "Swipe 10 tensioned 3D strings to strum catenary waves, hold to bow pads, or drag pitch-bend pins." },
+        { num: "03", title: "POLYRING", kind: "3D Orbital Polyrhythm", file: "./playground/polyring.html", theme: "pulsedrift", accent: "#c084fc", accent2: "#22d3ee", desc: "Five tilted 3D gyroscopic Euclidean polyrhythm rings orbiting your head at distinct elevations." },
+        { num: "04", title: "GRAVITY WELL", kind: "3D Orbital Particle Swarm", file: "./playground/gravity-well.html", theme: "nullspace", accent: "#34d399", accent2: "#38bdf8", desc: "Sculpt a Newtonian particle swarm triggering FM chimes on slingshots and 360° Supernova bursts." },
+        { num: "05", title: "MONOLITH", kind: "3D Spectral Choir Cathedral", file: "./playground/monolith.html", theme: "cathedral", accent: "#fb7185", accent2: "#c084fc", desc: "Eight towering 3D vocal-formant choir monoliths revolving in a 360° acoustic cathedral." },
+        { num: "06", title: "FLUX", kind: "Fluid Binaural Hybrid", file: "./playground/flux.html", theme: "velvet", accent: "#38e8ff", accent2: "#34d399", desc: "Silk fluid dynamics paired with a warm neutral ambient pad, harmonic chimes, and binaural depth." },
+        { num: "07", title: "PENDULUM WAVE", kind: "Acoustic Phase Sculpture", file: "./playground/pendulum-wave.html", theme: "spruce", accent: "#f59e0b", accent2: "#38bdf8", desc: "Twelve harmonic pendulums drifting through sine waves, double helices, and standing waves." },
+        { num: "08", title: "SONIC ATLAS", kind: "Binaural Focus Mixer", file: "./playground/sonic-atlas.html", theme: "velvet", accent: "#10b981", accent2: "#38bdf8", desc: "Precision ambient focus soundscape mixing filtered pink rain, neutral sub-drone, and binaural bands." }
       ];
       const grid = document.getElementById("pgGrid");
       ITEMS.forEach((it) => {
         const card = document.createElement("article"); card.className = "pg-card";
-        card.innerHTML = `<div class="pg-vis"><canvas></canvas><span class="pg-num" style="color:${it.accent};">${it.num}</span></div><div class="pg-body"><div style="font-size:10.5px;color:var(--accent);font-weight:700;text-transform:uppercase;">${it.kind}</div><h2 style="font-size:18px;">${it.title}</h2><p style="font-size:13px;color:var(--muted);">${it.desc}</p><a class="pg-cta" href="${it.file}">Launch ${it.title} &rarr;</a></div>`;
+        card.innerHTML = `<a class="pg-vis" href="${it.file}"><canvas></canvas><span class="pg-num" style="color:${it.accent};">${it.num}</span></a><div class="pg-body"><div style="font-size:10.5px;color:var(--accent);font-weight:700;text-transform:uppercase;">${it.kind}</div><h2 style="font-size:18px;">${it.title}</h2><p style="font-size:13px;color:var(--muted);">${it.desc}</p><a class="pg-cta" href="${it.file}">Launch ${it.title} &rarr;</a></div>`;
         grid.appendChild(card);
         if (window.PRIOVEX_PREVIEW) window.PRIOVEX_PREVIEW.attach(card.querySelector("canvas"), it.theme, it.accent, it.accent2);
       });

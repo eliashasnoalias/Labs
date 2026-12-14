@@ -453,6 +453,8 @@
     }
   }
 
+
+  @media (max-width: 680px) { .top-bar, .top-hud, #top-bar { gap: 4px !important; } }
 </style>
 </head>
 <body>
@@ -517,7 +519,7 @@
         <strong id="topWidthVal">130%</strong>
       </div>
 
-      <span class="badge-binaural">&#127911; HEADPHONES &middot; 3D HRTF</span><span class="vexora-badge-pill" data-vexora-info role="button" tabindex="0" style="padding:3px 5px 3px 9px;font-size:10px;"><span class="vx-name">VEXORA&trade;</span><span class="vexora-q-btn" style="width:17px;height:17px;font-size:10px;" aria-hidden="true">?</span></span><span class="lumavex-badge-pill" data-lumavex-info role="button" tabindex="0" style="padding:3px 5px 3px 9px;font-size:10px;"><span class="lx-name">LUMAVEX&trade;</span><span class="lumavex-q-btn" style="width:17px;height:17px;font-size:10px;" aria-hidden="true">?</span></span><button id="lxMutateStudioBtn" type="button" class="btn" style="padding:4px 8px;font-size:0.68rem;" title="Roll New LUMAVEX™ Visual Mood">&#8635; Visual</button>
+      <span class="badge-binaural">3D HRTF &middot; Headphones</span><span class="vexora-badge-pill" data-vexora-info role="button" tabindex="0" style="padding:3px 5px 3px 9px;font-size:10px;"><span class="vx-name">VEXORA&trade;</span><span class="vexora-q-btn" style="width:17px;height:17px;font-size:10px;" aria-hidden="true">?</span></span><span class="lumavex-badge-pill" data-lumavex-info role="button" tabindex="0" style="padding:3px 5px 3px 9px;font-size:10px;"><span class="lx-name">LUMAVEX&trade;</span><span class="lumavex-q-btn" style="width:17px;height:17px;font-size:10px;" aria-hidden="true">?</span></span><button id="lxMutateStudioBtn" type="button" class="btn" style="padding:4px 8px;font-size:0.68rem;" title="Roll Fresh VEXORA™ Audio + LUMAVEX™ Visual Seed">&#8635; Seed</button>
       <button id="zenBtn" type="button" class="btn">Zen</button>
       <div id="priovexCoreSlot"></div>
     </div>
@@ -661,7 +663,7 @@
   </section>
 </div>
 
-<script src="./priovex-core.js" data-pvx-app="sunken-nave"></script>
+<script src="./priovex-core.js?v=0.08" data-pvx-app="sunken-nave"></script>
 <script>
 (function () {
   "use strict";
@@ -757,6 +759,7 @@
     roomIndex: 1,
     step: 0,
     bar: 0,
+    rootTranspose: 0,
     halfTimeBars: 0,
     xyX: 0.58,
     xyY: 0.0,
@@ -1383,7 +1386,7 @@
       if (step === 8) trigCavernClap(time, 0.95);
       if (step % 4 === 0) trigSubmergedHat(time, 0.55, step === 12);
     } else {
-      if (kit.kick[step]) trigRumbleKick(time, 1.0);
+      if (state.bar >= 1 && kit.kick[step]) trigRumbleKick(time, state.bar === 1 ? 0.72 : 1.0);
       if (kit.snare[step]) trigCavernClap(time, 0.9);
       if (kit.hat[step]) trigSubmergedHat(time, step % 4 === 2 ? 0.72 : 0.45, step === 14);
     }
@@ -1391,25 +1394,25 @@
     const octoDeg = kit.octo[step];
     if (octoDeg >= 0) {
       const semi = kit.scale[octoDeg % kit.scale.length];
-      trigOctobass(time, kit.rootMidi + semi, sixteenth * 5.2);
+      trigOctobass(time, kit.rootMidi + state.rootTranspose + semi, sixteenth * 5.2);
     }
 
     const celloDeg = kit.cello[step];
     if (celloDeg >= 0) {
       const semi = kit.scale[celloDeg % kit.scale.length];
-      trigCelloHybrid(time, kit.rootMidi + semi, sixteenth * 6.5, step === 12 ? -2 : 0);
+      trigCelloHybrid(time, kit.rootMidi + state.rootTranspose + semi, sixteenth * 6.5, step === 12 ? -2 : 0);
     }
 
     if (kit.organ[step] && state.bar % 2 === 0) {
-      trigHydroOrgan(time, kit.rootMidi, sixteenth * 15.5);
+      trigHydroOrgan(time, kit.rootMidi + state.rootTranspose, sixteenth * 15.5);
     }
 
     if (kit.dub[step]) {
-      trigDubStab(time, kit.rootMidi, sixteenth * 3.2);
+      trigDubStab(time, kit.rootMidi + state.rootTranspose, sixteenth * 3.2);
     }
 
     if (kit.sonar[step] && state.bar % 2 === 1) {
-      trigDeepSonar(time, kit.rootMidi);
+      trigDeepSonar(time, kit.rootMidi + state.rootTranspose);
     }
 
     // Beat-synced Gate on Y-axis
@@ -1898,8 +1901,23 @@
 
   let tAnim = 0, rafId = null, cachedDockH = 220, dockIsOpen = true, cachedMeterEls = [];
   let lxVar = (window.PRIOVEX_LUMAVEX && window.PRIOVEX_LUMAVEX.createStudioVariation("sunken-nave")) || { hash: "LMX-NAVE", label: "Abyssal Cyan", c1: {r:34,g:211,b:238}, c2: {r:129,g:140,b:248}, c3: {r:52,g:211,b:153}, rayCount: 5, roseSpokes: 12, raySway: 28, spinSign: 1 };
+  function rollNaveSeed(silent) {
+    const rng = window.PRIOVEX_RNG;
+    const kIdx = rng ? rng.pickIndex(KITS.length, "sn_kit") : Math.floor(Math.random() * KITS.length);
+    const rIdx = rng ? rng.pickIndex(4, "sn_room") : Math.floor(Math.random() * 4);
+    const transChoices = [-2, 0, 2, 3, 5];
+    state.kitIndex = kIdx;
+    state.rootTranspose = rng ? rng.pickItem(transChoices, "sn_trans") : 0;
+    state.bar = 0; state.step = 0;
+    const kit = KITS[kIdx];
+    const kSel = document.getElementById("kitSelect"); if (kSel) kSel.value = String(kIdx);
+    const bpmEl = document.getElementById("bpmDisplay"); if (bpmEl) bpmEl.textContent = String(kit.bpm);
+    selectRoom(rIdx);
+    if (window.PRIOVEX_LUMAVEX) lxVar = window.PRIOVEX_LUMAVEX.createStudioVariation("sunken-nave");
+    if (!silent) showToast("VEXORA™ " + kit.name + " · LUMAVEX™ " + lxVar.hash);
+  }
   const lxBtn = document.getElementById("lxMutateStudioBtn");
-  if (lxBtn) lxBtn.addEventListener("click", function () { if (window.PRIOVEX_LUMAVEX) { lxVar = window.PRIOVEX_LUMAVEX.createStudioVariation("sunken-nave"); showToast("LUMAVEX™ " + lxVar.label + " [" + lxVar.hash + "]"); } });
+  if (lxBtn) lxBtn.addEventListener("click", function () { rollNaveSeed(false); });
   function refreshLayoutCache() {
     const dk = document.getElementById("consoleDock");
     dockIsOpen = !!(dk && !dk.classList.contains("collapsed") && !document.body.classList.contains("zen-mode"));
@@ -2086,6 +2104,7 @@
   buildMixerUI();
   refreshLayoutCache();
   loadAllSamples();
+  rollNaveSeed(true);
   updateXYTelemetry();
   rafId = requestAnimationFrame(animateCathedral);
   document.addEventListener("visibilitychange", function () { if (!document.hidden && !rafId) rafId = requestAnimationFrame(animateCathedral); });

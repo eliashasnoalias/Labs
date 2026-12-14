@@ -885,6 +885,8 @@
     }
   }
 
+
+  @media (max-width: 680px) { .top-bar, .top-hud, #top-bar { gap: 4px !important; } }
 </style>
 </head>
 <body class="nc-open">
@@ -951,7 +953,7 @@
           <strong id="topWidthVal">125%</strong>
         </div>
 
-        <span class="badge-binaural">&#127911; HEADPHONES &middot; 3D DOPPLER</span><span class="vexora-badge-pill" data-vexora-info role="button" tabindex="0" style="padding:3px 5px 3px 9px;font-size:10px;"><span class="vx-name">VEXORA&trade;</span><span class="vexora-q-btn" style="width:17px;height:17px;font-size:10px;" aria-hidden="true">?</span></span><span class="lumavex-badge-pill" data-lumavex-info role="button" tabindex="0" style="padding:3px 5px 3px 9px;font-size:10px;"><span class="lx-name">LUMAVEX&trade;</span><span class="lumavex-q-btn" style="width:17px;height:17px;font-size:10px;" aria-hidden="true">?</span></span><button id="lxMutateStudioBtn" type="button" class="btn" style="padding:4px 8px;font-size:0.68rem;" title="Roll New LUMAVEX™ Visual Mood">&#8635; Visual</button>
+        <span class="badge-binaural">3D Doppler &middot; Headphones</span><span class="vexora-badge-pill" data-vexora-info role="button" tabindex="0" style="padding:3px 5px 3px 9px;font-size:10px;"><span class="vx-name">VEXORA&trade;</span><span class="vexora-q-btn" style="width:17px;height:17px;font-size:10px;" aria-hidden="true">?</span></span><span class="lumavex-badge-pill" data-lumavex-info role="button" tabindex="0" style="padding:3px 5px 3px 9px;font-size:10px;"><span class="lx-name">LUMAVEX&trade;</span><span class="lumavex-q-btn" style="width:17px;height:17px;font-size:10px;" aria-hidden="true">?</span></span><button id="lxMutateStudioBtn" type="button" class="btn" style="padding:4px 8px;font-size:0.68rem;" title="Roll Fresh VEXORA™ Audio + LUMAVEX™ Visual Seed">&#8635; Seed</button>
         <button id="zenBtn" type="button" class="btn">Zen</button>
         <div id="priovexCoreSlot"></div>
       </div>
@@ -1098,7 +1100,7 @@
   </div>
 </div>
 
-<script src="./priovex-core.js" data-pvx-app="night-current"></script>
+<script src="./priovex-core.js?v=0.08" data-pvx-app="night-current"></script>
 <script>
 
 (function () {
@@ -1197,6 +1199,7 @@
     roomIndex: 0,
     step: 0,
     bar: 0,
+    rootTranspose: 0,
     halfTimeBars: 0,
     xyX: 0.32,         // 0..1 -> Doppler velocity 0.5x..3.0x
     xyY: 0.0,          // 0..1 -> Beat Slicer
@@ -1889,8 +1892,8 @@
       if (step === 8) trigSnare(time, 1.0, false);
       if (step % 2 === 0) trigHat(time, 0.55, step === 14);
     } else {
-      if (kit.kick[step]) trigKick(time, 1.0);
-      if (kit.snare[step]) trigSnare(time, 0.95, false);
+      if (ncState.bar >= 1 && kit.kick[step]) trigKick(time, ncState.bar === 1 ? 0.78 : 1.0);
+      if (ncState.bar >= 1 && kit.snare[step]) trigSnare(time, 0.92, false);
       if (kit.ghost[step]) trigSnare(time, 0.55, true);
       if (kit.hat[step]) trigHat(time, step % 4 === 0 ? 0.72 : 0.48, step === 14);
     }
@@ -1898,24 +1901,24 @@
     const bassDeg = kit.bass[step];
     if (bassDeg >= 0) {
       const semi = kit.scale[bassDeg % kit.scale.length];
-      trigReese(time, kit.rootMidi + semi, sixteenth * 3.6);
+      trigReese(time, kit.rootMidi + ncState.rootTranspose + semi, sixteenth * 3.6);
     }
 
     const celloDeg = kit.cello[step];
     if (celloDeg >= 0) {
       const semi = kit.scale[celloDeg % kit.scale.length];
       const slide = (step === 12) ? 2 : 0;
-      trigCello(time, kit.rootMidi + semi, sixteenth * 4.4, slide);
+      trigCello(time, kit.rootMidi + ncState.rootTranspose + semi, sixteenth * 4.4, slide);
     }
 
     if (step === 0 && ncState.bar % 2 === 0) {
-      trigPad(time, kit.rootMidi, sixteenth * 16 * 1.9);
+      trigPad(time, kit.rootMidi + ncState.rootTranspose, sixteenth * 16 * 1.9);
     }
 
     const arpDeg = kit.arp[step];
     if (arpDeg >= 0) {
       const semi = kit.scale[arpDeg % kit.scale.length];
-      trigArp(time, kit.rootMidi + semi, sixteenth * 1.6);
+      trigArp(time, kit.rootMidi + ncState.rootTranspose + semi, sixteenth * 1.6);
     }
 
     // Beat-Synced Slicer Modulation on Master Bus
@@ -2548,8 +2551,23 @@
 
   let animTime = 0, rafId = null, ncCachedDockH = 220, ncDockOpen = true, ncCachedMeters = [];
   let lxVar = (window.PRIOVEX_LUMAVEX && window.PRIOVEX_LUMAVEX.createStudioVariation("night-current")) || { hash: "LMX-HWY", label: "Sodium Cyan", c1: {r:34,g:230,b:255}, c2: {r:255,g:146,b:43}, skyBot: "#0b223c", rainTilt: 3.0, beaconOrbit: 0.26 };
+  function rollNightSeed(silent) {
+    const rng = window.PRIOVEX_RNG;
+    const kIdx = rng ? rng.pickIndex(KITS.length, "nc_kit") : Math.floor(Math.random() * KITS.length);
+    const rIdx = rng ? rng.pickIndex(4, "nc_room") : Math.floor(Math.random() * 4);
+    const transChoices = [-3, -2, 0, 2, 3];
+    ncState.kitIndex = kIdx;
+    ncState.rootTranspose = rng ? rng.pickItem(transChoices, "nc_trans") : 0;
+    ncState.bar = 0; ncState.step = 0;
+    const kit = KITS[kIdx];
+    const kSel = document.getElementById("kitSelect"); if (kSel) kSel.value = String(kIdx);
+    const bpmEl = document.getElementById("bpmDisplay"); if (bpmEl) bpmEl.textContent = String(kit.bpm);
+    selectRoom(rIdx);
+    if (window.PRIOVEX_LUMAVEX) lxVar = window.PRIOVEX_LUMAVEX.createStudioVariation("night-current");
+    if (!silent) showToast("VEXORA™ " + kit.name + " · LUMAVEX™ " + lxVar.label);
+  }
   const lxBtn = document.getElementById("lxMutateStudioBtn");
-  if (lxBtn) lxBtn.addEventListener("click", function () { if (window.PRIOVEX_LUMAVEX) { lxVar = window.PRIOVEX_LUMAVEX.createStudioVariation("night-current"); showToast("LUMAVEX™ " + lxVar.label); } });
+  if (lxBtn) lxBtn.addEventListener("click", function () { rollNightSeed(false); });
   function refreshNcLayoutCache() {
     const dk = document.getElementById("consoleDock");
     ncDockOpen = !!(dk && !dk.classList.contains("collapsed") && !overlay.classList.contains("zen-mode"));
@@ -2730,6 +2748,7 @@
   buildMixerUI();
   refreshNcLayoutCache();
   loadAllSamples();
+  rollNightSeed(true);
   updateXYTelemetry();
   rafId = requestAnimationFrame(animateScene);
   document.addEventListener("visibilitychange", function () { if (!document.hidden && !rafId) rafId = requestAnimationFrame(animateScene); });

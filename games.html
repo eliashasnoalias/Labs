@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#04040a" />
+  <title>PRIOVEX GAMES — Aether, Nullspace &amp; Pulse Drift | PRIOVEX | LABS</title>
+  <meta name="description" content="Dedicated PRIOVEX | LABS Arcade: play Aether (3D Tunnel Flight), Nullspace (Gravity-Slingshot Void), and Pulse Drift (Harmonic Reflex) powered by VEXORA™ and LUMAVEX™." />
+  <link rel="canonical" href="https://labs.priovex.app/games.html" />
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <style>
+    :root {
+      --bg: #04040a;
+      --grid-line: rgba(168, 85, 247, 0.08);
+      --panel: #0a0b16;
+      --panel-hi: #121428;
+      --border: rgba(168, 85, 247, 0.28);
+      --border-hi: rgba(56, 189, 248, 0.62);
+      --ink: #f8fafc;
+      --muted: #9ca3af;
+      --violet: #a855f7;
+      --cyan: #22d3ee;
+      --gold: #f5a642;
+      --emerald: #34d399;
+      --font: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 38px 38px;
+      color: var(--ink);
+      font-family: var(--font);
+      min-height: 100vh;
+      line-height: 1.48;
+    }
+    .shell { max-width: 1180px; margin: 0 auto; padding: 0 16px 56px; }
+
+    /* Compact Tactical Arcade Header (Smaller Tabs + Fullscreen + Language + Exit) */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 9px 0; background: rgba(4, 4, 10, 0.96); border-bottom: 1px solid var(--border); flex-wrap: wrap;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+    .brand img { height: 26px; width: auto; display: block; }
+    .arcade-tag {
+      font-family: var(--mono); font-size: 10px; font-weight: 900; letter-spacing: 0.16em;
+      color: var(--violet); padding: 2px 7px; border-radius: 5px;
+      border: 1px solid rgba(168, 85, 247, 0.5); background: rgba(168, 85, 247, 0.12);
+    }
+    .nav-rail { display: flex; align-items: center; gap: 5px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .nav-rail::-webkit-scrollbar { display: none; }
+    .nav-rail > * { flex-shrink: 0; }
+    .tab-pill {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      height: 28px; padding: 0 10px; border-radius: 7px;
+      background: var(--panel); border: 1px solid rgba(148, 163, 184, 0.22);
+      color: var(--ink); font-size: 11px; font-weight: 700; text-decoration: none; cursor: pointer; white-space: nowrap;
+    }
+    .tab-pill:hover { border-color: var(--cyan); color: var(--cyan); }
+    .tab-pill.active { background: rgba(168, 85, 247, 0.22); border-color: var(--violet); color: #f3e8ff; }
+    .tab-pill.exit { border-color: rgba(251, 113, 133, 0.5); color: #fecdd3; background: rgba(88, 16, 34, 0.55); }
+    .tab-pill.exit:hover { background: #e11d48; color: #fff; }
+
+    /* Tactical Arcade Hero */
+    .arcade-hero {
+      margin-top: 20px; padding: 22px 20px; border-radius: 16px;
+      background: linear-gradient(135deg, rgba(18, 14, 38, 0.94), rgba(7, 13, 28, 0.94));
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+    }
+    .hero-copy-col { max-width: 660px; }
+    .hero-kicker { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 10px; }
+    h1 {
+      font-size: clamp(26px, 5vw, 42px); font-weight: 900; letter-spacing: 0.04em; line-height: 1.06;
+      text-transform: uppercase; margin-bottom: 8px;
+    }
+    h1 span { background: linear-gradient(90deg, #22d3ee, #a855f7, #f5a642); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero-sub { font-size: 13.5px; color: var(--muted); }
+    .telemetry-panel {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; min-width: 260px;
+    }
+    .tel-cell {
+      padding: 10px 12px; border-radius: 10px; background: rgba(4, 6, 14, 0.85);
+      border: 1px solid rgba(168, 85, 247, 0.25); font-family: var(--mono); text-align: center;
+    }
+    .tel-cell span { display: block; font-size: 9px; color: var(--muted); letter-spacing: 0.1em; }
+    .tel-cell strong { font-size: 16px; color: var(--cyan); }
+
+    /* Distinct Sharp-Edged Tactical Game Cards */
+    .games-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin-top: 20px;
+    }
+    .game-card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; display: flex; flex-direction: column;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .game-card:hover { transform: translateY(-3px); border-color: var(--cyan); }
+    .g-vis { position: relative; height: 186px; background: #03040a; border-bottom: 1px solid var(--border); display: block; text-decoration: none; }
+    .g-vis canvas { width: 100%; height: 100%; display: block; }
+    .g-code {
+      position: absolute; top: 10px; left: 10px; font-family: var(--mono); font-size: 10px; font-weight: 900;
+      padding: 3px 8px; border-radius: 5px; background: rgba(4, 4, 10, 0.9); border: 1px solid var(--border); color: var(--cyan);
+    }
+    .g-best {
+      position: absolute; top: 10px; right: 10px; font-family: var(--mono); font-size: 10px; font-weight: 800;
+      padding: 3px 8px; border-radius: 5px; background: rgba(4, 4, 10, 0.9); border: 1px solid rgba(245, 166, 66, 0.45); color: var(--gold);
+    }
+    .g-body { padding: 15px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .g-cat { font-family: var(--mono); font-size: 10px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--violet); }
+    .g-title { font-size: 20px; font-weight: 900; letter-spacing: 0.08em; }
+    .g-desc { font-size: 13px; color: var(--muted); flex: 1; }
+    .g-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+    .g-tag { font-family: var(--mono); font-size: 9.5px; padding: 2px 7px; border-radius: 4px; background: rgba(168, 85, 247, 0.10); border: 1px solid rgba(168, 85, 247, 0.22); color: #d8b4fe; }
+    .g-actions { display: flex; gap: 8px; margin-top: 6px; }
+    .g-play {
+      flex: 1; height: 40px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      background: linear-gradient(135deg, #a855f7, #0ea5e9); color: #fff; text-decoration: none;
+      font-family: var(--mono); font-size: 12px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .g-play:hover { filter: brightness(1.1); }
+    .g-guide {
+      height: 40px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--border);
+      background: transparent; color: var(--muted); font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .g-guide:hover { border-color: var(--cyan); color: #fff; }
+
+    footer {
+      margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      font-size: 12px; color: var(--muted);
+    }
+    @media (max-width: 720px) {
+      .arcade-hero { padding: 15px 14px; }
+      .telemetry-panel { width: 100%; min-width: 0; }
+      .games-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <a href="./index.html" class="brand" aria-label="PRIOVEX | LABS Home">
+        <img data-pvx-logo="wide" src="./priovex-logo-wide.webp" alt="PRIOVEX | LABS" />
+        <span class="arcade-tag">GAMES</span>
+      </a>
+      <nav class="nav-rail" aria-label="Games Arcade Navigation">
+        <a href="./index.html" class="tab-pill" data-i18n="nav_studios">Studios</a>
+        <a href="./games.html" class="tab-pill active" data-i18n="nav_games">Games (3)</a>
+        <a href="./playground.html" class="tab-pill" data-i18n="nav_pg">Playground (8)</a>
+        <a href="./apps.html" class="tab-pill" data-i18n="nav_all">All Apps</a>
+        <span id="priovexLangSlot"></span>
+        <button type="button" class="tab-pill" data-pvx-fullscreen title="Toggle Fullscreen">&#x26F6; Full</button>
+        <button type="button" class="tab-pill exit" data-pvx-exit="./index.html" title="Exit Games Arcade">&#10005; Exit</button>
+      </nav>
+    </header>
+
+    <section class="arcade-hero">
+      <div class="hero-copy-col">
+        <div class="hero-kicker">
+          <span class="vexora-badge-pill" data-vexora-info role="button" tabindex="0"><span class="vx-kicker">AUDIO</span><span class="vx-name">VEXORA&trade;</span><span class="vexora-q-btn" aria-hidden="true">?</span></span>
+          <span class="lumavex-badge-pill" data-lumavex-info role="button" tabindex="0"><span class="lx-kicker">VISUALS</span><span class="lx-name">LUMAVEX&trade;</span><span class="lumavex-q-btn" aria-hidden="true">?</span></span>
+          <span style="font-size:11px;color:var(--muted);opacity:0.8;" data-i18n="hp_note">Best with headphones</span>
+        </div>
+        <h1>PRIOVEX <span>GAMES ARCADE</span></h1>
+        <p class="hero-sub">Standalone 60fps tactile games built on the universal VEXORA&trade; + LUMAVEX&trade; engine — cryptographic anti-repeat worlds, neutral audio entry, instant Audio ON/OFF, and local high-score telemetry.</p>
+      </div>
+      <div class="telemetry-panel">
+        <div class="tel-cell"><span>TITLES</span><strong>03</strong></div>
+        <div class="tel-cell"><span>ENGINE</span><strong style="color:#a855f7;">60FPS</strong></div>
+        <div class="tel-cell"><span>LOCAL BEST</span><strong id="arcadeTopBest" style="color:#f5a642;">0</strong></div>
+      </div>
+    </section>
+
+    <main id="gamesGrid" class="games-grid" aria-label="Standalone PRIOVEX Games"></main>
+
+    <footer>
+      <span>&copy; 2026 PRIOVEX&trade; / PRIOVEX | LABS&trade; &middot; v0.08</span>
+      <div style="display:flex;gap:12px;align-items:center;">
+        <a href="./index.html" style="color:var(--cyan);text-decoration:none;font-weight:700;" data-i18n="nav_home">Home</a>
+        <a href="./privacy.html" style="color:var(--muted);text-decoration:none;" data-i18n="lbl_privacy">Privacy</a>
+        <button type="button" onclick="window.PRIOVEX_TACTILE && window.PRIOVEX_TACTILE.openLegal()" style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:12px;" data-i18n="lbl_legal">Legal &amp; IP</button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="./priovex-core.js?v=0.08" data-pvx-app="hub"></script>
+  <script>
+    (function () {
+      "use strict";
+      function getBest(key) {
+        try { return Number(JSON.parse(localStorage.getItem(key) || "{}").bestScore) || 0; } catch (e) { return 0; }
+      }
+      function renderGames(reg) {
+        const grid = document.getElementById("gamesGrid"), esc = window.PRIOVEX_ESC || ((s) => String(s));
+        const games = (reg && Array.isArray(reg.games)) ? reg.games : [];
+        const scoreMap = {
+          "pulse-drift": getBest("pvx_pulse_drift_v1"),
+          "nullspace": getBest("pvx_nullspace_v1"),
+          "aether": getBest("pvx_aether_v1")
+        };
+        const topBest = Math.max(scoreMap["pulse-drift"], scoreMap["nullspace"], scoreMap["aether"]);
+        const topEl = document.getElementById("arcadeTopBest");
+        if (topEl) topEl.textContent = String(topBest);
+
+        grid.innerHTML = "";
+        games.forEach((g) => {
+          const best = scoreMap[g.id] || 0;
+          const card = document.createElement("article");
+          card.className = "game-card";
+          card.innerHTML =
+            '<a class="g-vis" href="./' + esc(g.file) + '" aria-label="Play ' + esc(g.title) + '">' +
+              '<canvas></canvas>' +
+              '<span class="g-code">' + esc(g.num) + ' &middot; ' + esc(g.badge) + '</span>' +
+              (best > 0 ? '<span class="g-best">BEST ' + best + '</span>' : '') +
+            '</a>' +
+            '<div class="g-body">' +
+              '<div class="g-cat">' + esc(g.category) + '</div>' +
+              '<h2 class="g-title">' + esc(g.title) + '</h2>' +
+              '<p class="g-desc">' + esc(g.description) + '</p>' +
+              '<div class="g-tags">' + (g.tags || []).map((t) => '<span class="g-tag">' + esc(t) + '</span>').join("") + '</div>' +
+              '<div class="g-actions">' +
+                '<a class="g-play" href="./' + esc(g.file) + '">&#9654; Play ' + esc(g.title) + '</a>' +
+                '<button type="button" class="g-guide" data-guide="' + esc(g.id) + '">? Guide</button>' +
+              '</div>' +
+            '</div>';
+          grid.appendChild(card);
+          if (window.PRIOVEX_PREVIEW) window.PRIOVEX_PREVIEW.attach(card.querySelector("canvas"), g.visualTheme, g.accent, g.accentSecondary);
+        });
+        grid.querySelectorAll("[data-guide]").forEach((btn) => btn.addEventListener("click", () => { if (window.PRIOVEX_HUB) window.PRIOVEX_HUB.openTutorialFor(btn.dataset.guide); }));
+        if (window.PRIOVEX_I18N) window.PRIOVEX_I18N.applyToDom();
+      }
+      document.addEventListener("priovex:ready", (e) => renderGames(e.detail));
+      if (window.PRIOVEX_HUB && window.PRIOVEX_HUB.registry) renderGames(window.PRIOVEX_HUB.registry);
+    })();
+  </script>
+</body>
+</html>
