@@ -1118,7 +1118,7 @@
 
       <div>
         <h1 class="splash-title">VELVET VOLTAGE</h1>
-        <p class="splash-subtitle">Binaural Cello &amp; Organic Electronic Sanctuary</p><div style="margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;"><span class="vexora-badge-pill" data-vexora-info role="button" tabindex="0"><span class="vx-kicker">AUDIO</span><span class="vx-name">VEXORA&trade;</span><span class="vexora-q-btn" aria-hidden="true">?</span></span><span class="lumavex-badge-pill" data-lumavex-info role="button" tabindex="0"><span class="lx-kicker">VISUALS</span><span class="lx-name">LUMAVEX&trade;</span><span class="lumavex-q-btn" aria-hidden="true">?</span></span></div>
+        <p class="splash-subtitle">Binaural Cello &amp; Organic Electronic Sanctuary</p><div style="margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;"><span class="vexora-badge-pill" data-vexora-info role="button" tabindex="0"><span class="vx-kicker">AUDIO .021</span><span class="vx-name">VEXORA&trade;</span><span class="vexora-q-btn" aria-hidden="true">?</span></span><span class="lumavex-badge-pill" data-lumavex-info role="button" tabindex="0"><span class="lx-kicker">VISUALS .021</span><span class="lx-name">LUMAVEX&trade;</span><span class="lumavex-q-btn" aria-hidden="true">?</span></span></div>
       </div>
 
       <div class="entry-presets">
@@ -1439,7 +1439,7 @@
     </div>
   </aside>
 
-  <script src="./priovex-core.js?v=0.10" data-pvx-app="velvet-voltage"></script>
+  <script src="./priovex-core.js?v=0.11" data-pvx-app="velvet-voltage"></script>
   <script>
     (function () {
       'use strict';
@@ -2360,12 +2360,13 @@
         const rng = window.PRIOVEX_RNG;
         const pick = rng ? rng.pickItem(pool, 'vv_vexora_seed') : (pool[Math.floor(Math.random() * pool.length)] || VEXORA_SEEDS[0]);
         // Cryptographic musical humanization of tempo & motif rotation per session
-        const bpmDrift = (rng ? (rng.u32() % 7) : Math.floor(Math.random() * 7)) - 3;
+        const vxG = window.PRIOVEX_VEXORA && window.PRIOVEX_VEXORA.createMusicGenome ? window.PRIOVEX_VEXORA.createMusicGenome('velvet-voltage') : null;
+        const bpmDrift = (rng ? (rng.u32() % 19) : Math.floor(Math.random() * 19)) - 9;
         const rot = rng ? (rng.u32() % pick.motif.length) : Math.floor(Math.random() * pick.motif.length);
         const rotMotif = pick.motif.slice(rot).concat(pick.motif.slice(0, rot));
         activeSeed = {
           ...pick,
-          bpm: Math.max(92, Math.min(126, pick.bpm + bpmDrift)),
+          bpm: vxG ? Math.max(82, Math.min(144, vxG.bpm)) : Math.max(84, Math.min(138, pick.bpm + bpmDrift)),
           motif: rotMotif
         };
         state.barCount = 0;

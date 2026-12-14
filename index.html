@@ -211,6 +211,29 @@
       opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease;
     }
     #homeToast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  
+    .top-spot-card {
+      margin-top: 18px; border-radius: 20px; overflow: hidden;
+      border: 1px solid rgba(34, 211, 238, 0.50);
+      background: linear-gradient(135deg, rgba(10, 22, 46, 0.96), rgba(22, 12, 40, 0.96));
+      display: grid; grid-template-columns: 1.15fr 1fr; gap: 0;
+      box-shadow: 0 20px 52px rgba(0, 0, 0, 0.56), 0 0 32px rgba(34, 211, 238, 0.14);
+    }
+    @media (max-width: 820px) { .top-spot-card { grid-template-columns: 1fr; } }
+    .top-spot-vis { position: relative; min-height: 215px; background: #03060e; display: block; text-decoration: none; }
+    .top-spot-vis canvas { width: 100%; height: 100%; display: block; }
+    .top-spot-pill {
+      position: absolute; top: 12px; left: 12px; font-family: var(--mono); font-size: 10.5px; font-weight: 900;
+      padding: 4px 11px; border-radius: 999px; background: linear-gradient(135deg, #22d3ee, #a855f7); color: #040814;
+      letter-spacing: 0.10em;
+    }
+    .top-spot-best {
+      position: absolute; top: 12px; right: 12px; font-family: var(--mono); font-size: 10.5px; font-weight: 800;
+      padding: 4px 10px; border-radius: 999px; background: rgba(4, 8, 20, 0.88); border: 1px solid rgba(245, 166, 66, 0.55); color: #fde68a;
+    }
+    .top-spot-body { padding: 20px 22px; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+    .top-spot-body h2 { font-size: clamp(24px, 3.6vw, 32px); font-weight: 900; letter-spacing: 0.14em; background: linear-gradient(90deg, #fff, #22d3ee, #c084fc); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
   </style>
 </head>
 <body>
@@ -224,6 +247,7 @@
       </a>
       <div class="header-controls">
         <a href="./games.html" class="icon-pill gm" data-i18n="nav_games">Games (3)</a>
+        <button type="button" class="icon-pill" style="border-color:rgba(245,166,66,0.52);color:#fde68a;" data-pvx-scores="all" title="Sitewide High Scores">&#127942; Scores</button>
         <a href="./playground.html" class="icon-pill hi" data-i18n="nav_pg">Playground (8)</a>
         <a href="./apps.html" class="icon-pill" data-i18n="nav_all">All Apps</a>
         <span id="priovexLangSlot"></span>
@@ -237,10 +261,10 @@
       <section class="hero">
         <div class="hero-meta-row">
           <div class="vexora-badge-pill" data-vexora-info role="button" tabindex="0" aria-label="Learn about VEXORA Audio Engine">
-            <span class="vx-kicker">AUDIO</span><span class="vx-name">VEXORA&trade;</span><span class="vexora-q-btn" aria-hidden="true">?</span>
+            <span class="vx-kicker">AUDIO .021</span><span class="vx-name">VEXORA&trade;</span><span class="vexora-q-btn" aria-hidden="true">?</span>
           </div>
           <div class="lumavex-badge-pill" data-lumavex-info role="button" tabindex="0" aria-label="Learn about LUMAVEX Visual Engine">
-            <span class="lx-kicker">VISUALS</span><span class="lx-name">LUMAVEX&trade;</span><span class="lumavex-q-btn" aria-hidden="true">?</span>
+            <span class="lx-kicker">VISUALS .021</span><span class="lx-name">LUMAVEX&trade;</span><span class="lumavex-q-btn" aria-hidden="true">?</span>
           </div>
           <span class="hp-subtle" title="Optional stereo headphones for 3D audio">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
@@ -252,14 +276,33 @@
           PRIOVEX | LABS&trade; engineers zero-distortion interactive studios, games, and algorithmic visual worlds — every launch rolls a unique VEXORA&trade; soundscape and LUMAVEX&trade; visual genome with instant touch response.
         </p>
         <div class="cta-stack">
-          <a href="./velvet-voltage.html" class="btn-primary" data-i18n="cta_velvet">Launch Velvet Voltage &rarr;</a>
-          <a href="./games.html" class="btn-secondary" style="border-color:rgba(168,85,247,0.55);color:#e9d5ff;" data-i18n="cta_games">Enter Games Arcade (3)</a>
+          <a href="./game-aether.html" class="btn-primary" style="background:linear-gradient(135deg,#22d3ee,#a855f7);color:#040814;" data-i18n="cta_aether">&#9654; Play AETHER (Top Spot) &rarr;</a>
+          <a href="./velvet-voltage.html" class="btn-secondary" data-i18n="cta_velvet">Velvet Voltage</a>
+          <a href="./games.html" class="btn-secondary" style="border-color:rgba(168,85,247,0.55);color:#e9d5ff;" data-i18n="cta_games">Games Arcade (3)</a>
           <a href="./playground.html" class="btn-secondary" data-i18n="cta_pg">Sound Playground (8)</a>
         </div>
       </section>
 
       <!-- Monkey/Logo Frame MOVED UP ONE SPACE — Interactive Tactile Centerpiece Directly Above Flagship Apps -->
       <section id="monkeyShowcaseMount" class="monkey-stage-wrap" aria-label="PRIOVEX LABS Interactive Emblem"></section>
+
+      <!-- ANCHORED TOP SPOT: AETHER 3D HYPERSPACE FLIGHT (v0.11 / Engine v0.021) -->
+      <section class="top-spot-card" aria-label="Top Spot Featured Game: Aether">
+        <a href="./game-aether.html" class="top-spot-vis" aria-label="Launch Aether 3D Flight">
+          <canvas id="topSpotAetherCanvas"></canvas>
+          <span class="top-spot-pill">&#9733; TOP SPOT &middot; VEXORA&trade; + LUMAVEX&trade; v0.021</span>
+          <span class="top-spot-best" id="topSpotBestBadge">&#127942; BEST: 0</span>
+        </a>
+        <div class="top-spot-body">
+          <div style="font-family:var(--mono);font-size:10.5px;font-weight:800;color:#22d3ee;letter-spacing:0.12em;">3D HYPERSPACE FLIGHT &middot; MULTI-LEVEL &middot; TURBO STARRY DUST</div>
+          <h2>AETHER</h2>
+          <p style="font-size:13.5px;color:var(--muted);line-height:1.52;">Rebuilt with instant Frame-0 cosmic visuals, spring-damper 3D flight physics, 8+ evolving tunnel sectors, hyperspace Starry Dust in Turbo Mode, unbiased 12-mode / 10-rhythm VEXORA&trade; v0.021 audio, and Sitewide High Scoring.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
+            <a href="./game-aether.html" class="btn-primary" style="height:40px;padding:0 20px;background:linear-gradient(135deg,#22d3ee,#a855f7);color:#040814;">&#9654; Play Aether Now</a>
+            <button type="button" class="btn-secondary" style="height:40px;padding:0 15px;border-color:rgba(245,166,66,0.52);color:#fde68a;" data-pvx-scores="aether">&#127942; Sitewide Leaderboard</button>
+          </div>
+        </div>
+      </section>
 
       <section class="section" aria-label="Featured Standalone Studios and Games">
         <div class="section-header">
@@ -345,12 +388,12 @@
       <div class="footer-right">
         <a href="./privacy.html" class="footer-action" data-i18n="lbl_privacy">Privacy</a>
         <button id="legalTriggerBtn" type="button" class="footer-action" data-i18n="lbl_legal">Legal &amp; IP</button>
-        <button id="telemetryTriggerBtn" type="button" class="footer-action" title="Developer Telemetry (Ctrl+Shift+T)"><span class="sys-dot"></span><span>v0.10</span></button>
+        <button id="telemetryTriggerBtn" type="button" class="footer-action" title="Developer Telemetry (Ctrl+Shift+T)"><span class="sys-dot"></span><span>v0.11</span></button>
       </div>
     </footer>
   </div>
 
-  <script src="./priovex-core.js?v=0.10" data-pvx-app="hub"></script>
+  <script src="./priovex-core.js?v=0.11" data-pvx-app="hub"></script>
   <script>
     (function () {
       "use strict";
@@ -493,6 +536,8 @@
       }
 
       function renderStudios(reg) {
+        const aeCv = document.getElementById("topSpotAetherCanvas"); if (aeCv && window.PRIOVEX_PREVIEW && !aeCv.dataset.init) { aeCv.dataset.init = "1"; window.PRIOVEX_PREVIEW.attach(aeCv, "aether", "#22d3ee", "#a855f7"); }
+        const aeBest = document.getElementById("topSpotBestBadge"); if (aeBest && window.PRIOVEX_SCORES) { const b = window.PRIOVEX_SCORES.getBest("aether"); const tot = window.PRIOVEX_SCORES.getSitewideTotal(); aeBest.textContent = b > 0 ? ("🏆 AETHER BEST: " + b.toLocaleString()) : ("🏆 SITEWIDE: " + tot.toLocaleString()); }
         const monkeyMount = document.getElementById("monkeyShowcaseMount");
         if (monkeyMount && !monkeyMount.hasChildNodes()) monkeyMount.appendChild(buildInteractiveMonkeyFrame());
         const grid = document.getElementById("studioCardsGrid");

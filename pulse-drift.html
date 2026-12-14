@@ -154,8 +154,8 @@
 <section id="overlay" class="overlay" aria-label="Pulse Drift Start Screen">
   <div class="panel">
     <div class="engine-row">
-      <span class="vexora-badge-pill" data-vexora-info role="button" tabindex="0"><span class="vx-kicker">AUDIO</span><span class="vx-name">VEXORA&trade;</span><span class="vexora-q-btn" aria-hidden="true">?</span></span>
-      <span class="lumavex-badge-pill" data-lumavex-info role="button" tabindex="0"><span class="lx-kicker">VISUALS</span><span class="lx-name">LUMAVEX&trade;</span><span class="lumavex-q-btn" aria-hidden="true">?</span></span>
+      <span class="vexora-badge-pill" data-vexora-info role="button" tabindex="0"><span class="vx-kicker">AUDIO .021</span><span class="vx-name">VEXORA&trade;</span><span class="vexora-q-btn" aria-hidden="true">?</span></span>
+      <span class="lumavex-badge-pill" data-lumavex-info role="button" tabindex="0"><span class="lx-kicker">VISUALS .021</span><span class="lx-name">LUMAVEX&trade;</span><span class="lumavex-q-btn" aria-hidden="true">?</span></span>
     </div>
     <h1 id="overlayTitle">PULSE DRIFT</h1>
     <p id="overlayDesc">Glide your Resonance Core with touch, mouse, or arrow keys. Thread glowing Harmonic Orbs to compose live melodies, dodge Fracture Shards, and fire Phase Bursts at 100% charge.</p>
@@ -170,7 +170,7 @@
   </div>
 </section>
 
-<script src="./priovex-core.js?v=0.10" data-pvx-app="pulse-drift"></script>
+<script src="./priovex-core.js?v=0.11" data-pvx-app="pulse-drift"></script>
 <script>
 (() => {
   "use strict";
@@ -265,8 +265,9 @@
   }
 
   const STORE_KEY = "pvx_pulse_drift_v1";
-  let savedBest = 0;
-  try { savedBest = Number(JSON.parse(localStorage.getItem(STORE_KEY) || "{}").bestScore) || 0; } catch (e) {}
+  let savedBest = window.PRIOVEX_SCORES ? window.PRIOVEX_SCORES.getBest("pulse-drift") : 0;
+  const pdStars = window.PRIOVEX_LUMAVEX ? window.PRIOVEX_LUMAVEX.createStarfield(160) : [];
+  const pdVex = window.PRIOVEX_VEXORA ? window.PRIOVEX_VEXORA.createSession({ scope: "pulse-drift" }) : null;
 
   const game = {
     running: false, score: 0, combo: 1, maxCombo: 1, charge: 0, time: 0, beatFlash: 0, burstWave: 0, seed: null,
@@ -284,6 +285,7 @@
     const rng = window.PRIOVEX_RNG;
     activeScale = rng ? rng.pickItem(SCALES, "pd_scale") : SCALES[Math.floor(Math.random() * SCALES.length)];
     game.seed = window.PRIOVEX_LUMAVEX ? window.PRIOVEX_LUMAVEX.createSeed() : null;
+    if (pdVex) pdVex.reroll();
     syncPadScale();
     const hash = game.seed ? game.seed.hash : "LMX-DRFT";
     const geom = game.seed ? game.seed.geometry : "Orbital Field";
@@ -344,6 +346,7 @@
 
   function startRun() {
     ensureAudio();
+    if (pdVex) { pdVex.setEnabled(soundOn); pdVex.start(); pdVex.setEnergy(0.42); }
     if (padGain && ac) padGain.gain.setTargetAtTime(soundOn ? 0.24 : 0.0001, ac.currentTime, 0.35);
     game.running = true; game.score = 0; game.combo = 1; game.maxCombo = 1; game.charge = 25; game.burstWave = 0;
     game.orbs = []; game.shards = []; game.sparks = [];
@@ -357,10 +360,8 @@
     game.running = false; clearInterval(beatTimer); playSoftHitSfx();
     if (window.PRIOVEX_TACTILE) window.PRIOVEX_TACTILE.pulse("heavy");
     if (padGain && ac) padGain.gain.setTargetAtTime(0.06, ac.currentTime, 0.4);
-    if (game.score > savedBest) {
-      savedBest = game.score;
-      try { localStorage.setItem(STORE_KEY, JSON.stringify({ bestScore: savedBest, bestCombo: game.maxCombo })); } catch (e) {}
-    }
+    if (pdVex) pdVex.stop();
+    if (window.PRIOVEX_SCORES) { const r = window.PRIOVEX_SCORES.submit("pulse-drift", game.score, { level: 1 + Math.floor(game.score / 500), combo: game.maxCombo, seed: game.seed ? game.seed.hash : "DRFT" }); savedBest = r.best; } else if (game.score > savedBest) { savedBest = game.score; }
     document.getElementById("overlayTitle").textContent = "DRIFT COMPLETE";
     document.getElementById("overlayDesc").textContent = "Every new drift rolls a fresh VEXORA™ harmonic scale and LUMAVEX™ algorithmic world.";
     document.getElementById("endScore").textContent = String(game.score);
@@ -441,6 +442,9 @@
       sub = Math.max(sub, s0 / (8 * 255)); mid = Math.max(mid, m0 / (32 * 255));
     }
     if (game.seed && window.PRIOVEX_LUMAVEX) {
+      const overdrive = Math.min(1, Math.max(0.12, (game.combo - 1) / 9 + game.burstWave * 0.7));
+      if (pdVex) { pdVex.setTurbo(overdrive); pdVex.setLevel(1 + Math.floor(game.score / 500)); }
+      window.PRIOVEX_LUMAVEX.renderStarryDust(ctx, W, H, dt, overdrive, pal, pdStars);
       window.PRIOVEX_LUMAVEX.render(ctx, W, H, game.time, game.seed, { sub, bass: sub, mid, air: 0.12 + game.charge * 0.002, pointer: { x: game.player.x, y: game.player.y, active: game.running } }, { bloom: 0.75, particles: 0.65 });
     }
     if (game.burstWave > 0.01) {
@@ -495,6 +499,7 @@
   document.getElementById("rerollBtn").addEventListener("click", () => rollWorldSeed(false));
   document.getElementById("muteBtn").addEventListener("click", (e) => {
     soundOn = !soundOn; e.currentTarget.textContent = soundOn ? "Audio: ON" : "Audio: OFF";
+    if (pdVex) pdVex.setEnabled(soundOn);
     if (masterGain && ac) masterGain.gain.setTargetAtTime(soundOn ? 0.84 : 0.0001, ac.currentTime, 0.03);
   });
   document.getElementById("recBtn").addEventListener("click", () => {

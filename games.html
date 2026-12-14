@@ -156,6 +156,7 @@
         <a href="./playground.html" class="tab-pill" data-i18n="nav_pg">Playground (8)</a>
         <a href="./apps.html" class="tab-pill" data-i18n="nav_all">All Apps</a>
         <span id="priovexLangSlot"></span>
+        <button type="button" class="tab-pill" style="border-color:rgba(245,166,66,0.52);color:#fde68a;" data-pvx-scores="all">&#127942; High Scores</button>
         <button type="button" class="tab-pill" data-pvx-fullscreen title="Toggle Fullscreen">&#x26F6; Full</button>
         <button type="button" class="tab-pill exit" data-pvx-exit="./index.html" title="Exit Games Arcade">&#10005; Exit</button>
       </nav>
@@ -164,8 +165,8 @@
     <section class="arcade-hero">
       <div class="hero-copy-col">
         <div class="hero-kicker">
-          <span class="vexora-badge-pill" data-vexora-info role="button" tabindex="0"><span class="vx-kicker">AUDIO</span><span class="vx-name">VEXORA&trade;</span><span class="vexora-q-btn" aria-hidden="true">?</span></span>
-          <span class="lumavex-badge-pill" data-lumavex-info role="button" tabindex="0"><span class="lx-kicker">VISUALS</span><span class="lx-name">LUMAVEX&trade;</span><span class="lumavex-q-btn" aria-hidden="true">?</span></span>
+          <span class="vexora-badge-pill" data-vexora-info role="button" tabindex="0"><span class="vx-kicker">AUDIO .021</span><span class="vx-name">VEXORA&trade;</span><span class="vexora-q-btn" aria-hidden="true">?</span></span>
+          <span class="lumavex-badge-pill" data-lumavex-info role="button" tabindex="0"><span class="lx-kicker">VISUALS .021</span><span class="lx-name">LUMAVEX&trade;</span><span class="lumavex-q-btn" aria-hidden="true">?</span></span>
           <span style="font-size:11px;color:var(--muted);opacity:0.8;" data-i18n="hp_note">Best with headphones</span>
         </div>
         <h1>PRIOVEX <span>GAMES ARCADE</span></h1>
@@ -173,15 +174,15 @@
       </div>
       <div class="telemetry-panel">
         <div class="tel-cell"><span>TITLES</span><strong>03</strong></div>
-        <div class="tel-cell"><span>ENGINE</span><strong style="color:#a855f7;">60FPS</strong></div>
-        <div class="tel-cell"><span>LOCAL BEST</span><strong id="arcadeTopBest" style="color:#f5a642;">0</strong></div>
+        <div class="tel-cell"><span>ENGINE</span><strong style="color:#a855f7;">v0.021</strong></div>
+        <div class="tel-cell"><span>SITEWIDE SCORE</span><strong id="arcadeTopBest" style="color:#f5a642;">0</strong></div>
       </div>
     </section>
 
     <main id="gamesGrid" class="games-grid" aria-label="Standalone PRIOVEX Games"></main>
 
     <footer>
-      <span>&copy; 2026 PRIOVEX&trade; / PRIOVEX | LABS&trade; &middot; v0.10</span>
+      <span>&copy; 2026 PRIOVEX&trade; / PRIOVEX | LABS&trade; &middot; v0.11</span>
       <div style="display:flex;gap:12px;align-items:center;">
         <a href="./index.html" style="color:var(--cyan);text-decoration:none;font-weight:700;" data-i18n="nav_home">Home</a>
         <a href="./privacy.html" style="color:var(--muted);text-decoration:none;" data-i18n="lbl_privacy">Privacy</a>
@@ -190,7 +191,7 @@
     </footer>
   </div>
 
-  <script src="./priovex-core.js?v=0.10" data-pvx-app="hub"></script>
+  <script src="./priovex-core.js?v=0.11" data-pvx-app="hub"></script>
   <script>
     (function () {
       "use strict";
@@ -205,7 +206,8 @@
           "nullspace": getBest("pvx_nullspace_v1"),
           "aether": getBest("pvx_aether_v1")
         };
-        const topBest = Math.max(scoreMap["pulse-drift"], scoreMap["nullspace"], scoreMap["aether"]);
+        const scApi = window.PRIOVEX_SCORES; if (scApi) { scoreMap["aether"] = scApi.getBest("aether"); scoreMap["nullspace"] = scApi.getBest("nullspace"); scoreMap["pulse-drift"] = scApi.getBest("pulse-drift"); }
+        const topBest = scApi ? scApi.getSitewideTotal() : Math.max(scoreMap["pulse-drift"], scoreMap["nullspace"], scoreMap["aether"]);
         const topEl = document.getElementById("arcadeTopBest");
         if (topEl) topEl.textContent = String(topBest);
 

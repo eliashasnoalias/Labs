@@ -130,8 +130,8 @@
 <section id="overlay" class="overlay" aria-label="Nullspace Start">
   <div class="card">
     <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;">
-      <span class="vexora-badge-pill" data-vexora-info role="button" tabindex="0"><span class="vx-kicker">AUDIO</span><span class="vx-name">VEXORA&trade;</span><span class="vexora-q-btn" aria-hidden="true">?</span></span>
-      <span class="lumavex-badge-pill" data-lumavex-info role="button" tabindex="0"><span class="lx-kicker">VISUALS</span><span class="lx-name">LUMAVEX&trade;</span><span class="lumavex-q-btn" aria-hidden="true">?</span></span>
+      <span class="vexora-badge-pill" data-vexora-info role="button" tabindex="0"><span class="vx-kicker">AUDIO .021</span><span class="vx-name">VEXORA&trade;</span><span class="vexora-q-btn" aria-hidden="true">?</span></span>
+      <span class="lumavex-badge-pill" data-lumavex-info role="button" tabindex="0"><span class="lx-kicker">VISUALS .021</span><span class="lx-name">LUMAVEX&trade;</span><span class="lumavex-q-btn" aria-hidden="true">?</span></span>
     </div>
     <h1 id="ovTitle">NULLSPACE</h1>
     <p id="ovDesc">Hold anywhere in the void to open a Gravitational Well. Curve incoming Void Pulses away from the Central Core and slingshot them into golden Harmonic Anchors.</p>
@@ -146,7 +146,7 @@
   </div>
 </section>
 
-<script src="./priovex-core.js?v=0.10" data-pvx-app="nullspace"></script>
+<script src="./priovex-core.js?v=0.11" data-pvx-app="nullspace"></script>
 <script>
 (() => {
   "use strict";
@@ -237,8 +237,9 @@
 
   // Game State
   const STORE_KEY = "pvx_nullspace_v1";
-  let savedBest = 0;
-  try { savedBest = Number(JSON.parse(localStorage.getItem(STORE_KEY) || "{}").bestScore) || 0; } catch (e) {}
+  let savedBest = window.PRIOVEX_SCORES ? window.PRIOVEX_SCORES.getBest("nullspace") : 0;
+  const nsStars = window.PRIOVEX_LUMAVEX ? window.PRIOVEX_LUMAVEX.createStarfield(140) : [];
+  const nsVex = window.PRIOVEX_VEXORA ? window.PRIOVEX_VEXORA.createSession({ scope: "nullspace" }) : null;
 
   const st = {
     running: false, score: 0, wave: 1, shields: 3, charge: 0, time: 0, collapseWave: 0,
@@ -256,6 +257,7 @@
     const rng = window.PRIOVEX_RNG;
     activeBank = rng ? rng.pickItem(NEUTRAL_BANKS, "ns_bank") : NEUTRAL_BANKS[Math.floor(Math.random() * NEUTRAL_BANKS.length)];
     st.seed = window.PRIOVEX_LUMAVEX ? window.PRIOVEX_LUMAVEX.createSeed() : null;
+    if (nsVex) nsVex.reroll();
     syncBank();
     const label = `${activeBank.name} · ${st.seed ? st.seed.geometry : "Vector Void"} [${st.seed ? st.seed.hash : "LMX-VOID"}]`;
     document.getElementById("seedInfo").textContent = "Seed: " + label;
@@ -311,6 +313,7 @@
 
   function startRun() {
     ensureAudio();
+    if (nsVex) { nsVex.setEnabled(audioOn); nsVex.start(); nsVex.setEnergy(0.38); }
     if (padGain && ac) padGain.gain.setTargetAtTime(audioOn ? 0.22 : 0.0001, ac.currentTime, 0.35);
     st.running = true; st.score = 0; st.wave = 1; st.shields = 3; st.charge = 30; st.collapseWave = 0;
     st.pulses = []; st.anchors = []; st.sparks = [];
@@ -322,7 +325,8 @@
   function endRun() {
     st.running = false; st.well.active = false;
     if (humGain && ac) humGain.gain.setTargetAtTime(0.0001, ac.currentTime, 0.08);
-    if (st.score > savedBest) { savedBest = st.score; try { localStorage.setItem(STORE_KEY, JSON.stringify({ bestScore: savedBest, bestWave: st.wave })); } catch (e) {} }
+    if (nsVex) nsVex.stop();
+    if (window.PRIOVEX_SCORES) { const r = window.PRIOVEX_SCORES.submit("nullspace", st.score, { level: st.wave, combo: st.wave, seed: st.seed ? st.seed.hash : "VOID" }); savedBest = r.best; } else if (st.score > savedBest) { savedBest = st.score; }
     document.getElementById("ovTitle").textContent = "CORE BREACHED";
     document.getElementById("ovDesc").textContent = "A fresh LUMAVEX™ vector void and VEXORA™ harmonic bank are ready.";
     document.getElementById("eSc").textContent = String(st.score);
@@ -357,7 +361,7 @@
     const cx = W * 0.5, cy = H * 0.5, coreR = 20;
 
     if (st.running) {
-      st.wave = 1 + Math.floor(st.score / 320);
+      const nw = 1 + Math.floor(st.score / 320); if (nw !== st.wave) { st.wave = nw; if (nsVex) { nsVex.setLevel(st.wave); nsVex.playLevelUp(); } }
       spawnT += dt;
       if (spawnT >= Math.max(0.55, 1.48 - st.wave * 0.09)) { spawnT = 0; if (st.pulses.length < 16) spawnPulse(); }
 
@@ -414,6 +418,7 @@
     bg.addColorStop(0, pal.bg1); bg.addColorStop(1, pal.bg2);
     ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
     if (st.seed && window.PRIOVEX_LUMAVEX) {
+      window.PRIOVEX_LUMAVEX.renderStarryDust(ctx, W, H, dt, Math.min(1, 0.15 + st.well.power * 0.65 + (st.wave - 1) * 0.12), pal, nsStars, cx, cy);
       window.PRIOVEX_LUMAVEX.render(ctx, W, H, st.time, st.seed, { sub: 0.14 + st.well.power * 0.25, mid: 0.15 + st.wave * 0.02, pointer: { x: st.well.x, y: st.well.y, active: st.well.active } }, { bloom: 0.7, particles: 0.55 });
     }
     if (st.collapseWave > 0.01) {
@@ -481,6 +486,7 @@
     audioOn = !audioOn;
     e.currentTarget.textContent = audioOn ? "Audio: ON" : "Audio: OFF";
     e.currentTarget.classList.toggle("on", audioOn);
+    if (nsVex) nsVex.setEnabled(audioOn);
     if (masterGain && ac) masterGain.gain.setTargetAtTime(audioOn ? 0.82 : 0.0001, ac.currentTime, 0.04);
   });
   document.getElementById("recBtn").addEventListener("click", () => {

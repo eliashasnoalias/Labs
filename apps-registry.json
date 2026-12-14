@@ -1,5 +1,5 @@
 {
-  "hubVersion": "0.10",
+  "hubVersion": "0.11",
   "brand": {
     "name": "PRIOVEX | LABS",
     "url": "./index.html",
@@ -10,13 +10,15 @@
   },
   "engine": {
     "name": "VEXORA™",
-    "fullName": "PRIOVEX VEXORA™ Audio Engine",
-    "tagline": "Generative 3D HRTF Binaural Audio Engine"
+    "version": "0.021",
+    "fullName": "PRIOVEX VEXORA™ Audio Engine v0.021",
+    "tagline": "Unbiased 12-Mode · 10-Rhythm · Euclidean Generative Audio Engine"
   },
   "visualEngine": {
     "name": "LUMAVEX™",
-    "fullName": "PRIOVEX LUMAVEX™ Visual Engine",
-    "tagline": "Algorithmic 60fps Audio-Reactive Visual Engine"
+    "version": "0.021",
+    "fullName": "PRIOVEX LUMAVEX™ Visual Engine v0.021",
+    "tagline": "12-World · 10-Geometry · 60fps Starry Dust Visual Engine"
   },
   "ecosystem": [
     {
@@ -167,31 +169,36 @@
       "id": "aether",
       "num": "G1",
       "title": "AETHER",
-      "subtitle": "3D Binaural Spatial Flight · Harmonic Rings & Ribbons",
+      "subtitle": "3D Hyperspace Tunnel Flight · Multi-Level · Turbo Starry Dust",
       "category": "3D Flight Game",
       "file": "game-aether.html",
       "visualTheme": "aether",
       "standalone": true,
       "featured": true,
-      "badge": "3D Tunnel Flight · VEXORA™",
+      "badge": "TOP SPOT · Multi-Level · Turbo Dust",
       "bpm": "Adaptive",
       "accent": "#22d3ee",
       "accentSecondary": "#a855f7",
-      "description": "Pilot through an infinite 3D audio-reactive tunnel. Thread luminous Harmonic Rings, ride HRTF Energy Ribbons, dodge barriers, and detonate bass drops with Zen Flow support and clean neutral audio startup.",
+      "description": "Rebuilt from the ground up with instant Frame-0 cosmic visuals, spring-inertia 3D flight physics, 8+ evolving tunnel levels, hyperspace Starry Dust in Turbo Mode, VEXORA™ v0.021 multi-genre rhythms, and Sitewide High Scoring.",
       "tags": [
-        "3D Tunnel",
-        "Zen Flow",
-        "VEXORA™ Audio",
-        "LUMAVEX™ Visuals"
+        "Top Spot",
+        "Multi-Level",
+        "Turbo Starry Dust",
+        "Sitewide High Scores",
+        "VEXORA™ .021"
       ],
       "tutorial": [
         {
-          "title": "Steer the 3D Tunnel",
-          "body": "Drag anywhere on the stage to glide through the 3D tunnel, thread glowing Harmonic Rings, and surf Energy Ribbons."
+          "title": "Instant 3D Flight & Spring Physics",
+          "body": "Drag anywhere on screen (or use WASD / Arrow keys) to bank your 3D Delta Craft with responsive momentum. Thread luminous Harmonic Rings and ride Energy Ribbons to stack multipliers up to x16."
         },
         {
-          "title": "Drops & Audio Toggle",
-          "body": "Double-tap or tap the Drop button when charged to shatter barriers. Use Audio ON/OFF in the top bar anytime."
+          "title": "Turbo Mode & Starry Dust",
+          "body": "Hold TURBO (or Shift) to ignite hyperspace Starry Dust, widen your 3D FOV, and double your score rate. Skim past crystalline barriers for GRAZE bonuses, or fire Phase Drop (Space / double-tap) at 100% charge."
+        },
+        {
+          "title": "Multi-Level Progression & Sitewide Scores",
+          "body": "Clear score thresholds to warp into new Sectors with evolving tunnel geometry, fresh LUMAVEX™ v0.021 palettes, and dynamic VEXORA™ v0.021 rhythms. Every run posts to the Sitewide PRIOVEX Leaderboard."
         }
       ]
     },
@@ -205,16 +212,16 @@
       "visualTheme": "nullspace",
       "standalone": true,
       "featured": true,
-      "badge": "New · Gravity Void · LUMAVEX™",
+      "badge": "Gravity Void · Multi-Level · Scores",
       "bpm": "Adaptive",
       "accent": "#a855f7",
       "accentSecondary": "#38bdf8",
       "description": "Enter an algorithmic vector void. Tap or hold to place gravitational Singularity Wells that bend incoming Void Pulses into golden Harmonic Anchors, chain multi-kill slingshots, and survive escalating waves.",
       "tags": [
         "Gravity Physics",
-        "Anti-Repeat Seeds",
-        "VEXORA™ Audio",
-        "LUMAVEX™ Visuals"
+        "Multi-Level",
+        "Sitewide High Scores",
+        "VEXORA™ .021"
       ],
       "tutorial": [
         {
@@ -237,16 +244,16 @@
       "visualTheme": "pulsedrift",
       "standalone": true,
       "featured": true,
-      "badge": "Reflex Arcade · VEXORA™",
+      "badge": "Harmonic Reflex · Turbo Dust · Scores",
       "bpm": "Adaptive",
       "accent": "#38bdf8",
       "accentSecondary": "#f5a642",
       "description": "Guide your Resonance Core with direct touch, mouse, or keys to chain harmonic orbs, weave past Fracture Shards, and fire Phase Bursts inside a brand-new randomized LUMAVEX™ visual world and VEXORA™ scale every run.",
       "tags": [
         "Tactile Reflex",
-        "Anti-Repeat Seeds",
-        "VEXORA™ Audio",
-        "60fps Touch"
+        "Turbo Starry Dust",
+        "Sitewide High Scores",
+        "VEXORA™ .021"
       ],
       "tutorial": [
         {
@@ -259,5 +266,6 @@
         }
       ]
     }
-  ]
+  ],
+  "topSpot": "aether"
 }

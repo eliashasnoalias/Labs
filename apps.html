@@ -45,14 +45,15 @@
         <a href="./playground.html" class="pill" data-i18n="nav_pg">Playground (8)</a>
         <a href="./apps.html" class="pill active" data-i18n="nav_all">All Apps</a>
         <span id="priovexLangSlot"></span>
+        <button type="button" class="pill" style="border-color:rgba(245,166,66,0.52);color:#fde68a;" data-pvx-scores="all">&#127942; Scores</button>
         <button type="button" class="pill" data-pvx-fullscreen title="Toggle Fullscreen">&#x26F6; Full</button>
         <button type="button" class="pill exit" data-pvx-exit="./index.html" title="Exit to Home">&#10005; Exit</button>
       </nav>
     </header>
     <section class="hero">
       <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
-        <span class="vexora-badge-pill" data-vexora-info role="button" tabindex="0"><span class="vx-kicker">AUDIO</span><span class="vx-name">VEXORA&trade;</span><span class="vexora-q-btn" aria-hidden="true">?</span></span>
-        <span class="lumavex-badge-pill" data-lumavex-info role="button" tabindex="0"><span class="lx-kicker">VISUALS</span><span class="lx-name">LUMAVEX&trade;</span><span class="lumavex-q-btn" aria-hidden="true">?</span></span>
+        <span class="vexora-badge-pill" data-vexora-info role="button" tabindex="0"><span class="vx-kicker">AUDIO .021</span><span class="vx-name">VEXORA&trade;</span><span class="vexora-q-btn" aria-hidden="true">?</span></span>
+        <span class="lumavex-badge-pill" data-lumavex-info role="button" tabindex="0"><span class="lx-kicker">VISUALS .021</span><span class="lx-name">LUMAVEX&trade;</span><span class="lumavex-q-btn" aria-hidden="true">?</span></span>
       </div>
       <h1 style="font-size:clamp(26px,5vw,40px);margin:10px 0 6px;">PRIOVEX <span style="color:var(--accent);">Directory</span></h1>
       <p style="color:var(--muted);font-size:14px;">All 4 Flagship Studios + 3 Standalone Games — launch any experience full-screen.</p>
@@ -63,9 +64,9 @@
       </div>
     </section>
     <main id="appsGrid" class="grid"></main>
-    <footer><span>&copy; 2026 PRIOVEX | LABS &middot; v0.10</span><a href="./privacy.html" style="color:var(--muted);text-decoration:none;" data-i18n="lbl_privacy">Privacy</a></footer>
+    <footer><span>&copy; 2026 PRIOVEX | LABS &middot; v0.11</span><a href="./privacy.html" style="color:var(--muted);text-decoration:none;" data-i18n="lbl_privacy">Privacy</a></footer>
   </div>
-  <script src="./priovex-core.js?v=0.10" data-pvx-app="hub"></script>
+  <script src="./priovex-core.js?v=0.11" data-pvx-app="hub"></script>
   <script>
     (function () {
       "use strict";
@@ -73,7 +74,7 @@
       function render() {
         const g = document.getElementById("appsGrid"), esc = window.PRIOVEX_ESC || ((s) => String(s));
         if (!g || !cachedReg) return;
-        const list = activeCat === "studios" ? (cachedReg.apps || []) : (activeCat === "games" ? (cachedReg.games || []) : (cachedReg.apps || []).concat(cachedReg.games || []));
+        const list = activeCat === "studios" ? (cachedReg.apps || []) : (activeCat === "games" ? (cachedReg.games || []) : (cachedReg.games || []).concat(cachedReg.apps || []));
         g.innerHTML = "";
         list.forEach((a) => {
           const el = document.createElement("article"); el.className = "card";
