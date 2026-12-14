@@ -1,11 +1,12 @@
 {
-  "hubVersion": "0.02",
+  "hubVersion": "0.03",
   "brand": {
     "name": "PRIOVEX | LABS",
-    "url": "https://priovex.app",
+    "url": "./index.html",
+    "canonicalOrigin": "https://labs.priovex.app",
     "socialHandle": "@priovexofficial",
     "socialUrl": "https://x.com/priovexofficial",
-    "tagline": "Touch \u00b7 Sound \u00b7 Visuals"
+    "tagline": "Headphones \u00b7 Touch \u00b7 3D Binaural Sound"
   },
   "ecosystem": [
     {
@@ -14,7 +15,7 @@
       "label": "PRIOVEX Markets & Global Intelligence",
       "shortLabel": "Markets & Intel Terminal",
       "url": "https://markets.priovex.app",
-      "description": "Live equity & options screening, advanced charting, GDELT conflict radar, and real-time market intelligence."
+      "description": "Live equity & options screening, technical charts, GDELT conflict radar, and real-time market intelligence."
     }
   ],
   "apps": [
@@ -22,40 +23,35 @@
       "id": "velvet-voltage",
       "num": "01",
       "title": "VELVET VOLTAGE",
-      "subtitle": "Binaural Cello & Organic Electronic Sanctuary \u00b7 8 Gallery Installations",
-      "category": "3D Binaural Studio",
+      "subtitle": "PHSE Generative Cello & Organic Sanctuary \u00b7 8 Art Worlds",
+      "category": "Flagship 3D Studio",
       "file": "velvet-voltage.html",
       "visualTheme": "velvet",
       "standalone": true,
       "featured": true,
-      "badge": "Flagship \u00b7 8 Art Worlds",
-      "bpm": "96\u2013142 BPM",
+      "badge": "PHSE Seed Engine \u00b7 8 Worlds",
+      "bpm": "92\u2013126 BPM",
       "accent": "#e8b86d",
       "accentSecondary": "#58c9ec",
-      "description": "Binaural solo Cello & organic electronic sanctuary featuring 8 interactive 60fps art installations (Silk Resonance, Bioluminescent Cove, Fluid Nebula, Sacred Mandala & more), Tropical Dusk & Trip modes, Master LPF, XY FX pad, Sample Vault, and Dual A+V / Lossless WAV / Visual-Only Rec Studio.",
+      "description": "Powered by the PRIOVEX Harmonic Seed Engine (PHSE): every launch generates a fresh, musical, ear-pleasing harmonic progression, visual world, and lyrical cello/marimba intro. Includes 8 art installations, Tropical & Trip modes, consolidated 3-drawer controls, and Dual A+V / 24-bit WAV recording.",
       "tags": [
-        "Solo Cello",
+        "PHSE Seed Engine",
         "8 Art Worlds",
         "Tropical & Trip",
-        "Master LPF",
         "Dual A+V + WAV"
       ],
       "tutorial": [
         {
-          "title": "Welcome to Velvet Voltage",
-          "body": "Put on headphones and choose Deep Velvet Groove (118 BPM) or Tropical Dusk Sanctuary (108 BPM). Drag or tap anywhere on the full-screen canvas to bow live acoustic cello harmonics and luminous touch ribbons."
+          "title": "Put On Headphones \u2014 Unique Seed Every Startup",
+          "body": "Velvet Voltage's PRIOVEX Harmonic Seed Engine (PHSE) composes a fresh, ear-pleasing musical mode, chord progression, melodic motif, and art world every time you open it. Tap '\u21bb New Seed' anytime to roll a new sonic landscape."
         },
         {
-          "title": "8 Gallery Installations & Trip Mode",
-          "body": "Use the bottom performance dock to cycle through all 8 art installations (Silk Resonance, Bioluminescent Cove, Fluid Nebula, Sunken Cathedral, Sacred Mandala, Solar Corona, Aurora Silk, Liquid Mercury), or tap Tropical and Trip in the top bar."
+          "title": "Touch & Bow Directly on the Canvas",
+          "body": "Tap or glide across the full-screen canvas to bow luminous cello harmonics and spark ribbons with ultra-responsive zero-lag touch."
         },
         {
-          "title": "Sound, Master LPF, XY Pad & Sample Vault",
-          "body": "Sweep the Master LPF right from the dock, or open the 5 slide-over studio drawers for 8-stem mixing, 4 acoustic rooms, EDM performance FX, and your shared VelvetVoltageSampleVault with waveform & 6 hot-cues."
-        },
-        {
-          "title": "Flexible Rec Studio (Audio, Video, or Both)",
-          "body": "Tap Rec to open the Rec Studio drawer. Capture Dual A+V (60fps HD), Lossless Stereo WAV Audio Only, or Visual Only (60fps silent), toggle the PRIOVEX LABS stamp, preview your take in-app, download it, or save audio straight to the Vault."
+          "title": "Consolidated 3-Tab Studio Dock",
+          "body": "All studio controls are streamlined into 3 focused hubs right on the bottom dock: Visuals (8 Art Worlds & Trip FX), Sound & FX (Groove/Stems + Master LPF/XY Pad), and Rec & Vault (Dual A+V, 24-bit WAV, Visual Only & 6 Hot-Cues)."
         }
       ]
     },
@@ -64,39 +60,34 @@
       "num": "02",
       "title": "THE SUNKEN NAVE",
       "subtitle": "Submerged Gothic Cathedral \u00b7 Octobass-Cello & Hydro-Organ",
-      "category": "3D Binaural Studio",
+      "category": "Flagship 3D Studio",
       "file": "sunken-nave.html",
       "visualTheme": "cathedral",
       "standalone": true,
       "featured": true,
-      "badge": "3D Cathedral \u00b7 Octobass",
+      "badge": "3D Cathedral \u00b7 Clean Hydro FX",
       "bpm": "118\u2013132 BPM",
       "accent": "#22d3ee",
       "accentSecondary": "#818cf8",
-      "description": "3D submerged gothic cathedral powered by an Octobass-Cello hybrid & Hydro-Organ engine, 4 dark techno kits, 10 HRTF stems, 120 Hz LR4 mono sub + zero-distortion limiter, Audio/Video/Both HD recording, PNG export & Sample Vault.",
+      "description": "3D submerged gothic cathedral powered by an Octobass-Cello hybrid & Hydro-Organ engine, 10 HRTF stems, distortion-free Butterworth Hydro Pressure filtering with Hold/Latch ON by default, 120 Hz LR4 mono sub, and Universal Rec Studio.",
       "tags": [
         "Octobass-Cello",
         "Hydro-Organ",
-        "HRTF 3D",
-        "60fps HD",
-        "24/32-bit WAV"
+        "Latched XY",
+        "Zero Distortion"
       ],
       "tutorial": [
         {
-          "title": "Welcome to The Sunken Nave",
-          "body": "Put on headphones for 3D vertical HRTF binaural depth. Tap PLAY in the top transport bar to awaken the submerged cathedral engine and its 10 mixable stems."
+          "title": "Put On Headphones for 3D Cathedral Depth",
+          "body": "Tap PLAY to awaken the submerged gothic cathedral and its 10 mixable HRTF spatial stems. Drag across the canvas to steer through the flooded arches."
         },
         {
-          "title": "Steer the 3D Flooded Cathedral",
-          "body": "Drag across the cathedral canvas to glide through the gothic arches above the open studio dock. Tap Zen to hide the HUD for pure visual immersion."
+          "title": "Clean Hydro Pressure & Latched XY Pad",
+          "body": "Open FX & Touch XY to sweep the distortion-free Hydro Pressure filter and smooth beat-synced cathedral gate. Hold / Latch is ON by default so your sculpted tone locks in place when you lift your finger."
         },
         {
-          "title": "Shape Sound Across 4 Console Tabs",
-          "body": "Use 10-Stem Mixer to solo/mute or orbit stems in 3D space (Octobass Sub, Cello Hybrid, Hydro-Organ). Open FX & Touch XY to sweep hydro-pressure filtering and beat-synced gating, or fire the 6 one-shot pads."
-        },
-        {
-          "title": "Universal Recording & Sample Vault",
-          "body": "Record Video + Audio (60fps HD), Silent Video Only (60fps), or Audio Only (24-bit / 32-bit Float WAV) and hit REC. Tap PNG anytime for a watermarked snapshot, or save WAV takes into your Sample Vault."
+          "title": "Universal Rec Studio & Sample Vault",
+          "body": "Tap Rec Studio to capture Dual A+V (60fps HD), Silent Video Only, or Lossless 24/32-bit WAV, preview your take, download it, or save directly to your shared Sample Vault."
         }
       ]
     },
@@ -104,8 +95,8 @@
       "id": "night-current",
       "num": "03",
       "title": "NIGHT CURRENT",
-      "subtitle": "3D Binaural Doppler Velocity Studio",
-      "category": "3D Binaural Studio",
+      "subtitle": "3D Binaural Doppler Velocity Studio \u00b7 Liquid DnB & UKG",
+      "category": "Flagship 3D Studio",
       "file": "night-current.html",
       "visualTheme": "highway",
       "standalone": true,
@@ -114,30 +105,61 @@
       "bpm": "134\u2013174 BPM",
       "accent": "#22e6ff",
       "accentSecondary": "#ff922b",
-      "description": "3D nocturnal wet-asphalt highway engine with 10-stem mixer, Cello legato lead, 4 DnB / UKG / Breakbeat kits, Touch XY Doppler velocity & slicer, zero-distortion M/S mastering, Audio/Video/Both HD export, PNG & Vault.",
+      "description": "3D nocturnal wet-asphalt highway engine with 10-stem HRTF mixer, Cello legato lead, 4 DnB / UKG / Breakbeat kits, Latched Touch XY Doppler velocity & smooth slicer, zero-distortion M/S mastering, and Universal Rec Studio.",
       "tags": [
         "Liquid DnB",
         "Doppler HRTF",
         "Cello Legato",
-        "60fps HD",
-        "24/32-bit WAV"
+        "60fps HD Rec"
       ],
       "tutorial": [
         {
-          "title": "Welcome to Night Current",
-          "body": "Headphones recommended. Tap PLAY to ignite the nocturnal highway engine, then switch between Liquid DnB (174), Deep Roller (172), Nocturnal UKG (134), and Cinematic Breakbeat (140)."
+          "title": "Headphones Recommended \u2014 Nocturnal Doppler",
+          "body": "Tap PLAY to ignite the wet-asphalt highway engine across Liquid DnB (174), Deep Roller (172), Nocturnal UKG (134), and Cinematic Breakbeat (140)."
         },
         {
-          "title": "3D Highway & Doppler Orbit",
-          "body": "Drag on the wet asphalt canvas to tilt and yaw the camera. In the 10-Stem Mixer, toggle 3D on stems to send them orbiting around your head via HRTF spatialization."
+          "title": "3D Highway & Latched Doppler XY",
+          "body": "Drag the canvas to steer camera yaw/pitch. Open FX & Touch XY to lock Doppler fly-by speed and smooth beat slicing (Hold / Latch enabled by default)."
         },
         {
-          "title": "Touch XY & One-Shot Pads",
-          "body": "Open FX & Touch XY to sweep Doppler fly-by speed (X) and beat-synced slicing (Y). Toggle Hold/Latch to lock a pattern, or fire the 6 kinetic pads for sirens, Amen rolls, and cello glissandos."
+          "title": "Universal Rec Studio",
+          "body": "Capture Dual A+V, Silent Video, or Lossless 24/32-bit WAV with instant preview and shared Vault saving."
+        }
+      ]
+    },
+    {
+      "id": "inside-the-spruce",
+      "num": "04",
+      "title": "INSIDE THE SPRUCE",
+      "subtitle": "3D Concert Cello Soundbox \u00b7 4 Procedural Wood Chambers",
+      "category": "Flagship 3D Studio",
+      "file": "spruce.html",
+      "visualTheme": "spruce",
+      "standalone": true,
+      "featured": true,
+      "badge": "New \u00b7 Concert Cello Chamber",
+      "bpm": "96\u2013126 BPM",
+      "accent": "#f5a642",
+      "accentSecondary": "#49b6a8",
+      "description": "Step inside the resonant amber soundbox of a concert cello. Swipe directly across the 4 glowing strings to bow live harmonics, switch 4 procedural stereo wood convolver rooms, shape 10 HRTF stems, and capture Dual A+V or 24-bit WAV.",
+      "tags": [
+        "Touch Strings",
+        "4 Wood Rooms",
+        "10 HRTF Stems",
+        "Rec Studio"
+      ],
+      "tutorial": [
+        {
+          "title": "Step Inside the Cello Soundbox",
+          "body": "Put on headphones and tap Enter the Soundbox. Swipe or tap directly across the 4 illuminated cello strings on the canvas to bow live harmonic phrases."
         },
         {
-          "title": "Universal Audio / Video / Both Recording",
-          "body": "Choose Video + Audio (60fps HD), Video Only (60fps Silent), or Audio Only (24-bit / 32-bit Float WAV) directly from the top bar. Tap PNG for an ultra-HD watermarked frame export."
+          "title": "4 Procedural Acoustic Wood Rooms",
+          "body": "Open Rooms & Master to morph between Inside the Soundbox (0.45s), Luthier's Cedar Workshop (1.1s), Stradivari Recital Hall (2.4s), and Alpine Spruce Forest (4.2s)."
+        },
+        {
+          "title": "Universal Rec Studio & Shared Vault",
+          "body": "Tap Rec Studio in the top bar for Dual A+V (60fps HD), Lossless 24/32-bit WAV, or Visual Only capture, or import samples into Stem 10."
         }
       ]
     }

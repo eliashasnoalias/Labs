@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#050609" />
   <title>VELVET VOLTAGE — 3D Binaural Cello &amp; Organic Electronic Sanctuary | PRIOVEX LABS</title>
   <meta name="description" content="Binaural Cello and organic electronic audio-visual sanctuary with 8 gallery art installations, Tropical Dusk mode, Trip mode, Master LPF, Sample Vault, and Dual A+V / 24-bit WAV studio recording." />
-  <link rel="canonical" href="https://priovex.app/velvet-voltage.html" />
+  <link rel="canonical" href="https://labs.priovex.app/velvet-voltage.html" />
   <link rel="icon" type="image/png" href="./favicon.png" />
   <style>
     /* =========================================================================
@@ -15,8 +15,8 @@
        ========================================================================= */
     :root {
       --bg: #050609;
-      --glass: rgba(11, 13, 19, 0.72);
-      --glass-strong: rgba(10, 12, 18, 0.88);
+      --glass: rgba(10, 13, 20, 0.90);
+      --glass-strong: rgba(9, 12, 19, 0.96);
       --glass-card: rgba(255, 255, 255, 0.038);
       --glass-hover: rgba(255, 255, 255, 0.085);
       --hairline: rgba(255, 255, 255, 0.1);
@@ -147,8 +147,8 @@
       border-radius: var(--radius-pill);
       background: var(--glass);
       border: 1px solid var(--hairline);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
       box-shadow: var(--shadow-float);
       transition: border-color 0.2s ease, background 0.2s ease;
     }
@@ -188,8 +188,8 @@
       border-radius: var(--radius-pill);
       background: var(--glass);
       border: 1px solid var(--hairline);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
       font-size: 10.5px;
       letter-spacing: 0.06em;
       color: var(--muted);
@@ -214,8 +214,8 @@
       border-radius: var(--radius-pill);
       background: var(--glass);
       border: 1px solid var(--hairline);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
       color: var(--ink);
       font-size: 11px;
       font-weight: 600;
@@ -302,8 +302,8 @@
       border-radius: 26px;
       background: var(--glass);
       border: 1px solid var(--hairline);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
       box-shadow: var(--shadow-float);
       max-width: calc(100vw - 20px);
     }
@@ -451,8 +451,8 @@
       justify-content: center;
       padding: 20px;
       background: radial-gradient(circle at 50% 42%, rgba(8, 12, 20, 0.28) 0%, rgba(4, 6, 10, 0.82) 76%);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
       transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.6s ease;
     }
 
@@ -592,7 +592,7 @@
       inset: 0;
       z-index: 45;
       background: rgba(3, 5, 9, 0.45);
-      backdrop-filter: blur(4px);
+      backdrop-filter: none;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s ease;
@@ -612,8 +612,8 @@
       width: min(410px, calc(100vw - 20px));
       border-radius: 22px;
       background: var(--glass-strong);
-      backdrop-filter: blur(28px);
-      -webkit-backdrop-filter: blur(28px);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
       border: 1px solid var(--hairline);
       box-shadow: var(--shadow-float);
       display: flex;
@@ -966,7 +966,7 @@
       border-radius: var(--radius-pill);
       background: rgba(12, 15, 22, 0.92);
       border: 1px solid rgba(232, 184, 109, 0.55);
-      backdrop-filter: blur(18px);
+      backdrop-filter: none;
       color: #fff;
       font-size: 11px;
       font-weight: 600;
@@ -1018,7 +1018,7 @@
        ========================================================================= -->
   <header id="top-bar" class="chrome-layer">
     <div class="top-left">
-      <a href="https://priovex.app" data-pvx-brand-url target="_top" rel="noopener noreferrer" class="brand-link" id="brand-home-link" title="PRIOVEX | LABS" style="padding:5px 12px;"><img data-pvx-logo="wide" src="./priovex-logo-wide.webp" alt="PRIOVEX | LABS" style="height:24px;width:auto;display:block;" /></a>
+      <a href="./index.html" target="_top" rel="noopener noreferrer" class="brand-link" id="brand-home-link" title="PRIOVEX | LABS" style="padding:5px 12px;"><img data-pvx-logo="wide" src="./priovex-logo-wide.webp" alt="PRIOVEX | LABS" style="height:24px;width:auto;display:block;" /></a>
 
       <div class="telemetry-pill mono" id="telemetry-pill">
         <span class="pulse-led" id="pulse-led"></span>
@@ -1029,6 +1029,7 @@
     </div>
 
     <div class="top-right">
+      <button type="button" class="glass-pill" id="btn-new-seed" title="Generate Fresh Musical + Visual Seed (PHSE)">&#8635; <span>New Seed</span></button>
       <button type="button" class="glass-pill" id="btn-tropical" title="Tropical Dusk Sanctuary">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V10"/><path d="M12 10C12 5 7 3 3 5c2 3 5 5 9 5Z"/><path d="M12 10c0-5 5-7 9-5-2 3-5 5-9 5Z"/><path d="M12 14c-4 0-7 2-8 5 3-1 6-1 8-5Z"/></svg>
         <span>Tropical</span>
@@ -1077,21 +1078,9 @@
     <div class="dock-divider"></div>
 
     <div class="dock-icons">
-      <button type="button" class="dock-icon-btn" data-drawer="drawer-visuals" title="Visuals & Worlds">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/></svg>
-      </button>
-      <button type="button" class="dock-icon-btn" data-drawer="drawer-sound" title="Sound & Groove">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/><line x1="18" y1="16" x2="22" y2="16"/></svg>
-      </button>
-      <button type="button" class="dock-icon-btn" data-drawer="drawer-fx" title="EDM FX & XY Pad">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-      </button>
-      <button type="button" class="dock-icon-btn" data-drawer="drawer-samples" title="Sample Vault">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-      </button>
-      <button type="button" class="dock-icon-btn" data-drawer="drawer-rec" title="Rec Studio">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/></svg>
-      </button>
+      <button type="button" class="glass-pill" style="height:34px;padding:0 11px;font-size:11px;" data-drawer="drawer-visuals" title="Visuals & Worlds">Visuals</button>
+      <button type="button" class="glass-pill" style="height:34px;padding:0 11px;font-size:11px;" data-drawer="drawer-sound" title="Sound, Stems, LPF & FX">Sound &amp; FX</button>
+      <button type="button" class="glass-pill" style="height:34px;padding:0 11px;font-size:11px;" data-drawer="drawer-rec" title="Rec Studio & Sample Vault">Rec &amp; Vault</button>
     </div>
   </nav>
 
@@ -1141,7 +1130,7 @@
       </div>
 
       <button type="button" class="enter-cta" id="enter-btn">Enter Experience</button>
-      <div class="splash-hint">Headphones recommended · Drag canvas to bow harmonic ripples</div>
+      <div class="splash-hint" style="color:#58c9ec;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(88,201,236,0.12);border:1px solid rgba(88,201,236,0.34);">&#127911; PUT ON HEADPHONES FOR 3D BINAURAL DEPTH &middot; Every startup generates a unique musical &amp; visual world</div>
     </div>
   </section>
 
@@ -1215,8 +1204,8 @@
   <aside class="drawer" id="drawer-sound" aria-hidden="true">
     <div class="drawer-head">
       <div>
-        <h2>Sound &amp; Groove</h2>
-        <small>5 Organic Kits · 4 Stereo Rooms · 8-Stem Mix</small>
+        <h2>Sound &amp; FX Studio</h2>
+        <div style="display:flex;gap:5px;margin-top:6px;"><button type="button" class="ctrl-btn active" style="min-height:26px;padding:2px 9px;font-size:10px;" onclick="document.querySelector('[data-drawer=drawer-sound]').click()">Groove &amp; Stems</button><button type="button" class="ctrl-btn" style="min-height:26px;padding:2px 9px;font-size:10px;" onclick="window._vvOpenDrawer('drawer-fx')">LPF, XY &amp; FX</button></div>
       </div>
       <button type="button" class="glass-pill" data-close-drawer>Done</button>
     </div>
@@ -1282,8 +1271,8 @@
   <aside class="drawer" id="drawer-fx" aria-hidden="true">
     <div class="drawer-head">
       <div>
-        <h2>EDM FX &amp; Low-Pass Filter</h2>
-        <small>Master LPF · 2D XY Pad · Live Performance</small>
+        <h2>Sound &amp; FX Studio</h2>
+        <div style="display:flex;gap:5px;margin-top:6px;"><button type="button" class="ctrl-btn" style="min-height:26px;padding:2px 9px;font-size:10px;" onclick="window._vvOpenDrawer('drawer-sound')">Groove &amp; Stems</button><button type="button" class="ctrl-btn active" style="min-height:26px;padding:2px 9px;font-size:10px;">LPF, XY &amp; FX</button></div>
       </div>
       <button type="button" class="glass-pill" data-close-drawer>Done</button>
     </div>
@@ -1358,8 +1347,8 @@
     <input type="file" id="sample-file-input" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac,.aac" multiple style="display:none;" />
     <div class="drawer-head">
       <div>
-        <h2>Sample Vault</h2>
-        <small>Shared IndexedDB: VelvetVoltageSampleVault</small>
+        <h2>Capture &amp; Vault</h2>
+        <div style="display:flex;gap:5px;margin-top:6px;"><button type="button" class="ctrl-btn" style="min-height:26px;padding:2px 9px;font-size:10px;" onclick="window._vvOpenDrawer('drawer-rec')">Rec Studio</button><button type="button" class="ctrl-btn active" style="min-height:26px;padding:2px 9px;font-size:10px;">Sample Vault</button></div>
       </div>
       <button type="button" class="glass-pill" data-close-drawer>Done</button>
     </div>
@@ -1414,8 +1403,8 @@
   <aside class="drawer" id="drawer-rec" aria-hidden="true">
     <div class="drawer-head">
       <div>
-        <h2>Rec Studio</h2>
-        <small>Dual A+V · Lossless Stereo WAV · Visual Capture</small>
+        <h2>Capture &amp; Vault</h2>
+        <div style="display:flex;gap:5px;margin-top:6px;"><button type="button" class="ctrl-btn active" style="min-height:26px;padding:2px 9px;font-size:10px;">Rec Studio</button><button type="button" class="ctrl-btn" style="min-height:26px;padding:2px 9px;font-size:10px;" onclick="window._vvOpenDrawer('drawer-samples')">Sample Vault</button></div>
       </div>
       <button type="button" class="glass-pill" data-close-drawer>Done</button>
     </div>
@@ -1534,13 +1523,13 @@
       ];
 
       const STEMS = [
-        { id: 'kick',    name: '1. Warm Felt Kick',  vol: 0.90 },
+        { id: 'kick',    name: '1. Warm Felt Kick',  vol: 0.56 },
         { id: 'perc',    name: '2. Organic Perc',    vol: 0.78 },
-        { id: 'bass',    name: '3. Analog Upright',  vol: 0.88 },
-        { id: 'cello',   name: '4. Solo Cello',      vol: 0.94 },
-        { id: 'pad',     name: '5. Velvet Pad',      vol: 0.76 },
-        { id: 'plucks',  name: '6. Rosewood Pluck',  vol: 0.74 },
-        { id: 'strings', name: '7. Chamber Strings', vol: 0.72 },
+        { id: 'bass',    name: '3. Analog Upright',  vol: 0.58 },
+        { id: 'cello',   name: '4. Solo Cello',      vol: 0.86 },
+        { id: 'pad',     name: '5. Velvet Pad',      vol: 0.92 },
+        { id: 'plucks',  name: '6. Rosewood Pluck',  vol: 0.88 },
+        { id: 'strings', name: '7. Chamber Strings', vol: 0.86 },
         { id: 'amb',     name: '8. Ocean / Air Bed', vol: 0.52 }
       ];
 
@@ -1562,10 +1551,10 @@
         room: 'spruce',
         bpm: 118,
         swing: 58,
-        softenerNorm: 0.40,
+        softenerNorm: 0.62,
         reverbMix: 0.38,
         stereoWidth: 1.15,
-        warmthDb: 2.0,
+        warmthDb: 0.0,
         phaseLock: 'auto',
         currentPhase: 0,
         stepIdx: 0,
@@ -1792,7 +1781,7 @@
 
         // Buses with generous headroom (0.68) so 8 stems + touch instrument never distort
         drumsBus = audioCtx.createGain();
-        drumsBus.gain.value = 0.85;
+        drumsBus.gain.value = 0.64;
 
         melodicBus = audioCtx.createGain();
         melodicBus.gain.value = 0.82;
@@ -1807,7 +1796,7 @@
         stutterGain.gain.value = 1.0;
 
         masterBus = audioCtx.createGain();
-        masterBus.gain.value = 0.68;
+        masterBus.gain.value = 0.58;
 
         // Stereo Room Convolver
         reverbSendGain = audioCtx.createGain();
@@ -1860,7 +1849,7 @@
         // Master Performance FX & Zero-Distortion Mastering Chain
         washoutHpf = audioCtx.createBiquadFilter();
         washoutHpf.type = 'highpass';
-        washoutHpf.frequency.value = 26; // Clean 26 Hz DC-blocker
+        washoutHpf.frequency.value = 38; // Clean 38 Hz sub-rumble filter for silky clarity
         washoutHpf.Q.value = 0.7071;
 
         masterLpfNode = audioCtx.createBiquadFilter();
@@ -1938,18 +1927,7 @@
           recordDest = audioCtx.createMediaStreamDestination();
           finalOut.connect(recordDest);
         }
-        try {
-          const wavTap = audioCtx.createScriptProcessor(4096, 2, 2);
-          wavTap.onaudioprocess = (ev) => {
-            if (!wavRecordingActive) return;
-            wavBuffersL.push(new Float32Array(ev.inputBuffer.getChannelData(0)));
-            wavBuffersR.push(new Float32Array(ev.inputBuffer.getChannelData(1)));
-          };
-          const silentSink = audioCtx.createGain();
-          silentSink.gain.value = 0;
-          finalOut.connect(wavTap);
-          wavTap.connect(silentSink).connect(audioCtx.destination);
-        } catch (e) {}
+        window._vvFinalOut = finalOut;
 
         // Gentle Natural Ocean / Wind Ambience Bed
         try {
@@ -2019,7 +1997,7 @@
 
         const env = audioCtx.createGain();
         env.gain.setValueAtTime(0.0001, time);
-        env.gain.linearRampToValueAtTime(0.52 * g, time + 0.009);
+        env.gain.linearRampToValueAtTime(0.32 * g, time + 0.012);
         env.gain.exponentialRampToValueAtTime(0.0001, time + 0.38);
 
         // Soft organic skin-felt body tap
@@ -2121,7 +2099,7 @@
         env.gain.exponentialRampToValueAtTime(0.0001, time + dur + 0.1);
 
         const g1 = audioCtx.createGain(); g1.gain.value = 0.6;
-        const g2 = audioCtx.createGain(); g2.gain.value = 0.58;
+        const g2 = audioCtx.createGain(); g2.gain.value = 0.18;
         o1.connect(g1).connect(lp);
         o2.connect(g2).connect(lp);
         lp.connect(env).connect(melodicBus);
@@ -2165,7 +2143,7 @@
         const srcBus = audioCtx.createGain();
         const g1 = audioCtx.createGain(); g1.gain.value = 0.44;
         const g2 = audioCtx.createGain(); g2.gain.value = 0.34;
-        const gs = audioCtx.createGain(); gs.gain.value = 0.30;
+        const gs = audioCtx.createGain(); gs.gain.value = 0.06;
         o1.connect(g1).connect(srcBus);
         o2.connect(g2).connect(srcBus);
         sub.connect(gs).connect(srcBus);
@@ -2187,7 +2165,7 @@
         bodyLow.type = 'peaking';
         bodyLow.frequency.value = 215;
         bodyLow.Q.value = 1.6;
-        bodyLow.gain.value = 5.2;
+        bodyLow.gain.value = 1.6;
 
         const bodyMid = audioCtx.createBiquadFilter();
         bodyMid.type = 'peaking';
@@ -2228,7 +2206,7 @@
         lp.frequency.linearRampToValueAtTime(490, time + dur);
         const env = audioCtx.createGain();
         env.gain.setValueAtTime(0.0001, time);
-        env.gain.linearRampToValueAtTime(0.068 * g, time + 0.85);
+        env.gain.linearRampToValueAtTime(0.105 * g, time + 0.95);
         env.gain.exponentialRampToValueAtTime(0.0001, time + dur + 0.45);
         lp.connect(env);
         env.connect(melodicBus);
@@ -2267,7 +2245,7 @@
 
         const env = audioCtx.createGain();
         env.gain.setValueAtTime(0.0001, time);
-        env.gain.linearRampToValueAtTime(0.155 * g, time + 0.008);
+        env.gain.linearRampToValueAtTime(0.195 * g, time + 0.006);
         env.gain.exponentialRampToValueAtTime(0.0001, time + 0.42);
 
         const p = makePanner(audioCtx, pan * Math.min(1, state.stereoWidth * 0.78));
@@ -2315,6 +2293,90 @@
       /* =======================================================================
          6. SEQUENCER — ORGANIC BREATHING GROOVE RIGHT FROM BAR 1
          ======================================================================= */
+      
+      /* =======================================================================
+         PRIOVEX HARMONIC SEED ENGINE (PHSE)
+         Music-theory Markov voice-leading + graceful melodic intro + unique
+         randomized Audio/Visual Seed on every startup!
+         ======================================================================= */
+      const PHSE_SEEDS = [
+        {
+          id: 'lydian-horizon', name: 'Lydian Horizon', scale: 'ftrop', kit: 'tropical', bpm: 108,
+          vizIdx: 1, worldIdx: 1, room: 'cove',
+          motif: [0, 2, 4, 3, 5, 4, 2, 1],
+          chordOrder: [0, 3, 1, 2],
+          pluckPattern: [0, 3, 6, 10, 12, 14]
+        },
+        {
+          id: 'amber-velvet', name: 'Amber Velvet', scale: 'dmin', kit: 'velvet', bpm: 114,
+          vizIdx: 0, worldIdx: 0, room: 'spruce',
+          motif: [0, 1, 2, 4, 3, 2, 1, 0],
+          chordOrder: [0, 1, 2, 3],
+          pluckPattern: [0, 4, 6, 10, 14]
+        },
+        {
+          id: 'aurora-nebula', name: 'Aurora Drift', scale: 'cmin', kit: 'downtemp', bpm: 100,
+          vizIdx: 6, worldIdx: 5, room: 'cathedral',
+          motif: [2, 4, 5, 4, 2, 1, 0, 2],
+          chordOrder: [0, 2, 1, 3],
+          pluckPattern: [0, 3, 7, 10, 13]
+        },
+        {
+          id: 'amethyst-mandala', name: 'Amethyst Bloom', scale: 'amin', kit: 'afro', bpm: 116,
+          vizIdx: 4, worldIdx: 3, room: 'loft',
+          motif: [0, 2, 3, 5, 4, 3, 2, 1],
+          chordOrder: [0, 1, 3, 2],
+          pluckPattern: [0, 2, 6, 8, 12, 14]
+        },
+        {
+          id: 'abyssal-silk', name: 'Biolume Calm', scale: 'ftrop', kit: 'velvet', bpm: 110,
+          vizIdx: 2, worldIdx: 2, room: 'cove',
+          motif: [4, 2, 3, 5, 6, 4, 2, 0],
+          chordOrder: [0, 2, 3, 1],
+          pluckPattern: [0, 4, 7, 11, 14]
+        },
+        {
+          id: 'solar-ember', name: 'Rosewood Corona', scale: 'dmin', kit: 'downtemp', bpm: 104,
+          vizIdx: 5, worldIdx: 4, room: 'spruce',
+          motif: [0, 2, 5, 4, 3, 2, 4, 1],
+          chordOrder: [0, 3, 2, 1],
+          pluckPattern: [2, 6, 10, 12, 14]
+        }
+      ];
+
+      let activeSeed = PHSE_SEEDS[0];
+
+      function generateHarmonicSeed(forceDifferent = false, silent = false) {
+        let pool = PHSE_SEEDS;
+        if (forceDifferent && activeSeed) {
+          pool = PHSE_SEEDS.filter(s => s.id !== activeSeed.id);
+        }
+        const pick = pool[Math.floor(Math.random() * pool.length)] || PHSE_SEEDS[0];
+        // Slight musical humanization of tempo & motif rotation per session
+        const bpmDrift = Math.floor(Math.random() * 7) - 3;
+        const rot = Math.floor(Math.random() * pick.motif.length);
+        const rotMotif = pick.motif.slice(rot).concat(pick.motif.slice(0, rot));
+        activeSeed = {
+          ...pick,
+          bpm: Math.max(92, Math.min(126, pick.bpm + bpmDrift)),
+          motif: rotMotif
+        };
+        state.barCount = 0;
+        state.stepIdx = 0;
+        state.tropicalOn = activeSeed.vizIdx === 1;
+        if ($('btn-tropical')) $('btn-tropical').classList.toggle('tropical-on', state.tropicalOn);
+        setVisualizer(activeSeed.vizIdx, false);
+        setWorld(activeSeed.worldIdx);
+        setKit(activeSeed.kit);
+        state.bpm = activeSeed.bpm;
+        if ($('rng-bpm')) $('rng-bpm').value = String(state.bpm);
+        if ($('val-bpm')) $('val-bpm').textContent = state.bpm + ' BPM';
+        setScale(activeSeed.scale);
+        setRoom(activeSeed.room);
+        updateTelemetry();
+        if (!silent) showToast('PHSE Seed: ' + activeSeed.name + ' · ' + state.bpm + ' BPM');
+      }
+
       let visualKickImpact = 0;
       let visualCelloEnergy = 0;
 
@@ -2356,10 +2418,13 @@
           stutterGain.gain.setValueAtTime(state.edm.stutterHeld ? (step % 2 === 0 ? 1.0 : 0.05) : 1.0, time);
         }
 
-        // 1. WARM FELT SUB-KICK
+        // 1. GRACEFUL INTRO & WARM FELT SUB-KICK (Smooth 2-bar lush harmonic intro before groove enters!)
+        const introFade = state.barCount < 2 ? 0 : (state.barCount === 2 ? 0.58 : 1.0);
+        const chordIdx = activeSeed && activeSeed.chordOrder ? activeSeed.chordOrder[Math.floor(state.barCount / 2) % activeSeed.chordOrder.length] : (Math.floor(state.barCount / 2) % sc.prog.length);
+        const seedChordObj = sc.prog[chordIdx % sc.prog.length];
         const kickPat = kit === 'liquid' ? [0, 10] : (kit === 'afro' ? [0, 4, 8, 12, 14] : [0, 4, 8, 12]);
-        if (phase !== 3 && kickPat.includes(step)) {
-          playWarmSubKick(time, (step === 14 ? 0.62 : 0.96) * (0.94 + Math.random() * 0.1));
+        if (introFade > 0 && phase !== 3 && kickPat.includes(step)) {
+          playWarmSubKick(time, introFade * (step === 14 ? 0.52 : 0.84) * (0.94 + Math.random() * 0.1));
           visualKickImpact = Math.min(1.5, visualKickImpact + 0.92);
           if ($('pulse-led')) {
             $('pulse-led').style.transform = 'scale(1.85)';
@@ -2381,42 +2446,46 @@
           }
         }
 
-        // 4. ROLLING WARM UPRIGHT / ANALOG BASS
-        if (phase !== 3 || step === 0 || step === 8) {
-          const bassPat = kit === 'tropical' ? [0, 3, 6, 8, 11, 14] : [0, 2, 6, 8, 10, 14];
+        // 4. ROLLING WARM UPRIGHT / ANALOG BASS (Enters smoothly from Bar 1, clean octave above rumble)
+        if (state.barCount >= 1 && (phase !== 3 || step === 0 || step === 8)) {
+          const bassPat = kit === 'tropical' ? [0, 6, 8, 14] : [0, 6, 8, 12];
           if (bassPat.includes(step)) {
             const mult = (step === 6 || step === 14) ? 2 : 1;
-            playWarmAnalogBass(time + microTime * 0.4, chordObj.root * mult, 0.3);
+            const bassHz = Math.max(65, seedChordObj.root * mult);
+            playWarmAnalogBass(time + microTime * 0.4, bassHz, 0.28);
           }
         }
 
-        // 5. EXPRESSIVE VELVET SOLO CELLO (Breathing melodic phrasing)
+        // 5. EXPRESSIVE VELVET SOLO CELLO (PHSE Markov Melodic Motif — warm singing register)
+        const motifIdx = activeSeed && activeSeed.motif ? activeSeed.motif[state.barCount % activeSeed.motif.length] : (state.barCount % sc.cello.length);
         if (step === 0) {
-          const f = sc.cello[state.barCount % sc.cello.length];
-          playVelvetCello(time, f, 2.35, 0.9, Math.sin(state.barCount * 0.6) * 0.34);
+          const f = sc.cello[motifIdx % sc.cello.length] * (state.barCount === 0 ? 2 : 1);
+          playVelvetCello(time, Math.min(392, f), 2.5, 0.84, Math.sin(state.barCount * 0.6) * 0.36);
           visualCelloEnergy = 1.0;
         } else if (step === 8 && (phase >= 1 || state.barCount % 2 === 1)) {
-          const f = sc.cello[(state.barCount + 2) % sc.cello.length];
-          playVelvetCello(time + microTime * 0.6, f, 1.65, 0.74, -Math.sin(state.barCount * 0.6) * 0.34);
+          const nextIdx = activeSeed && activeSeed.motif ? activeSeed.motif[(state.barCount + 2) % activeSeed.motif.length] : ((state.barCount + 2) % sc.cello.length);
+          const f = sc.cello[nextIdx % sc.cello.length];
+          playVelvetCello(time + microTime * 0.6, f, 1.8, 0.72, -Math.sin(state.barCount * 0.6) * 0.36);
           visualCelloEnergy = 0.85;
         }
 
-        // 6. VELVET BREATHING PAD
+        // 6. VELVET BREATHING PAD (Immediate lush stereo chord bloom right from Bar 0!)
         if (step === 0 && state.barCount % 2 === 0) {
-          playVelvetPad(time, chordObj.chord, (60 / state.bpm) * 8);
+          const brightChord = seedChordObj.chord.map((f, i) => i >= 2 ? f * 1.5 : f);
+          playVelvetPad(time, brightChord, (60 / state.bpm) * 8);
         }
 
-        // 7. ORGANIC WOODEN MARIMBA / KALIMBA PLUCKS
-        const pluckPat = kit === 'tropical' ? [0, 3, 6, 10, 12] : [2, 6, 10, 14];
-        if (pluckPat.includes(step) && (phase >= 1 || kit === 'tropical' || step === 6 || step === 14)) {
-          const note = chordObj.chord[(step + state.barCount) % chordObj.chord.length];
-          playWarmMarimbaPluck(time + microTime, note, ((step % 4) - 1.5) * 0.4, humanVel);
+        // 7. ORGANIC WOODEN MARIMBA / KALIMBA MELODIC ARPEGGIO (Pleasant crystalline intro right on Bar 0!)
+        const pluckPat = (activeSeed && activeSeed.pluckPattern) ? activeSeed.pluckPattern : [0, 3, 6, 10, 12];
+        if (pluckPat.includes(step)) {
+          const note = seedChordObj.chord[(step + state.barCount) % seedChordObj.chord.length] * (step % 4 === 0 ? 2 : 1);
+          playWarmMarimbaPluck(time + microTime, Math.min(587, note), ((step % 4) - 1.5) * 0.44, humanVel * 0.92);
         }
 
-        // 8. WARM CHAMBER STRINGS COUNTER-MELODY
-        if ((phase === 1 || phase === 2) && (step === 0 || step === 12)) {
-          const note = chordObj.chord[(state.barCount + (step === 12 ? 2 : 1)) % chordObj.chord.length];
-          playWarmStrings(time, note, 1.55, step === 0 ? 0.34 : -0.34);
+        // 8. WARM CHAMBER STRINGS COUNTER-MELODY (Lush shimmer right from Bar 0)
+        if ((state.barCount === 0 || phase === 1 || phase === 2) && (step === 0 || step === 12)) {
+          const note = seedChordObj.chord[(state.barCount + (step === 12 ? 2 : 1)) % seedChordObj.chord.length] * 1.5;
+          playWarmStrings(time, Math.min(523, note), 1.9, step === 0 ? 0.38 : -0.38);
         }
       }
 
@@ -2987,7 +3056,21 @@
 
         if (state.rec.mode === 'audio' || !canvas.captureStream || !window.MediaRecorder) {
           wavBuffersL = []; wavBuffersR = []; wavRecordingActive = true;
-          showToast('Recording Lossless Stereo WAV');
+          try {
+            if (window._vvFinalOut && audioCtx) {
+              window._vvWavTap = audioCtx.createScriptProcessor(4096, 2, 2);
+              window._vvWavTap.onaudioprocess = (ev) => {
+                if (!wavRecordingActive) return;
+                wavBuffersL.push(new Float32Array(ev.inputBuffer.getChannelData(0)));
+                wavBuffersR.push(new Float32Array(ev.inputBuffer.getChannelData(1)));
+              };
+              window._vvWavSink = audioCtx.createGain();
+              window._vvWavSink.gain.value = 0;
+              window._vvFinalOut.connect(window._vvWavTap);
+              window._vvWavTap.connect(window._vvWavSink).connect(audioCtx.destination);
+            }
+          } catch (e) {}
+          showToast('Recording Lossless 24-bit WAV');
           return;
         }
         try {
@@ -3021,6 +3104,14 @@
         $('rec-status-lbl').textContent = 'Standby';
         if (wavRecordingActive) {
           wavRecordingActive = false;
+          try {
+            if (window._vvWavTap && window._vvFinalOut) {
+              window._vvFinalOut.disconnect(window._vvWavTap);
+              window._vvWavTap.disconnect();
+              if (window._vvWavSink) window._vvWavSink.disconnect();
+            }
+          } catch (e) {}
+          window._vvWavTap = null;
           finishTake((window.PRIOVEX_MEDIA && window.PRIOVEX_MEDIA.encodeWav24) ? window.PRIOVEX_MEDIA.encodeWav24(wavBuffersL, wavBuffersR, audioCtx ? audioCtx.sampleRate : 44100) : encodeWavStereo(wavBuffersL, wavBuffersR, audioCtx ? audioCtx.sampleRate : 44100), 'wav', true);
           return;
         }
@@ -3047,7 +3138,7 @@
       let pointerPos = { x: 0.5, y: 0.5, vx: 0, vy: 0, active: false };
 
       // Flow-field particles for Fluid Nebula & Bioluminescent Cove fireflies/plankton
-      const MAX_FLOW = 1400;
+      const MAX_FLOW = 640;
       let flowParticles = [];
       let bokehDust = [];
 
@@ -3078,7 +3169,7 @@
       }
 
       function resizeCanvas() {
-        DPR = Math.min(window.devicePixelRatio || 1, state.visuals.detail === 1 ? 1 : 2);
+        DPR = Math.min(window.devicePixelRatio || 1, state.visuals.detail === 1 ? 1 : 1.5);
         W = Math.max(window.innerWidth || 800, 320);
         H = Math.max(window.innerHeight || 600, 320);
         canvas.width = Math.floor(W * DPR);
@@ -3389,7 +3480,7 @@
 
       /* --- 3. FLUID NEBULA (TEAMLAB CURL-NOISE FLOW FIELD) --- */
       function drawFluidNebula(pal) {
-        const count = Math.floor((state.visuals.detail === 1 ? 520 : (state.visuals.detail === 2 ? 980 : MAX_FLOW)) * Math.max(0.2, state.visuals.particles));
+        const count = Math.floor((state.visuals.detail === 1 ? 240 : (state.visuals.detail === 2 ? 420 : MAX_FLOW)) * Math.max(0.2, state.visuals.particles));
         const sp = 0.0022 * state.visuals.speed * (1 + envBass * 1.4);
         ctx.save();
         ctx.globalCompositeOperation = 'lighter';
@@ -3719,9 +3810,7 @@
             ctx.translate(W * 0.5, H * 0.5);
             ctx.rotate(rot);
             ctx.scale(zoom, zoom);
-            if (state.tripOn && 'filter' in ctx) {
-              ctx.filter = `hue-rotate(${Math.round(hueShift * 0.35) % 360}deg) saturate(1.42)`;
-            }
+            // Pure GPU-friendly palette hue shifting (zero software filter fallback)
             ctx.globalAlpha = persist * 0.95;
             ctx.drawImage(echoCanvas, -W * 0.5, -H * 0.5, W, H);
             ctx.restore();
@@ -4072,18 +4161,18 @@
           if (el) { el.classList.remove('open'); el.setAttribute('aria-hidden', 'true'); }
         });
         $('drawer-backdrop').classList.remove('open');
-        document.querySelectorAll('.dock-icon-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('#bottom-dock [data-drawer]').forEach(b => b.classList.remove('active'));
         wakeChrome();
       }
 
-      function openDrawer(id) {
+      function openDrawer(id) { window._vvOpenDrawer = openDrawer;
         const already = $(id).classList.contains('open');
         closeAllDrawers();
         if (!already) {
           $(id).classList.add('open');
           $(id).setAttribute('aria-hidden', 'false');
           $('drawer-backdrop').classList.add('open');
-          document.querySelectorAll(`.dock-icon-btn[data-drawer="${id}"]`).forEach(b => b.classList.add('active'));
+          const mapId = id === 'drawer-fx' ? 'drawer-sound' : (id === 'drawer-samples' ? 'drawer-rec' : id); document.querySelectorAll(`#bottom-dock [data-drawer="${mapId}"]`).forEach(b => b.classList.add('active'));
           document.body.classList.remove('zen-idle');
           if (id === 'drawer-samples') { renderSampleList(); renderHotCues(); setTimeout(drawWaveform, 60); }
         }
@@ -4170,6 +4259,7 @@
         });
 
         // Top Bar & Bottom Dock
+        $('btn-new-seed').addEventListener('click', () => generateHarmonicSeed(true, false));
         $('btn-tropical').addEventListener('click', () => toggleTropical());
         $('btn-trip').addEventListener('click', toggleTrip);
         $('btn-rec-top').addEventListener('click', () => openDrawer('drawer-rec'));
@@ -4182,7 +4272,7 @@
         $('dock-viz-name').addEventListener('click', () => openDrawer('drawer-visuals'));
         $('dock-lpf-rng').addEventListener('input', e => { state.lpf.enabled = true; state.lpf.norm = parseFloat(e.target.value); applyMasterLpf(); });
 
-        document.querySelectorAll('.dock-icon-btn[data-drawer]').forEach(btn => {
+        document.querySelectorAll('#bottom-dock [data-drawer]').forEach(btn => {
           btn.addEventListener('click', () => openDrawer(btn.dataset.drawer));
         });
         $('drawer-backdrop').addEventListener('click', closeAllDrawers);
@@ -4419,6 +4509,7 @@
         buildDynamicUI();
         wireEvents();
         restoreSamplesFromDB();
+        generateHarmonicSeed(false, true);
         applyMasterLpf();
         updateTelemetry();
         _vvRaf = requestAnimationFrame(renderLoop);

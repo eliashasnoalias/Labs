@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
-Sitemap: https://priovex.app/sitemap.xml
+Sitemap: https://labs.priovex.app/sitemap.xml

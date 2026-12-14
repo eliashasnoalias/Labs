@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#03050a">
 <title>NIGHT CURRENT — 3D Binaural Doppler Velocity Studio | PRIOVEX LABS</title>
-<link rel="canonical" href="https://priovex.app/night-current.html" />
+<link rel="canonical" href="https://labs.priovex.app/night-current.html" />
 <link rel="icon" type="image/png" href="./favicon.png" />
 <style>
   html, body {
@@ -21,7 +21,7 @@
   #nightCurrentOverlay {
     --night-0: #03050a;
     --night-1: #070c18;
-    --panel-bg: rgba(7, 12, 24, 0.78);
+    --panel-bg: rgba(7, 12, 24, 0.94);
     --card-bg: rgba(11, 19, 36, 0.8);
     --nc-border: rgba(56, 189, 248, 0.24);
     --border-amber: rgba(255, 146, 43, 0.36);
@@ -102,8 +102,8 @@
     gap: 8px;
     padding: 8px 14px;
     background: linear-gradient(180deg, rgba(3, 5, 10, 0.94) 0%, rgba(8, 14, 28, 0.74) 100%);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     border-bottom: 1px solid var(--nc-border);
     transition: transform 0.28s ease, opacity 0.28s ease;
   }
@@ -336,7 +336,7 @@
     z-index: 30;
     display: none;
     background: rgba(6, 12, 24, 0.84);
-    backdrop-filter: blur(8px);
+    backdrop-filter: none;
   }
 
   #nightCurrentOverlay.zen-mode .top-bar,
@@ -356,8 +356,8 @@
 
   #nightCurrentOverlay .console-dock {
     background: var(--panel-bg);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     border-top: 1px solid var(--nc-border);
     display: flex;
     flex-direction: column;
@@ -898,11 +898,11 @@
   <div class="studio-shell">
     <div class="top-bar">
       <div class="nc-brand">
-        <a href="https://priovex.app" data-pvx-brand-url target="_top" id="ncBrandHomeLink" class="priovex-official-link" title="PRIOVEX | LABS — labs.priovex.app"><img data-pvx-logo="wide" src="./priovex-logo-wide.webp" alt="PRIOVEX | LABS" class="pvx-official-logo-wide" /></a>
+        <a href="./index.html" target="_top" id="ncBrandHomeLink" class="priovex-official-link" title="PRIOVEX | LABS — labs.priovex.app"><img data-pvx-logo="wide" src="./priovex-logo-wide.webp" alt="PRIOVEX | LABS" class="pvx-official-logo-wide" /></a>
         <div class="nc-brand-divider"></div>
         <div>
           <div class="brand-title">NIGHT CURRENT</div>
-          <span class="nc-brand-sub">3D Doppler Velocity Studio &middot; <a href="https://priovex.app" data-pvx-brand-url target="_blank" rel="noopener noreferrer">priovex.app</a></span>
+          <span class="nc-brand-sub">3D Doppler Velocity Studio &middot; <a href="./index.html" target="_top">labs.priovex.app</a></span>
         </div>
       </div>
 
@@ -951,7 +951,7 @@
           <strong id="topWidthVal">125%</strong>
         </div>
 
-        <span class="badge-binaural">3D DOPPLER HRTF</span>
+        <span class="badge-binaural">&#127911; HEADPHONES · 3D DOPPLER</span>
         <button id="zenBtn" type="button" class="btn">Zen</button>
         <div id="priovexCoreSlot"></div>
       </div>
@@ -980,7 +980,7 @@
             <div class="panel-card">
               <div class="card-head">
                 <span>Touch XY &mdash; Doppler Fly-By Speed &times; Beat-Synced Slicer</span>
-                <button id="xyLatchBtn" type="button" class="btn" style="padding:3px 9px; font-size:0.66rem;">Hold / Latch</button>
+                <button id="xyLatchBtn" type="button" class="btn btn-active" style="padding:3px 9px; font-size:0.66rem;">Hold / Latch: ON</button>
               </div>
               <div id="xyPadWrap" class="xy-pad-wrap">
                 <canvas id="xyCanvas"></canvas>
@@ -1199,7 +1199,7 @@
     halfTimeBars: 0,
     xyX: 0.32,         // 0..1 -> Doppler velocity 0.5x..3.0x
     xyY: 0.0,          // 0..1 -> Beat Slicer
-    xyLatch: false,
+    xyLatch: true,
     xyActive: false,
     wet: 0.38,
     subLevel: 1.08,
@@ -1376,7 +1376,7 @@
     }
 
     sumBus = ctx.createGain();
-    sumBus.gain.value = 0.64;
+    sumBus.gain.value = 0.52;
 
     slicerGain = ctx.createGain();
     slicerGain.gain.value = 1.0;
@@ -1456,7 +1456,7 @@
     merger.connect(masterSum);
 
     limiterNode = ctx.createDynamicsCompressor();
-    limiterNode.threshold.value = -0.8;
+    limiterNode.threshold.value = -1.8;
     limiterNode.knee.value = 3.0;
     limiterNode.ratio.value = 20;
     limiterNode.attack.value = 0.0015;
@@ -1927,12 +1927,12 @@
         const subSlices = Math.max(1, mode.div / 16);
         if (subSlices < 1) {
           const on = (step % Math.round(16 / mode.div)) === 0;
-          slicerGain.gain.setValueAtTime(on ? 1.0 : 0.14, time);
+          slicerGain.gain.setTargetAtTime(on ? 1.0 : 0.20, time, 0.012);
         } else {
           const sliceLen = sixteenth / subSlices;
           for (let k = 0; k < subSlices; k++) {
-            slicerGain.gain.setValueAtTime(1.0, time + k * sliceLen);
-            slicerGain.gain.setValueAtTime(0.08, time + k * sliceLen + sliceLen * 0.55);
+            slicerGain.gain.setTargetAtTime(1.0, time + k * sliceLen, 0.008);
+            slicerGain.gain.setTargetAtTime(0.16, time + k * sliceLen + sliceLen * 0.55, 0.008);
           }
         }
       }
@@ -2388,7 +2388,7 @@
     if (!xyCanvas || !xyWrap) return;
     const rect = xyWrap.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     const w = Math.floor(rect.width * dpr);
     const h = Math.floor(rect.height * dpr);
     if (xyCanvas.width !== w || xyCanvas.height !== h) {
@@ -2482,7 +2482,7 @@
     if (!meterCanvas || !meterCtx) return;
     const rect = meterCanvas.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     const w = Math.floor(rect.width * dpr);
     const h = Math.floor(rect.height * dpr);
     if (meterCanvas.width !== w || meterCanvas.height !== h) {
@@ -2545,8 +2545,14 @@
     meterCtx.fillRect(mid - 0.5, py - 2, 1, 14);
   }
 
-  let animTime = 0;
-  let rafId = null;
+  let animTime = 0, rafId = null, ncCachedDockH = 220, ncDockOpen = true, ncCachedMeters = [];
+  function refreshNcLayoutCache() {
+    const dk = document.getElementById("consoleDock");
+    ncDockOpen = !!(dk && !dk.classList.contains("collapsed") && !overlay.classList.contains("zen-mode"));
+    ncCachedDockH = ncDockOpen ? (dk.offsetHeight || 220) : 0;
+    ncCachedMeters = STEMS.map((_, i) => document.getElementById(`stemMeter_${i}`));
+  }
+  window.addEventListener("resize", refreshNcLayoutCache, { passive: true });
   function animateScene() {
     if (document.hidden) { rafId = null; return; }
     rafId = requestAnimationFrame(animateScene);
@@ -2554,7 +2560,7 @@
 
     const vw = window.innerWidth;
     const vh = window.innerHeight;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     if (roadCanvas.width !== Math.floor(vw * dpr) || roadCanvas.height !== Math.floor(vh * dpr)) {
       roadCanvas.width = Math.floor(vw * dpr);
       roadCanvas.height = Math.floor(vh * dpr);
@@ -2596,14 +2602,13 @@
           const d = Math.abs(stemBuf[k] - 128) / 128;
           if (d > peak) peak = d;
         }
-        const meterEl = document.getElementById(`stemMeter_${idx}`);
-        if (meterEl) meterEl.style.width = Math.min(100, Math.round(peak * 170)) + "%";
+        const meterEl = ncCachedMeters[idx];
+        if (meterEl && ncDockOpen) meterEl.style.width = Math.min(100, Math.round(peak * 170)) + "%";
       });
     }
 
     // Sky Backdrop
-    const dockEl = document.getElementById("consoleDock");
-    const dockH = (overlay.classList.contains("zen-mode") || !dockEl || dockEl.classList.contains("collapsed")) ? 0 : (dockEl.offsetHeight || 0);
+    const dockH = ncCachedDockH;
     const visH = Math.max(240, vh - dockH);
     const horizonY = visH * (0.48 + ncState.camPitch * 0.30);
     const vanishX = vw * (0.5 + ncState.camYaw * 0.5);
@@ -2719,6 +2724,7 @@
 
   // ---------- Event Bindings ----------
   buildMixerUI();
+  refreshNcLayoutCache();
   loadAllSamples();
   updateXYTelemetry();
   rafId = requestAnimationFrame(animateScene);
@@ -2837,13 +2843,14 @@
     const dock = document.getElementById("consoleDock");
     const isCol = dock.classList.toggle("collapsed");
     document.getElementById("collapseBtn").innerHTML = isCol ? "&#9650; Dock" : "&#9660; Dock";
+    refreshNcLayoutCache();
   });
 
   document.getElementById("zenBtn").addEventListener("click", function () {
-    overlay.classList.add("zen-mode");
+    overlay.classList.add("zen-mode"); refreshNcLayoutCache();
   });
   document.getElementById("zenRestoreBtn").addEventListener("click", function () {
-    overlay.classList.remove("zen-mode");
+    overlay.classList.remove("zen-mode"); refreshNcLayoutCache();
   });
   window.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && overlay.classList.contains("zen-mode")) {

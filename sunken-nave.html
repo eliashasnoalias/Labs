@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#030710">
 <title>THE SUNKEN NAVE — 3D Submerged Cathedral &amp; Octobass-Cello Studio | PRIOVEX LABS</title>
-<link rel="canonical" href="https://priovex.app/sunken-nave.html" />
+<link rel="canonical" href="https://labs.priovex.app/sunken-nave.html" />
 <link rel="icon" type="image/png" href="./favicon.png" />
 <style>
   :root {
     --abyss-0: #02050b;
     --abyss-1: #06101d;
-    --panel-bg: rgba(5, 12, 24, 0.78);
+    --panel-bg: rgba(5, 12, 24, 0.94);
     --card-bg: rgba(9, 20, 38, 0.8);
     --border: rgba(56, 189, 248, 0.24);
     --border-violet: rgba(129, 140, 248, 0.36);
@@ -78,8 +78,8 @@
     gap: 8px;
     padding: 8px 14px;
     background: linear-gradient(180deg, rgba(2, 6, 14, 0.94) 0%, rgba(6, 15, 28, 0.76) 100%);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     border-bottom: 1px solid var(--border);
     transition: transform 0.28s ease, opacity 0.28s ease;
   }
@@ -236,7 +236,7 @@
     z-index: 30;
     display: none;
     background: rgba(5, 12, 24, 0.78);
-    backdrop-filter: blur(8px);
+    backdrop-filter: none;
   }
 
   body.zen-mode .top-bar,
@@ -251,8 +251,8 @@
 
   .console-dock {
     background: var(--panel-bg);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     border-top: 1px solid var(--border);
     display: flex;
     flex-direction: column;
@@ -465,11 +465,11 @@
 <div class="studio-shell">
   <header class="top-bar">
     <div class="brand">
-      <a href="https://priovex.app" data-pvx-brand-url target="_top" class="priovex-official-link" title="PRIOVEX | LABS — labs.priovex.app"><img data-pvx-logo="wide" src="./priovex-logo-wide.webp" alt="PRIOVEX | LABS" class="pvx-official-logo-wide" /></a>
+      <a href="./index.html" target="_top" class="priovex-official-link" title="PRIOVEX | LABS — labs.priovex.app"><img data-pvx-logo="wide" src="./priovex-logo-wide.webp" alt="PRIOVEX | LABS" class="pvx-official-logo-wide" /></a>
       <div class="brand-divider"></div>
       <div>
         <div class="brand-title">THE SUNKEN NAVE</div>
-        <span class="brand-sub">Octobass-Cello &amp; Hydro-Organ Cathedral &middot; <a href="https://priovex.app" data-pvx-brand-url target="_top">priovex.app</a></span>
+        <span class="brand-sub">Octobass-Cello &amp; Hydro-Organ Cathedral &middot; <a href="./index.html" target="_top">labs.priovex.app</a></span>
       </div>
     </div>
 
@@ -517,7 +517,7 @@
         <strong id="topWidthVal">130%</strong>
       </div>
 
-      <span class="badge-binaural">3D VERTICAL HRTF</span>
+      <span class="badge-binaural">&#127911; HEADPHONES · 3D HRTF</span>
       <button id="zenBtn" type="button" class="btn">Zen</button>
       <div id="priovexCoreSlot"></div>
     </div>
@@ -546,7 +546,7 @@
           <div class="panel-card">
             <div class="card-head">
               <span>Touch XY &mdash; Submersion Pressure Cutoff &times; Beat-Synced Gate</span>
-              <button id="xyLatchBtn" type="button" class="btn" style="padding:3px 9px; font-size:0.66rem;">Hold / Latch</button>
+              <button id="xyLatchBtn" type="button" class="btn btn-active" style="padding:3px 9px; font-size:0.66rem;">Hold / Latch: ON</button>
             </div>
             <div id="xyPadWrap" class="xy-pad-wrap">
               <canvas id="xyCanvas"></canvas>
@@ -591,8 +591,8 @@
           <div class="panel-card">
             <div class="card-head"><span>120 Hz LR4 Crossover &amp; M/S Mastering</span></div>
             <div class="ctrl-row">
-              <label><span>Mono Sub-Bass Pressure (&lt;120 Hz)</span><strong id="subLevelVal">115%</strong></label>
-              <input id="subLevelSlider" type="range" min="0" max="150" value="115">
+              <label><span>Mono Sub-Bass Pressure (&lt;120 Hz)</span><strong id="subLevelVal">90%</strong></label>
+              <input id="subLevelSlider" type="range" min="0" max="130" value="90">
             </div>
             <div class="ctrl-row">
               <label><span>Live M/S Stereo Width (&gt;120 Hz)</span><strong id="widthVal">130%</strong></label>
@@ -759,10 +759,10 @@
     halfTimeBars: 0,
     xyX: 0.58,
     xyY: 0.0,
-    xyLatch: false,
+    xyLatch: true,
     xyActive: false,
     wet: 0.46,
-    subLevel: 1.15,
+    subLevel: 0.90,
     width: 1.30,
     masterVol: 0.84,
     camYaw: 0,
@@ -805,6 +805,7 @@
   let stemNodes = [];
   let sumBus = null;
   let hydroFilter = null;
+  let hydroCompGain = null;
   let slicerGain = null;
   let convolver = null;
   let wetGain = null;
@@ -887,11 +888,16 @@
   }
 
   function applyHydroFilter() {
-    const hz = Math.round(320 * Math.pow(36, state.xyX)); // 320 Hz to ~11.5 kHz
+    const hz = Math.round(280 * Math.pow(42, state.xyX)); // Clean 280 Hz to ~11.8 kHz
     const xEl = document.getElementById("xyXVal");
     if (xEl) xEl.textContent = hz >= 1000 ? (hz / 1000).toFixed(1) + " kHz" : hz + " Hz";
     if (ctx && hydroFilter) {
-      hydroFilter.frequency.setTargetAtTime(hz, ctx.currentTime, 0.04);
+      hydroFilter.frequency.setTargetAtTime(hz, ctx.currentTime, 0.05);
+      // Automatic low-frequency headroom compensation prevents sub-bass clipping when submerged
+      if (hydroCompGain) {
+        const comp = 0.68 + 0.32 * state.xyX;
+        hydroCompGain.gain.setTargetAtTime(comp, ctx.currentTime, 0.05);
+      }
     }
   }
 
@@ -907,17 +913,18 @@
     noiseBuffer = createNoiseBuffer(ctx);
 
     sumBus = ctx.createGain();
-    sumBus.gain.value = 0.64;
+    sumBus.gain.value = 0.44;
 
     hydroFilter = ctx.createBiquadFilter();
     hydroFilter.type = "lowpass";
     hydroFilter.frequency.value = 3200;
-    hydroFilter.Q.value = 1.1;
+    hydroFilter.Q.value = 0.7071;
 
     slicerGain = ctx.createGain();
     slicerGain.gain.value = 1.0;
 
-    sumBus.connect(hydroFilter).connect(slicerGain);
+    hydroCompGain = ctx.createGain(); hydroCompGain.gain.value = 1.0;
+    sumBus.connect(hydroFilter).connect(hydroCompGain).connect(slicerGain);
 
     // Convolver Reverb Send
     dryGain = ctx.createGain();
@@ -987,17 +994,16 @@
     merger.connect(masterSum);
 
     limiterNode = ctx.createDynamicsCompressor();
-    limiterNode.threshold.value = -0.8;
-    limiterNode.knee.value = 3.0;
-    limiterNode.ratio.value = 20;
-    limiterNode.attack.value = 0.0015;
-    limiterNode.release.value = 0.09;
+    limiterNode.threshold.value = -2.2;
+    limiterNode.knee.value = 6.0;
+    limiterNode.ratio.value = 12;
+    limiterNode.attack.value = 0.003;
+    limiterNode.release.value = 0.12;
 
     masterGainNode = ctx.createGain();
     masterGainNode.gain.value = state.masterVol;
     const dcBlockNode = ctx.createBiquadFilter(); dcBlockNode.type = "highpass"; dcBlockNode.frequency.value = 28; dcBlockNode.Q.value = 0.7071;
-    const softClipNode = ctx.createWaveShaper(); const _sc = new Float32Array(1024); for (let _i = 0; _i < 1024; _i++) { const _x = (_i * 2) / 1024 - 1; _sc[_i] = Math.tanh(_x * 1.12) / Math.tanh(1.12); } softClipNode.curve = _sc; softClipNode.oversample = "2x";
-    masterSum.connect(dcBlockNode).connect(softClipNode).connect(limiterNode).connect(masterGainNode).connect(ctx.destination);
+    masterSum.connect(dcBlockNode).connect(limiterNode).connect(masterGainNode).connect(ctx.destination);
 
     const meterSplit = ctx.createChannelSplitter(2);
     analyserL = ctx.createAnalyser(); analyserL.fftSize = 512;
@@ -1415,12 +1421,12 @@
         const sub = Math.max(1, mode.div / 16);
         if (sub < 1) {
           const on = (step % Math.round(16 / mode.div)) === 0;
-          slicerGain.gain.setValueAtTime(on ? 1.0 : 0.16, time);
+          slicerGain.gain.setTargetAtTime(on ? 1.0 : 0.22, time, 0.012);
         } else {
           const sliceLen = sixteenth / sub;
           for (let k = 0; k < sub; k++) {
-            slicerGain.gain.setValueAtTime(1.0, time + k * sliceLen);
-            slicerGain.gain.setValueAtTime(0.1, time + k * sliceLen + sliceLen * 0.55);
+            slicerGain.gain.setTargetAtTime(1.0, time + k * sliceLen, 0.008);
+            slicerGain.gain.setTargetAtTime(0.18, time + k * sliceLen + sliceLen * 0.55, 0.008);
           }
         }
       }
@@ -1776,7 +1782,7 @@
   function drawXYPad() {
     const rect = xyWrap.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     const w = Math.floor(rect.width * dpr), h = Math.floor(rect.height * dpr);
     if (xyCanvas.width !== w || xyCanvas.height !== h) { xyCanvas.width = w; xyCanvas.height = h; }
     const c = xyCanvas.getContext("2d");
@@ -1845,7 +1851,7 @@
   function drawMeters() {
     const rect = meterCanvas.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     const w = Math.floor(rect.width * dpr), h = Math.floor(rect.height * dpr);
     if (meterCanvas.width !== w || meterCanvas.height !== h) { meterCanvas.width = w; meterCanvas.height = h; }
     meterCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1889,14 +1895,20 @@
     meterCtx.fillStyle = "#ffffff"; meterCtx.fillRect(mid - 0.5, py - 2, 1, 14);
   }
 
-  let tAnim = 0;
-  let rafId = null;
+  let tAnim = 0, rafId = null, cachedDockH = 220, dockIsOpen = true, cachedMeterEls = [];
+  function refreshLayoutCache() {
+    const dk = document.getElementById("consoleDock");
+    dockIsOpen = !!(dk && !dk.classList.contains("collapsed") && !document.body.classList.contains("zen-mode"));
+    cachedDockH = dockIsOpen ? (dk.offsetHeight || 220) : 0;
+    cachedMeterEls = STEMS.map((_, i) => document.getElementById(`stemMeter_${i}`));
+  }
+  window.addEventListener("resize", refreshLayoutCache, { passive: true });
   function animateCathedral() {
     if (document.hidden) { rafId = null; return; }
     rafId = requestAnimationFrame(animateCathedral);
 
     const vw = window.innerWidth, vh = window.innerHeight;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     if (naveCanvas.width !== Math.floor(vw * dpr) || naveCanvas.height !== Math.floor(vh * dpr)) {
       naveCanvas.width = Math.floor(vw * dpr);
       naveCanvas.height = Math.floor(vh * dpr);
@@ -1933,13 +1945,13 @@
           const d = Math.abs(stemBuf[k] - 128) / 128;
           if (d > peak) peak = d;
         }
-        const m = document.getElementById(`stemMeter_${idx}`);
-        if (m) m.style.width = Math.min(100, Math.round(peak * 170)) + "%";
+        const m = cachedMeterEls[idx];
+        if (m && dockIsOpen) m.style.width = Math.min(100, Math.round(peak * 170)) + "%";
       });
     }
 
     const vx = vw * (0.5 + state.camYaw * 0.45);
-    const dockH = (document.body.classList.contains("zen-mode") || document.getElementById("consoleDock").classList.contains("collapsed")) ? 0 : (document.getElementById("consoleDock").offsetHeight || 0);
+    const dockH = cachedDockH;
     const visH = Math.max(240, vh - dockH);
     const vy = visH * (0.50 + state.camPitch * 0.30);
 
@@ -2068,6 +2080,7 @@
 
   // ---------- Bindings ----------
   buildMixerUI();
+  refreshLayoutCache();
   loadAllSamples();
   updateXYTelemetry();
   rafId = requestAnimationFrame(animateCathedral);
@@ -2163,15 +2176,17 @@
   document.getElementById("collapseBtn").addEventListener("click", function () {
     const col = document.getElementById("consoleDock").classList.toggle("collapsed");
     document.getElementById("collapseBtn").innerHTML = col ? "&#9650; Dock" : "&#9660; Dock";
+    refreshLayoutCache();
   });
 
-  document.getElementById("zenBtn").addEventListener("click", function () { document.body.classList.add("zen-mode"); });
-  document.getElementById("zenRestoreBtn").addEventListener("click", function () { document.body.classList.remove("zen-mode"); });
+  document.getElementById("zenBtn").addEventListener("click", function () { document.body.classList.add("zen-mode"); refreshLayoutCache(); });
+  document.getElementById("zenRestoreBtn").addEventListener("click", function () { document.body.classList.remove("zen-mode"); refreshLayoutCache(); });
   window.addEventListener("keydown", function (e) { if (e.key === "Escape") document.body.classList.remove("zen-mode"); });
 
   document.getElementById("xyLatchBtn").addEventListener("click", function (e) {
     state.xyLatch = !state.xyLatch;
     e.currentTarget.classList.toggle("btn-active", state.xyLatch);
+    e.currentTarget.textContent = state.xyLatch ? "Hold / Latch: ON" : "Hold / Latch: OFF";
   });
 
   document.querySelectorAll(".pad-btn").forEach(function (btn) {
