@@ -1,5 +1,5 @@
 {
-  "hubVersion": "5.0.0",
+  "hubVersion": "0.01",
   "brand": {
     "name": "PRIOVEX | LABS",
     "url": "https://labs.priovex.app",
@@ -8,61 +8,65 @@
   "apps": [
     {
       "id": "sunken-nave",
+      "num": "01",
       "title": "THE SUNKEN NAVE",
-      "subtitle": "Submerged Gothic Cathedral \u00b7 Octobass-Cello & Hydro-Organ Studio",
+      "subtitle": "Submerged Gothic Cathedral \u00b7 Octobass-Cello & Hydro-Organ",
       "category": "3D Binaural Studio",
       "file": "sunken-nave.html",
+      "visualTheme": "cathedral",
       "standalone": true,
       "featured": true,
-      "badge": "Flagship Standalone \u00b7 3D Cathedral",
+      "badge": "Flagship \u00b7 3D Cathedral",
       "bpm": "118\u2013132 BPM",
       "accent": "#22d3ee",
       "accentSecondary": "#818cf8",
-      "description": "Zero-dependency 3D submerged gothic cathedral visualizer powered by an Octobass-Cello hybrid & Hydro-Organ physical modeling engine, 4 dark techno kits, 120 Hz LR4 mono sub + M/S widening, HD 60fps Video / 24-bit & 32-bit Float WAV export, HD PNG snapshots, and IndexedDB Sample Vault.",
+      "description": "3D submerged gothic cathedral powered by an Octobass-Cello hybrid & Hydro-Organ engine, 4 dark techno kits, 10 HRTF stems, 120 Hz LR4 mono sub + M/S width, 60fps HD Video, 24/32-bit WAV, PNG export & Sample Vault.",
       "tags": [
         "Octobass-Cello",
         "Hydro-Organ",
         "HRTF 3D",
-        "60fps HD Rec",
+        "60fps HD",
         "24/32-bit WAV"
       ],
       "tutorial": [
         {
           "title": "Welcome to The Sunken Nave",
-          "body": "Put on headphones for full 3D vertical HRTF binaural immersion. Tap PLAY in the top transport bar to awaken the submerged cathedral engine and its 10 mixable stems."
+          "body": "Put on headphones for 3D vertical HRTF binaural depth. Tap PLAY in the top transport bar to awaken the submerged cathedral engine and its 10 mixable stems."
         },
         {
           "title": "Steer the 3D Flooded Cathedral",
-          "body": "Drag anywhere across the cathedral canvas to glide through the gothic arches. Tap Zen to hide the HUD for pure visual immersion (press Esc or Show HUD to return)."
+          "body": "Drag across the cathedral canvas to glide through the gothic arches. Tap Zen to hide the HUD for pure visual immersion (press Esc or Show Studio HUD to return)."
         },
         {
           "title": "Shape Sound Across 4 Console Tabs",
-          "body": "Use 10-Stem Mixer to solo/mute or orbit stems in 3D space (Octobass Sub, Cello Hybrid, Hydro-Organ). Open FX & Touch XY to sweep hydro-pressure filtering and beat-synced gating, or trigger the 6 one-shot pads."
+          "body": "Use 10-Stem Mixer to solo/mute or orbit stems in 3D space (Octobass Sub, Cello Hybrid, Hydro-Organ). Open FX & Touch XY to sweep hydro-pressure filtering and beat-synced gating, or fire the 6 one-shot pads."
         },
         {
           "title": "HD Recording, Export & Sample Vault",
-          "body": "Select HD Video + Audio (60fps / 16Mbps), Lossless 24-bit WAV, or Studio 32-bit Float WAV and hit REC. Tap PNG anytime for a full-resolution watermarked visual frame export, or save WAV takes straight into your persistent Sample Vault."
+          "body": "Pick HD Video + Audio (60fps / 16Mbps), Lossless 24-bit WAV, or Studio 32-bit Float WAV and hit REC. Tap PNG anytime for a full-resolution watermarked snapshot, or save WAV takes directly into your IndexedDB Sample Vault."
         }
       ]
     },
     {
       "id": "night-current",
+      "num": "02",
       "title": "NIGHT CURRENT",
       "subtitle": "3D Binaural Doppler Velocity Studio",
       "category": "3D Binaural Studio",
       "file": "night-current.html",
+      "visualTheme": "highway",
       "standalone": true,
       "featured": true,
-      "badge": "Standalone \u00b7 3D Doppler HRTF",
+      "badge": "3D Doppler \u00b7 HRTF",
       "bpm": "134\u2013174 BPM",
       "accent": "#22e6ff",
       "accentSecondary": "#ff922b",
-      "description": "Full-screen 3D nocturnal highway engine with 10-stem mixer, Cello legato lead, 4 DnB / UKG / Breakbeat groove kits, Touch XY Doppler velocity & beat-slicer, 120 Hz LR4 M/S mastering, 60fps HD Video & 24/32-bit WAV capture, HD PNG frame export, and Sample Vault.",
+      "description": "3D nocturnal wet-asphalt highway engine with 10-stem mixer, Cello legato lead, 4 DnB / UKG / Breakbeat kits, Touch XY Doppler velocity & slicer, 120 Hz LR4 M/S mastering, 60fps HD Video, 24/32-bit WAV, PNG & Vault.",
       "tags": [
         "Liquid DnB",
         "Doppler HRTF",
         "Cello Legato",
-        "60fps HD Rec",
+        "60fps HD",
         "24/32-bit WAV"
       ],
       "tutorial": [
@@ -72,35 +76,37 @@
         },
         {
           "title": "3D Highway & Doppler Orbit",
-          "body": "Drag on the wet asphalt canvas to tilt and yaw the camera. In the 10-Stem Mixer, toggle 3D on individual stems to send them orbiting around your head via HRTF spatialization."
+          "body": "Drag on the wet asphalt canvas to tilt and yaw the camera. In the 10-Stem Mixer, toggle 3D on stems to send them orbiting around your head via HRTF spatialization."
         },
         {
           "title": "Touch XY & One-Shot Pads",
-          "body": "Open FX & Touch XY to sweep Doppler fly-by velocity (X) and beat-synced slicing (Y). Toggle Hold/Latch to lock a pattern, or hit the 6 kinetic pads for sirens, Amen rolls, and cello glissandos."
+          "body": "Open FX & Touch XY to sweep Doppler fly-by speed (X) and beat-synced slicing (Y). Toggle Hold/Latch to lock a pattern, or fire the 6 kinetic pads for sirens, Amen rolls, and cello glissandos."
         },
         {
           "title": "Highest-Definition Recording & Export",
-          "body": "Record 60fps 16Mbps HD Video + Audio, Lossless 24-bit PCM WAV, or 32-bit Float WAV directly from the top bar. Tap PNG for a full-resolution visual frame export, and save takes directly to IndexedDB."
+          "body": "Record 60fps 16Mbps HD Video + Audio, Lossless 24-bit PCM WAV, or 32-bit Float WAV directly from the top bar. Tap PNG for an ultra-HD watermarked frame export, and store takes in IndexedDB."
         }
       ]
     },
     {
       "id": "harmonic-field",
+      "num": "03",
       "title": "HARMONIC FIELD STUDIO",
-      "subtitle": "Tactile Stereo Binaural Frequency & Harmonic Wave Standalone",
+      "subtitle": "Tactile Stereo Binaural Frequency & Wave Engine",
       "category": "Binaural Studio",
       "file": "harmonic-field.html",
+      "visualTheme": "waveform",
       "standalone": true,
       "featured": true,
-      "badge": "Standalone \u00b7 Delta to Gamma",
+      "badge": "Delta to Gamma \u00b7 Tactile",
       "bpm": "Free-Flow",
       "accent": "#38bdf8",
-      "accentSecondary": "#0ea5e9",
-      "description": "Full-screen standalone binaural frequency & tactile harmonic visualizer. Sculpt Delta (2 Hz) through Gamma (40 Hz) stereo entrainment fields with bowed string harmonics, touch ripples, and built-in 60fps HD Video, 24/32-bit WAV, and HD PNG frame export.",
+      "accentSecondary": "#2dd4bf",
+      "description": "Full-screen standalone binaural frequency & tactile harmonic visualizer. Sculpt Delta (2 Hz) through Gamma (40 Hz) stereo entrainment fields with bowed string harmonics, touch ripples, 60fps HD Video, 24/32-bit WAV & PNG.",
       "tags": [
         "Binaural Beats",
         "Touch Ripples",
-        "60fps HD Rec",
+        "60fps HD",
         "24/32-bit WAV",
         "HD PNG"
       ],
@@ -115,7 +121,7 @@
         },
         {
           "title": "Dial In Your Brainwave State",
-          "body": "Switch between Delta (2 Hz), Theta (6 Hz), Alpha (10 Hz), Beta (16 Hz), and Gamma (40 Hz) stereo phase offsets, adjust the carrier from 136 Hz to 432 Hz, and pick from 4 analog-clean timbres."
+          "body": "Switch between Delta (2 Hz), Theta (6 Hz), Alpha (10 Hz), Beta (16 Hz), and Gamma (40 Hz) stereo phase offsets, adjust the carrier from 136 Hz to 432 Hz, and pick from 4 clean analog timbres."
         },
         {
           "title": "HD Recording & Visual Export",

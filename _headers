@@ -1,0 +1,14 @@
+/*.html
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
+
+/apps-registry.json
+  Cache-Control: public, max-age=30, stale-while-revalidate=120
+
+/priovex-core.js
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/*.webp
+  Cache-Control: public, max-age=604800, immutable
+
+/*.png
+  Cache-Control: public, max-age=604800, immutable
