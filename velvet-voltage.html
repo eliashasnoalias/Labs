@@ -1209,7 +1209,7 @@
     <div class="drawer-head">
       <div>
         <h2>Sound &amp; FX Studio</h2>
-        <div style="display:flex;gap:5px;margin-top:6px;"><button type="button" class="ctrl-btn active" style="min-height:26px;padding:2px 9px;font-size:10px;" onclick="document.querySelector('[data-drawer=drawer-sound]').click()">Groove &amp; Stems</button><button type="button" class="ctrl-btn" style="min-height:26px;padding:2px 9px;font-size:10px;" onclick="window._vvOpenDrawer('drawer-fx')">LPF, XY &amp; FX</button></div>
+        <div style="display:flex;gap:5px;margin-top:6px;"><button type="button" class="ctrl-btn active" style="min-height:26px;padding:2px 9px;font-size:10px;" data-vv-open-drawer="drawer-sound">Groove &amp; Stems</button><button type="button" class="ctrl-btn" style="min-height:26px;padding:2px 9px;font-size:10px;" data-vv-open-drawer="drawer-fx">LPF, XY &amp; FX</button></div>
       </div>
       <button type="button" class="glass-pill" data-close-drawer>Done</button>
     </div>
@@ -1276,7 +1276,7 @@
     <div class="drawer-head">
       <div>
         <h2>Sound &amp; FX Studio</h2>
-        <div style="display:flex;gap:5px;margin-top:6px;"><button type="button" class="ctrl-btn" style="min-height:26px;padding:2px 9px;font-size:10px;" onclick="window._vvOpenDrawer('drawer-sound')">Groove &amp; Stems</button><button type="button" class="ctrl-btn active" style="min-height:26px;padding:2px 9px;font-size:10px;">LPF, XY &amp; FX</button></div>
+        <div style="display:flex;gap:5px;margin-top:6px;"><button type="button" class="ctrl-btn" style="min-height:26px;padding:2px 9px;font-size:10px;" data-vv-open-drawer="drawer-sound">Groove &amp; Stems</button><button type="button" class="ctrl-btn active" style="min-height:26px;padding:2px 9px;font-size:10px;">LPF, XY &amp; FX</button></div>
       </div>
       <button type="button" class="glass-pill" data-close-drawer>Done</button>
     </div>
@@ -1352,7 +1352,7 @@
     <div class="drawer-head">
       <div>
         <h2>Capture &amp; Vault</h2>
-        <div style="display:flex;gap:5px;margin-top:6px;"><button type="button" class="ctrl-btn" style="min-height:26px;padding:2px 9px;font-size:10px;" onclick="window._vvOpenDrawer('drawer-rec')">Rec Studio</button><button type="button" class="ctrl-btn active" style="min-height:26px;padding:2px 9px;font-size:10px;">Sample Vault</button></div>
+        <div style="display:flex;gap:5px;margin-top:6px;"><button type="button" class="ctrl-btn" style="min-height:26px;padding:2px 9px;font-size:10px;" data-vv-open-drawer="drawer-rec">Rec Studio</button><button type="button" class="ctrl-btn active" style="min-height:26px;padding:2px 9px;font-size:10px;">Sample Vault</button></div>
       </div>
       <button type="button" class="glass-pill" data-close-drawer>Done</button>
     </div>
@@ -1408,7 +1408,7 @@
     <div class="drawer-head">
       <div>
         <h2>Capture &amp; Vault</h2>
-        <div style="display:flex;gap:5px;margin-top:6px;"><button type="button" class="ctrl-btn active" style="min-height:26px;padding:2px 9px;font-size:10px;">Rec Studio</button><button type="button" class="ctrl-btn" style="min-height:26px;padding:2px 9px;font-size:10px;" onclick="window._vvOpenDrawer('drawer-samples')">Sample Vault</button></div>
+        <div style="display:flex;gap:5px;margin-top:6px;"><button type="button" class="ctrl-btn active" style="min-height:26px;padding:2px 9px;font-size:10px;">Rec Studio</button><button type="button" class="ctrl-btn" style="min-height:26px;padding:2px 9px;font-size:10px;" data-vv-open-drawer="drawer-samples">Sample Vault</button></div>
       </div>
       <button type="button" class="glass-pill" data-close-drawer>Done</button>
     </div>
@@ -1439,7 +1439,7 @@
     </div>
   </aside>
 
-  <script src="./priovex-core.js?v=0.09" data-pvx-app="velvet-voltage"></script>
+  <script src="./priovex-core.js?v=0.10" data-pvx-app="velvet-voltage"></script>
   <script>
     (function () {
       'use strict';
@@ -4299,6 +4299,7 @@
         $('btn-new-seed').addEventListener('click', () => generateHarmonicSeed(true, false));
         if ($('btn-mutate-lumavex')) $('btn-mutate-lumavex').addEventListener('click', () => mutateLumavexVisual(false));
         document.addEventListener('priovex:ready', () => { ensureLumavexSeed(); });
+        document.addEventListener('click', (ev) => { const trig = ev.target.closest('[data-vv-open-drawer]'); if (trig && window._vvOpenDrawer) window._vvOpenDrawer(trig.getAttribute('data-vv-open-drawer')); });
         $('btn-tropical').addEventListener('click', () => toggleTropical());
         $('btn-trip').addEventListener('click', toggleTrip);
         $('btn-rec-top').addEventListener('click', () => openDrawer('drawer-rec'));

@@ -1,0 +1,3173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>V1 — PENDULUM WAVE: Phase-Shift Acoustic Sculpture</title>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & RESET (Zero Dependencies, Responsive 100dvh Mobile-First)
+       ========================================================================= */
+    :root {
+      --bg-void: #07060b;
+      --glass-bg: rgba(13, 14, 23, 0.74);
+      --glass-strong: rgba(10, 11, 19, 0.94);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --glass-highlight: rgba(255, 255, 255, 0.28);
+      --text-primary: #f6f7fb;
+      --text-secondary: rgba(226, 232, 245, 0.68);
+      --accent: #f59e0b;
+      --accent-glow: rgba(245, 158, 11, 0.48);
+      --radius-pill: 999px;
+      --radius-card: 20px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: var(--bg-void);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      overscroll-behavior: none;
+    }
+
+    /* Adaptive Light Theme (Ivory Daylight Palette) */
+    body.light-theme {
+      --glass-bg: rgba(252, 248, 240, 0.84);
+      --glass-strong: rgba(247, 242, 232, 0.96);
+      --glass-border: rgba(24, 24, 27, 0.15);
+      --glass-highlight: rgba(24, 24, 27, 0.30);
+      --text-primary: #18181b;
+      --text-secondary: rgba(24, 24, 27, 0.64);
+    }
+    body.light-theme .pill-btn.active,
+    body.light-theme .mode-btn.active,
+    body.light-theme .chip-btn.active {
+      background: rgba(24, 24, 27, 0.12);
+      color: #18181b;
+    }
+    body.light-theme .genre-ticks {
+      color: rgba(24, 24, 27, 0.46);
+    }
+    body.light-theme .genre-ticks span.active {
+      color: #18181b;
+    }
+    body.light-theme #buildBtn {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(236, 229, 215, 0.86));
+      color: #18181b;
+      border-color: rgba(24, 24, 27, 0.28);
+    }
+    body.light-theme input[type="range"] {
+      background: rgba(24, 24, 27, 0.18);
+    }
+    body.light-theme input[type="range"]::-webkit-slider-thumb {
+      background: #18181b;
+    }
+    body.light-theme input[type="range"]::-moz-range-thumb {
+      background: #18181b;
+    }
+    body.light-theme .inst-select {
+      background: rgba(24, 24, 27, 0.07);
+      color: #18181b;
+    }
+    body.light-theme .inst-select option {
+      background: #faf6ed;
+      color: #18181b;
+    }
+    body.light-theme #toast {
+      background: rgba(24, 24, 27, 0.94);
+      color: #faf6ed;
+    }
+
+    /* =========================================================================
+       2. FULLSCREEN INTERACTIVE 2D CANVAS (touch-action: none ONLY on canvas)
+       ========================================================================= */
+    #pendulumCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      z-index: 1;
+      cursor: grab;
+    }
+    #pendulumCanvas:active {
+      cursor: grabbing;
+    }
+
+    /* =========================================================================
+       3. TRANSLUCENT "TAP TO ENTER" OVERLAY (Over Live 60fps Pendulum Wave)
+       ========================================================================= */
+    #entryOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, rgba(6, 7, 14, 0.18) 0%, rgba(4, 5, 10, 0.72) 100%);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      cursor: pointer;
+      padding: 20px;
+      pointer-events: auto;
+    }
+
+    .entry-card {
+      width: 100%;
+      max-width: 390px;
+      padding: 28px 24px 24px;
+      border-radius: 28px;
+      background: rgba(12, 14, 24, 0.70);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), 0 0 42px var(--accent-glow);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .entry-emblem {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.02) 72%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 36px var(--accent-glow);
+      animation: swingEmblem 3.0s ease-in-out infinite;
+    }
+    @keyframes swingEmblem {
+      0%, 100% { transform: rotate(-6deg); }
+      50% { transform: rotate(6deg); }
+    }
+
+    .entry-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .entry-title {
+      font-size: clamp(1.38rem, 5.5vw, 1.95rem);
+      font-weight: 300;
+      letter-spacing: 0.22em;
+      text-indent: 0.22em;
+      color: #ffffff;
+    }
+
+    .entry-sub {
+      font-size: 0.83rem;
+      color: rgba(235, 240, 255, 0.82);
+      line-height: 1.5;
+    }
+
+    #enterBtn {
+      margin-top: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.48);
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.80rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      padding: 14px 34px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      box-shadow: 0 0 28px var(--accent-glow);
+      transition: transform 0.15s ease, background 0.2s ease;
+      pointer-events: auto;
+    }
+    #enterBtn:hover {
+      background: rgba(255, 255, 255, 0.26);
+      transform: scale(1.03);
+    }
+    #enterBtn:active {
+      transform: scale(0.97);
+    }
+
+    .entry-tips {
+      font-size: 0.69rem;
+      color: rgba(255, 255, 255, 0.56);
+      line-height: 1.45;
+    }
+
+    /* =========================================================================
+       4. HUD LAYER (z-index: 20, wrappers pointer-events: none, controls auto)
+       ========================================================================= */
+    #hud {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: max(10px, env(safe-area-inset-top)) 12px max(10px, env(safe-area-inset-bottom)) 12px;
+    }
+
+    .top-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      width: 100%;
+      pointer-events: none;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      pointer-events: none;
+    }
+
+    .brand-chip {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      cursor: pointer;
+      min-width: 0;
+    }
+    .beat-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+      flex-shrink: 0;
+      transition: transform 0.08s ease;
+    }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.12;
+      min-width: 0;
+    }
+    .brand-name {
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      white-space: nowrap;
+    }
+    .brand-meta {
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      pointer-events: none;
+      flex-shrink: 0;
+    }
+
+    /* Dedicated One-Tap B&W / COLOR Toggle Button */
+    .bw-color-btn {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--glass-highlight);
+      background: var(--glass-bg);
+      color: var(--text-primary);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      font-family: inherit;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .bw-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: conic-gradient(#f59e0b, #22d3ee, #10b981, #f43f5e, #f59e0b);
+      box-shadow: 0 0 8px var(--accent-glow);
+      flex-shrink: 0;
+    }
+    .bw-color-btn.is-bw .bw-swatch {
+      background: linear-gradient(90deg, #ffffff 50%, #111111 50%);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: none;
+    }
+
+    .icon-btn {
+      pointer-events: auto;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      color: var(--text-primary);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .icon-btn:hover, .icon-btn.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 14px var(--accent-glow);
+    }
+    .icon-btn svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Compact 5-Scheme Color Palette Chips (visible in COLOR mode) */
+    .palette-row {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      pointer-events: none;
+    }
+    .palette-row.hidden {
+      display: none;
+    }
+    .palette-strip {
+      pointer-events: auto;
+      display: flex;
+      gap: 5px;
+      padding: 4px 6px;
+      border-radius: var(--radius-pill);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .palette-strip::-webkit-scrollbar {
+      display: none;
+    }
+    .pill-btn {
+      pointer-events: auto;
+      flex-shrink: 0;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.63rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    .pill-btn.active {
+      background: rgba(255, 255, 255, 0.16);
+      color: var(--text-primary);
+      border-color: var(--accent);
+      box-shadow: 0 0 10px var(--accent-glow);
+    }
+
+    /* Live Bob Interaction Telemetry Pill */
+    #bobHint {
+      position: fixed;
+      top: calc(max(10px, env(safe-area-inset-top)) + 84px);
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 5px 13px;
+      border-radius: var(--radius-pill);
+      background: var(--glass-strong);
+      border: 1px solid var(--glass-highlight);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.05em;
+      color: var(--text-primary);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.18s ease;
+      white-space: nowrap;
+      z-index: 25;
+    }
+    #bobHint.visible {
+      opacity: 1;
+    }
+
+    /* =========================================================================
+       5. COMPACT BOTTOM PERFORMANCE BAR (Gravity Strip + Genre Morph + Modes + Drop)
+       ========================================================================= */
+    .bottom-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      pointer-events: none;
+    }
+
+    /* Compact Gravity / Phase Velocity Strip */
+    .gravity-strip {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 580px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    .grav-label {
+      font-family: var(--font-mono);
+      font-size: 0.60rem;
+      font-weight: 700;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .grav-val {
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      font-weight: 700;
+      color: var(--accent);
+      min-width: 38px;
+      text-align: right;
+    }
+    .sync-mini-btn {
+      pointer-events: auto;
+      border: 1px solid var(--glass-highlight);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.60rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+    .sync-mini-btn:active {
+      transform: scale(0.95);
+    }
+
+    .perf-dock {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 580px;
+      padding: 10px 12px 11px;
+      border-radius: var(--radius-card);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.36);
+    }
+
+    .genre-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .control-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.61rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+    .control-val {
+      font-family: var(--font-mono);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .genre-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.57rem;
+      color: rgba(255, 255, 255, 0.44);
+    }
+    .genre-ticks span.active {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    input[type="range"] {
+      pointer-events: auto;
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.16);
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 10px var(--accent-glow);
+      cursor: pointer;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 10px var(--accent-glow);
+      cursor: pointer;
+    }
+
+    .perf-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mode-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--glass-border);
+    }
+    .mode-btn {
+      pointer-events: auto;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      padding: 7px 11px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .mode-btn.active {
+      background: rgba(255, 255, 255, 0.16);
+      color: var(--text-primary);
+      border-color: var(--accent);
+      box-shadow: 0 0 10px var(--accent-glow);
+    }
+
+    #buildBtn {
+      pointer-events: auto;
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--glass-highlight);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 10px 14px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      touch-action: none;
+      text-align: center;
+      white-space: nowrap;
+      transition: transform 0.12s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    #buildBtn.building {
+      transform: scale(0.97);
+      border-color: var(--accent);
+      box-shadow: 0 0 24px var(--accent-glow);
+    }
+    #buildFill {
+      position: absolute;
+      inset: 0;
+      width: 0%;
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.36), rgba(244, 63, 94, 0.56));
+      pointer-events: none;
+    }
+    #buildBtn span {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* =========================================================================
+       6. SLIDE-OUT EQ & SYNTH STUDIO DRAWER (z-index: 40)
+       ========================================================================= */
+    #drawerBackdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 35;
+      background: rgba(4, 5, 10, 0.45);
+      display: none;
+      pointer-events: auto;
+    }
+    #drawerBackdrop.open {
+      display: block;
+    }
+
+    #studioDrawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(376px, 92vw);
+      z-index: 40;
+      background: var(--glass-strong);
+      border-left: 1px solid var(--glass-highlight);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      padding: max(16px, env(safe-area-inset-top)) 16px max(22px, env(safe-area-inset-bottom)) 16px;
+      overflow-y: auto;
+      scrollbar-width: none;
+      transform: translateX(104%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: auto;
+      box-shadow: -16px 0 48px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    #studioDrawer.open {
+      transform: translateX(0);
+    }
+    #studioDrawer::-webkit-scrollbar {
+      display: none;
+    }
+
+    .drawer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .drawer-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .drawer-sec {
+      padding-top: 10px;
+      border-top: 1px solid var(--glass-border);
+    }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 7px;
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+    .sec-val {
+      font-family: var(--font-mono);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .tempo-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .mini-btn {
+      pointer-events: auto;
+      border: 1px solid var(--glass-highlight);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    .mini-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      box-shadow: 0 0 10px var(--accent-glow);
+    }
+
+    /* 5-Band Graphic Equalizer */
+    .chip-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .chip-btn {
+      pointer-events: auto;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.65rem;
+      font-weight: 600;
+      padding: 7px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.18s ease;
+    }
+    .chip-btn.active {
+      background: rgba(255, 255, 255, 0.16);
+      color: var(--text-primary);
+      border-color: var(--accent);
+      box-shadow: 0 0 10px var(--accent-glow);
+    }
+
+    .eq-sliders {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      padding: 10px 4px 8px;
+      margin-top: 8px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--glass-border);
+    }
+    .eq-band {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .eq-db {
+      font-family: var(--font-mono);
+      font-size: 0.60rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .eq-vwrap {
+      height: 76px;
+      width: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .eq-vslider {
+      width: 72px !important;
+      height: 5px !important;
+      transform: rotate(-90deg);
+    }
+    .eq-hz {
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      color: var(--text-secondary);
+    }
+
+    /* Multi-Engine Synth Bank */
+    .inst-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .inst-slot {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .inst-slot label {
+      font-size: 0.59rem;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+    .inst-select {
+      pointer-events: auto;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-primary);
+      border: 1px solid var(--glass-border);
+      border-radius: 10px;
+      padding: 8px 9px;
+      font-family: inherit;
+      font-size: 0.71rem;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+    .inst-select option {
+      background: #0d101b;
+      color: #f6f7fb;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    /* =========================================================================
+       7. BLIND MODE PURE OLED BLACK OVERLAY & TOAST
+       ========================================================================= */
+    #blindOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: #000000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      pointer-events: auto;
+    }
+    #blindOverlay.active {
+      display: flex;
+    }
+    .blind-whisper {
+      font-size: 0.74rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.24);
+      text-align: center;
+      padding: 24px;
+      line-height: 1.9;
+      animation: breathe 4.6s ease-in-out infinite;
+    }
+    @keyframes breathe {
+      0%, 100% { opacity: 0.28; }
+      50% { opacity: 0.90; }
+    }
+
+    #toast {
+      position: fixed;
+      top: calc(max(10px, env(safe-area-inset-top)) + 52px);
+      left: 50%;
+      transform: translate(-50%, -8px);
+      background: rgba(12, 14, 24, 0.94);
+      border: 1px solid var(--accent);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      z-index: 110;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      white-space: nowrap;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (max-width: 460px) {
+      .eq-label-text { display: none; }
+      .mode-btn { padding: 7px 8px; font-size: 0.61rem; }
+      #buildBtn { font-size: 0.61rem; padding: 9px 10px; letter-spacing: 0.08em; }
+      .brand-meta { font-size: 0.54rem; }
+      .grav-label { font-size: 0.56rem; }
+    }
+  
+    .top-bar, header { top: 44px !important; } #entryOverlay { top: 42px !important; } #studioDrawer { top: 44px !important; }
+    @media (max-width: 680px) { .top-bar, header { top: 40px !important; } #entryOverlay { top: 38px !important; } }
+  </style>
+  <link rel="icon" type="image/png" href="./favicon.png" />
+</head>
+<body>
+
+<style>
+  #pvxUnifiedBar {
+    position: fixed; top: 0; left: 0; right: 0; height: 42px; z-index: 99985;
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    padding: 0 10px; padding-top: env(safe-area-inset-top, 0px);
+    background: rgba(5, 8, 17, 0.95); border-bottom: 1px solid rgba(56, 189, 248, 0.24);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  #pvxUnifiedBar .ub-l { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  #pvxUnifiedBar .ub-l a { display: inline-flex; align-items: center; text-decoration: none; }
+  #pvxUnifiedBar .ub-l img { height: 21px; width: auto; display: block; }
+  #pvxUnifiedBar .ub-title { font-family: ui-monospace, monospace; font-size: 11px; font-weight: 800; letter-spacing: 0.12em; color: #38bdf8; }
+  #pvxUnifiedBar .ub-r { display: flex; align-items: center; gap: 5px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  #pvxUnifiedBar .ub-r::-webkit-scrollbar { display: none; }
+  #pvxUnifiedBar .ub-r > * { flex-shrink: 0; }
+  #pvxUnifiedBar .ub-btn {
+    appearance: none; border: 1px solid rgba(56, 189, 248, 0.34); background: rgba(11, 20, 38, 0.94);
+    color: #e2f3ff; font-size: 10.5px; font-weight: 700; height: 26px; padding: 0 9px; border-radius: 999px;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+  }
+  #pvxUnifiedBar .ub-btn.on { background: rgba(56, 189, 248, 0.22); border-color: #38bdf8; color: #fff; }
+  #pvxUnifiedBar .ub-btn.exit { border-color: rgba(251, 113, 133, 0.55); background: rgba(88, 16, 34, 0.85); color: #ffe4e6; }
+  #pvxUnifiedBar .ub-btn.exit:hover { background: #e11d48; color: #fff; }
+  @media (max-width: 680px) {
+    #pvxUnifiedBar { height: 38px; padding: 0 7px; }
+    #pvxUnifiedBar .ub-title, #pvxUnifiedBar .ub-hide-sm { display: none !important; }
+    #pvxUnifiedBar .ub-btn { height: 25px; padding: 0 7px; font-size: 10px; }
+  }
+</style>
+<div id="pvxUnifiedBar" role="navigation" aria-label="PRIOVEX App Bar">
+  <div class="ub-l">
+    <a href="./index.html" target="_top" title="PRIOVEX | LABS Home"><img data-pvx-logo="wide" src="./priovex-logo-wide.webp" alt="PRIOVEX | LABS" /></a>
+    <span class="ub-title">PENDULUM WAVE</span>
+    <span class="vexora-badge-pill ub-hide-sm" data-vexora-info role="button" tabindex="0" style="padding:2px 5px 2px 8px;font-size:9.5px;"><span class="vx-name">VEXORA&trade;</span><span class="vexora-q-btn" style="width:15px;height:15px;font-size:9.5px;">?</span></span>
+    <span class="lumavex-badge-pill ub-hide-sm" data-lumavex-info role="button" tabindex="0" style="padding:2px 5px 2px 8px;font-size:9.5px;"><span class="lx-name">LUMAVEX&trade;</span><span class="lumavex-q-btn" style="width:15px;height:15px;font-size:9.5px;">?</span></span>
+  </div>
+  <div class="ub-r">
+    <button type="button" id="pvxQuickAudioBtn" class="ub-btn" aria-pressed="false">Audio: OFF</button>
+    <span id="priovexLangSlot"></span>
+    <button type="button" id="pvxUbGuideBtn" class="ub-btn" title="Quick Guide">? Guide</button>
+    <button type="button" class="ub-btn" data-pvx-fullscreen title="Toggle Fullscreen">&#x26F6; Full</button>
+    <button type="button" class="ub-btn exit" data-pvx-exit="./playground.html" title="Exit to Playground">&#10005; Exit</button>
+  </div>
+</div>
+
+
+  <!-- 1. Pure 2D Canvas Rendering the 12-Pendulum Phase-Shift Acoustic Sculpture -->
+  <canvas id="pendulumCanvas"></canvas>
+
+  <!-- 2. Translucent Glass "TAP TO ENTER" Overlay over Live 60fps Pendulum Wave -->
+  <div id="entryOverlay" role="button" tabindex="0" aria-label="Tap to enter V1 PENDULUM WAVE">
+    <div class="entry-card">
+      <div class="entry-emblem">
+        <svg width="54" height="54" viewBox="0 0 60 60" fill="none" stroke="#ffffff">
+          <line x1="12" y1="8" x2="48" y2="8" stroke-width="1.6" opacity="0.65"></line>
+          <line x1="30" y1="8" x2="30" y2="54" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="2 3" opacity="0.7"></line>
+          <line x1="30" y1="8" x2="18" y2="30" stroke-width="1.2" opacity="0.7"></line>
+          <line x1="30" y1="8" x2="41" y2="41" stroke-width="1.2" opacity="0.85"></line>
+          <line x1="30" y1="8" x2="22" y2="50" stroke-width="1.2" opacity="0.9"></line>
+          <circle cx="18" cy="30" r="3.5" fill="#fde047" stroke="none"></circle>
+          <circle cx="41" cy="41" r="4.2" fill="#f59e0b" stroke="none"></circle>
+          <circle cx="22" cy="50" r="4.8" fill="#ffffff" stroke="none"></circle>
+        </svg>
+      </div>
+      <div class="entry-kicker">V1 · PHASE-SHIFT ACOUSTIC SCULPTURE</div>
+      <h1 class="entry-title">PENDULUM WAVE</h1>
+      <p class="entry-sub">Twelve harmonic pendulums drifting into sine waves, double helices, and standing waves. Pull any bob to sculpt energy, tap to mute, or swipe across the field to launch a cascading wave.</p>
+      <button id="enterBtn" type="button">TAP TO ENTER</button>
+      <div class="entry-tips">Wide-stereo Web Audio · 74 BPM Downtempo · Headphones recommended</div>
+    </div>
+  </div>
+
+  <!-- 3. Sleek Mobile-First Glassmorphism HUD -->
+  <div id="hud">
+    <div class="top-stack">
+      <div class="top-bar">
+        <div class="brand-chip" id="brandChip" title="Tap to open BPM &amp; EQ Studio">
+          <div class="beat-dot" id="beatDot"></div>
+          <div class="brand-text">
+            <span class="brand-name">V1 PENDULUM WAVE</span>
+            <span class="brand-meta" id="statusMeta">74 BPM · DOWNTEMPO · C MIN PENT</span>
+          </div>
+        </div>
+
+        <div class="top-actions">
+          <!-- Dedicated One-Tap B&W / COLOR Toggle -->
+          <button type="button" class="bw-color-btn" id="bwColorToggleBtn" aria-label="Toggle B&W and Color Mode">
+            <span class="bw-swatch"></span>
+            <span id="bwColorLabel">COLOR</span>
+          </button>
+
+          <!-- EQ & SYNTH Slide-Out Studio Drawer Toggle -->
+          <button type="button" class="icon-btn" id="studioToggleBtn" aria-label="Open EQ and Synth Studio">
+            <svg viewBox="0 0 24 24">
+              <line x1="4" y1="21" x2="4" y2="14"></line>
+              <line x1="4" y1="10" x2="4" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12" y2="3"></line>
+              <line x1="20" y1="21" x2="20" y2="16"></line>
+              <line x1="20" y1="12" x2="20" y2="3"></line>
+              <line x1="2" y1="14" x2="6" y2="14"></line>
+              <line x1="10" y1="8" x2="14" y2="8"></line>
+              <line x1="18" y1="16" x2="22" y2="16"></line>
+            </svg>
+            <span class="eq-label-text">EQ &amp; SYNTH</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Compact 5-Scheme Color Palette Chips (shown in COLOR mode) -->
+      <div class="palette-row" id="paletteRow">
+        <div class="palette-strip" id="paletteStrip">
+          <button type="button" class="pill-btn active" data-palette="0">Sunset Amber</button>
+          <button type="button" class="pill-btn" data-palette="1">Bioluminescent Cyan</button>
+          <button type="button" class="pill-btn" data-palette="2">Emerald Aurora</button>
+          <button type="button" class="pill-btn" data-palette="3">Crimson Silk</button>
+          <button type="button" class="pill-btn" data-palette="4">Ivory Daylight</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Compact Bottom Control Bar -->
+    <div class="bottom-wrap">
+      <!-- Subtle Gravity / Phase Velocity Strip -->
+      <div class="gravity-strip">
+        <span class="grav-label">Gravity</span>
+        <input type="range" id="gravitySlider" min="0.35" max="2.20" step="0.01" value="1.00" aria-label="Gravity Phase Velocity">
+        <span class="grav-val" id="gravityVal">1.00×</span>
+        <button type="button" class="sync-mini-btn" id="syncWaveBtn" title="Align all 12 pendulums into a cascading wave">Wave</button>
+      </div>
+
+      <div class="perf-dock">
+        <!-- Continuous Genre / Feel Morph Slider -->
+        <div class="genre-group">
+          <div class="control-head">
+            <span>Genre / Feel Morph</span>
+            <span class="control-val" id="genreLabel">Downtempo · 74 BPM</span>
+          </div>
+          <input type="range" id="genreSlider" min="0" max="4" step="0.01" value="0" aria-label="Genre Feel Morph">
+          <div class="genre-ticks" id="genreTicks">
+            <span class="active">Downtempo</span>
+            <span>Deep Dub</span>
+            <span>Deep House</span>
+            <span>Minimal</span>
+            <span>Liquid DnB</span>
+          </div>
+        </div>
+
+        <!-- Mode Buttons (PLAY, DRIFT, BLIND) + Press-and-Hold BUILD / DROP -->
+        <div class="perf-row">
+          <div class="mode-group" role="tablist" aria-label="Experience Modes">
+            <button type="button" class="mode-btn active" data-mode="play">Play</button>
+            <button type="button" class="mode-btn" data-mode="drift">Drift</button>
+            <button type="button" class="mode-btn" data-mode="blind">Blind</button>
+          </div>
+
+          <button type="button" id="buildBtn">
+            <div id="buildFill"></div>
+            <span id="buildBtnText">HOLD BUILD / DROP</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Live Pendulum Telemetry Pill -->
+  <div id="bobHint">PENDULUM 05 · G4 · AMP 78% · PAN 32% R</div>
+
+  <!-- 5. Slide-Out EQ & SYNTH Studio Drawer -->
+  <div id="drawerBackdrop"></div>
+  <aside id="studioDrawer" role="region" aria-label="EQ and Synth Studio">
+    <div class="drawer-top">
+      <span class="drawer-title">EQ &amp; SYNTH STUDIO</span>
+      <button type="button" class="mini-btn" id="closeDrawerBtn">Done ✕</button>
+    </div>
+
+    <!-- Manual 50–176 BPM Slider + Auto Button -->
+    <div>
+      <div class="sec-head">
+        <span>Master Tempo (50–176 BPM)</span>
+        <span class="sec-val" id="bpmOverrideLabel">AUTO (74)</span>
+      </div>
+      <div class="tempo-row">
+        <input type="range" id="bpmSlider" min="50" max="176" step="1" value="74" aria-label="Manual BPM Slider">
+        <button type="button" class="mini-btn active" id="bpmAutoBtn">Auto</button>
+      </div>
+    </div>
+
+    <!-- Real-Time 5-Band Graphic Equalizer -->
+    <div class="drawer-sec">
+      <div class="sec-head">
+        <span>5-Band Graphic EQ</span>
+        <span class="sec-val" id="eqPresetLabel">FLAT</span>
+      </div>
+      <div class="chip-grid" id="eqPresetGrid">
+        <button type="button" class="chip-btn active" data-eq="flat">Flat</button>
+        <button type="button" class="chip-btn" data-eq="warmsub">Warm Sub</button>
+        <button type="button" class="chip-btn" data-eq="downtempo">Downtempo</button>
+        <button type="button" class="chip-btn" data-eq="crispair">Crisp Air</button>
+        <button type="button" class="chip-btn" data-eq="clubpunch">Club Punch</button>
+        <button type="button" class="chip-btn" id="unmuteAllBtn">Unmute All</button>
+      </div>
+
+      <div class="eq-sliders">
+        <div class="eq-band">
+          <span class="eq-db" id="eqDb0">0</span>
+          <div class="eq-vwrap"><input type="range" class="eq-vslider" data-band="0" min="-12" max="12" step="0.5" value="0" aria-label="60Hz"></div>
+          <span class="eq-hz">60Hz</span>
+        </div>
+        <div class="eq-band">
+          <span class="eq-db" id="eqDb1">0</span>
+          <div class="eq-vwrap"><input type="range" class="eq-vslider" data-band="1" min="-12" max="12" step="0.5" value="0" aria-label="250Hz"></div>
+          <span class="eq-hz">250Hz</span>
+        </div>
+        <div class="eq-band">
+          <span class="eq-db" id="eqDb2">0</span>
+          <div class="eq-vwrap"><input type="range" class="eq-vslider" data-band="2" min="-12" max="12" step="0.5" value="0" aria-label="1kHz"></div>
+          <span class="eq-hz">1kHz</span>
+        </div>
+        <div class="eq-band">
+          <span class="eq-db" id="eqDb3">0</span>
+          <div class="eq-vwrap"><input type="range" class="eq-vslider" data-band="3" min="-12" max="12" step="0.5" value="0" aria-label="4kHz"></div>
+          <span class="eq-hz">4kHz</span>
+        </div>
+        <div class="eq-band">
+          <span class="eq-db" id="eqDb4">0</span>
+          <div class="eq-vwrap"><input type="range" class="eq-vslider" data-band="4" min="-12" max="12" step="0.5" value="0" aria-label="12kHz"></div>
+          <span class="eq-hz">12kHz</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Multi-Engine Synth Bank, Musical Scale & Root + Mutate DNA -->
+    <div class="drawer-sec">
+      <div class="sec-head">
+        <span>Multi-Engine Synth Bank</span>
+        <button type="button" class="mini-btn active" id="mutateBtn">Mutate DNA</button>
+      </div>
+      <div class="inst-grid">
+        <div class="inst-slot">
+          <label for="selPendulum">Pendulum Voice</label>
+          <select id="selPendulum" class="inst-select">
+            <option value="rhodes">Warm Rhodes</option>
+            <option value="marimba">Crystal Marimba</option>
+            <option value="glass">Bowed Glass</option>
+            <option value="pluck">Analog Pluck</option>
+          </select>
+        </div>
+        <div class="inst-slot">
+          <label for="selSub">Sub / Bass</label>
+          <select id="selSub" class="inst-select">
+            <option value="sine">Deep Sine</option>
+            <option value="moog">Warm Moog</option>
+            <option value="reese">Dub Reese</option>
+            <option value="upright">Muted Upright</option>
+          </select>
+        </div>
+        <div class="inst-slot">
+          <label for="selPerc">Perc / Groove</label>
+          <select id="selPerc" class="inst-select">
+            <option value="analog">Dry Analog Minimal</option>
+            <option value="lofi">Lo-Fi Vinyl</option>
+            <option value="shakers">Organic Shakers</option>
+            <option value="glitch">Micro Glitch</option>
+          </select>
+        </div>
+        <div class="inst-slot">
+          <label for="selScale">Musical Scale</label>
+          <select id="selScale" class="inst-select">
+            <option value="min_pent">Minor Pentatonic</option>
+            <option value="dorian">Dorian</option>
+            <option value="lydian">Lydian</option>
+            <option value="phrygian">Phrygian</option>
+            <option value="hirajoshi">Hirajoshi</option>
+          </select>
+        </div>
+        <div class="inst-slot">
+          <label for="selRoot">Root Note</label>
+          <select id="selRoot" class="inst-select">
+            <option value="45">A (Deep)</option>
+            <option value="48" selected>C (Warm)</option>
+            <option value="50">D (Open)</option>
+            <option value="52">E (Lush)</option>
+            <option value="53">F (Sub)</option>
+            <option value="55">G (Bright)</option>
+          </select>
+        </div>
+        <div class="inst-slot">
+          <label for="selTriggerMode">Trigger Points</label>
+          <select id="selTriggerMode" class="inst-select">
+            <option value="meridian">Center Meridian + Soft Apex</option>
+            <option value="center_only">Center Meridian Only</option>
+            <option value="both_strong">Center &amp; Full Apex</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase Pattern Presets -->
+    <div class="drawer-sec">
+      <div class="sec-head">
+        <span>Phase Formations</span>
+        <span class="sec-val" id="dnaTag">PW-0000</span>
+      </div>
+      <div class="action-grid">
+        <button type="button" class="mini-btn" id="presetUnisonBtn">Unison Sync</button>
+        <button type="button" class="mini-btn" id="presetHelixBtn">Double Helix</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 6. Blind Mode Pure OLED Black Screen Deep Listening Overlay -->
+  <div id="blindOverlay" role="button" tabindex="0" aria-label="Tap anywhere to wake visuals">
+    <div class="blind-whisper">BLIND MODE · PURE STEREO PENDULUM AUDIO<br>Tap anywhere to wake visuals</div>
+  </div>
+
+  <!-- 7. Non-Intrusive Toast Notification (Zero alert/confirm) -->
+  <div id="toast"></div>
+
+  <script src="./priovex-core.js?v=0.10" data-pvx-app="pg-pendulum-wave"></script>
+  <script>
+    /**
+     * =========================================================================
+     * V1 — PENDULUM WAVE: PHASE-SHIFT ACOUSTIC SCULPTURE
+     * 100% Self-Contained, Zero-Dependency Pure 2D Canvas + Native Web Audio
+     * =========================================================================
+     */
+    (function () {
+      'use strict';
+
+      /* -----------------------------------------------------------------------
+         A. SCALES, GENRES & COLOR PALETTES
+         ----------------------------------------------------------------------- */
+      const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+      function midiToFreq(m) {
+        return 440 * Math.pow(2, (m - 69) / 12);
+      }
+      function midiToName(m) {
+        const r = Math.round(m);
+        return NOTE_NAMES[((r % 12) + 12) % 12] + (Math.floor(r / 12) - 1);
+      }
+
+      const SCALES = {
+        min_pent:  { name: 'Minor Pentatonic', short: 'MIN PENT',  intervals: [0, 3, 5, 7, 10] },
+        dorian:    { name: 'Dorian',           short: 'DORIAN',    intervals: [0, 2, 3, 5, 7, 9, 10] },
+        lydian:    { name: 'Lydian',           short: 'LYDIAN',    intervals: [0, 2, 4, 6, 7, 9, 11] },
+        phrygian:  { name: 'Phrygian',         short: 'PHRYGIAN',  intervals: [0, 1, 3, 5, 7, 8, 10] },
+        hirajoshi: { name: 'Hirajoshi',        short: 'HIRAJOSHI', intervals: [0, 2, 3, 7, 8] }
+      };
+
+      const ROOTS = [45, 48, 50, 52, 53, 55];
+
+      // 5 Continuous Genre / Feel Anchors (Downtempo 74 BPM default)
+      const GENRES = [
+        { name: 'Downtempo',  bpm: 74,  kickDecay: 0.35, kickPitch: 100, bassCut: 290, swing: 0.16, delayFb: 0.36, delayMix: 0.28, revMix: 0.44, fourFloor: 0.0, dnb: 0.0 },
+        { name: 'Deep Dub',   bpm: 68,  kickDecay: 0.38, kickPitch: 94,  bassCut: 250, swing: 0.12, delayFb: 0.62, delayMix: 0.48, revMix: 0.52, fourFloor: 0.0, dnb: 0.0 },
+        { name: 'Deep House', bpm: 120, kickDecay: 0.24, kickPitch: 132, bassCut: 440, swing: 0.14, delayFb: 0.30, delayMix: 0.24, revMix: 0.32, fourFloor: 1.0, dnb: 0.0 },
+        { name: 'Minimal',    bpm: 128, kickDecay: 0.19, kickPitch: 152, bassCut: 540, swing: 0.04, delayFb: 0.26, delayMix: 0.22, revMix: 0.28, fourFloor: 1.0, dnb: 0.0 },
+        { name: 'Liquid DnB', bpm: 172, kickDecay: 0.16, kickPitch: 164, bassCut: 680, swing: 0.04, delayFb: 0.32, delayMix: 0.26, revMix: 0.42, fourFloor: 0.0, dnb: 1.0 }
+      ];
+
+      // Dedicated Crisp Monochrome Minimal B&W Theme
+      const BW_THEME = {
+        name: 'Monochrome Minimal',
+        isLight: false,
+        bgTop: '#101014',
+        bgBot: '#020203',
+        accent: '#ffffff',
+        accentGlow: 'rgba(255, 255, 255, 0.40)',
+        meridian: '#ffffff',
+        rail: 'rgba(255, 255, 255, 0.26)',
+        rod: 'rgba(255, 255, 255, 0.16)',
+        waveSpine: 'rgba(255, 255, 255, 0.34)',
+        bobColors: [
+          '#ffffff', '#e4e4e7', '#d4d4d8', '#f4f4f5', '#a1a1aa', '#ffffff',
+          '#e4e4e7', '#d4d4d8', '#f4f4f5', '#a1a1aa', '#e4e4e7', '#ffffff'
+        ],
+        textDim: 'rgba(255, 255, 255, 0.45)'
+      };
+
+      // 5 Curated Color Palettes (including Ivory Daylight true light-mode theme)
+      const COLOR_PALETTES = [
+        {
+          name: 'Sunset Amber',
+          isLight: false,
+          bgTop: '#241126',
+          bgBot: '#09040b',
+          accent: '#f59e0b',
+          accentGlow: 'rgba(245, 158, 11, 0.50)',
+          meridian: '#fde68a',
+          rail: 'rgba(251, 191, 36, 0.30)',
+          rod: 'rgba(253, 186, 116, 0.17)',
+          waveSpine: 'rgba(251, 191, 36, 0.40)',
+          bobColors: [
+            '#fde047', '#fcd34d', '#fbbf24', '#f59e0b', '#fb923c', '#f97316',
+            '#fb7185', '#f43f5e', '#ec4899', '#e879f9', '#c084fc', '#a855f7'
+          ],
+          textDim: 'rgba(253, 230, 138, 0.50)'
+        },
+        {
+          name: 'Bioluminescent Cyan',
+          isLight: false,
+          bgTop: '#041c29',
+          bgBot: '#01070d',
+          accent: '#22d3ee',
+          accentGlow: 'rgba(34, 211, 238, 0.50)',
+          meridian: '#a5f3fc',
+          rail: 'rgba(56, 189, 248, 0.28)',
+          rod: 'rgba(34, 211, 238, 0.16)',
+          waveSpine: 'rgba(45, 212, 191, 0.40)',
+          bobColors: [
+            '#cffafe', '#a5f3fc', '#67e8f9', '#22d3ee', '#38bdf8', '#0ea5e9',
+            '#2dd4bf', '#14b8a6', '#34d399', '#60a5fa', '#818cf8', '#a78bfa'
+          ],
+          textDim: 'rgba(165, 243, 252, 0.50)'
+        },
+        {
+          name: 'Emerald Aurora',
+          isLight: false,
+          bgTop: '#05241f',
+          bgBot: '#010a09',
+          accent: '#10b981',
+          accentGlow: 'rgba(16, 185, 129, 0.48)',
+          meridian: '#a7f3d0',
+          rail: 'rgba(52, 211, 153, 0.28)',
+          rod: 'rgba(110, 231, 183, 0.16)',
+          waveSpine: 'rgba(52, 211, 153, 0.42)',
+          bobColors: [
+            '#d1fae5', '#a7f3d0', '#6ee7b7', '#34d399', '#10b981', '#2dd4bf',
+            '#22d3ee', '#38bdf8', '#818cf8', '#a78bfa', '#c084fc', '#fde68a'
+          ],
+          textDim: 'rgba(167, 243, 208, 0.50)'
+        },
+        {
+          name: 'Crimson Silk',
+          isLight: false,
+          bgTop: '#260814',
+          bgBot: '#070104',
+          accent: '#f43f5e',
+          accentGlow: 'rgba(244, 63, 94, 0.50)',
+          meridian: '#fecdd3',
+          rail: 'rgba(244, 63, 94, 0.30)',
+          rod: 'rgba(251, 113, 133, 0.17)',
+          waveSpine: 'rgba(251, 113, 133, 0.40)',
+          bobColors: [
+            '#fef08a', '#fde68a', '#fda4af', '#fb7185', '#f43f5e', '#e11d48',
+            '#ec4899', '#d946ef', '#c026d3', '#a855f7', '#fb923c', '#f43f5e'
+          ],
+          textDim: 'rgba(254, 205, 211, 0.50)'
+        },
+        {
+          name: 'Ivory Daylight',
+          isLight: true,
+          bgTop: '#fdfaf2',
+          bgBot: '#e5ddd0',
+          accent: '#4f46e5',
+          accentGlow: 'rgba(79, 70, 229, 0.30)',
+          meridian: '#b45309',
+          rail: 'rgba(24, 24, 27, 0.24)',
+          rod: 'rgba(24, 24, 27, 0.14)',
+          waveSpine: 'rgba(79, 70, 229, 0.34)',
+          bobColors: [
+            '#be123c', '#e11d48', '#d97706', '#b45309', '#0f766e', '#0d9488',
+            '#0369a1', '#2563eb', '#4f46e5', '#6d28d9', '#7e22ce', '#9f1239'
+          ],
+          textDim: 'rgba(24, 24, 27, 0.56)'
+        }
+      ];
+
+      /* -----------------------------------------------------------------------
+         B. APPLICATION STATE & 12 HARMONIC PENDULUMS
+         ----------------------------------------------------------------------- */
+      const PENDULUM_COUNT = 12;
+
+      const state = {
+        audioStarted: false,
+        colorMode: true,          // Dedicated top-bar B&W / COLOR toggle
+        paletteIndex: (window.PRIOVEX_RNG ? window.PRIOVEX_RNG.pickIndex(5, 'pg_pw_pal') : 0),          // 0..4 curated palettes
+        mode: 'play',             // 'play' | 'drift' | 'blind'
+        genrePos: 0.0,            // 0..4 continuous morph (starts Downtempo 74 BPM)
+        manualBpm: null,          // null = Auto, else 50..176
+        gravity: 1.00,            // Phase velocity multiplier (0.35..2.20)
+        scaleKey: (window.PRIOVEX_RNG ? window.PRIOVEX_RNG.pickItem(['min_pent', 'dorian', 'lydian', 'maj_pent'], 'pg_pw_scale') : 'min_pent'),
+        rootMidi: (window.PRIOVEX_RNG ? window.PRIOVEX_RNG.pickItem([48, 50, 52, 55], 'pg_pw_root') : 48),             // C3
+        triggerMode: 'meridian',  // 'meridian' | 'center_only' | 'both_strong'
+        eqBands: [0, 0, 0, 0, 0],
+        engines: {
+          pendulum: 'rhodes',
+          sub: 'sine',
+          perc: 'analog'
+        },
+        dnaHex: ((window.PRIOVEX_RNG ? window.PRIOVEX_RNG.u32() : Math.floor(Math.random() * 0xFFFF)) & 0xFFFF).toString(16).toUpperCase().padStart(4, '0'),
+        stepCount: 0,
+        barCount: 0,
+        chordIdx: 0,
+        isBuilding: false,
+        buildTension: 0,
+        dropFlash: 0,
+        meridianPulse: 0,
+        kickPulse: 0,
+        driftTimer: 0,
+        time: 0
+      };
+
+      /**
+       * 12 Harmonic Pendulums:
+       * Index 0 (top, shortest, highest pitch, fastest frequency) -> Index 11 (bottom, longest, lowest pitch, slowest)
+       * Staggered harmonic ratios (N = 23 down to 12) create authentic pendulum wave phenomena:
+       * traveling sine waves -> double helices -> triple braids -> unison standing waves!
+       */
+      const pendulums = [];
+      for (let i = 0; i < PENDULUM_COUNT; i++) {
+        const harmonicCount = 23 - i; // 23..12 cycles per macro period
+        const ratio = harmonicCount / 16.0;
+        const initPhase = i * 0.24;   // Starts in an immediately mesmerizing traveling sine wave
+        pendulums.push({
+          idx: i,
+          ratio,
+          phase: initPhase,
+          amp: 0.72,                 // Swing amplitude [0..1]
+          targetAmp: 0.72,
+          prevSin: Math.sin(initPhase),
+          prevCos: Math.cos(initPhase),
+          x: 0, y: 0,                // Projected screen bob position
+          pivotX: 0, pivotY: 0,      // Suspension point on top bar
+          radius: 10,
+          muted: false,
+          energy: 0,
+          trail: [],
+          lastTrigMs: 0
+        });
+      }
+
+      // Luminous expanding shockwave rings & sparks
+      const shockwaves = [];
+      const sparks = [];
+
+      function getActiveTheme() {
+        return state.colorMode ? COLOR_PALETTES[state.paletteIndex] : BW_THEME;
+      }
+
+      function getMorphedGenre(pos) {
+        const c = Math.max(0, Math.min(GENRES.length - 1, pos));
+        const i = Math.floor(c);
+        const n = Math.min(GENRES.length - 1, i + 1);
+        const t = c - i;
+        const a = GENRES[i], b = GENRES[n];
+        const lerp = (x, y) => x + (y - x) * t;
+        const morphedBpm = lerp(a.bpm, b.bpm);
+        return {
+          label: t < 0.15 ? a.name : (t > 0.85 ? b.name : `${a.name} → ${b.name}`),
+          primaryIndex: Math.round(c),
+          bpm: state.manualBpm !== null ? state.manualBpm : morphedBpm,
+          morphedBpm,
+          kickDecay: lerp(a.kickDecay, b.kickDecay),
+          kickPitch: lerp(a.kickPitch, b.kickPitch),
+          bassCut: lerp(a.bassCut, b.bassCut),
+          swing: lerp(a.swing, b.swing),
+          delayFb: lerp(a.delayFb, b.delayFb),
+          delayMix: lerp(a.delayMix, b.delayMix),
+          revMix: lerp(a.revMix, b.revMix),
+          fourFloor: lerp(a.fourFloor, b.fourFloor),
+          dnb: lerp(a.dnb, b.dnb)
+        };
+      }
+
+      function scaleMidi(degree, octaveShift = 0) {
+        const sc = SCALES[state.scaleKey] || SCALES.min_pent;
+        const arr = sc.intervals;
+        const len = arr.length;
+        const wrapped = ((degree % len) + len) % len;
+        const oct = Math.floor(degree / len) + octaveShift;
+        return state.rootMidi + arr[wrapped] + oct * 12;
+      }
+
+      // Map pendulum index 0 (top/shortest) -> highest note, index 11 (bottom/longest) -> lowest note
+      function getPendulumMidi(idx) {
+        const degree = (PENDULUM_COUNT - 1) - idx; // 11 down to 0
+        return scaleMidi(degree, 0);
+      }
+
+      function spawnShockwave(x, y, color, strength = 1.0) {
+        shockwaves.push({
+          x, y,
+          r: 6,
+          maxR: 48 + strength * 42,
+          alpha: Math.min(1, 0.85 * strength),
+          color
+        });
+        if (shockwaves.length > 28) shockwaves.shift();
+
+        const count = Math.round(4 + strength * 4);
+        for (let k = 0; k < count; k++) {
+          const ang = Math.random() * Math.PI * 2;
+          const spd = 24 + Math.random() * 82;
+          sparks.push({
+            x, y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            life: 1.0,
+            size: 1.2 + Math.random() * 2.2,
+            color
+          });
+        }
+        if (sparks.length > 160) sparks.splice(0, sparks.length - 160);
+      }
+
+      /* -----------------------------------------------------------------------
+         C. NATIVE WEB AUDIO ENGINE (Wide Stereo, Reverb, Ping-Pong Delay, 5-Band EQ, Limiter)
+         ----------------------------------------------------------------------- */
+      const audio = {
+        ctx: null,
+        dryBus: null,
+        reverbSend: null,
+        reverbNode: null,
+        reverbReturn: null,
+        delaySend: null,
+        delayL: null,
+        delayR: null,
+        delayFbL: null,
+        delayFbR: null,
+        delayFilter: null,
+        delayReturn: null,
+        tensionHPF: null,
+        eqFilters: [],
+        compressor: null,
+        masterGain: null,
+        analyser: null,
+        noiseBuffer: null,
+        nextNoteTime: 0,
+        schedulerTimer: null,
+        fftData: new Uint8Array(128)
+      };
+
+      function stopAudioClean() {
+        try { if (audio.schedulerTimer) { clearInterval(audio.schedulerTimer); audio.schedulerTimer = null; } } catch {}
+        try { if (audio.ctx && audio.ctx.state !== 'closed') audio.ctx.close(); } catch {}
+        audio.ctx = null;
+        state.audioStarted = false;
+      }
+      window.addEventListener('pagehide', stopAudioClean);
+      window.addEventListener('beforeunload', stopAudioClean);
+      window.addEventListener('message', (e) => { if (e && e.data === 'pvx_stop_audio') stopAudioClean(); });
+
+      function createNoiseBuffer(ctx, dur = 2.0) {
+        const sr = ctx.sampleRate || 48000;
+        const len = Math.floor(sr * dur);
+        const buf = ctx.createBuffer(2, len, sr);
+        for (let c = 0; c < 2; c++) {
+          const d = buf.getChannelData(c);
+          for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+        }
+        return buf;
+      }
+
+      function createStereoImpulse(ctx, dur = 2.8, decay = 2.4) {
+        const sr = ctx.sampleRate || 48000;
+        const len = Math.floor(sr * dur);
+        const buf = ctx.createBuffer(2, len, sr);
+        for (let c = 0; c < 2; c++) {
+          const d = buf.getChannelData(c);
+          let lp = 0;
+          for (let i = 0; i < len; i++) {
+            const env = Math.pow(1 - i / len, decay);
+            const white = Math.random() * 2 - 1;
+            lp = lp * 0.72 + white * 0.28;
+            d[i] = lp * env * 0.65;
+          }
+        }
+        return buf;
+      }
+
+      function createSafePanner(panVal) {
+        const clamped = Math.max(-0.95, Math.min(0.95, panVal));
+        if (typeof audio.ctx.createStereoPanner === 'function') {
+          const p = audio.ctx.createStereoPanner();
+          p.pan.value = clamped;
+          return p;
+        }
+        try {
+          const p = audio.ctx.createPanner();
+          p.panningModel = 'equalpower';
+          if (p.positionX) {
+            p.positionX.value = clamped * 2.5;
+            p.positionZ.value = -1.2;
+          } else if (typeof p.setPosition === 'function') {
+            p.setPosition(clamped * 2.5, 0, -1.2);
+          }
+          return p;
+        } catch (e) {
+          return audio.ctx.createGain();
+        }
+      }
+
+      function initAudioEngine() {
+        try {
+          if (state.audioStarted && audio.ctx) {
+            if (audio.ctx.state === 'suspended') audio.ctx.resume().catch(() => {});
+            return true;
+          }
+
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) {
+            showToast('Web Audio unavailable — visual sculpture active');
+            return false;
+          }
+
+          audio.ctx = new AudioCtx({ latencyHint: 'interactive' });
+          if (audio.ctx.state === 'suspended') {
+            audio.ctx.resume().then(() => { if (audio.masterGain && !state.userMuted) audio.masterGain.gain.setTargetAtTime(0.78, audio.ctx.currentTime, 0.05); }).catch(() => {});
+          }
+
+          audio.dryBus = audio.ctx.createGain();
+          audio.dryBus.gain.value = 0.56;
+
+          audio.tensionHPF = audio.ctx.createBiquadFilter();
+          audio.tensionHPF.type = 'highpass';
+          audio.tensionHPF.frequency.value = 20;
+          audio.tensionHPF.Q.value = 0.9;
+
+          // Live 5-Band Graphic Equalizer (60Hz, 250Hz, 1kHz, 4kHz, 12kHz)
+          const eqSpecs = [
+            { type: 'lowshelf',  freq: 60,    q: 0.7 },
+            { type: 'peaking',   freq: 250,   q: 1.0 },
+            { type: 'peaking',   freq: 1000,  q: 1.0 },
+            { type: 'peaking',   freq: 4000,  q: 1.0 },
+            { type: 'highshelf', freq: 12000, q: 0.7 }
+          ];
+          audio.eqFilters = eqSpecs.map((spec, idx) => {
+            const f = audio.ctx.createBiquadFilter();
+            f.type = spec.type;
+            f.frequency.value = spec.freq;
+            f.Q.value = spec.q;
+            f.gain.value = state.eqBands[idx] || 0;
+            return f;
+          });
+
+          // Master DynamicsCompressorNode Limiter (Zero Clipping)
+          audio.compressor = audio.ctx.createDynamicsCompressor();
+          audio.compressor.threshold.value = -11;
+          audio.compressor.knee.value = 14;
+          audio.compressor.ratio.value = 5.5;
+          audio.compressor.attack.value = 0.003;
+          audio.compressor.release.value = 0.16;
+
+          audio.masterGain = audio.ctx.createGain();
+          audio.masterGain.gain.value = 0.78;
+
+          audio.analyser = audio.ctx.createAnalyser();
+          audio.analyser.fftSize = 256;
+          audio.analyser.smoothingTimeConstant = 0.82;
+          audio.fftData = new Uint8Array(audio.analyser.frequencyBinCount);
+
+          // Procedural Stereo Convolution Reverb
+          audio.reverbSend = audio.ctx.createGain();
+          audio.reverbSend.gain.value = 0.74;
+          audio.reverbReturn = audio.ctx.createGain();
+          audio.reverbReturn.gain.value = 0.44;
+          try {
+            audio.reverbNode = audio.ctx.createConvolver();
+            audio.reverbNode.buffer = createStereoImpulse(audio.ctx, 2.8, 2.4);
+            audio.reverbSend.connect(audio.reverbNode);
+            audio.reverbNode.connect(audio.reverbReturn);
+            audio.reverbReturn.connect(audio.tensionHPF);
+          } catch (e) {
+            audio.reverbNode = null;
+          }
+
+          // Stereo Ping-Pong Delay
+          audio.delaySend = audio.ctx.createGain();
+          audio.delaySend.gain.value = 0.56;
+          audio.delayL = audio.ctx.createDelay(2.0);
+          audio.delayR = audio.ctx.createDelay(2.0);
+          audio.delayFbL = audio.ctx.createGain();
+          audio.delayFbR = audio.ctx.createGain();
+          audio.delayFilter = audio.ctx.createBiquadFilter();
+          audio.delayFilter.type = 'lowpass';
+          audio.delayFilter.frequency.value = 2100;
+          audio.delayReturn = audio.ctx.createGain();
+          audio.delayReturn.gain.value = 0.28;
+
+          const merger = audio.ctx.createChannelMerger(2);
+          audio.delaySend.connect(audio.delayL);
+          audio.delayL.connect(audio.delayFilter);
+          audio.delayFilter.connect(audio.delayR);
+          audio.delayR.connect(audio.delayFbL);
+          audio.delayFbL.connect(audio.delayL);
+          audio.delayL.connect(audio.delayFbR);
+          audio.delayFbR.connect(audio.delayR);
+          audio.delayL.connect(merger, 0, 0);
+          audio.delayR.connect(merger, 0, 1);
+          merger.connect(audio.delayReturn);
+          audio.delayReturn.connect(audio.tensionHPF);
+
+          // Master Chain Connection
+          audio.dryBus.connect(audio.tensionHPF);
+          audio.tensionHPF.connect(audio.eqFilters[0]);
+          for (let i = 0; i < audio.eqFilters.length - 1; i++) {
+            audio.eqFilters[i].connect(audio.eqFilters[i + 1]);
+          }
+          audio.eqFilters[audio.eqFilters.length - 1].connect(audio.compressor);
+          audio.compressor.connect(audio.masterGain);
+          audio.masterGain.connect(audio.analyser);
+          audio.analyser.connect(audio.ctx.destination);
+
+          audio.noiseBuffer = createNoiseBuffer(audio.ctx, 2.0);
+          updateMasterFX();
+
+          // Start lookahead groove scheduler (Sub/Bass + Dry Punchy Perc Groove)
+          audio.nextNoteTime = audio.ctx.currentTime + 0.06;
+          if (audio.schedulerTimer) clearInterval(audio.schedulerTimer);
+          audio.schedulerTimer = setInterval(schedulerLoop, 25);
+
+          state.audioStarted = true;
+          return true;
+        } catch (err) {
+          console.error('Web Audio init fallback:', err);
+          showToast('Audio restricted — visual pendulum mode active');
+          return false;
+        }
+      }
+
+      function updateMasterFX() {
+        if (!audio.ctx || !audio.delayL) return;
+        try {
+          const now = audio.ctx.currentTime;
+          const g = getMorphedGenre(state.genrePos);
+          const beatSec = 60 / g.bpm;
+          audio.delayL.delayTime.setTargetAtTime(Math.max(0.08, Math.min(1.4, beatSec * 0.75)), now, 0.08);
+          audio.delayR.delayTime.setTargetAtTime(Math.max(0.10, Math.min(1.6, beatSec * 0.50)), now, 0.08);
+          audio.delayFbL.gain.setTargetAtTime(g.delayFb, now, 0.10);
+          audio.delayFbR.gain.setTargetAtTime(g.delayFb * 0.90, now, 0.10);
+          audio.delayReturn.gain.setTargetAtTime(g.delayMix, now, 0.10);
+          if (audio.reverbReturn) {
+            audio.reverbReturn.gain.setTargetAtTime(g.revMix, now, 0.10);
+          }
+        } catch (e) {}
+      }
+
+      function routeVoiceOutput(node, panVal, revAmt, delAmt) {
+        const panner = createSafePanner(panVal);
+        node.connect(panner);
+        panner.connect(audio.dryBus);
+        if (revAmt > 0.01 && audio.reverbSend) {
+          const rg = audio.ctx.createGain();
+          rg.gain.value = revAmt;
+          panner.connect(rg);
+          rg.connect(audio.reverbSend);
+        }
+        if (delAmt > 0.01 && audio.delaySend) {
+          const dg = audio.ctx.createGain();
+          dg.gain.value = delAmt;
+          panner.connect(dg);
+          dg.connect(audio.delaySend);
+        }
+      }
+
+      /* -----------------------------------------------------------------------
+         D. MULTI-ENGINE SYNTHESIS (Pendulum Voices, Sub/Bass, Dry Punchy Groove)
+         ----------------------------------------------------------------------- */
+      function triggerPendulumNote(p, isApex = false) {
+        if (p.muted) return;
+        const nowMs = performance.now();
+        if (nowMs - p.lastTrigMs < 65) return;
+        p.lastTrigMs = nowMs;
+
+        const theme = getActiveTheme();
+        const col = theme.bobColors[p.idx % theme.bobColors.length];
+        const strength = isApex ? 0.55 * p.amp : (0.55 + p.amp * 0.65);
+
+        p.energy = Math.min(1.5, p.energy + (isApex ? 0.65 : 1.05));
+        if (!isApex) {
+          state.meridianPulse = Math.min(1.4, state.meridianPulse + 0.32);
+        }
+        spawnShockwave(p.x, p.y, col, strength);
+
+        if (!state.audioStarted || !audio.ctx || audio.ctx.state !== 'running') return;
+        if (state.isBuilding && isApex) return;
+
+        try {
+          const now = audio.ctx.currentTime;
+          const baseMidi = getPendulumMidi(p.idx);
+          const midi = isApex ? baseMidi + 12 : baseMidi;
+          const freq = midiToFreq(midi + state.buildTension * 2.0);
+          const vel = Math.max(0.18, Math.min(1.0, (isApex ? 0.45 : 0.72) * (0.35 + p.amp * 0.75)));
+
+          // Spatial stereo pan tracks physical X position (at meridian, also subtly follows swing direction)
+          const normX = (p.x - CX) / Math.max(1, SWING_HALF_W);
+          const dirPan = Math.cos(p.phase) >= 0 ? 0.28 : -0.28;
+          const indexSpread = ((p.idx / (PENDULUM_COUNT - 1)) - 0.5) * 0.45;
+          const pan = isApex
+            ? Math.max(-0.92, Math.min(0.92, normX * 0.95))
+            : Math.max(-0.85, Math.min(0.85, normX * 0.65 + dirPan + indexSpread * 0.5));
+
+          const brightness = 0.45 + p.amp * 0.85;
+          const revSend = 0.30 + (1 - p.amp) * 0.35;
+          const delSend = 0.25 + p.amp * 0.35;
+          const voice = state.engines.pendulum;
+
+          if (voice === 'marimba') {
+            // Crystal Marimba: resonant woody fundamental + crisp 4th-harmonic bell transient
+            const osc = audio.ctx.createOscillator();
+            const ov = audio.ctx.createOscillator();
+            const ovG = audio.ctx.createGain();
+            const gain = audio.ctx.createGain();
+            osc.type = 'sine';
+            ov.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now);
+            ov.frequency.setValueAtTime(freq * 4.0, now);
+            ovG.gain.setValueAtTime(0.08 * vel * brightness, now);
+            ovG.gain.exponentialRampToValueAtTime(0.0008, now + 0.042);
+
+            const dur = isApex ? 0.42 : 0.68;
+            gain.gain.setValueAtTime(0.0008, now);
+            gain.gain.linearRampToValueAtTime(0.18 * vel, now + 0.004);
+            gain.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+
+            osc.connect(gain);
+            ov.connect(ovG);
+            ovG.connect(gain);
+            routeVoiceOutput(gain, pan, revSend, delSend);
+            osc.start(now);
+            ov.start(now);
+            osc.stop(now + dur + 0.04);
+            ov.stop(now + dur + 0.04);
+          } else if (voice === 'glass') {
+            // Bowed Glass: ethereal soft attack + detuned harmonic shimmer
+            const osc1 = audio.ctx.createOscillator();
+            const osc2 = audio.ctx.createOscillator();
+            const flt = audio.ctx.createBiquadFilter();
+            const gain = audio.ctx.createGain();
+            osc1.type = 'sine';
+            osc2.type = 'triangle';
+            osc1.frequency.setValueAtTime(freq * 0.997, now);
+            osc2.frequency.setValueAtTime(freq * 2.003, now);
+
+            const o2g = audio.ctx.createGain();
+            o2g.gain.value = 0.18 * brightness;
+
+            flt.type = 'lowpass';
+            flt.frequency.setValueAtTime(1400 + brightness * 2400, now);
+            flt.Q.value = 1.6;
+
+            const dur = isApex ? 1.05 : 1.55;
+            gain.gain.setValueAtTime(0.0008, now);
+            gain.gain.linearRampToValueAtTime(0.12 * vel, now + 0.09);
+            gain.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+
+            osc1.connect(flt);
+            osc2.connect(o2g);
+            o2g.connect(flt);
+            flt.connect(gain);
+            routeVoiceOutput(gain, pan, revSend * 1.25, delSend * 0.9);
+            osc1.start(now);
+            osc2.start(now);
+            osc1.stop(now + dur + 0.05);
+            osc2.stop(now + dur + 0.05);
+          } else if (voice === 'pluck') {
+            // Analog Pluck: warm detuned saw/triangle through snappy lowpass envelope
+            const osc1 = audio.ctx.createOscillator();
+            const osc2 = audio.ctx.createOscillator();
+            const flt = audio.ctx.createBiquadFilter();
+            const gain = audio.ctx.createGain();
+            osc1.type = 'sawtooth';
+            osc2.type = 'triangle';
+            osc1.frequency.setValueAtTime(freq * 0.996, now);
+            osc2.frequency.setValueAtTime(freq * 1.004, now);
+
+            flt.type = 'lowpass';
+            flt.frequency.setValueAtTime(Math.min(7200, freq * (4.0 + brightness * 5.0)), now);
+            flt.frequency.exponentialRampToValueAtTime(Math.max(240, freq * 1.3), now + 0.34);
+            flt.Q.value = 3.0;
+
+            const dur = isApex ? 0.38 : 0.62;
+            gain.gain.setValueAtTime(0.0008, now);
+            gain.gain.linearRampToValueAtTime(0.14 * vel, now + 0.007);
+            gain.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+
+            osc1.connect(flt);
+            osc2.connect(flt);
+            flt.connect(gain);
+            routeVoiceOutput(gain, pan, revSend, delSend);
+            osc1.start(now);
+            osc2.start(now);
+            osc1.stop(now + dur + 0.04);
+            osc2.stop(now + dur + 0.04);
+          } else {
+            // Warm Rhodes (Default): silky sine body + FM bell tine attack
+            const car = audio.ctx.createOscillator();
+            const mod = audio.ctx.createOscillator();
+            const mg = audio.ctx.createGain();
+            const flt = audio.ctx.createBiquadFilter();
+            const gain = audio.ctx.createGain();
+            car.type = 'sine';
+            mod.type = 'sine';
+            car.frequency.setValueAtTime(freq, now);
+            mod.frequency.setValueAtTime(freq * 2.0, now);
+            mg.gain.setValueAtTime(freq * (0.45 + brightness * 0.55), now);
+            mg.gain.exponentialRampToValueAtTime(0.8, now + 0.36);
+
+            flt.type = 'lowpass';
+            flt.frequency.setValueAtTime(2200 + brightness * 1600, now);
+            flt.frequency.exponentialRampToValueAtTime(620, now + 0.9);
+
+            const dur = isApex ? 0.72 : 1.15;
+            gain.gain.setValueAtTime(0.0008, now);
+            gain.gain.linearRampToValueAtTime(0.14 * vel, now + 0.010);
+            gain.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+
+            mod.connect(mg);
+            mg.connect(car.frequency);
+            car.connect(flt);
+            flt.connect(gain);
+            routeVoiceOutput(gain, pan, revSend, delSend);
+            car.start(now);
+            mod.start(now);
+            car.stop(now + dur + 0.05);
+            mod.stop(now + dur + 0.05);
+          }
+        } catch (e) {}
+      }
+
+      // --- 4 Sub / Bass Engines ---
+      function synthSub(time, midi, dur, g) {
+        const eng = state.engines.sub;
+        const freq = Math.max(34, midiToFreq(midi));
+        const osc1 = audio.ctx.createOscillator();
+        const osc2 = audio.ctx.createOscillator();
+        const flt = audio.ctx.createBiquadFilter();
+        const gain = audio.ctx.createGain();
+        flt.type = 'lowpass';
+
+        if (eng === 'moog') {
+          osc1.type = 'sawtooth';
+          osc2.type = 'triangle';
+          osc1.frequency.setValueAtTime(freq, time);
+          osc2.frequency.setValueAtTime(freq * 0.5, time);
+          flt.frequency.setValueAtTime(g.bassCut * 1.65, time);
+          flt.frequency.exponentialRampToValueAtTime(145, time + Math.min(dur, 0.42));
+          flt.Q.value = 3.5;
+        } else if (eng === 'reese') {
+          osc1.type = 'sawtooth';
+          osc2.type = 'sawtooth';
+          osc1.frequency.setValueAtTime(freq * 0.990, time);
+          osc2.frequency.setValueAtTime(freq * 1.010, time);
+          flt.frequency.setValueAtTime(g.bassCut * 1.25, time);
+          flt.frequency.exponentialRampToValueAtTime(130, time + dur);
+          flt.Q.value = 3.0;
+        } else if (eng === 'upright') {
+          osc1.type = 'triangle';
+          osc2.type = 'sine';
+          osc1.frequency.setValueAtTime(freq * 1.022, time);
+          osc1.frequency.exponentialRampToValueAtTime(freq, time + 0.028);
+          osc2.frequency.setValueAtTime(freq * 2.0, time);
+          flt.frequency.setValueAtTime(480, time);
+          flt.frequency.exponentialRampToValueAtTime(150, time + Math.min(dur, 0.50));
+          flt.Q.value = 1.3;
+        } else {
+          // Deep Sine
+          osc1.type = 'sine';
+          osc2.type = 'triangle';
+          osc1.frequency.setValueAtTime(freq, time);
+          osc2.frequency.setValueAtTime(freq, time);
+          flt.frequency.setValueAtTime(220, time);
+          flt.Q.value = 0.8;
+        }
+
+        const o2g = audio.ctx.createGain();
+        o2g.gain.value = eng === 'sine' ? 0.14 : 0.62;
+        const envDur = eng === 'upright' ? Math.min(dur, 0.54) : dur;
+
+        gain.gain.setValueAtTime(0.0008, time);
+        gain.gain.linearRampToValueAtTime(eng === 'sine' ? 0.38 : 0.30, time + 0.016);
+        gain.gain.exponentialRampToValueAtTime(0.0008, time + envDur);
+
+        osc1.connect(flt);
+        osc2.connect(o2g);
+        o2g.connect(flt);
+        flt.connect(gain);
+        routeVoiceOutput(gain, 0, 0.06, 0);
+
+        osc1.start(time);
+        osc2.start(time);
+        osc1.stop(time + envDur + 0.04);
+        osc2.stop(time + envDur + 0.04);
+      }
+
+      // --- Dry Punchy Groove Percussion (4 Kits — STRICTLY NO COWBELLS) ---
+      function synthKick(time, g, accent = 1.0) {
+        const kit = state.engines.perc;
+        const osc = audio.ctx.createOscillator();
+        const gain = audio.ctx.createGain();
+        osc.type = 'sine';
+        const startF = kit === 'lofi' ? g.kickPitch * 0.88 : g.kickPitch;
+        const decay = kit === 'glitch' ? g.kickDecay * 0.72 : g.kickDecay;
+
+        osc.frequency.setValueAtTime(startF, time);
+        osc.frequency.exponentialRampToValueAtTime(42, time + 0.046);
+        osc.frequency.exponentialRampToValueAtTime(30, time + decay);
+
+        gain.gain.setValueAtTime(0.001, time);
+        gain.gain.linearRampToValueAtTime(0.84 * accent, time + 0.003);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + decay + 0.05);
+
+        osc.connect(gain);
+        routeVoiceOutput(gain, 0, 0.04, 0);
+        osc.start(time);
+        osc.stop(time + decay + 0.07);
+
+        const delayMs = Math.max(0, (time - audio.ctx.currentTime) * 1000);
+        setTimeout(() => {
+          state.kickPulse = Math.min(1.4, state.kickPulse + 1.0 * accent);
+          const dot = document.getElementById('beatDot');
+          if (dot) {
+            dot.style.transform = 'scale(1.6)';
+            setTimeout(() => { dot.style.transform = 'scale(1)'; }, 85);
+          }
+        }, delayMs);
+      }
+
+      function synthSnareRim(time, accent = 0.72) {
+        const kit = state.engines.perc;
+        if (kit === 'shakers') {
+          // Dry woody rim click
+          const osc = audio.ctx.createOscillator();
+          const g = audio.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(840, time);
+          osc.frequency.exponentialRampToValueAtTime(490, time + 0.026);
+          g.gain.setValueAtTime(0.001, time);
+          g.gain.linearRampToValueAtTime(0.26 * accent, time + 0.002);
+          g.gain.exponentialRampToValueAtTime(0.001, time + 0.058);
+          osc.connect(g);
+          routeVoiceOutput(g, (Math.random() - 0.5) * 0.28, 0.12, 0.10);
+          osc.start(time);
+          osc.stop(time + 0.07);
+          return;
+        }
+        if (kit === 'glitch') {
+          const osc = audio.ctx.createOscillator();
+          const g = audio.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(2400 + Math.random() * 1400, time);
+          osc.frequency.exponentialRampToValueAtTime(340, time + 0.024);
+          g.gain.setValueAtTime(0.20 * accent, time);
+          g.gain.exponentialRampToValueAtTime(0.001, time + 0.032);
+          osc.connect(g);
+          routeVoiceOutput(g, (Math.random() - 0.5) * 0.35, 0.12, 0.18);
+          osc.start(time);
+          osc.stop(time + 0.04);
+          return;
+        }
+        if (!audio.noiseBuffer) return;
+        const src = audio.ctx.createBufferSource();
+        src.buffer = audio.noiseBuffer;
+        const bp = audio.ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.value = kit === 'lofi' ? 1150 : 1780;
+        bp.Q.value = kit === 'lofi' ? 1.5 : 1.1;
+        const g = audio.ctx.createGain();
+        const dur = kit === 'lofi' ? 0.11 : 0.095;
+        g.gain.setValueAtTime(0.001, time);
+        g.gain.linearRampToValueAtTime(0.26 * accent, time + 0.002);
+        g.gain.exponentialRampToValueAtTime(0.001, time + dur);
+        src.connect(bp);
+        bp.connect(g);
+        routeVoiceOutput(g, 0.06, 0.14, 0.08);
+        src.start(time, Math.random(), dur + 0.02);
+      }
+
+      function synthHat(time, open = false, accent = 0.45) {
+        const kit = state.engines.perc;
+        const pan = (Math.random() - 0.5) * 0.65;
+        if (kit === 'glitch') {
+          const osc = audio.ctx.createOscillator();
+          const g = audio.ctx.createGain();
+          osc.type = 'square';
+          const f = (open ? 4400 : 7200) + Math.random() * 1800;
+          osc.frequency.setValueAtTime(f, time);
+          osc.frequency.exponentialRampToValueAtTime(f * 0.4, time + 0.024);
+          g.gain.setValueAtTime(0.10 * accent, time);
+          g.gain.exponentialRampToValueAtTime(0.001, time + (open ? 0.065 : 0.024));
+          osc.connect(g);
+          routeVoiceOutput(g, pan, 0.10, 0.14);
+          osc.start(time);
+          osc.stop(time + 0.075);
+          return;
+        }
+        if (!audio.noiseBuffer) return;
+        const src = audio.ctx.createBufferSource();
+        src.buffer = audio.noiseBuffer;
+        const flt = audio.ctx.createBiquadFilter();
+        if (kit === 'lofi') {
+          flt.type = 'bandpass';
+          flt.frequency.value = open ? 4200 : 5400;
+          flt.Q.value = 1.75;
+        } else if (kit === 'shakers') {
+          flt.type = 'bandpass';
+          flt.frequency.value = open ? 3400 : 4600;
+          flt.Q.value = 2.6;
+        } else {
+          flt.type = 'highpass';
+          flt.frequency.value = open ? 7000 : 9400;
+        }
+        const g = audio.ctx.createGain();
+        const dur = kit === 'shakers' ? (open ? 0.13 : 0.055) : (open ? 0.13 : 0.036);
+        g.gain.setValueAtTime(0.0008, time);
+        g.gain.linearRampToValueAtTime(0.17 * accent, time + (kit === 'shakers' ? 0.009 : 0.002));
+        g.gain.exponentialRampToValueAtTime(0.0008, time + dur);
+        src.connect(flt);
+        flt.connect(g);
+        routeVoiceOutput(g, pan, 0.10, 0.06);
+        src.start(time, Math.random() * 1.1, dur + 0.02);
+      }
+
+      /* -----------------------------------------------------------------------
+         E. LOOKAHEAD GROOVE SCHEDULER (Sub-Bass + Dry Punchy Rhythm Bed)
+         ----------------------------------------------------------------------- */
+      const BASS_PROG = [0, 3, 2, 4];
+
+      function schedulerLoop() {
+        if (!audio.ctx || audio.ctx.state !== 'running') return;
+        const lookahead = 0.11;
+        while (audio.nextNoteTime < audio.ctx.currentTime + lookahead) {
+          scheduleStep(state.stepCount, audio.nextNoteTime);
+          const g = getMorphedGenre(state.genrePos);
+          const sixteenth = (60.0 / g.bpm) / 4.0;
+          const swingOffset = (state.stepCount % 2 === 1) ? sixteenth * g.swing : -sixteenth * g.swing * 0.5;
+          audio.nextNoteTime += Math.max(0.035, sixteenth + swingOffset);
+          state.stepCount++;
+        }
+      }
+
+      function scheduleStep(step, time) {
+        const g = getMorphedGenre(state.genrePos);
+        const s16 = step % 16;
+        const sixteenth = (60.0 / g.bpm) / 4.0;
+
+        if (s16 === 0) {
+          state.barCount++;
+          if (state.barCount % 2 === 0) {
+            state.chordIdx = (state.chordIdx + 1) % BASS_PROG.length;
+          }
+        }
+
+        // Subtle vinyl dust pop when Lo-Fi kit is selected
+        if (state.engines.perc === 'lofi' && Math.random() < 0.16 && audio.noiseBuffer) {
+          try {
+            const src = audio.ctx.createBufferSource();
+            src.buffer = audio.noiseBuffer;
+            const hp = audio.ctx.createBiquadFilter();
+            hp.type = 'highpass';
+            hp.frequency.value = 3900;
+            const gg = audio.ctx.createGain();
+            gg.gain.setValueAtTime(0.04, time);
+            gg.gain.exponentialRampToValueAtTime(0.0008, time + 0.012);
+            src.connect(hp);
+            hp.connect(gg);
+            gg.connect(audio.dryBus);
+            src.start(time, Math.random() * 1.5, 0.016);
+          } catch (e) {}
+        }
+
+        // Tension Build-Up Roll
+        if (state.isBuilding || state.buildTension > 0.08) {
+          const t = state.buildTension;
+          const rollDiv = t > 0.72 ? 1 : (t > 0.35 ? 2 : 4);
+          if (s16 % rollDiv === 0) {
+            synthSnareRim(time, 0.36 + t * 0.52);
+            synthHat(time, false, 0.34 + t * 0.45);
+          }
+          return;
+        }
+
+        // 1. Style-Adaptive Dry Kick, Snare/Rim & Hats
+        let kickHit = false;
+        let snareHit = false;
+        if (g.dnb > 0.5) {
+          kickHit = (s16 === 0 || s16 === 10);
+          snareHit = (s16 === 4 || s16 === 12);
+        } else if (g.fourFloor > 0.5) {
+          kickHit = (s16 % 4 === 0);
+          snareHit = (s16 === 4 || s16 === 12);
+        } else {
+          // Downtempo / Deep Dub halftime groove
+          kickHit = (s16 === 0 || s16 === 10 || (s16 === 7 && Math.random() < 0.30));
+          snareHit = (s16 === 8);
+        }
+
+        if (kickHit) synthKick(time, g, s16 === 0 ? 1.02 : 0.84);
+        if (snareHit) synthSnareRim(time, 0.74);
+
+        if (s16 % 4 === 2) {
+          synthHat(time, true, 0.56);
+        } else if (s16 % 2 === 0 && Math.random() < 0.62) {
+          synthHat(time, false, 0.34);
+        }
+
+        // 2. Sub-Bass Foundation
+        const deg = BASS_PROG[state.chordIdx];
+        if (g.dnb > 0.5) {
+          if (s16 === 0 || s16 === 6 || s16 === 10) {
+            synthSub(time, scaleMidi(deg + (s16 === 10 ? 2 : 0), -1), sixteenth * 4.2, g);
+          }
+        } else if (g.fourFloor > 0.5) {
+          if (s16 === 2 || s16 === 6 || s16 === 11 || s16 === 14) {
+            synthSub(time, scaleMidi(deg + (s16 === 11 ? 2 : 0), -1), sixteenth * 2.2, g);
+          }
+        } else {
+          if (s16 === 0 || (s16 === 10 && Math.random() < 0.75)) {
+            synthSub(time, scaleMidi(deg, -1), sixteenth * 6.5, g);
+          }
+        }
+      }
+
+      /* -----------------------------------------------------------------------
+         F. BUILD & DROP CONTROL (Unison Lift + Beat-Synced Cascading Pendulum Drop)
+         ----------------------------------------------------------------------- */
+      function startBuild() {
+        if (!state.audioStarted) initAudioEngine();
+        state.isBuilding = true;
+        document.getElementById('buildBtn').classList.add('building');
+        document.getElementById('buildBtnText').textContent = 'RELEASE FOR DROP';
+      }
+
+      function releaseDrop() {
+        if (!state.isBuilding) return;
+        state.isBuilding = false;
+        document.getElementById('buildBtn').classList.remove('building');
+        document.getElementById('buildBtnText').textContent = 'HOLD BUILD / DROP';
+        document.getElementById('buildFill').style.width = '0%';
+
+        const hadTension = state.buildTension > 0.14;
+        state.buildTension = 0;
+
+        if (audio.ctx && audio.tensionHPF) {
+          try {
+            const now = audio.ctx.currentTime;
+            audio.tensionHPF.frequency.cancelScheduledValues(now);
+            audio.tensionHPF.frequency.setTargetAtTime(20, now, 0.025);
+          } catch (e) {}
+        }
+
+        if (hadTension) {
+          state.dropFlash = 1.0;
+          state.meridianPulse = 1.4;
+          // Release all 12 pendulums in a synchronized cascading harmonic drop!
+          pendulums.forEach((p, idx) => {
+            p.amp = 0.94;
+            p.targetAmp = 0.78;
+            p.phase = Math.PI * 0.5 - idx * 0.14; // Tight cascading crest rushing into the center meridian!
+            p.prevSin = Math.sin(p.phase);
+            p.prevCos = Math.cos(p.phase);
+            p.energy = 1.25;
+          });
+          if (audio.ctx && audio.ctx.state === 'running') {
+            const now = audio.ctx.currentTime + 0.015;
+            const g = getMorphedGenre(state.genrePos);
+            synthKick(now, g, 1.32);
+            synthSub(now, scaleMidi(BASS_PROG[state.chordIdx], -1), 1.15, g);
+          }
+        }
+      }
+
+      /* -----------------------------------------------------------------------
+         G. PURE 2D CANVAS 12-PENDULUM WAVE PHYSICS & RENDERER
+         ----------------------------------------------------------------------- */
+      const canvas = document.getElementById('pendulumCanvas');
+      const ctx = canvas.getContext('2d');
+      let W = 0, H = 0, CX = 0, RAIL_Y = 96, FIELD_BOT_Y = 500, SWING_HALF_W = 160, DPR = 1;
+
+      function resizeCanvas() {
+        DPR = Math.min(window.devicePixelRatio || 1, 1.5);
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width = Math.floor(W * DPR);
+        canvas.height = Math.floor(H * DPR);
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+        CX = W * 0.5;
+        RAIL_Y = state.colorMode ? 104 : 68;
+        FIELD_BOT_Y = H - 178;
+        SWING_HALF_W = Math.min(W * 0.42, 330);
+      }
+
+      function computePendulumGeometry(p) {
+        const u = p.idx / (PENDULUM_COUNT - 1); // 0 (top/shortest) -> 1 (bottom/longest)
+        const minLen = Math.max(46, (FIELD_BOT_Y - RAIL_Y) * 0.16);
+        const maxLen = Math.max(minLen + 110, (FIELD_BOT_Y - RAIL_Y) * 0.94);
+        const L = minLen + u * (maxLen - minLen);
+
+        // Subtle architectural crown fan along the top rail
+        const pivotOffset = (u - 0.5) * Math.min(W * 0.14, 72);
+        p.pivotX = CX + pivotOffset;
+        p.pivotY = RAIL_Y;
+
+        // Harmonic angular displacement mapped to smooth sweeping arc across center meridian
+        const s = Math.sin(p.phase) * p.amp;
+        const maxAngle = 0.64; // ~37 degrees graceful pendulum swing
+        const angle = s * maxAngle;
+
+        // Horizontal excursion spans generously across screen while preserving true pendulum arc lift at apex
+        const spanW = SWING_HALF_W * (0.64 + u * 0.36);
+        const arcLift = (1 - Math.cos(angle)) * L * 0.42;
+        p.x = CX + s * spanW;
+        p.y = RAIL_Y + L - arcLift;
+        p.radius = 7.2 + u * 4.0;
+      }
+
+      let lastFrame = performance.now();
+
+      function animate(now) {
+        requestAnimationFrame(animate);
+        const dt = Math.min(0.05, (now - lastFrame) / 1000);
+        lastFrame = now;
+        state.time += dt;
+
+        // Build-up tension lift & HPF sweep
+        if (state.isBuilding) {
+          state.buildTension = Math.min(1.0, state.buildTension + dt * 0.28);
+          document.getElementById('buildFill').style.width = `${Math.round(state.buildTension * 100)}%`;
+          if (audio.ctx && audio.tensionHPF) {
+            try {
+              const cut = 20 + Math.pow(state.buildTension, 2.2) * 1850;
+              audio.tensionHPF.frequency.setTargetAtTime(cut, audio.ctx.currentTime, 0.04);
+            } catch (e) {}
+          }
+        }
+        state.dropFlash = Math.max(0, state.dropFlash - dt * 1.85);
+        state.meridianPulse = Math.max(0, state.meridianPulse - dt * 3.0);
+        state.kickPulse = Math.max(0, state.kickPulse - dt * 3.6);
+
+        // Drift mode autonomous performance (gentle genre & gravity wave breathing)
+        if (state.mode === 'drift') {
+          state.driftTimer += dt;
+          const targetGenre = (Math.sin(state.driftTimer * 0.04) * 0.5 + 0.5) * 2.4;
+          state.genrePos += (targetGenre - state.genrePos) * dt * 0.16;
+          updateGenreUI();
+
+          const targetGrav = 0.85 + Math.sin(state.driftTimer * 0.14) * 0.30;
+          state.gravity += (targetGrav - state.gravity) * dt * 0.4;
+          document.getElementById('gravitySlider').value = state.gravity.toFixed(2);
+          document.getElementById('gravityVal').textContent = `${state.gravity.toFixed(2)}×`;
+        }
+
+        // Advance all 12 pendulums (runs even in Blind Mode so pure 3D audio stays alive!)
+        const g = getMorphedGenre(state.genrePos);
+        const baseOmega = (g.bpm / 60) * Math.PI * 0.52 * state.gravity;
+
+        pendulums.forEach((p) => {
+          p.energy = Math.max(0, p.energy - dt * 2.4);
+
+          if (drag.bob === p) {
+            computePendulumGeometry(p);
+            return;
+          }
+
+          // During Hold-to-Build, gently pull pendulums toward high-tension unison apex
+          if (state.isBuilding) {
+            const holdTarget = Math.PI * 0.5;
+            const diff = Math.atan2(Math.sin(holdTarget - p.phase), Math.cos(holdTarget - p.phase));
+            p.phase += diff * Math.min(1, dt * 3.2);
+            p.amp += (0.94 - p.amp) * Math.min(1, dt * 3.0);
+          } else {
+            // Smooth natural damping toward musical targetAmp (so huge pulls settle gracefully)
+            p.amp += (p.targetAmp - p.amp) * Math.min(1, dt * 0.18);
+            p.phase = (p.phase + baseOmega * p.ratio * dt) % (Math.PI * 200);
+          }
+
+          computePendulumGeometry(p);
+
+          const curSin = Math.sin(p.phase);
+          const curCos = Math.cos(p.phase);
+
+          // 1. Center Harmonic Meridian Crossing Detection (sin crosses 0)
+          if (!state.isBuilding && p.amp > 0.12 && ((p.prevSin < 0 && curSin >= 0) || (p.prevSin > 0 && curSin <= 0))) {
+            triggerPendulumNote(p, false);
+          }
+
+          // 2. Apex Turnaround Detection (cos crosses 0 -> left/right physical extremity)
+          if (!state.isBuilding && state.triggerMode !== 'center_only' && p.amp > 0.30 &&
+              ((p.prevCos < 0 && curCos >= 0) || (p.prevCos > 0 && curCos <= 0))) {
+            if (state.triggerMode === 'both_strong' || (p.idx % 3 === 0)) {
+              triggerPendulumNote(p, true);
+            }
+          }
+
+          p.prevSin = curSin;
+          p.prevCos = curCos;
+
+          p.trail.push({ x: p.x, y: p.y });
+          if (p.trail.length > 18) p.trail.shift();
+        });
+
+        // Skip canvas rendering in pure OLED Blind Mode to save battery
+        if (state.mode === 'blind') return;
+
+        // Read subtle live FFT energy for background ambiance
+        let bassAmp = state.kickPulse * 0.45;
+        if (state.audioStarted && audio.analyser) {
+          try {
+            audio.analyser.getByteFrequencyData(audio.fftData);
+            let sum = 0;
+            for (let i = 0; i < 8; i++) sum += audio.fftData[i];
+            bassAmp = Math.max(bassAmp, sum / (8 * 255));
+          } catch (e) {}
+        }
+
+        const theme = getActiveTheme();
+
+        // 1. Background Depth Gradient
+        const bg = ctx.createRadialGradient(CX, (RAIL_Y + FIELD_BOT_Y) * 0.5, 20, CX, H * 0.5, Math.max(W, H) * 0.85);
+        bg.addColorStop(0, theme.bgTop);
+        bg.addColorStop(1, theme.bgBot);
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        if (state.dropFlash > 0.01) {
+          ctx.fillStyle = theme.isLight
+            ? `rgba(79, 70, 229, ${state.dropFlash * 0.14})`
+            : `rgba(255, 255, 255, ${state.dropFlash * 0.17})`;
+          ctx.fillRect(0, 0, W, H);
+        }
+
+        // 2. Vertical Harmonic Meridian Line & Top Suspension Rail
+        drawMeridianAndRail(theme, bassAmp);
+
+        // 3. Flowing Phase-Wave Spine Connecting Consecutive Bobs (reveals Sine Waves & Double Helices!)
+        drawPhaseWaveSpines(theme);
+
+        // 4. Expanding Luminous Shockwaves & Sparks
+        drawShockwaves(theme, dt);
+        drawSparks(theme, dt);
+
+        // 5. 12 Pendulum Rods, Glowing Motion Trails & Interactive Luminous Bobs
+        drawPendulums(theme);
+
+        // 6. Swipe Cascade Ribbon Trail
+        drawSwipeTrail(theme);
+      }
+
+      function drawMeridianAndRail(theme, bassAmp) {
+        ctx.save();
+
+        // Top Architectural Suspension Rail
+        const railHalf = Math.min(W * 0.24, 130);
+        ctx.strokeStyle = theme.rail;
+        ctx.lineWidth = 2.2;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(CX - railHalf, RAIL_Y);
+        ctx.lineTo(CX + railHalf, RAIL_Y);
+        ctx.stroke();
+
+        // Center Vertical Harmonic Meridian Laser Line
+        const mTop = RAIL_Y;
+        const mBot = FIELD_BOT_Y + 6;
+        if (!theme.isLight) ctx.globalCompositeOperation = 'lighter';
+
+        const grad = ctx.createLinearGradient(CX, mTop, CX, mBot);
+        grad.addColorStop(0, 'rgba(0,0,0,0)');
+        grad.addColorStop(0.12, theme.meridian);
+        grad.addColorStop(0.88, theme.meridian);
+        grad.addColorStop(1, 'rgba(0,0,0,0)');
+
+        ctx.strokeStyle = grad;
+        ctx.globalAlpha = 0.22 + state.meridianPulse * 0.42 + bassAmp * 0.18;
+        ctx.lineWidth = 4.0 + state.meridianPulse * 6.5;
+        ctx.beginPath();
+        ctx.moveTo(CX, mTop);
+        ctx.lineTo(CX, mBot);
+        ctx.stroke();
+
+        // Crisp center filament
+        ctx.strokeStyle = theme.meridian;
+        ctx.globalAlpha = 0.62 + state.meridianPulse * 0.35;
+        ctx.lineWidth = 1.25;
+        ctx.beginPath();
+        ctx.moveTo(CX, mTop);
+        ctx.lineTo(CX, mBot);
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      function drawPhaseWaveSpines(theme) {
+        ctx.save();
+        if (!theme.isLight) ctx.globalCompositeOperation = 'lighter';
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        // Primary continuous sine-wave curve through all 12 bobs
+        ctx.strokeStyle = theme.waveSpine;
+        ctx.globalAlpha = 0.55;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        pendulums.forEach((p, i) => {
+          if (i === 0) ctx.moveTo(p.x, p.y);
+          else ctx.lineTo(p.x, p.y);
+        });
+        ctx.stroke();
+
+        // Secondary double-helix braid lines (even bobs & odd bobs)
+        ctx.globalAlpha = 0.26;
+        ctx.lineWidth = 1.1;
+        for (let parity = 0; parity < 2; parity++) {
+          ctx.beginPath();
+          let started = false;
+          for (let i = parity; i < PENDULUM_COUNT; i += 2) {
+            const p = pendulums[i];
+            if (!started) { ctx.moveTo(p.x, p.y); started = true; }
+            else ctx.lineTo(p.x, p.y);
+          }
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function drawPendulums(theme) {
+        pendulums.forEach((p) => {
+          const col = theme.bobColors[p.idx % theme.bobColors.length];
+          const isDragged = drag.bob === p;
+
+          ctx.save();
+
+          // 1. Suspension Rod
+          ctx.strokeStyle = isDragged ? col : theme.rod;
+          ctx.globalAlpha = p.muted ? 0.10 : (isDragged ? 0.85 : 0.45 + p.energy * 0.35);
+          ctx.lineWidth = isDragged ? 1.8 : 1.05;
+          ctx.beginPath();
+          ctx.moveTo(p.pivotX, p.pivotY);
+          ctx.lineTo(p.x, p.y);
+          ctx.stroke();
+
+          // Small pivot pin on top rail
+          ctx.fillStyle = col;
+          ctx.globalAlpha = p.muted ? 0.2 : 0.65;
+          ctx.beginPath();
+          ctx.arc(p.pivotX, p.pivotY, 2.2, 0, Math.PI * 2);
+          ctx.fill();
+
+          // 2. Glowing Ribbon Motion Trail behind each bob
+          if (p.trail.length > 2 && !p.muted) {
+            ctx.save();
+            if (!theme.isLight) ctx.globalCompositeOperation = 'lighter';
+            ctx.lineCap = 'round';
+            for (let t = 1; t < p.trail.length; t++) {
+              const frac = t / p.trail.length;
+              ctx.strokeStyle = col;
+              ctx.globalAlpha = frac * frac * (0.42 + p.energy * 0.35);
+              ctx.lineWidth = Math.max(1.0, frac * p.radius * 0.85);
+              ctx.beginPath();
+              ctx.moveTo(p.trail[t - 1].x, p.trail[t - 1].y);
+              ctx.lineTo(p.trail[t].x, p.trail[t].y);
+              ctx.stroke();
+            }
+            ctx.restore();
+          }
+
+          // 3. Luminous Bob Halo
+          const drawR = p.radius * (1.0 + p.energy * 0.26 + (isDragged ? 0.22 : 0));
+          if (!p.muted) {
+            ctx.save();
+            if (!theme.isLight) ctx.globalCompositeOperation = 'lighter';
+            const auraR = drawR * (2.6 + p.energy * 1.4);
+            const g = ctx.createRadialGradient(p.x, p.y, drawR * 0.2, p.x, p.y, auraR);
+            g.addColorStop(0, col);
+            g.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = g;
+            ctx.globalAlpha = Math.min(0.88, 0.32 + p.energy * 0.50);
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, auraR, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+
+          // 4. Crisp Pendulum Bob Sphere
+          ctx.fillStyle = col;
+          ctx.globalAlpha = p.muted ? 0.22 : 0.96;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, drawR, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Bright specular core
+          if (!p.muted) {
+            ctx.fillStyle = theme.isLight ? 'rgba(255,255,255,0.75)' : '#ffffff';
+            ctx.globalAlpha = 0.55 + p.energy * 0.4;
+            ctx.beginPath();
+            ctx.arc(p.x - drawR * 0.24, p.y - drawR * 0.24, drawR * 0.32, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Active Drag Ring or Muted Crosshair
+          ctx.strokeStyle = theme.isLight ? '#18181b' : '#ffffff';
+          ctx.globalAlpha = isDragged ? 0.95 : (p.muted ? 0.45 : 0.40);
+          ctx.lineWidth = isDragged ? 2.0 : 1.0;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, drawR + (isDragged ? 5 : 2), 0, Math.PI * 2);
+          ctx.stroke();
+
+          if (p.muted) {
+            ctx.font = '700 9px ui-monospace, monospace';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = theme.isLight ? '#18181b' : '#ffffff';
+            ctx.globalAlpha = 0.75;
+            ctx.fillText('×', p.x, p.y + 0.5);
+          }
+
+          ctx.restore();
+        });
+      }
+
+      function drawShockwaves(theme, dt) {
+        ctx.save();
+        if (!theme.isLight) ctx.globalCompositeOperation = 'lighter';
+        for (let i = shockwaves.length - 1; i >= 0; i--) {
+          const sw = shockwaves[i];
+          sw.r += (sw.maxR - sw.r) * Math.min(1, dt * 6.5) + dt * 36;
+          sw.alpha -= dt * 1.65;
+          if (sw.alpha <= 0) {
+            shockwaves.splice(i, 1);
+            continue;
+          }
+          ctx.strokeStyle = sw.color;
+          ctx.globalAlpha = Math.max(0, sw.alpha * 0.80);
+          ctx.lineWidth = 1.4 + sw.alpha * 2.4;
+          ctx.beginPath();
+          ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function drawSparks(theme, dt) {
+        ctx.save();
+        if (!theme.isLight) ctx.globalCompositeOperation = 'lighter';
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const sp = sparks[i];
+          sp.x += sp.vx * dt;
+          sp.y += sp.vy * dt;
+          sp.vx *= 0.94;
+          sp.vy *= 0.94;
+          sp.life -= dt * 1.85;
+          if (sp.life <= 0) {
+            sparks.splice(i, 1);
+            continue;
+          }
+          ctx.fillStyle = sp.color;
+          ctx.globalAlpha = Math.max(0, sp.life * 0.9);
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, sp.size * sp.life, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function drawSwipeTrail(theme) {
+        if (!drag.active || drag.bob || drag.swipeTrail.length < 2) return;
+        ctx.save();
+        if (!theme.isLight) ctx.globalCompositeOperation = 'lighter';
+        ctx.strokeStyle = theme.accent;
+        ctx.lineCap = 'round';
+        for (let i = 1; i < drag.swipeTrail.length; i++) {
+          const frac = i / drag.swipeTrail.length;
+          ctx.globalAlpha = frac * 0.65;
+          ctx.lineWidth = frac * 4.0;
+          ctx.beginPath();
+          ctx.moveTo(drag.swipeTrail[i - 1].x, drag.swipeTrail[i - 1].y);
+          ctx.lineTo(drag.swipeTrail[i].x, drag.swipeTrail[i].y);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      /* -----------------------------------------------------------------------
+         H. CANVAS-ONLY POINTER INTERACTION (Pull Bob, Tap Mute, Swipe Cascade)
+         ----------------------------------------------------------------------- */
+      const drag = {
+        active: false,
+        pointerId: null,
+        bob: null,
+        startX: 0,
+        startY: 0,
+        lastX: 0,
+        lastY: 0,
+        moved: false,
+        swipeTrail: [],
+        swipedSet: new Set()
+      };
+
+      function findHitBob(x, y) {
+        let best = null;
+        let bestDist = Infinity;
+        for (const p of pendulums) {
+          const d = Math.hypot(x - p.x, y - p.y);
+          const hitR = Math.max(25, p.radius + 15);
+          if (d < hitR && d < bestDist) {
+            best = p;
+            bestDist = d;
+          }
+        }
+        return best;
+      }
+
+      function showBobHint(p) {
+        const el = document.getElementById('bobHint');
+        if (!p) {
+          el.classList.remove('visible');
+          return;
+        }
+        const note = midiToName(getPendulumMidi(p.idx));
+        const ampPct = Math.round(p.amp * 100);
+        const panPct = Math.round(((p.x - CX) / Math.max(1, SWING_HALF_W)) * 100);
+        const panStr = Math.abs(panPct) < 8 ? 'C' : (panPct > 0 ? `${panPct}% R` : `${Math.abs(panPct)}% L`);
+        el.textContent = `PENDULUM ${String(p.idx + 1).padStart(2, '0')} · ${note} · AMP ${ampPct}% · PAN ${panStr}`;
+        el.classList.add('visible');
+      }
+
+      // STRICT STABILITY RULE: Attach pointer/touch listeners ONLY to #pendulumCanvas (never document/window)
+      canvas.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        if (!state.audioStarted) initAudioEngine();
+        if (state.mode === 'blind') return;
+        try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+
+        drag.active = true;
+        drag.pointerId = e.pointerId;
+        drag.startX = e.clientX;
+        drag.startY = e.clientY;
+        drag.lastX = e.clientX;
+        drag.lastY = e.clientY;
+        drag.moved = false;
+        drag.swipeTrail = [{ x: e.clientX, y: e.clientY }];
+        drag.swipedSet.clear();
+        drag.bob = findHitBob(e.clientX, e.clientY);
+
+        if (drag.bob) {
+          showBobHint(drag.bob);
+        }
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (!drag.active || e.pointerId !== drag.pointerId) return;
+        e.preventDefault();
+
+        const x = e.clientX;
+        const y = e.clientY;
+        if (Math.hypot(x - drag.startX, y - drag.startY) > 7) {
+          drag.moved = true;
+        }
+
+        if (drag.bob) {
+          const p = drag.bob;
+          const u = p.idx / (PENDULUM_COUNT - 1);
+          const spanW = SWING_HALF_W * (0.64 + u * 0.36);
+          const normX = Math.max(-1.0, Math.min(1.0, (x - CX) / Math.max(1, spanW)));
+          p.amp = Math.max(0.15, Math.min(1.0, Math.abs(normX)));
+          p.targetAmp = Math.max(0.35, Math.min(0.95, p.amp));
+          p.phase = normX >= 0 ? Math.PI * 0.5 : Math.PI * 1.5;
+          p.prevSin = Math.sin(p.phase);
+          p.prevCos = Math.cos(p.phase);
+          p.muted = false;
+          p.energy = Math.max(p.energy, 0.55);
+          showBobHint(p);
+        } else if (drag.moved) {
+          // Swipe across empty canvas space -> launch a synchronized cascading wave through crossed pendulums!
+          drag.swipeTrail.push({ x, y });
+          if (drag.swipeTrail.length > 14) drag.swipeTrail.shift();
+
+          const yMin = Math.min(drag.lastY, y) - 10;
+          const yMax = Math.max(drag.lastY, y) + 10;
+          const sideSign = x >= CX ? 1 : -1;
+          const strength = Math.max(0.55, Math.min(0.98, Math.abs(x - CX) / Math.max(40, SWING_HALF_W) + 0.38));
+
+          for (const p of pendulums) {
+            if (drag.swipedSet.has(p.idx)) continue;
+            if (p.y >= yMin && p.y <= yMax) {
+              drag.swipedSet.add(p.idx);
+              p.muted = false;
+              p.amp = strength;
+              p.targetAmp = Math.min(0.86, strength);
+              p.phase = sideSign > 0 ? Math.PI * 0.5 : Math.PI * 1.5;
+              p.prevSin = Math.sin(p.phase);
+              p.prevCos = Math.cos(p.phase);
+              triggerPendulumNote(p, true);
+            }
+          }
+        }
+
+        drag.lastX = x;
+        drag.lastY = y;
+      });
+
+      function endCanvasDrag(e) {
+        if (!drag.active || e.pointerId !== drag.pointerId) return;
+        const p = drag.bob;
+        if (p && !drag.moved) {
+          // Clean Tap on a Bob -> toggle Mute / Unmute
+          p.muted = !p.muted;
+          showToast(`Pendulum ${p.idx + 1} (${midiToName(getPendulumMidi(p.idx))}) ${p.muted ? 'Muted' : 'Active'}`);
+        } else if (p && drag.moved) {
+          // Release pulled bob with a crisp launch impulse
+          triggerPendulumNote(p, true);
+        }
+        drag.active = false;
+        drag.bob = null;
+        drag.swipeTrail = [];
+        showBobHint(null);
+      }
+
+      canvas.addEventListener('pointerup', endCanvasDrag);
+      canvas.addEventListener('pointercancel', endCanvasDrag);
+
+      /* -----------------------------------------------------------------------
+         I. HUD CONTROLS, B&W/COLOR TOGGLE, STUDIO DRAWER & EQ WIRING
+         ----------------------------------------------------------------------- */
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(el._timer);
+        el._timer = setTimeout(() => el.classList.remove('show'), 2100);
+      }
+
+      function applyVisualTheme() {
+        const theme = getActiveTheme();
+        document.body.classList.toggle('light-theme', Boolean(theme.isLight));
+        document.documentElement.style.setProperty('--accent', theme.accent);
+        document.documentElement.style.setProperty('--accent-glow', theme.accentGlow);
+
+        const bwBtn = document.getElementById('bwColorToggleBtn');
+        bwBtn.classList.toggle('is-bw', !state.colorMode);
+        document.getElementById('bwColorLabel').textContent = state.colorMode ? 'COLOR' : 'B&W';
+        document.getElementById('paletteRow').classList.toggle('hidden', !state.colorMode);
+
+        document.querySelectorAll('#paletteStrip .pill-btn').forEach((btn) => {
+          btn.classList.toggle('active', Number(btn.dataset.palette) === state.paletteIndex);
+        });
+        resizeCanvas();
+      }
+
+      function updateHeaderStatus() {
+        const g = getMorphedGenre(state.genrePos);
+        const sc = SCALES[state.scaleKey] || SCALES.min_pent;
+        const rootName = NOTE_NAMES[state.rootMidi % 12];
+        document.getElementById('statusMeta').textContent = `${Math.round(g.bpm)} BPM · ${GENRES[g.primaryIndex].name.toUpperCase()} · ${rootName} ${sc.short}`;
+        document.getElementById('dnaTag').textContent = `PW-${state.dnaHex}`;
+      }
+
+      function updateGenreUI() {
+        const g = getMorphedGenre(state.genrePos);
+        document.getElementById('genreSlider').value = state.genrePos.toFixed(2);
+        document.getElementById('genreLabel').textContent = `${g.label} · ${Math.round(g.bpm)} BPM`;
+        document.querySelectorAll('#genreTicks span').forEach((sp, i) => {
+          sp.classList.toggle('active', i === g.primaryIndex);
+        });
+        if (state.manualBpm === null) {
+          document.getElementById('bpmSlider').value = Math.round(g.morphedBpm);
+          document.getElementById('bpmOverrideLabel').textContent = `AUTO (${Math.round(g.morphedBpm)})`;
+        }
+        updateHeaderStatus();
+        updateMasterFX();
+      }
+
+      function applyEQBand(index, dbVal) {
+        const clamped = Math.max(-12, Math.min(12, dbVal));
+        state.eqBands[index] = clamped;
+        const lbl = document.getElementById(`eqDb${index}`);
+        if (lbl) lbl.textContent = clamped > 0 ? `+${clamped}` : `${clamped}`;
+        const slider = document.querySelector(`.eq-vslider[data-band="${index}"]`);
+        if (slider && parseFloat(slider.value) !== clamped) slider.value = clamped;
+        if (audio.ctx && audio.eqFilters[index]) {
+          try {
+            audio.eqFilters[index].gain.setTargetAtTime(clamped, audio.ctx.currentTime, 0.04);
+          } catch (e) {}
+        }
+      }
+
+      function applyEQPreset(preset) {
+        const presets = {
+          flat:      { label: 'FLAT',       bands: [0,    0,    0,    0,    0] },
+          warmsub:   { label: 'WARM SUB',   bands: [6.0,  2.5, -1.0,  0.0,  1.0] },
+          downtempo: { label: 'DOWNTEMPO',  bands: [4.5,  3.0, -1.0, -2.0, -0.5] },
+          crispair:  { label: 'CRISP AIR',  bands: [-1.0,-0.5,  1.0,  3.5,  6.0] },
+          clubpunch: { label: 'CLUB PUNCH', bands: [6.5, -1.5,  1.0,  3.5,  4.0] }
+        };
+        const p = presets[preset] || presets.flat;
+        p.bands.forEach((db, idx) => applyEQBand(idx, db));
+        document.getElementById('eqPresetLabel').textContent = p.label;
+      }
+
+      function launchWaveFormation(type) {
+        pendulums.forEach((p, i) => {
+          p.muted = false;
+          p.amp = 0.84;
+          p.targetAmp = 0.76;
+          if (type === 'unison') {
+            p.phase = Math.PI * 0.5;
+          } else if (type === 'helix') {
+            p.phase = Math.PI * 0.5 + (i % 2 === 0 ? 0 : Math.PI) + i * 0.08;
+          } else {
+            // Cascading sine wave
+            p.phase = Math.PI * 0.5 - i * 0.24;
+          }
+          p.prevSin = Math.sin(p.phase);
+          p.prevCos = Math.cos(p.phase);
+          p.energy = 0.8;
+        });
+      }
+
+      function setMode(mode) {
+        state.mode = mode;
+        document.querySelectorAll('.mode-btn').forEach((b) => {
+          b.classList.toggle('active', b.dataset.mode === mode);
+        });
+        document.getElementById('blindOverlay').classList.toggle('active', mode === 'blind');
+        if (mode === 'drift') showToast('Drift Mode — Autonomous Phase Sculpture');
+        if (mode === 'play') showToast('Play Mode — Pull, Tap & Swipe Pendulums');
+      }
+
+      // 1. Entry Overlay — Instant Removal + AudioContext Creation/Resume
+      const entryOverlay = document.getElementById('entryOverlay');
+      function syncPwAudioBtn() {
+        const qb = document.getElementById('pvxQuickAudioBtn');
+        const on = state.audioStarted && !state.userMuted;
+        if (qb) { qb.textContent = on ? 'Audio: ON' : 'Audio: OFF'; qb.classList.toggle('on', on); qb.setAttribute('aria-pressed', String(on)); }
+      }
+      function handleEnter() {
+        entryOverlay.style.display = 'none';
+        state.userMuted = false;
+        try { initAudioEngine(); } catch (err) {}
+        syncPwAudioBtn();
+      }
+      const _pqb = document.getElementById('pvxQuickAudioBtn');
+      if (_pqb) _pqb.addEventListener('click', () => {
+        if (!state.audioStarted) { handleEnter(); return; }
+        state.userMuted = !state.userMuted;
+        if (audio.ctx && audio.masterGain) {
+          if (!state.userMuted && audio.ctx.state === 'suspended') audio.ctx.resume().catch(() => {});
+          audio.masterGain.gain.setTargetAtTime(state.userMuted ? 0.0001 : 0.78, audio.ctx.currentTime, 0.05);
+        }
+        syncPwAudioBtn();
+      });
+      entryOverlay.addEventListener('click', handleEnter);
+      document.getElementById('enterBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        handleEnter();
+      });
+
+      // 2. Dedicated One-Tap B&W / COLOR Toggle
+      document.getElementById('bwColorToggleBtn').addEventListener('click', () => {
+        state.colorMode = !state.colorMode;
+        applyVisualTheme();
+        showToast(state.colorMode ? `Color · ${COLOR_PALETTES[state.paletteIndex].name}` : 'Monochrome Minimal (B&W)');
+      });
+
+      // 3. 5 Curated Color Palette Chips
+      document.querySelectorAll('#paletteStrip .pill-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.colorMode = true;
+          state.paletteIndex = Number(btn.dataset.palette);
+          applyVisualTheme();
+        });
+      });
+
+      // 4. Gravity / Phase Velocity Slider + Quick Wave Button
+      document.getElementById('gravitySlider').addEventListener('input', (e) => {
+        state.gravity = parseFloat(e.target.value);
+        document.getElementById('gravityVal').textContent = `${state.gravity.toFixed(2)}×`;
+      });
+      document.getElementById('syncWaveBtn').addEventListener('click', () => {
+        launchWaveFormation('cascade');
+        showToast('Cascading Wave Launched');
+      });
+
+      // 5. Continuous Genre / Feel Morph Slider
+      document.getElementById('genreSlider').addEventListener('input', (e) => {
+        state.genrePos = parseFloat(e.target.value);
+        updateGenreUI();
+      });
+
+      // 6. Mode Buttons (PLAY, DRIFT, BLIND)
+      document.querySelectorAll('.mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (!state.audioStarted) handleEnter();
+          setMode(btn.dataset.mode);
+        });
+      });
+      document.getElementById('blindOverlay').addEventListener('click', () => setMode('play'));
+
+      // 7. Press-and-Hold BUILD / DROP Button
+      const buildBtn = document.getElementById('buildBtn');
+      buildBtn.addEventListener('pointerdown', startBuild);
+      buildBtn.addEventListener('pointerup', releaseDrop);
+      buildBtn.addEventListener('pointerleave', releaseDrop);
+      buildBtn.addEventListener('pointercancel', releaseDrop);
+
+      // 8. Slide-Out EQ & SYNTH Studio Drawer
+      const studioDrawer = document.getElementById('studioDrawer');
+      const drawerBackdrop = document.getElementById('drawerBackdrop');
+      const studioToggleBtn = document.getElementById('studioToggleBtn');
+
+      function setDrawerOpen(open) {
+        studioDrawer.classList.toggle('open', open);
+        drawerBackdrop.classList.toggle('open', open);
+        studioToggleBtn.classList.toggle('active', open);
+      }
+      studioToggleBtn.addEventListener('click', () => setDrawerOpen(!studioDrawer.classList.contains('open')));
+      document.getElementById('brandChip').addEventListener('click', () => setDrawerOpen(!studioDrawer.classList.contains('open')));
+      document.getElementById('closeDrawerBtn').addEventListener('click', () => setDrawerOpen(false));
+      drawerBackdrop.addEventListener('click', () => setDrawerOpen(false));
+
+      // Manual BPM Override (50–176 BPM) + Auto Button
+      const bpmSlider = document.getElementById('bpmSlider');
+      const bpmAutoBtn = document.getElementById('bpmAutoBtn');
+      bpmSlider.addEventListener('input', (e) => {
+        state.manualBpm = parseInt(e.target.value, 10);
+        bpmAutoBtn.classList.remove('active');
+        document.getElementById('bpmOverrideLabel').textContent = `${state.manualBpm} BPM`;
+        updateGenreUI();
+      });
+      bpmAutoBtn.addEventListener('click', () => {
+        state.manualBpm = null;
+        bpmAutoBtn.classList.add('active');
+        updateGenreUI();
+        showToast('Tempo synced to Genre Morph');
+      });
+
+      // 5-Band EQ Presets & Sliders + Unmute All
+      document.querySelectorAll('#eqPresetGrid [data-eq]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#eqPresetGrid [data-eq]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          applyEQPreset(btn.dataset.eq);
+          showToast(`EQ: ${btn.textContent}`);
+        });
+      });
+
+      document.querySelectorAll('.eq-vslider').forEach((slider) => {
+        slider.addEventListener('input', (e) => {
+          document.querySelectorAll('#eqPresetGrid [data-eq]').forEach((b) => b.classList.remove('active'));
+          document.getElementById('eqPresetLabel').textContent = 'CUSTOM';
+          applyEQBand(Number(e.target.dataset.band), parseFloat(e.target.value));
+        });
+      });
+
+      document.getElementById('unmuteAllBtn').addEventListener('click', () => {
+        pendulums.forEach((p) => { p.muted = false; });
+        showToast('All 12 Pendulums Active');
+      });
+
+      // Multi-Engine Synth Selectors, Scale, Root & Mutate DNA
+      const selPendulum = document.getElementById('selPendulum');
+      const selSub = document.getElementById('selSub');
+      const selPerc = document.getElementById('selPerc');
+      const selScale = document.getElementById('selScale');
+      const selRoot = document.getElementById('selRoot');
+      const selTriggerMode = document.getElementById('selTriggerMode');
+
+      selPendulum.addEventListener('change', (e) => { state.engines.pendulum = e.target.value; showToast(`Pendulum: ${e.target.selectedOptions[0].text}`); });
+      selSub.addEventListener('change', (e) => { state.engines.sub = e.target.value; showToast(`Sub: ${e.target.selectedOptions[0].text}`); });
+      selPerc.addEventListener('change', (e) => { state.engines.perc = e.target.value; showToast(`Perc: ${e.target.selectedOptions[0].text}`); });
+      selScale.addEventListener('change', (e) => {
+        state.scaleKey = e.target.value;
+        updateHeaderStatus();
+        showToast(`Scale: ${SCALES[state.scaleKey].name}`);
+      });
+      selRoot.addEventListener('change', (e) => {
+        state.rootMidi = parseInt(e.target.value, 10);
+        updateHeaderStatus();
+        showToast(`Root: ${NOTE_NAMES[state.rootMidi % 12]}`);
+      });
+      selTriggerMode.addEventListener('change', (e) => {
+        state.triggerMode = e.target.value;
+        showToast(`Triggers: ${e.target.selectedOptions[0].text}`);
+      });
+
+      document.getElementById('mutateBtn').addEventListener('click', () => {
+        const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+        state.engines.pendulum = pick(['rhodes', 'marimba', 'glass', 'pluck']);
+        state.engines.sub = pick(['sine', 'moog', 'reese', 'upright']);
+        state.engines.perc = pick(['analog', 'lofi', 'shakers', 'glitch']);
+        state.scaleKey = pick(Object.keys(SCALES));
+        state.rootMidi = pick(ROOTS);
+        state.dnaHex = Math.floor(Math.random() * 0xFFFF).toString(16).toUpperCase().padStart(4, '0');
+
+        selPendulum.value = state.engines.pendulum;
+        selSub.value = state.engines.sub;
+        selPerc.value = state.engines.perc;
+        selScale.value = state.scaleKey;
+        selRoot.value = String(state.rootMidi);
+
+        launchWaveFormation(pick(['cascade', 'helix', 'unison']));
+        updateHeaderStatus();
+        showToast(`Mutated DNA · ${NOTE_NAMES[state.rootMidi % 12]} ${SCALES[state.scaleKey].short}`);
+      });
+
+      document.getElementById('presetUnisonBtn').addEventListener('click', () => {
+        launchWaveFormation('unison');
+        showToast('Unison Standing Wave');
+      });
+      document.getElementById('presetHelixBtn').addEventListener('click', () => {
+        launchWaveFormation('helix');
+        showToast('Double Helix Phase Braid');
+      });
+
+      /* -----------------------------------------------------------------------
+         J. BOOTSTRAP — Immediate 60fps Live Pendulum Wave on Window Load
+         ----------------------------------------------------------------------- */
+      window.addEventListener('resize', resizeCanvas);
+      window.onload = function () {
+        resizeCanvas();
+        pendulums.forEach(computePendulumGeometry);
+        applyVisualTheme();
+        applyEQPreset('flat');
+        updateGenreUI();
+        lastFrame = performance.now();
+        requestAnimationFrame(animate);
+      };
+    })();
+  </script>
+
+</body>
+</html>

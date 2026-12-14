@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#050811" />
+  <title>SONIC ATLAS — Binaural Focus Soundscape | PRIOVEX | LABS</title>
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <style>
+    :root { --bg:#050811; --panel:rgba(9,15,28,0.94); --border:rgba(56,189,248,0.28); --ink:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; --emerald:#10b981; }
+    * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; user-select:none; }
+    html, body { width:100%; height:100%; height:100dvh; overflow:hidden; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; }
+    #saCanvas { position:fixed; inset:0; width:100%; height:100%; display:block; z-index:1; touch-action:none; cursor:crosshair; }
+
+    #pvxUnifiedBar {
+      position:fixed; top:0; left:0; right:0; height:42px; z-index:99985;
+      display:flex; align-items:center; justify-content:space-between; gap:6px;
+      padding:0 10px; padding-top:env(safe-area-inset-top, 0px);
+      background:rgba(5,8,17,0.95); border-bottom:1px solid rgba(56,189,248,0.24);
+    }
+    #pvxUnifiedBar .ub-l { display:flex; align-items:center; gap:8px; flex-shrink:0; }
+    #pvxUnifiedBar .ub-l a { display:inline-flex; align-items:center; text-decoration:none; }
+    #pvxUnifiedBar .ub-l img { height:21px; width:auto; display:block; }
+    #pvxUnifiedBar .ub-title { font-family:ui-monospace,monospace; font-size:11px; font-weight:800; letter-spacing:0.12em; color:#38bdf8; }
+    #pvxUnifiedBar .ub-r { display:flex; align-items:center; gap:5px; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; }
+    #pvxUnifiedBar .ub-r::-webkit-scrollbar { display:none; }
+    #pvxUnifiedBar .ub-r > * { flex-shrink:0; }
+    #pvxUnifiedBar .ub-btn {
+      appearance:none; border:1px solid rgba(56,189,248,0.34); background:rgba(11,20,38,0.94);
+      color:#e2f3ff; font-size:10.5px; font-weight:700; height:26px; padding:0 9px; border-radius:999px;
+      cursor:pointer; display:inline-flex; align-items:center; gap:4px; white-space:nowrap;
+    }
+    #pvxUnifiedBar .ub-btn.on { background:rgba(56,189,248,0.22); border-color:#38bdf8; color:#fff; }
+    #pvxUnifiedBar .ub-btn.exit { border-color:rgba(251,113,133,0.55); background:rgba(88,16,34,0.85); color:#ffe4e6; }
+    #pvxUnifiedBar .ub-btn.exit:hover { background:#e11d48; color:#fff; }
+
+    .sa-dock {
+      position:fixed; left:50%; bottom:max(12px, env(safe-area-inset-bottom)); transform:translateX(-50%);
+      z-index:20; width:min(540px, calc(100vw - 20px)); background:var(--panel); border:1px solid var(--border);
+      border-radius:18px; padding:13px 15px; display:flex; flex-direction:column; gap:10px;
+      box-shadow:0 18px 46px rgba(0,0,0,0.62);
+    }
+    .sa-head { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+    .sa-readout { font-family:ui-monospace,monospace; font-size:11px; color:#7dd3fc; font-weight:700; }
+    .sa-btn-row { display:flex; gap:6px; align-items:center; }
+    .sa-start {
+      border:none; border-radius:999px; padding:7px 14px; font-size:11.5px; font-weight:800; cursor:pointer;
+      background:linear-gradient(135deg,#10b981,#38bdf8); color:#04101d;
+    }
+    .sa-seed {
+      border:1px solid var(--border); background:rgba(14,24,44,0.92); color:#e2f3ff;
+      border-radius:999px; padding:6px 10px; font-size:11px; font-weight:700; cursor:pointer;
+    }
+    .sa-bands { display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; }
+    .sa-chip {
+      border:1px solid rgba(148,163,184,0.22); background:rgba(255,255,255,0.03); color:var(--muted);
+      border-radius:9px; padding:6px 4px; font-size:10.5px; font-weight:700; cursor:pointer; text-align:center;
+    }
+    .sa-chip.active { border-color:#38bdf8; background:rgba(56,189,248,0.18); color:#fff; }
+    .sa-sliders { display:grid; grid-template-columns:repeat(2, 1fr); gap:8px 12px; }
+    .sl-row { display:flex; flex-direction:column; gap:3px; }
+    .sl-top { display:flex; justify-content:space-between; font-size:10.5px; color:var(--muted); font-family:ui-monospace,monospace; }
+    .sl-top strong { color:#fff; }
+    input[type="range"] { width:100%; accent-color:#38bdf8; touch-action:none; cursor:pointer; }
+    @media (max-width: 680px) {
+      #pvxUnifiedBar { height:38px; padding:0 7px; }
+      #pvxUnifiedBar .ub-title, #pvxUnifiedBar .ub-hide-sm { display:none !important; }
+      .sa-dock { padding:10px 12px; gap:8px; }
+      .sa-sliders { grid-template-columns:1fr 1fr; gap:6px 8px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="saCanvas"></canvas>
+
+  <div id="pvxUnifiedBar" role="navigation" aria-label="PRIOVEX App Bar">
+    <div class="ub-l">
+      <a href="./index.html" target="_top" title="PRIOVEX | LABS Home"><img data-pvx-logo="wide" src="./priovex-logo-wide.webp" alt="PRIOVEX | LABS" /></a>
+      <span class="ub-title">SONIC ATLAS</span>
+      <span class="vexora-badge-pill ub-hide-sm" data-vexora-info role="button" tabindex="0" style="padding:2px 5px 2px 8px;font-size:9.5px;"><span class="vx-name">VEXORA&trade;</span><span class="vexora-q-btn" style="width:15px;height:15px;font-size:9.5px;">?</span></span>
+      <span class="lumavex-badge-pill ub-hide-sm" data-lumavex-info role="button" tabindex="0" style="padding:2px 5px 2px 8px;font-size:9.5px;"><span class="lx-name">LUMAVEX&trade;</span><span class="lumavex-q-btn" style="width:15px;height:15px;font-size:9.5px;">?</span></span>
+    </div>
+    <div class="ub-r">
+      <button type="button" id="pvxQuickAudioBtn" class="ub-btn" aria-pressed="false">Audio: OFF</button>
+      <span id="priovexLangSlot"></span>
+      <button type="button" id="pvxUbGuideBtn" class="ub-btn" title="Quick Guide">? Guide</button>
+      <button type="button" class="ub-btn" data-pvx-fullscreen title="Toggle Fullscreen">&#x26F6; Full</button>
+      <button type="button" class="ub-btn exit" data-pvx-exit="./playground.html" title="Exit to Playground">&#10005; Exit</button>
+    </div>
+  </div>
+
+  <section class="sa-dock" aria-label="Sonic Atlas Focus Mixer">
+    <div class="sa-head">
+      <span class="sa-readout" id="saReadout">Carrier 196 Hz &middot; &Delta; 10.0 Hz</span>
+      <div class="sa-btn-row">
+        <button type="button" id="saSeedBtn" class="sa-seed" title="Roll Fresh Harmonic & Visual Seed">&#8635; Seed</button>
+        <button type="button" id="saStartBtn" class="sa-start">&#9654; Start Soundscape</button>
+      </div>
+    </div>
+    <div class="sa-bands" id="saBandRow">
+      <button type="button" class="sa-chip" data-hz="2.5">Delta 2.5Hz</button>
+      <button type="button" class="sa-chip" data-hz="6.0">Theta 6.0Hz</button>
+      <button type="button" class="sa-chip active" data-hz="10.0">Alpha 10Hz</button>
+      <button type="button" class="sa-chip" data-hz="16.0">Beta 16Hz</button>
+    </div>
+    <div class="sa-sliders">
+      <div class="sl-row"><div class="sl-top"><span>Pink Rain</span><strong id="vRain">45%</strong></div><input id="rRain" type="range" min="0" max="100" value="45" /></div>
+      <div class="sl-row"><div class="sl-top"><span>Neutral Drone</span><strong id="vDrone">35%</strong></div><input id="rDrone" type="range" min="0" max="100" value="35" /></div>
+      <div class="sl-row"><div class="sl-top"><span>Binaural Beat</span><strong id="vBin">30%</strong></div><input id="rBin" type="range" min="0" max="100" value="30" /></div>
+      <div class="sl-row"><div class="sl-top"><span>Harmonic Air</span><strong id="vAir">28%</strong></div><input id="rAir" type="range" min="0" max="100" value="28" /></div>
+    </div>
+  </section>
+
+  <script src="./priovex-core.js?v=0.10" data-pvx-app="pg-sonic-atlas"></script>
+  <script>
+    (function () {
+      "use strict";
+      const CARRIERS = [174.61, 196.00, 220.00, 246.94];
+      const PALETTES = [
+        { c1: "rgba(16, 185, 129, 0.70)", c2: "rgba(56, 189, 248, 0.58)", bg: "#050b14" },
+        { c1: "rgba(56, 189, 248, 0.72)", c2: "rgba(168, 85, 247, 0.56)", bg: "#060818" },
+        { c1: "rgba(245, 166, 66, 0.66)", c2: "rgba(56, 189, 248, 0.54)", bg: "#0c0912" },
+        { c1: "rgba(52, 211, 153, 0.68)", c2: "rgba(244, 114, 182, 0.50)", bg: "#070b14" }
+      ];
+      const BAND_VALS = [2.5, 6.0, 10.0, 16.0];
+
+      const st = { running: false, rain: 0.45, drone: 0.35, bin: 0.30, air: 0.28, hz: 10.0, carrier: 196.0, palIdx: 0 };
+      let ac = null, master, gRain, gDrone, gBin, gAir, oscL, oscR, droneOscs = [], airOscs = [], analyser, freqData;
+      const cv = document.getElementById("saCanvas"), ctx = cv.getContext("2d", { alpha: false });
+      const ripples = [];
+      let W = 800, H = 600, raf = null, t = 0;
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        W = window.innerWidth; H = window.innerHeight;
+        cv.width = Math.floor(W * dpr); cv.height = Math.floor(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener("resize", resize, { passive: true });
+
+      function syncReadout() {
+        document.getElementById("saReadout").textContent = `Carrier ${Math.round(st.carrier)} Hz · Δ ${st.hz.toFixed(1)} Hz`;
+        document.querySelectorAll("#saBandRow .sa-chip").forEach((b) => {
+          b.classList.toggle("active", Math.abs(parseFloat(b.dataset.hz) - st.hz) < 0.1);
+        });
+      }
+
+      function rollSeed() {
+        const rng = window.PRIOVEX_RNG;
+        st.carrier = rng ? rng.pickItem(CARRIERS, "sa_carrier") : CARRIERS[Math.floor(Math.random() * CARRIERS.length)];
+        st.hz = rng ? rng.pickItem(BAND_VALS, "sa_band") : BAND_VALS[Math.floor(Math.random() * BAND_VALS.length)];
+        st.palIdx = rng ? rng.pickIndex(PALETTES.length, "sa_pal") : Math.floor(Math.random() * PALETTES.length);
+        syncReadout();
+        if (ac) {
+          const now = ac.currentTime;
+          if (oscL && oscR) {
+            oscL.frequency.setTargetAtTime(st.carrier - st.hz * 0.5, now, 0.15);
+            oscR.frequency.setTargetAtTime(st.carrier + st.hz * 0.5, now, 0.15);
+          }
+          if (droneOscs.length === 2) {
+            droneOscs[0].frequency.setTargetAtTime(st.carrier * 0.5, now, 0.15);
+            droneOscs[1].frequency.setTargetAtTime(st.carrier * 0.75, now, 0.15);
+          }
+          if (airOscs.length === 3) {
+            airOscs[0].frequency.setTargetAtTime(st.carrier * 1.5, now, 0.15);
+            airOscs[1].frequency.setTargetAtTime(st.carrier * 2.0, now, 0.15);
+            airOscs[2].frequency.setTargetAtTime(st.carrier * 2.5, now, 0.15);
+          }
+        }
+      }
+
+      function initAudio() {
+        if (ac) return;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        ac = new AC({ latencyHint: "interactive" });
+        master = ac.createGain(); master.gain.value = 0.60;
+        const hpf = ac.createBiquadFilter(); hpf.type = "highpass"; hpf.frequency.value = 34; hpf.Q.value = 0.7071;
+        const limiter = ac.createDynamicsCompressor();
+        limiter.threshold.value = -2.0; limiter.knee.value = 6; limiter.ratio.value = 12; limiter.attack.value = 0.003; limiter.release.value = 0.12;
+        analyser = ac.createAnalyser(); analyser.fftSize = 256;
+        freqData = new Uint8Array(analyser.frequencyBinCount);
+        master.connect(hpf).connect(limiter).connect(analyser).connect(ac.destination);
+
+        const nLen = ac.sampleRate * 3, nBuf = ac.createBuffer(2, nLen, ac.sampleRate);
+        for (let c = 0; c < 2; c++) {
+          const d = nBuf.getChannelData(c); let b0 = 0, b1 = 0, b2 = 0;
+          for (let i = 0; i < nLen; i++) {
+            const w = Math.random() * 2 - 1;
+            b0 = 0.997 * b0 + w * 0.029; b1 = 0.985 * b1 + w * 0.032; b2 = 0.950 * b2 + w * 0.048;
+            d[i] = (b0 + b1 + b2 + w * 0.04) * 0.42;
+          }
+        }
+        const rainSrc = ac.createBufferSource(); rainSrc.buffer = nBuf; rainSrc.loop = true;
+        const rainLp = ac.createBiquadFilter(); rainLp.type = "lowpass"; rainLp.frequency.value = 2100;
+        gRain = ac.createGain(); gRain.gain.value = st.rain * 0.38;
+        rainSrc.connect(rainLp).connect(gRain).connect(master); rainSrc.start();
+
+        gDrone = ac.createGain(); gDrone.gain.value = st.drone * 0.22;
+        const dLp = ac.createBiquadFilter(); dLp.type = "lowpass"; dLp.frequency.value = 340;
+        droneOscs = [st.carrier * 0.5, st.carrier * 0.75].map((f, idx) => {
+          const o = ac.createOscillator(), og = ac.createGain();
+          o.type = idx === 0 ? "sine" : "triangle"; o.frequency.value = f; og.gain.value = idx === 0 ? 0.65 : 0.25;
+          o.connect(og).connect(dLp); o.start(); return o;
+        });
+        dLp.connect(gDrone).connect(master);
+
+        const merger = ac.createChannelMerger(2);
+        oscL = ac.createOscillator(); oscR = ac.createOscillator();
+        oscL.type = "sine"; oscR.type = "sine";
+        oscL.frequency.value = st.carrier - st.hz * 0.5;
+        oscR.frequency.value = st.carrier + st.hz * 0.5;
+        gBin = ac.createGain(); gBin.gain.value = st.bin * 0.20;
+        oscL.connect(merger, 0, 0); oscR.connect(merger, 0, 1);
+        merger.connect(gBin).connect(master);
+        oscL.start(); oscR.start();
+
+        gAir = ac.createGain(); gAir.gain.value = st.air * 0.13;
+        const aLp = ac.createBiquadFilter(); aLp.type = "lowpass"; aLp.frequency.value = 920;
+        airOscs = [st.carrier * 1.5, st.carrier * 2.0, st.carrier * 2.5].map((f) => {
+          const o = ac.createOscillator(); o.type = "sine"; o.frequency.value = f;
+          o.connect(aLp); o.start(); return o;
+        });
+        aLp.connect(gAir).connect(master);
+      }
+
+      function playTouchChime(normX, normY) {
+        if (!ac || !st.running) return;
+        const now = ac.currentTime;
+        const mults = [1.5, 2.0, 2.25, 2.5, 3.0];
+        const f = st.carrier * mults[Math.min(mults.length - 1, Math.floor((1 - normY) * mults.length))];
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.type = "sine"; o.frequency.setValueAtTime(f, now);
+        g.gain.setValueAtTime(0.0005, now); g.gain.linearRampToValueAtTime(0.09, now + 0.02); g.gain.exponentialRampToValueAtTime(0.0004, now + 0.85);
+        let out = g;
+        if (ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = (normX - 0.5) * 1.5; g.connect(p); out = p; }
+        o.connect(g); out.connect(master); o.start(now); o.stop(now + 0.9);
+      }
+
+      function toggleSaAudio() {
+        initAudio();
+        if (!ac) return;
+        st.running = !st.running;
+        const sb = document.getElementById("saStartBtn"), qb = document.getElementById("pvxQuickAudioBtn");
+        if (st.running) {
+          ac.resume().catch(() => {});
+          if (sb) sb.innerHTML = "&#9632; Pause Soundscape";
+          if (qb) { qb.textContent = "Audio: ON"; qb.classList.add("on"); qb.setAttribute("aria-pressed", "true"); }
+        } else {
+          ac.suspend().catch(() => {});
+          if (sb) sb.innerHTML = "&#9654; Start Soundscape";
+          if (qb) { qb.textContent = "Audio: OFF"; qb.classList.remove("on"); qb.setAttribute("aria-pressed", "false"); }
+        }
+      }
+
+      document.getElementById("pvxQuickAudioBtn").addEventListener("click", toggleSaAudio);
+      document.getElementById("saStartBtn").addEventListener("click", toggleSaAudio);
+      document.getElementById("saSeedBtn").addEventListener("click", rollSeed);
+
+      function bindSlider(id, lblId, key, scale, getter) {
+        document.getElementById(id).addEventListener("input", (e) => {
+          st[key] = Number(e.target.value) / 100;
+          document.getElementById(lblId).textContent = e.target.value + "%";
+          const node = getter();
+          if (ac && node) node.gain.setTargetAtTime(st[key] * scale, ac.currentTime, 0.05);
+        });
+      }
+      bindSlider("rRain", "vRain", "rain", 0.38, () => gRain);
+      bindSlider("rDrone", "vDrone", "drone", 0.22, () => gDrone);
+      bindSlider("rBin", "vBin", "bin", 0.20, () => gBin);
+      bindSlider("rAir", "vAir", "air", 0.13, () => gAir);
+
+      document.querySelectorAll("#saBandRow .sa-chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          st.hz = parseFloat(btn.dataset.hz);
+          syncReadout();
+          if (ac && oscL && oscR) {
+            oscL.frequency.setTargetAtTime(st.carrier - st.hz * 0.5, ac.currentTime, 0.12);
+            oscR.frequency.setTargetAtTime(st.carrier + st.hz * 0.5, ac.currentTime, 0.12);
+          }
+        });
+      });
+
+      cv.addEventListener("pointerdown", (e) => {
+        const nx = Math.max(0, Math.min(1, e.clientX / Math.max(1, W)));
+        const ny = Math.max(0, Math.min(1, e.clientY / Math.max(1, H)));
+        ripples.push({ x: e.clientX, y: e.clientY, r: 8, a: 0.85 });
+        if (!st.running) toggleSaAudio();
+        playTouchChime(nx, ny);
+      });
+
+      function draw() {
+        if (document.hidden) { raf = null; return; }
+        raf = requestAnimationFrame(draw);
+        t += 0.015;
+        const pal = PALETTES[st.palIdx] || PALETTES[0];
+        ctx.fillStyle = pal.bg;
+        ctx.fillRect(0, 0, W, H);
+        const cy = H * 0.40;
+        if (analyser && st.running) analyser.getByteFrequencyData(freqData);
+        for (let l = 0; l < 4; l++) {
+          ctx.beginPath();
+          for (let x = 0; x <= W; x += 12) {
+            const nx = x / W, env = Math.sin(nx * Math.PI);
+            const bin = (freqData && st.running) ? (freqData[Math.floor(nx * 48)] / 255) : (0.14 + 0.08 * Math.sin(t + l));
+            const y = cy + (l - 1.5) * 26 + Math.sin(nx * (6 + l * 2) + t * (1.1 + l * 0.2)) * (18 + bin * 60) * env + Math.cos(nx * (st.hz * 0.4 + 4) - t * 1.4) * (10 + st.bin * 26) * env;
+            if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = l % 2 === 0 ? pal.c1 : pal.c2;
+          ctx.lineWidth = 2.0 - l * 0.25;
+          ctx.stroke();
+        }
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          const rp = ripples[i]; rp.r += 3.6; rp.a *= 0.94;
+          if (rp.a < 0.02) { ripples.splice(i, 1); continue; }
+          ctx.strokeStyle = pal.c2; ctx.globalAlpha = rp.a; ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2); ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      rollSeed();
+      raf = requestAnimationFrame(draw);
+      document.addEventListener("visibilitychange", () => { if (!document.hidden && !raf) raf = requestAnimationFrame(draw); });
+    })();
+  </script>
+</body>
+</html>

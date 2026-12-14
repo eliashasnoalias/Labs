@@ -9,12 +9,6 @@
 /*.html
   Cache-Control: public, max-age=60, stale-while-revalidate=300
 
-/games/*.html
-  Cache-Control: public, max-age=60, stale-while-revalidate=300
-
-/playground/*.html
-  Cache-Control: public, max-age=60, stale-while-revalidate=300
-
 /apps-registry.json
   Cache-Control: public, max-age=30, stale-while-revalidate=120
 

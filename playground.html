@@ -69,26 +69,26 @@
     </section>
     <section id="pgGrid" class="pg-grid" aria-label="Sound Playground Instruments"></section>
     <footer>
-      <span>&copy; 2026 PRIOVEX&trade; / PRIOVEX | LABS&trade; &middot; v0.09</span>
+      <span>&copy; 2026 PRIOVEX&trade; / PRIOVEX | LABS&trade; &middot; v0.10</span>
       <div style="display:flex;gap:12px;">
         <a href="./games.html" style="color:#a855f7;text-decoration:none;font-weight:700;" data-i18n="nav_games">Games (3)</a>
         <a href="./privacy.html" style="color:var(--muted);text-decoration:none;" data-i18n="lbl_privacy">Privacy</a>
       </div>
     </footer>
   </div>
-  <script src="./priovex-core.js?v=0.09" data-pvx-app="hub"></script>
+  <script src="./priovex-core.js?v=0.10" data-pvx-app="hub"></script>
   <script>
     (function () {
       "use strict";
       const ITEMS = [
-        { num: "01", title: "RESONANCE", kind: "3D Spatial Sound Sculpture", file: "./playground/resonance.html", theme: "velvet", accent: "#fb923c", accent2: "#38bdf8", desc: "Drag 6 luminous 3D HRTF orbs around your head, morph Genre Currents, and sculpt smooth drops." },
-        { num: "02", title: "CHORD LOOM", kind: "3D Kinetic Harp Matrix", file: "./playground/chord-loom.html", theme: "spruce", accent: "#fbbf24", accent2: "#f472b6", desc: "Swipe 10 tensioned 3D strings to strum catenary waves, hold to bow pads, or drag pitch-bend pins." },
-        { num: "03", title: "POLYRING", kind: "3D Orbital Polyrhythm", file: "./playground/polyring.html", theme: "pulsedrift", accent: "#c084fc", accent2: "#22d3ee", desc: "Five tilted 3D gyroscopic Euclidean polyrhythm rings orbiting your head at distinct elevations." },
-        { num: "04", title: "GRAVITY WELL", kind: "3D Orbital Particle Swarm", file: "./playground/gravity-well.html", theme: "nullspace", accent: "#34d399", accent2: "#38bdf8", desc: "Sculpt a Newtonian particle swarm triggering FM chimes on slingshots and 360° Supernova bursts." },
-        { num: "05", title: "MONOLITH", kind: "3D Spectral Choir Cathedral", file: "./playground/monolith.html", theme: "cathedral", accent: "#fb7185", accent2: "#c084fc", desc: "Eight towering 3D vocal-formant choir monoliths revolving in a 360° acoustic cathedral." },
-        { num: "06", title: "FLUX", kind: "Fluid Binaural Hybrid", file: "./playground/flux.html", theme: "velvet", accent: "#38e8ff", accent2: "#34d399", desc: "Silk fluid dynamics paired with a warm neutral ambient pad, harmonic chimes, and binaural depth." },
-        { num: "07", title: "PENDULUM WAVE", kind: "Acoustic Phase Sculpture", file: "./playground/pendulum-wave.html", theme: "spruce", accent: "#f59e0b", accent2: "#38bdf8", desc: "Twelve harmonic pendulums drifting through sine waves, double helices, and standing waves." },
-        { num: "08", title: "SONIC ATLAS", kind: "Binaural Focus Mixer", file: "./playground/sonic-atlas.html", theme: "velvet", accent: "#10b981", accent2: "#38bdf8", desc: "Precision ambient focus soundscape mixing filtered pink rain, neutral sub-drone, and binaural bands." }
+        { num: "01", title: "RESONANCE", kind: "3D Spatial Sound Sculpture", file: "./pg-resonance.html", theme: "velvet", accent: "#fb923c", accent2: "#38bdf8", desc: "Drag 6 luminous 3D HRTF orbs around your head, morph Genre Currents, and sculpt smooth drops." },
+        { num: "02", title: "CHORD LOOM", kind: "3D Kinetic Harp Matrix", file: "./pg-chord-loom.html", theme: "spruce", accent: "#fbbf24", accent2: "#f472b6", desc: "Swipe 10 tensioned 3D strings to strum catenary waves, hold to bow pads, or drag pitch-bend pins." },
+        { num: "03", title: "POLYRING", kind: "3D Orbital Polyrhythm", file: "./pg-polyring.html", theme: "pulsedrift", accent: "#c084fc", accent2: "#22d3ee", desc: "Five tilted 3D gyroscopic Euclidean polyrhythm rings orbiting your head at distinct elevations." },
+        { num: "04", title: "GRAVITY WELL", kind: "3D Orbital Particle Swarm", file: "./pg-gravity-well.html", theme: "nullspace", accent: "#34d399", accent2: "#38bdf8", desc: "Sculpt a Newtonian particle swarm triggering FM chimes on slingshots and 360° Supernova bursts." },
+        { num: "05", title: "MONOLITH", kind: "3D Spectral Choir Cathedral", file: "./pg-monolith.html", theme: "cathedral", accent: "#fb7185", accent2: "#c084fc", desc: "Eight towering 3D vocal-formant choir monoliths revolving in a 360° acoustic cathedral." },
+        { num: "06", title: "FLUX", kind: "Fluid Binaural Hybrid", file: "./pg-flux.html", theme: "velvet", accent: "#38e8ff", accent2: "#34d399", desc: "Silk fluid dynamics paired with a warm neutral ambient pad, harmonic chimes, and binaural depth." },
+        { num: "07", title: "PENDULUM WAVE", kind: "Acoustic Phase Sculpture", file: "./pg-pendulum-wave.html", theme: "spruce", accent: "#f59e0b", accent2: "#38bdf8", desc: "Twelve harmonic pendulums drifting through sine waves, double helices, and standing waves." },
+        { num: "08", title: "SONIC ATLAS", kind: "Binaural Focus Mixer", file: "./pg-sonic-atlas.html", theme: "velvet", accent: "#10b981", accent2: "#38bdf8", desc: "Precision ambient focus soundscape mixing filtered pink rain, neutral sub-drone, and binaural bands." }
       ];
       const grid = document.getElementById("pgGrid");
       ITEMS.forEach((it) => {

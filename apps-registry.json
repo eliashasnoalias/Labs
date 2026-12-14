@@ -1,5 +1,5 @@
 {
-  "hubVersion": "0.09",
+  "hubVersion": "0.10",
   "brand": {
     "name": "PRIOVEX | LABS",
     "url": "./index.html",
@@ -169,7 +169,7 @@
       "title": "AETHER",
       "subtitle": "3D Binaural Spatial Flight · Harmonic Rings & Ribbons",
       "category": "3D Flight Game",
-      "file": "games/aether.html",
+      "file": "game-aether.html",
       "visualTheme": "aether",
       "standalone": true,
       "featured": true,
@@ -201,7 +201,7 @@
       "title": "NULLSPACE",
       "subtitle": "3D Vector Void & Gravity-Slingshot Survival",
       "category": "Void Strategy Game",
-      "file": "games/nullspace.html",
+      "file": "game-nullspace.html",
       "visualTheme": "nullspace",
       "standalone": true,
       "featured": true,
@@ -233,7 +233,7 @@
       "title": "PULSE DRIFT",
       "subtitle": "Tactile Harmonic Reflex Game · VEXORA™ + LUMAVEX™",
       "category": "Reflex Arcade Game",
-      "file": "games/pulse-drift.html",
+      "file": "game-pulse-drift.html",
       "visualTheme": "pulsedrift",
       "standalone": true,
       "featured": true,
