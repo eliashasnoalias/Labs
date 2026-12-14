@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070b12" />
+  <title>Featured Apps &amp; Standalones | PRIOVEX | LABS</title>
+  <meta name="description" content="Explore and launch every interactive audio-visual studio, binaural instrument, and standalone web app published by PRIOVEX | LABS." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='32,4 56,18 56,46 32,60 8,46 8,18' fill='%230b1320' stroke='%231d9bf0' stroke-width='4'/%3E%3Cpath d='M22 23 L32 43 L42 23' fill='none' stroke='%2338bdf8' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #070b12;
+      --surface: rgba(13, 21, 36, 0.82);
+      --surface-hover: rgba(18, 30, 52, 0.94);
+      --border: rgba(56, 189, 248, 0.18);
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #1d9bf0;
+      --accent-bright: #38bdf8;
+      --radius: 20px;
+      --pill: 9999px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 16% 10%, rgba(34, 211, 238, 0.12), transparent 40%),
+        radial-gradient(circle at 86% 24%, rgba(129, 140, 248, 0.10), transparent 44%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    #hubCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px 90px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 0;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-svg { width: 32px; height: 34px; display: block; }
+    .brand-word { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; }
+    .brand-word .vex { color: var(--accent-bright); }
+    .brand-div { width: 1px; height: 16px; background: var(--border-subtle); }
+    .brand-sub { color: var(--muted); font-weight: 500; letter-spacing: 0.22em; }
+
+    .nav-links {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-pill {
+      padding: 8px 14px;
+      border-radius: var(--pill);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .nav-pill:hover, .nav-pill.active {
+      border-color: var(--accent-bright);
+      color: var(--accent-bright);
+    }
+
+    .hero {
+      padding: 46px 0 28px;
+      max-width: 720px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--pill);
+      border: 1px solid var(--border);
+      background: rgba(56, 189, 248, 0.08);
+      color: var(--accent-bright);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5.2vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      margin-bottom: 14px;
+    }
+
+    h1 span { color: var(--accent-bright); }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 15.5px;
+      max-width: 58ch;
+    }
+
+    /* Filter & Search Bar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 26px 0 24px;
+    }
+
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      padding: 8px 15px;
+      border-radius: var(--pill);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .chip:hover { color: var(--text); border-color: var(--border); }
+    .chip.active { background: var(--accent); border-color: var(--accent-bright); color: #ffffff; }
+
+    .search-box {
+      min-width: 220px;
+      flex: 0 1 280px;
+      padding: 9px 14px;
+      border-radius: var(--pill);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .search-box:focus { border-color: var(--accent-bright); }
+
+    /* Minimalist Interactive Grid */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .app-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .app-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--card-accent, #38bdf8), var(--card-accent-2, #818cf8));
+      opacity: 0.85;
+    }
+
+    .app-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--card-accent, #38bdf8);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42);
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .card-badge { color: var(--card-accent, #38bdf8); }
+    .card-bpm {
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      padding: 3px 8px;
+      border-radius: var(--pill);
+      background: rgba(148, 163, 184, 0.08);
+    }
+
+    .app-card h2 {
+      font-size: 1.24rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      margin-bottom: 4px;
+    }
+
+    .card-sub {
+      font-size: 12.5px;
+      color: var(--card-accent, #38bdf8);
+      opacity: 0.9;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .card-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: #cbd5e1;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: rgba(148, 163, 184, 0.08);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(148, 163, 184, 0.1);
+    }
+
+    .btn-launch {
+      flex: 1;
+      min-width: 140px;
+      padding: 10px 16px;
+      border-radius: var(--pill);
+      border: 1px solid var(--accent-bright);
+      background: linear-gradient(135deg, #1d9bf0, #0ea5e9);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: transform 0.14s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-launch:hover { box-shadow: 0 8px 22px rgba(29, 155, 240, 0.36); }
+    .btn-launch:active { transform: scale(0.98); }
+
+    .btn-ghost {
+      padding: 10px 13px;
+      border-radius: var(--pill);
+      border: 1px solid var(--border-subtle);
+      background: rgba(15, 23, 42, 0.72);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-ghost:hover { border-color: var(--accent-bright); color: var(--accent-bright); }
+
+    /* Fullscreen In-Hub Player Overlay */
+    #appRunnerModal {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: #02050a;
+      display: none;
+      flex-direction: column;
+    }
+
+    #appRunnerModal.open { display: flex; }
+
+    .runner-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 14px;
+      background: rgba(6, 12, 24, 0.96);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .runner-title {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-bright);
+    }
+
+    .runner-controls {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    #runnerFrame {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: #02050a;
+    }
+
+    footer {
+      margin-top: 64px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="hubCanvas" aria-hidden="true"></canvas>
+
+  <div class="shell">
+    <header>
+      <a href="./index.html" class="brand" aria-label="PRIOVEX LABS Home">
+        <svg class="brand-svg" viewBox="0 0 100 108" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="hubBlue" x1="15%" y1="5%" x2="85%" y2="95%">
+              <stop offset="0%" stop-color="#c2f3ff"/>
+              <stop offset="40%" stop-color="#5cc8f5"/>
+              <stop offset="100%" stop-color="#1e7eb0"/>
+            </linearGradient>
+          </defs>
+          <polygon points="50,8 90,31 90,77 50,100 10,77 10,31" fill="rgba(6,16,24,0.75)" stroke="url(#hubBlue)" stroke-width="6.5"/>
+          <path d="M 28.5 38.5 L 39 38.5 L 50 66 L 61 38.5 L 71.5 38.5 L 54.5 80.5 L 45.5 80.5 Z" fill="url(#hubBlue)"/>
+        </svg>
+        <span class="brand-word">
+          <span>PRIO<span class="vex">VEX</span></span>
+          <span class="brand-div"></span>
+          <span class="brand-sub">LABS</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Hub Navigation">
+        <a href="./index.html" class="nav-pill">Home</a>
+        <a href="./apps.html" class="nav-pill active">Featured Apps</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">PRIOVEX | LABS &middot; FEATURED RELEASES</div>
+      <h1>Published <span>Apps, Studios</span> &amp; Standalones.</h1>
+      <p>Every program published to PRIOVEX | LABS lives here automatically. Launch full-screen inside the hub, open any app as a dedicated standalone window, or preview its built-in guide.</p>
+    </section>
+
+    <div class="toolbar">
+      <div class="filter-chips" id="categoryFilters"></div>
+      <input type="search" id="searchInput" class="search-box" placeholder="Filter studios, engines, BPM..." aria-label="Filter published apps" />
+    </div>
+
+    <main id="appsGrid" class="apps-grid" aria-live="polite"></main>
+
+    <footer>
+      <span>&copy; 2026 PRIOVEX | LABS &mdash; Auto-Synced via apps-registry.json</span>
+      <span id="hubVersionTag">Core Patch Engine v4.0.0</span>
+    </footer>
+  </div>
+
+  <!-- Full-Screen In-Hub Runner Modal -->
+  <div id="appRunnerModal" role="dialog" aria-modal="true" aria-label="Interactive App Player">
+    <div class="runner-bar">
+      <span class="runner-title" id="runnerTitle">PRIOVEX | LABS</span>
+      <div class="runner-controls">
+        <a id="runnerStandaloneLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-ghost" style="padding:5px 11px;font-size:12px;">&#8599; Open Standalone</a>
+        <button id="runnerFullscreenBtn" type="button" class="btn-ghost" style="padding:5px 11px;font-size:12px;">&#x26F6; Fullscreen</button>
+        <button id="runnerCloseBtn" type="button" class="btn-launch" style="flex:none;min-width:auto;padding:5px 14px;font-size:12px;">&times; Close</button>
+      </div>
+    </div>
+    <iframe id="runnerFrame" title="Standalone App Viewport" allow="autoplay; fullscreen; microphone"></iframe>
+  </div>
+
+  <script src="./priovex-core.js" data-pvx-app="hub"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      let allApps = [];
+      let activeCategory = "All";
+      let searchTerm = "";
+
+      const grid = document.getElementById("appsGrid");
+      const filtersEl = document.getElementById("categoryFilters");
+      const searchInput = document.getElementById("searchInput");
+      const modal = document.getElementById("appRunnerModal");
+      const frame = document.getElementById("runnerFrame");
+      const runnerTitle = document.getElementById("runnerTitle");
+      const runnerStandaloneLink = document.getElementById("runnerStandaloneLink");
+
+      function openInRunner(app) {
+        if (app.file.startsWith("index.html")) {
+          window.location.href = "./" + app.file;
+          return;
+        }
+        runnerTitle.textContent = app.title;
+        runnerStandaloneLink.href = "./" + app.file;
+        frame.src = "./" + app.file;
+        modal.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeRunner() {
+        modal.classList.remove("open");
+        frame.src = "about:blank";
+        document.body.style.overflow = "";
+      }
+
+      document.getElementById("runnerCloseBtn").addEventListener("click", closeRunner);
+      document.getElementById("runnerFullscreenBtn").addEventListener("click", function () {
+        if (window.PRIOVEX_HUB) window.PRIOVEX_HUB.toggleFullscreen();
+      });
+
+      function renderFilters() {
+        const cats = ["All"].concat(Array.from(new Set(allApps.map(function (a) { return a.category; }))));
+        filtersEl.innerHTML = "";
+        cats.forEach(function (cat) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "chip" + (cat === activeCategory ? " active" : "");
+          btn.textContent = cat;
+          btn.addEventListener("click", function () {
+            activeCategory = cat;
+            renderFilters();
+            renderApps();
+          });
+          filtersEl.appendChild(btn);
+        });
+      }
+
+      function renderApps() {
+        grid.innerHTML = "";
+        const q = searchTerm.trim().toLowerCase();
+        const filtered = allApps.filter(function (app) {
+          const matchCat = activeCategory === "All" || app.category === activeCategory;
+          const hay = (app.title + " " + app.subtitle + " " + app.description + " " + (app.tags || []).join(" ") + " " + (app.bpm || "")).toLowerCase();
+          return matchCat && (!q || hay.includes(q));
+        });
+
+        if (!filtered.length) {
+          grid.innerHTML = '<div style="color:var(--muted);padding:24px;">No published apps match that filter.</div>';
+          return;
+        }
+
+        filtered.forEach(function (app) {
+          const card = document.createElement("article");
+          card.className = "app-card";
+          card.style.setProperty("--card-accent", app.accent || "#38bdf8");
+          card.style.setProperty("--card-accent-2", app.accentSecondary || "#818cf8");
+
+          const tagsHtml = (app.tags || []).map(function (t) {
+            return `<span class="tag">${t}</span>`;
+          }).join("");
+
+          card.innerHTML = `
+            <div>
+              <div class="card-meta">
+                <span class="card-badge">${app.badge || app.category}</span>
+                <span class="card-bpm">${app.bpm || "Interactive"}</span>
+              </div>
+              <h2>${app.title}</h2>
+              <div class="card-sub">${app.subtitle}</div>
+              <p class="card-desc">${app.description}</p>
+              <div class="tag-row">${tagsHtml}</div>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn-launch" data-launch="${app.id}">Launch Fullscreen &rarr;</button>
+              <a href="./${app.file}" target="_blank" rel="noopener noreferrer" class="btn-ghost" title="Open in standalone full-screen tab">&#8599; Standalone</a>
+              <button type="button" class="btn-ghost" data-guide="${app.id}" title="View built-in tutorial">? Guide</button>
+            </div>
+          `;
+
+          card.querySelector(`[data-launch="${app.id}"]`).addEventListener("click", function () {
+            openInRunner(app);
+          });
+
+          card.querySelector(`[data-guide="${app.id}"]`).addEventListener("click", function () {
+            if (window.PRIOVEX_HUB) window.PRIOVEX_HUB.openTutorialFor(app.id);
+          });
+
+          grid.appendChild(card);
+        });
+      }
+
+      searchInput.addEventListener("input", function () {
+        searchTerm = searchInput.value;
+        renderApps();
+      });
+
+      function onHubReady(registry) {
+        allApps = (registry && registry.apps) ? registry.apps : [];
+        const verEl = document.getElementById("hubVersionTag");
+        if (verEl && registry && registry.hubVersion) {
+          verEl.textContent = `Core Patch Engine v${registry.hubVersion} · ${allApps.length} Published Apps`;
+        }
+        renderFilters();
+        renderApps();
+      }
+
+      if (window.PRIOVEX_HUB && window.PRIOVEX_HUB.registry) {
+        onHubReady(window.PRIOVEX_HUB.registry);
+      } else {
+        document.addEventListener("priovex:ready", function (e) { onHubReady(e.detail); });
+      }
+
+      // Subtle interactive ambient background
+      const c = document.getElementById("hubCanvas");
+      const ctx = c.getContext("2d");
+      const pts = [];
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        c.width = Math.floor(window.innerWidth * dpr);
+        c.height = Math.floor(window.innerHeight * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        pts.length = 0;
+        for (let i = 0; i < 26; i++) {
+          pts.push({ x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight, vx: (Math.random() - 0.5) * 0.25, vy: (Math.random() - 0.5) * 0.25 });
+        }
+      }
+      window.addEventListener("resize", resize, { passive: true });
+      resize();
+
+      function tick() {
+        requestAnimationFrame(tick);
+        const w = window.innerWidth, h = window.innerHeight;
+        ctx.clearRect(0, 0, w, h);
+        for (let i = 0; i < pts.length; i++) {
+          const p = pts[i];
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < 0 || p.x > w) p.vx *= -1;
+          if (p.y < 0 || p.y > h) p.vy *= -1;
+          ctx.fillStyle = "rgba(56, 189, 248, 0.22)";
+          ctx.beginPath(); ctx.arc(p.x, p.y, 1.5, 0, Math.PI * 2); ctx.fill();
+          for (let j = i + 1; j < pts.length; j++) {
+            const q = pts[j];
+            const d = Math.hypot(p.x - q.x, p.y - q.y);
+            if (d < 130) {
+              ctx.strokeStyle = `rgba(56, 189, 248, ${(0.08 * (1 - d / 130)).toFixed(3)})`;
+              ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+            }
+          }
+        }
+      }
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>
