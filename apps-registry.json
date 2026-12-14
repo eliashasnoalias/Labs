@@ -1,5 +1,5 @@
 {
-  "hubVersion": "0.18",
+  "hubVersion": "0.19",
   "brand": {
     "name": "PRIOVEX | LABS",
     "url": "./index.html",
@@ -10,15 +10,15 @@
   },
   "engine": {
     "name": "VEXORA™",
-    "version": "0.091",
-    "fullName": "PRIOVEX VEXORA™ Studio Audio Engine v0.091",
-    "tagline": "Transparent Studio Mastering · Velvet Transient Percussion · Natural Vocals"
+    "version": "0.101",
+    "fullName": "PRIOVEX VEXORA™ Studio Audio Engine v0.101",
+    "tagline": "3D HRTF Spatial Audio · Transparent Mastering · Natural Vocals · Zero Hiss"
   },
   "visualEngine": {
     "name": "LUMAVEX™",
-    "version": "0.091",
-    "fullName": "PRIOVEX LUMAVEX™ Video & Visual Engine v0.091",
-    "tagline": "60fps Video Engine · 12 Worlds · 10 Geometries · Smooth Physics & Universal Capture"
+    "version": "0.101",
+    "fullName": "PRIOVEX LUMAVEX™ Video & Visual Engine v0.101",
+    "tagline": "60fps 3D Canvas Engine · 12 Worlds · 10 Geometries · Zero-Lag Touch"
   },
   "ecosystem": [
     {
@@ -31,6 +31,39 @@
     }
   ],
   "apps": [
+    {
+      "id": "orpheon-hall",
+      "num": "08",
+      "title": "ORPHEON HALL",
+      "subtitle": "3D Binaural Philharmonic & Symphonic EDM Chamber",
+      "category": "3D Audio-Visual Studio",
+      "isNew": false,
+      "baseHeat": 96,
+      "file": "orpheon-hall.html",
+      "visualTheme": "orpheon",
+      "standalone": true,
+      "badge": "Philharmonic & EDM 3D",
+      "bpm": "72–142 BPM",
+      "accent": "#f2bd62",
+      "accentSecondary": "#67c8ff",
+      "description": "Step onto a 3D HRTF binaural philharmonic & symphonic EDM concert stage. Drag 10 orchestral orbs around your head, conduct open air for live harp swells, switch 4 concert halls, or drop Philharmonia ZIP packs into Stem 10.",
+      "tags": [
+        "10-Stem HRTF",
+        "4 Concert Halls",
+        "Philly Vault ZIP",
+        "Conductor Touch"
+      ],
+      "tutorial": [
+        {
+          "title": "Drag 10 3D Instrument Orbs",
+          "body": "Drag any glowing orchestral orb (Violins, Cello, Contrabass, Bass Clarinet, French Horns, Harp, Timpani, Symphonic Pulse, Canopy Choir, Philly Vault) around the binaural listener sweet spot."
+        },
+        {
+          "title": "Conduct & Sculpt the Hall",
+          "body": "Touch open stage space to conduct live harp swells, morph Philharmonic ↔ Symphonic EDM, drop Philharmonia MP3/WAV/ZIP packs into Stem 10, or hit Shuffle anytime."
+        }
+      ]
+    },
     {
       "id": "guofeng-portal",
       "num": "N2",

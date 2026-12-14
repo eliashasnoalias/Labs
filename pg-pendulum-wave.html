@@ -114,7 +114,7 @@ z-index: 100;
 display: flex;
 align-items: center;
 justify-content: center;
-background: radial-gradient(circle at center, rgba(6, 7, 14, 0.18) 0%, rgba(4, 5, 10, 0.72) 100%);
+background: radial-gradient(circle at center, rgba(10, 16, 34, 0.12) 0%, rgba(4, 7, 16, 0.38) 100%);
 backdrop-filter: none;
 -webkit-backdrop-filter: none;
 cursor: pointer;
@@ -900,7 +900,7 @@ transform: translate(-50%, 0);
 .top-bar, header { top: 44px !important; } #entryOverlay { top: 42px !important; } #studioDrawer { top: 44px !important; }
 @media (max-width: 680px) { .top-bar, header { top: 40px !important; } #entryOverlay { top: 38px !important; } }
 </style>
-<link rel="preload" href="./priovex-core.js?v=0.18" as="script" />
+<link rel="preload" href="./priovex-core.js?v=0.19" as="script" />
 <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
 <link rel="icon" type="image/png" href="./favicon.png" />
 </head>
@@ -922,7 +922,7 @@ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 #pvxUnifiedBar .ub-r > * { flex-shrink: 0; }
 #pvxUnifiedBar .ub-btn {
 appearance: none; border: 1px solid rgba(56, 189, 248, 0.34); background: rgba(11, 20, 38, 0.94);
-color: #e2f3ff; font-size: 10.5px; font-weight: 700; height: 26px; padding: 0 9px; border-radius: 999px;
+color: #e2f3ff; font-size: 10.5px; font-weight: 700; height: 30px; padding: 0 9px; border-radius: 999px;
 cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
 }
 #pvxUnifiedBar .ub-btn.on { background: rgba(56, 189, 248, 0.22); border-color: #38bdf8; color: #fff; }
@@ -931,7 +931,7 @@ cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-spac
 @media (max-width: 680px) {
 #pvxUnifiedBar { height: 38px; padding: 0 7px; }
 #pvxUnifiedBar .ub-title, #pvxUnifiedBar .ub-hide-sm { display: none !important; }
-#pvxUnifiedBar .ub-btn { height: 25px; padding: 0 7px; font-size: 10px; }
+#pvxUnifiedBar .ub-btn { height: 29px; padding: 0 8px; font-size: 10px; }
 }
 </style>
 <div id="pvxUnifiedBar" role="navigation" aria-label="PRIOVEX App Bar">
@@ -941,27 +941,18 @@ cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-spac
 </div>
 <div class="ub-r">
 <button type="button" id="pvxQuickAudioBtn" class="ub-btn" aria-pressed="false">Audio: OFF</button>
-<button type="button" id="pvxUbMoreBtn" class="ub-btn" title="Language, Haptics, Share, Guide &amp; Fullscreen">&#9776; More</button>
+<button type="button" id="pvxPgShuffleBtn" class="ub-btn" style="border-color:rgba(245,166,66,0.58);color:#fde68a;" title="Shuffle Sound &amp; Visuals">&#127922; Shuffle</button>
+<button type="button" class="pvx-ma-mute on" style="width:28px;height:28px;font-size:12px;" data-pvx-master-mute aria-pressed="true">&#128266;</button>
+<input type="range" class="pvx-ma-sl" style="width:52px;height:24px;" min="0" max="100" value="96" data-pvx-master-vol aria-label="Master Volume" />
+<button type="button" class="ub-btn" data-pvx-mav-toggle="1" title="Master Audio, Tone &amp; Video Controls">&#127898; Mix</button>
+<button type="button" class="ub-btn" style="border-color:rgba(56,189,248,0.5);color:#bae6fd;" data-pvx-share="pg-pendulum-wave" data-share-file="pg-pendulum-wave.html" title="Share">&#8599; Share</button>
+<button type="button" class="ub-btn" data-pvx-haptics="1" data-compact="1" title="Toggle Haptic Feedback">&#128243; ON</button>
+<span id="priovexLangSlot"></span>
+<button type="button" id="pvxUbGuideBtn" class="ub-btn" title="Quick Guide">?</button>
+<button type="button" class="ub-btn" data-pvx-fullscreen title="Toggle Fullscreen">&#x26F6;</button>
 <button type="button" class="ub-btn exit" data-pvx-exit="./playground.html" title="Exit to Playground">&#10005; Exit</button>
 </div>
 </div>
-<div id="pvxUbPop" class="pvx-menu-pop" role="menu">
-<span id="priovexLangSlot"></span>
-<button type="button" class="pvx-core-btn" data-pvx-haptics="1" title="Toggle Haptic Feedback">&#128243; Haptics: ON</button>
-<button type="button" class="pvx-core-btn pvx-share-btn" data-pvx-share="pg-pendulum-wave" data-share-file="pg-pendulum-wave.html" title="Share">&#8599; Share</button>
-<button type="button" class="pvx-core-btn" data-pvx-mav-toggle="1" title="Master Audio, Tone &amp; 60fps Video Controls">&#127898; Master Audio &amp; Video</button>
-<button type="button" id="pvxUbGuideBtn" class="pvx-core-btn" title="Quick Guide">? Guide</button>
-<button type="button" class="pvx-core-btn" data-pvx-fullscreen title="Toggle Fullscreen">&#x26F6; Fullscreen</button>
-</div>
-<script>
-(() => {
-  const mb = document.getElementById("pvxUbMoreBtn"), pop = document.getElementById("pvxUbPop");
-  if (mb && pop) {
-    mb.addEventListener("click", (e) => { e.stopPropagation(); pop.classList.toggle("open"); if (window.PRIOVEX_HAPTICS) window.PRIOVEX_HAPTICS.trigger("tap"); });
-    document.addEventListener("click", (e) => { if (!pop.contains(e.target) && e.target !== mb) pop.classList.remove("open"); });
-  }
-})();
-</script>
 <!-- 1. Pure 2D Canvas Rendering the 12-Pendulum Phase-Shift Acoustic Sculpture -->
 <canvas id="pendulumCanvas"></canvas>
 <!-- 2. Translucent Glass "TAP TO ENTER" Overlay over Live 60fps Pendulum Wave -->
@@ -1216,7 +1207,7 @@ cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-spac
 </div>
 <!-- 7. Non-Intrusive Toast Notification (Zero alert/confirm) -->
 <div id="toast"></div>
-<script src="./priovex-core.js?v=0.18" data-pvx-app="pg-pendulum-wave"></script>
+<script src="./priovex-core.js?v=0.19" data-pvx-app="pg-pendulum-wave"></script>
 <script>
 /**
 * =========================================================================
@@ -2912,7 +2903,7 @@ showToast('Double Helix Phase Braid');
 J. BOOTSTRAP — Immediate 60fps Live Pendulum Wave on Window Load
 ----------------------------------------------------------------------- */
 window.addEventListener('resize', resizeCanvas);
-window.onload = function () {
+function bootPendulumNow() {
 resizeCanvas();
 pendulums.forEach(computePendulumGeometry);
 applyVisualTheme();
@@ -2920,7 +2911,16 @@ applyEQPreset('flat');
 updateGenreUI();
 lastFrame = performance.now();
 requestAnimationFrame(animate);
-};
+}
+const _pgShuf = document.getElementById('pvxPgShuffleBtn');
+if (_pgShuf) _pgShuf.addEventListener('click', () => {
+  const thKeys = Object.keys(THEMES);
+  state.theme = window.PRIOVEX_RNG ? window.PRIOVEX_RNG.pickItem(thKeys, 'pw_th') : thKeys[Math.floor(Math.random() * thKeys.length)];
+  state.genrePos = window.PRIOVEX_RNG ? window.PRIOVEX_RNG.float01() : Math.random();
+  applyVisualTheme(); updateGenreUI();
+  if (window.PRIOVEX_HAPTICS) window.PRIOVEX_HAPTICS.trigger('shuffle');
+});
+bootPendulumNow();
 })();
 </script>
 <style>

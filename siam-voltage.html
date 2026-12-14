@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#070812" />
   <title>SIAM VOLTAGE — Thai Midnight Sound System &amp; Isaan Phin | PRIOVEX | LABS</title>
   <link rel="canonical" href="https://labs.priovex.app/siam-voltage.html" />
-  <link rel="preload" href="./priovex-core.js?v=0.18" as="script" />
+  <link rel="preload" href="./priovex-core.js?v=0.19" as="script" />
   <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
   <link rel="icon" type="image/png" href="./favicon.png" />
   <style>
@@ -220,7 +220,7 @@
     </nav>
   </section>
 
-  <script src="./priovex-core.js?v=0.18" data-pvx-app="siam-voltage"></script>
+  <script src="./priovex-core.js?v=0.19" data-pvx-app="siam-voltage"></script>
   <script>
     (() => {
       "use strict";
@@ -401,36 +401,332 @@
         if (!silent) { window.PRIOVEX_HAPTICS.trigger("shuffle"); showToast(`${st.genre.toUpperCase()} · ${st.bpm} BPM`); }
       }
 
-      // 3D Stage Renderer (Beach Road, 3D Swaying Palms, Rot Hae, Kranok, Truck)
+      // =========================================================================
+      // EXPONENTIALLY UPGRADED 60FPS 3D NEON THAI NIGHT GRAPHICS ENGINE
+      // Pre-Baked Volumetric Glow Sprites · Zero shadowBlur · 4 Full 3D Scenes
+      // =========================================================================
       const cv = document.getElementById("stageCanvas"), ctx = cv.getContext("2d", { alpha: false });
       let W = 900, H = 640, rafId = null, lastTs = 0;
+
+      // Pre-bake 5 radial glow sprites for blazing 60fps volumetric light bloom!
+      function makeGlow(rgb) {
+        const c = document.createElement("canvas"); c.width = 64; c.height = 64;
+        const g = c.getContext("2d"), rg = g.createRadialGradient(32, 32, 1, 32, 32, 32);
+        rg.addColorStop(0, "rgba(255,255,255,0.92)");
+        rg.addColorStop(0.24, `rgba(${rgb},0.72)`);
+        rg.addColorStop(0.62, `rgba(${rgb},0.18)`);
+        rg.addColorStop(1, `rgba(${rgb},0)`);
+        g.fillStyle = rg; g.fillRect(0, 0, 64, 64);
+        return c;
+      }
+      const GLOW = {
+        cyan: makeGlow("0,240,255"),
+        gold: makeGlow("255,184,0"),
+        pink: makeGlow("255,46,136"),
+        em:   makeGlow("25,230,140"),
+        warm: makeGlow("255,232,168")
+      };
+      const SHOCKS = [];
+      const bgStars = [];
+      for (let i = 0; i < 95; i++) {
+        bgStars.push({ x: Math.random(), y: Math.random() * 0.48, r: 0.6 + Math.random() * 1.6, ph: Math.random() * 6.28, sp: 1 + Math.random() * 2.4, c: i % 4 });
+      }
+      const skyLanterns = [];
+      for (let i = 0; i < 14; i++) {
+        skyLanterns.push({ x: Math.random(), y: 0.08 + Math.random() * 0.42, vy: 0.010 + Math.random() * 0.016, ph: Math.random() * 6.28, sz: 4 + Math.random() * 4 });
+      }
+
       function resize() { const dpr = Math.min(window.devicePixelRatio || 1, 1.5); W = window.innerWidth; H = window.innerHeight; cv.width = Math.floor(W * dpr); cv.height = Math.floor(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
       resize(); window.addEventListener("resize", resize, { passive: true });
 
       function proj(x, y, z, fov) {
         const cy = Math.cos(st.rotY), sy = Math.sin(st.rotY), rx = x * cy - z * sy, rz = x * sy + z * cy + 360;
-        if (rz < 25) return null; const sc = fov / rz;
-        return { x: W * 0.5 + rx * sc, y: H * 0.43 + (y + st.rotX * 160) * sc, sc };
+        if (rz < 22) return null;
+        const sc = fov / rz;
+        return { x: W * 0.5 + rx * sc, y: H * 0.44 + (y + st.rotX * 155) * sc, sc, z: rz };
       }
-      function line3D(a, b, col, lw, fov) {
-        const pA = proj(a.x, a.y, a.z, fov), pB = proj(b.x, b.y, b.z, fov); if (!pA || !pB) return;
-        ctx.strokeStyle = col; ctx.lineWidth = Math.max(0.8, lw * pA.sc); ctx.beginPath(); ctx.moveTo(pA.x, pA.y); ctx.lineTo(pB.x, pB.y); ctx.stroke();
+      function neonLine(a, b, col, lw, fov, glowAlpha) {
+        const pA = proj(a.x, a.y, a.z, fov), pB = proj(b.x, b.y, b.z, fov);
+        if (!pA || !pB) return;
+        const w = Math.max(0.8, lw * pA.sc);
+        if (glowAlpha) {
+          ctx.save(); ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = glowAlpha;
+          ctx.strokeStyle = col; ctx.lineWidth = w * 3.0;
+          ctx.beginPath(); ctx.moveTo(pA.x, pA.y); ctx.lineTo(pB.x, pB.y); ctx.stroke();
+          ctx.restore();
+        }
+        ctx.strokeStyle = col; ctx.lineWidth = w;
+        ctx.beginPath(); ctx.moveTo(pA.x, pA.y); ctx.lineTo(pB.x, pB.y); ctx.stroke();
       }
+      function drawGlowDot(x, y, r, sprite, alpha) {
+        ctx.save(); ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+        ctx.drawImage(sprite, x - r, y - r, r * 2, r * 2);
+        ctx.restore();
+      }
+
+      // Rich Segmented 3D Tropical Palm Tree with Curved Trunk, Crown Coconuts & Feathered Leaflets
       function drawPalm(bx, by, bz, h, lean, ph, rim, fov) {
         if (st.palm === "off") return;
-        const sway = Math.sin(st.time * 1.45 + ph) * 14 + st.kick * 8;
+        const t = st.time, kickNod = st.kick * 8.5;
+        const sway = Math.sin(t * 1.45 + ph) * 16 + Math.cos(t * 0.72 + ph * 1.7) * 6;
         let prev = { x: bx, y: by, z: bz }, top = prev;
-        for (let i = 1; i <= 6; i++) {
-          const u = i / 6, c = u * u, cur = { x: bx + lean * c + sway * c * 0.5, y: by - h * u, z: bz + Math.sin(ph) * 12 * c };
-          line3D(prev, cur, "#1f2436", 8 * (1 - u * 0.5), fov); line3D(prev, cur, rim, 1.5, fov); prev = cur; top = cur;
+        for (let i = 1; i <= 7; i++) {
+          const u = i / 7, c = u * u;
+          const cur = { x: bx + lean * c + sway * c * 0.52, y: by - h * u + kickNod * c * 0.3, z: bz + Math.sin(ph) * 14 * c };
+          const pA = proj(prev.x, prev.y, prev.z, fov), pB = proj(cur.x, cur.y, cur.z, fov);
+          if (pA && pB) {
+            const tw = Math.max(1.8, (1 - u * 0.58) * 10.5 * pA.sc);
+            ctx.strokeStyle = "#191526"; ctx.lineWidth = tw; ctx.lineCap = "round";
+            ctx.beginPath(); ctx.moveTo(pA.x, pA.y); ctx.lineTo(pB.x, pB.y); ctx.stroke();
+            // Neon rim highlight
+            ctx.strokeStyle = rim; ctx.globalAlpha = 0.36; ctx.lineWidth = Math.max(0.8, tw * 0.28);
+            ctx.beginPath(); ctx.moveTo(pA.x + tw * 0.25, pA.y); ctx.lineTo(pB.x + tw * 0.25, pB.y); ctx.stroke();
+            ctx.globalAlpha = 1;
+          }
+          prev = cur; top = cur;
         }
-        const fN = st.palm === "lush" ? 7 : 5, fLen = h * 0.44;
+        const fN = st.palm === "lush" ? 8 : 5, fLen = h * 0.46;
+        const pTop = proj(top.x, top.y, top.z, fov);
+        if (pTop) drawGlowDot(pTop.x, pTop.y, 18 * pTop.sc, rim === "#00f0ff" ? GLOW.cyan : (rim === "#ff2e88" ? GLOW.pink : GLOW.gold), 0.35);
         for (let f = 0; f < fN; f++) {
-          const a = (f / fN) * 6.28 + ph, p0 = proj(top.x, top.y, top.z, fov), p1 = proj(top.x + Math.cos(a) * fLen * 0.55, top.y - fLen * 0.2, top.z + Math.sin(a) * fLen * 0.55, fov), p2 = proj(top.x + Math.cos(a) * fLen, top.y + fLen * 0.24 + sway * 0.3, top.z + Math.sin(a) * fLen, fov);
+          const a = (f / fN) * 6.283 + ph * 0.5;
+          const fSw = Math.sin(t * 2.1 + ph + f) * 9 + kickNod * 0.6;
+          const p0 = proj(top.x, top.y, top.z, fov);
+          const p1 = proj(top.x + Math.cos(a) * fLen * 0.55, top.y - fLen * 0.26 + fSw * 0.25, top.z + Math.sin(a) * fLen * 0.55, fov);
+          const p2 = proj(top.x + Math.cos(a) * fLen, top.y + fLen * 0.28 + fSw, top.z + Math.sin(a) * fLen, fov);
           if (!p0 || !p1 || !p2) continue;
-          ctx.strokeStyle = "#19543e"; ctx.lineWidth = Math.max(1.4, 3 * p0.sc); ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.quadraticCurveTo(p1.x, p1.y, p2.x, p2.y); ctx.stroke();
-          ctx.strokeStyle = rim; ctx.globalAlpha = 0.35; ctx.lineWidth = 1; ctx.stroke(); ctx.globalAlpha = 1;
+          ctx.strokeStyle = "#124234"; ctx.lineWidth = Math.max(1.5, 3.0 * p0.sc);
+          ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.quadraticCurveTo(p1.x, p1.y, p2.x, p2.y); ctx.stroke();
+          ctx.strokeStyle = rim; ctx.globalAlpha = 0.42; ctx.lineWidth = Math.max(0.8, 1.3 * p0.sc); ctx.stroke();
+          ctx.globalAlpha = 1;
+          // Feathered drooping leaflets
+          const lfs = st.palm === "lush" ? 6 : 4;
+          ctx.strokeStyle = "#1a684d"; ctx.lineWidth = Math.max(0.9, 1.45 * p1.sc);
+          ctx.beginPath();
+          for (let l = 1; l <= lfs; l++) {
+            const u = l / (lfs + 0.5), omt = 1 - u;
+            const lx = omt * omt * p0.x + 2 * omt * u * p1.x + u * u * p2.x;
+            const ly = omt * omt * p0.y + 2 * omt * u * p1.y + u * u * p2.y;
+            const drop = (11 + (1 - Math.abs(u - 0.5)) * 15) * p1.sc;
+            ctx.moveTo(lx, ly); ctx.lineTo(lx + (p2.x - p0.x) * 0.05, ly + drop);
+          }
+          ctx.stroke();
         }
+      }
+
+      function renderSkyAndMoon(sub, mid, air, fov) {
+        const hy = H * 0.54;
+        // Rich Midnight-to-Tropical-Magenta Horizon Skybox
+        const sky = ctx.createLinearGradient(0, 0, 0, hy);
+        sky.addColorStop(0, "#040610");
+        sky.addColorStop(0.55, "#0b122b");
+        sky.addColorStop(0.86, "#1b1436");
+        sky.addColorStop(1, "#2a1738");
+        ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+
+        // Horizon atmospheric magenta/gold glow band
+        const hz = ctx.createRadialGradient(W * 0.5, hy, 10, W * 0.5, hy, W * 0.62);
+        hz.addColorStop(0, `rgba(255,46,136,${(0.18 + sub * 0.14).toFixed(3)})`);
+        hz.addColorStop(0.5, `rgba(255,184,0,${(0.10 + mid * 0.10).toFixed(3)})`);
+        hz.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = hz; ctx.fillRect(0, hy - H * 0.25, W, H * 0.5);
+
+        // Twinkling Milky Way Stars
+        for (let i = 0; i < bgStars.length; i++) {
+          const s = bgStars[i], a = 0.28 + 0.65 * Math.abs(Math.sin(st.time * s.sp + s.ph));
+          ctx.fillStyle = s.c === 0 ? "#00f0ff" : (s.c === 1 ? "#ffe8a8" : "#ffffff");
+          ctx.globalAlpha = a; ctx.beginPath(); ctx.arc(s.x * W, s.y * H, s.r, 0, 6.283); ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        // Floating Golden Sky Lanterns (Yi Peng glow)
+        for (let i = 0; i < skyLanterns.length; i++) {
+          const l = skyLanterns[i]; l.y -= l.vy * 0.016; if (l.y < 0.04) l.y = 0.48;
+          const lx = (l.x + Math.sin(st.time * 0.6 + l.ph) * 0.015) * W, ly = l.y * H;
+          drawGlowDot(lx, ly, l.sz * 2.6, GLOW.gold, 0.45);
+          ctx.fillStyle = "#ffe08a"; ctx.fillRect(lx - l.sz * 0.35, ly - l.sz * 0.5, l.sz * 0.7, l.sz);
+        }
+
+        // Luminous Golden Crescent Moon + Atmospheric Halo
+        const mP = proj(-215, -172, 430, fov);
+        if (mP) {
+          drawGlowDot(mP.x, mP.y, (54 + sub * 14) * mP.sc, GLOW.warm, 0.55);
+          ctx.fillStyle = "#fff5d2"; ctx.beginPath(); ctx.arc(mP.x, mP.y, 20 * mP.sc, 0, 6.283); ctx.fill();
+          ctx.fillStyle = "#080e24"; ctx.beginPath(); ctx.arc(mP.x + 7.5 * mP.sc, mP.y - 3 * mP.sc, 18.2 * mP.sc, 0, 6.283); ctx.fill();
+        }
+      }
+
+      function renderBeachRoad(sub, mid, air, fov, gy) {
+        const t = st.time, cr = st.cruise ? (t * (st.turbo ? 240 : 135)) % 120 : 0;
+        const hy = proj(0, gy, 520, fov);
+        const horY = hy ? hy.y : H * 0.54;
+
+        // Distant Koh Larn Island Mountain Silhouette on Left Ocean Horizon
+        ctx.fillStyle = "#0a1026";
+        ctx.beginPath();
+        ctx.moveTo(0, horY + 4);
+        ctx.quadraticCurveTo(W * 0.14, horY - 34, W * 0.28, horY - 12);
+        ctx.quadraticCurveTo(W * 0.36, horY - 22, W * 0.44, horY + 4);
+        ctx.closePath(); ctx.fill();
+
+        // Deep Gulf of Thailand Ocean Floor + Wet Boulevard Asphalt Plane
+        const seaG = ctx.createLinearGradient(0, horY, 0, H);
+        seaG.addColorStop(0, "#07182b"); seaG.addColorStop(0.5, "#051020"); seaG.addColorStop(1, "#040814");
+        ctx.fillStyle = seaG; ctx.fillRect(0, horY, W, H - horY);
+
+        // Animated Shimmering Turquoise Ocean Waves (Left of Seawall)
+        for (let w = 0; w < 10; w++) {
+          const wz = 30 + w * 56, sh = Math.sin(t * 2.4 + w * 0.9) * 16;
+          neonLine({ x: -560, y: gy + 5, z: wz }, { x: -130 + sh, y: gy + 5, z: wz }, "rgba(0,240,255,0.30)", 1.6, fov, 0.15);
+        }
+        // Moonlight & Neon Ocean Reflection Shimmer Columns
+        for (let r = 0; r < 7; r++) {
+          const rx = -390 + r * 38, len = 80 + (mid + air) * 115 + Math.sin(t * 4.2 + r) * 24;
+          neonLine({ x: rx, y: gy + 4, z: 380 }, { x: rx, y: gy + 4, z: 380 - len }, r % 2 === 0 ? "#00f0ff" : "#ffe8a8", 1.8, fov, 0.25);
+        }
+        // Flickering Emerald Thai Squid-Fishing Boats on Horizon
+        [-430, -350, -275, -205, -165].forEach((bx, idx) => {
+          const bp = proj(bx, gy - 4, 490, fov); if (!bp) return;
+          const tw = 0.55 + 0.45 * Math.sin(t * 3.8 + idx * 1.9);
+          drawGlowDot(bp.x, bp.y, 10 * tw, GLOW.em, 0.85 * tw);
+        });
+
+        // Glowing Coastal Promenade, Seawall Railing & Wet Asphalt Boulevard
+        const rL1 = proj(-55, gy, 520, fov), rR1 = proj(245, gy, 520, fov);
+        const rL2 = proj(-55, gy, -120, fov), rR2 = proj(245, gy, -120, fov);
+        if (rL1 && rR1 && rL2 && rR2) {
+          const roadG = ctx.createLinearGradient(0, horY, 0, H);
+          roadG.addColorStop(0, "#101326"); roadG.addColorStop(1, "#090b16");
+          ctx.fillStyle = roadG;
+          ctx.beginPath(); ctx.moveTo(rL1.x, rL1.y); ctx.lineTo(rR1.x, rR1.y); ctx.lineTo(rR2.x, rR2.y); ctx.lineTo(rL2.x, rL2.y); ctx.closePath(); ctx.fill();
+        }
+        neonLine({ x: -125, y: gy - 16, z: -120 }, { x: -125, y: gy - 16, z: 520 }, "#00f0ff", 2.0, fov, 0.28);
+        neonLine({ x: -55, y: gy, z: -120 }, { x: -55, y: gy, z: 520 }, "#ffb800", 2.2, fov, 0.28);
+        neonLine({ x: 245, y: gy, z: -120 }, { x: 245, y: gy, z: 520 }, "#ff2e88", 2.2, fov, 0.28);
+        // Dashed glowing speed lane markers
+        for (let z = -100; z < 500; z += 60) {
+          const dz = z - cr * 0.5;
+          neonLine({ x: 95, y: gy, z: dz }, { x: 95, y: gy, z: dz + 28 }, "#ffb800", 2.4, fov, 0.24);
+        }
+
+        // Illuminated Streetlamps & Neon Beachside Bar Frames + Wet Asphalt Reflections
+        for (let i = 0; i < 5; i++) {
+          const sz = ((i * 125 - cr) % 625 + 625) % 625 - 70;
+          const col = i % 2 === 0 ? "#ff2e88" : "#00f0ff";
+          // Beachside neon bar sign frame
+          neonLine({ x: 262, y: 12, z: sz }, { x: 262, y: 12, z: sz + 44 }, col, 2.5, fov, 0.32);
+          neonLine({ x: 262, y: 54, z: sz }, { x: 262, y: 54, z: sz + 44 }, col, 2.5, fov, 0.32);
+          neonLine({ x: 262, y: 12, z: sz }, { x: 262, y: gy, z: sz }, "rgba(255,255,255,0.30)", 1.4, fov, 0);
+          // Wet neon streak reflected across asphalt
+          neonLine({ x: 230, y: gy + 1, z: sz + 18 }, { x: 130, y: gy + 1, z: sz + 18 }, col, 6.0, fov, 0.22 + sub * 0.2);
+          // Promenade streetlamp with volumetric glow halo
+          neonLine({ x: -62, y: gy, z: sz }, { x: -62, y: gy - 130, z: sz }, "#28324a", 2.2, fov, 0);
+          const lp = proj(-52, gy - 130, sz, fov);
+          if (lp) drawGlowDot(lp.x, lp.y, (28 + sub * 14) * lp.sc, GLOW.warm, 0.72);
+        }
+
+        // Towering 3D Swaying Tropical Palm Colonnade
+        const pN = st.palm === "lush" ? 6 : (st.palm === "standard" ? 4 : 0);
+        for (let i = 0; i < pN; i++) {
+          const pz = ((i * 110 - cr) % 660 + 660) % 660 - 90;
+          const rim = i % 3 === 0 ? "#ffb800" : (i % 3 === 1 ? "#00f0ff" : "#ff2e88");
+          drawPalm(-92, gy, pz, 248 + (i % 2) * 32, -26, i * 1.35, rim, fov);
+          if (st.palm === "lush" && i % 2 === 0) drawPalm(280, gy, pz + 45, 232, 26, i * 2.1 + 1, "#ff2e88", fov);
+        }
+      }
+
+      function renderRotHaeWall(sub, mid, air, fov, gy) {
+        const t = st.time;
+        drawPalm(-315, gy, 220, 260, -30, 0.8, "#ffb800", fov);
+        drawPalm(315, gy, 220, 260, 30, 2.4, "#00f0ff", fov);
+
+        // Sweeping Volumetric Festival Sky Lasers from Truss
+        ctx.save(); ctx.globalCompositeOperation = "lighter";
+        for (let l = -3; l <= 3; l++) {
+          const p0 = proj(l * 55, -105, 165, fov);
+          if (!p0) continue;
+          const ang = -Math.PI * 0.5 + Math.sin(t * (1.2 + Math.abs(l) * 0.2) + l) * 0.58;
+          ctx.strokeStyle = l % 2 === 0 ? "#00f0ff" : "#ff2e88";
+          ctx.globalAlpha = 0.22 + air * 0.35 + sub * 0.2;
+          ctx.lineWidth = 4 + sub * 4;
+          ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p0.x + Math.cos(ang) * W * 0.65, p0.y + Math.sin(ang) * H * 0.85); ctx.stroke();
+        }
+        ctx.restore();
+
+        // Stage Floor Perspective Grid
+        for (let i = -5; i <= 5; i++) neonLine({ x: i * 65, y: gy, z: -80 }, { x: i * 65, y: gy, z: 240 }, "rgba(0,240,255,0.22)", 1.2, fov, 0);
+        // 3D Rot Hae Chrome Subwoofer Wall Frame
+        const wz = 165;
+        neonLine({ x: -210, y: -105, z: wz }, { x: 210, y: -105, z: wz }, "#ffb800", 3.5, fov, 0.35);
+        neonLine({ x: -210, y: gy, z: wz }, { x: 210, y: gy, z: wz }, "#ff2e88", 3.5, fov, 0.35);
+        neonLine({ x: -210, y: -105, z: wz }, { x: -210, y: gy, z: wz }, "#00f0ff", 3.0, fov, 0.3);
+        neonLine({ x: 210, y: -105, z: wz }, { x: 210, y: gy, z: wz }, "#00f0ff", 3.0, fov, 0.3);
+
+        // 6 Giant Pulsing Subwoofer Cones (3x2 Matrix) + LED Rings
+        [-125, 0, 125].forEach((sx, ci) => {
+          [-45, 52].forEach((sy, ri) => {
+            const kickZ = wz - (sub * 26 + st.kick * 16);
+            const sp = proj(sx, sy, kickZ, fov);
+            if (!sp) return;
+            const rad = (34 + sub * 10) * sp.sc;
+            drawGlowDot(sp.x, sp.y, rad * 1.9, (ci + ri) % 2 === 0 ? GLOW.pink : GLOW.cyan, 0.42 + sub * 0.4);
+            ctx.strokeStyle = "#ffb800"; ctx.lineWidth = Math.max(1.5, 3 * sp.sc);
+            ctx.beginPath(); ctx.arc(sp.x, sp.y, rad, 0, 6.283); ctx.stroke();
+            ctx.strokeStyle = (ci + ri) % 2 === 0 ? "#ff2e88" : "#00f0ff"; ctx.lineWidth = Math.max(1.2, 2 * sp.sc);
+            ctx.beginPath(); ctx.arc(sp.x, sp.y, rad * 0.62, 0, 6.283); ctx.stroke();
+            ctx.fillStyle = "#fff5d6"; ctx.beginPath(); ctx.arc(sp.x, sp.y, rad * 0.22, 0, 6.283); ctx.fill();
+          });
+        });
+      }
+
+      function renderKranokVortex(sub, mid, air) {
+        const cx = W * 0.5, cy = H * 0.43, minD = Math.min(W, H), t = st.time;
+        drawGlowDot(cx, cy, minD * (0.42 + sub * 0.16), GLOW.gold, 0.38);
+        ctx.save(); ctx.globalCompositeOperation = "lighter"; ctx.translate(cx, cy);
+        // 12-Fold Sacred Thai Lai Kranok Golden Flame Mandala
+        for (let ring = 0; ring < 3; ring++) {
+          const folds = 12, rBase = minD * (0.14 + ring * 0.11 + sub * 0.05);
+          ctx.save(); ctx.rotate(t * (0.22 - ring * 0.07) * (ring % 2 === 0 ? 1 : -1));
+          for (let f = 0; f < folds; f++) {
+            ctx.save(); ctx.rotate((f / folds) * 6.283);
+            ctx.beginPath(); ctx.moveTo(rBase * 0.35, 0);
+            ctx.bezierCurveTo(rBase * 0.72, -rBase * 0.28, rBase * 1.15, -rBase * 0.16, rBase * (1.28 + mid * 0.25), -rBase * 0.34);
+            ctx.bezierCurveTo(rBase * 1.05, rBase * 0.08, rBase * 0.68, rBase * 0.18, rBase * 0.35, 0);
+            ctx.strokeStyle = ring === 0 ? "#ffb800" : (ring === 1 ? "#00f0ff" : "#ff2e88");
+            ctx.lineWidth = 2.2 - ring * 0.3; ctx.stroke();
+            ctx.restore();
+          }
+          ctx.restore();
+        }
+        ctx.restore();
+      }
+
+      function renderCyberTruck(sub, mid, air, fov, gy) {
+        const t = st.time, cr = st.cruise ? (t * 170) % 80 : 0;
+        drawPalm(-295, gy, 240, 250, -28, 1.0, "#00f0ff", fov);
+        drawPalm(295, gy, 240, 250, 28, 2.8, "#ff2e88", fov);
+        // High-speed Neon Asphalt Grid
+        for (let z = -100; z < 440; z += 40) neonLine({ x: -340, y: gy, z: z - cr * 0.5 }, { x: 340, y: gy, z: z - cr * 0.5 }, "rgba(0,240,255,0.22)", 1.2, fov, 0);
+        for (let x = -280; x <= 280; x += 70) neonLine({ x, y: gy, z: -100 }, { x, y: gy, z: 440 }, "rgba(255,46,136,0.26)", 1.3, fov, 0);
+
+        // Holographic Low-Rider Thai Sound Pickup Truck + Pulsing Underglow
+        const bounce = -sub * 11 - st.kick * 7, tz = 45;
+        const ug = proj(0, gy - 2, tz, fov);
+        if (ug) drawGlowDot(ug.x, ug.y, (115 + sub * 36) * ug.sc, st.turbo ? GLOW.pink : GLOW.cyan, 0.55);
+        const pts = [
+          {x:-85,y:gy-14+bounce,z:tz-55},{x:85,y:gy-14+bounce,z:tz-55},{x:85,y:gy-14+bounce,z:tz+65},{x:-85,y:gy-14+bounce,z:tz+65},
+          {x:-80,y:gy-64+bounce,z:tz-50},{x:80,y:gy-64+bounce,z:tz-50},{x:80,y:gy-64+bounce,z:tz+60},{x:-80,y:gy-64+bounce,z:tz+60},
+          {x:-64,y:gy-114+bounce,z:tz+6},{x:64,y:gy-114+bounce,z:tz+6},{x:64,y:gy-114+bounce,z:tz+52},{x:-64,y:gy-114+bounce,z:tz+52}
+        ];
+        [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7],[8,9],[9,10],[10,11],[11,8],[4,8],[5,9],[6,10],[7,11]]
+          .forEach(([a, b]) => neonLine(pts[a], pts[b], "#00f0ff", 2.2, fov, 0.30));
+        // Twin Open-Tailgate Sub Cones
+        [-36, 36].forEach((sx) => {
+          const sp = proj(sx, gy - 40 + bounce, tz - 52 - sub * 18, fov);
+          if (!sp) return;
+          drawGlowDot(sp.x, sp.y, 34 * sp.sc, GLOW.pink, 0.65);
+          ctx.strokeStyle = "#ffb800"; ctx.lineWidth = 2.4 * sp.sc; ctx.beginPath(); ctx.arc(sp.x, sp.y, 20 * sp.sc, 0, 6.283); ctx.stroke();
+        });
       }
 
       function render(now) {
@@ -438,36 +734,31 @@
         rafId = requestAnimationFrame(render);
         const dt = window.PRIOVEX_PHYSICS.clampDt(lastTs ? (now - lastTs) / 1000 : 0.016);
         lastTs = now; st.time += dt; st.kick *= 0.86;
-        let sub = st.kick * 0.4;
-        if (analyser && st.playing) { analyser.getByteFrequencyData(freqData); let s0=0; for(let i=0;i<8;i++)s0+=freqData[i]; sub=Math.max(sub, s0/(8*255)); }
-
-        const fov = 490 + sub * 45 + (st.turbo ? 35 : 0), gy = 115;
-        ctx.fillStyle = "#060814"; ctx.fillRect(0, 0, W, H);
-        LMX.renderStarryDust(ctx, W, H, dt, (st.turbo ? 0.65 : 0.16) + sub * 0.35, { p1: "#ffb800", p2: "#00f0ff", p3: "#ff2e88" }, st.stars, W * 0.5, H * 0.32);
-
-        if (st.scene === "beachroad") {
-          const cr = st.cruise ? (st.time * (st.turbo ? 210 : 120)) % 120 : 0;
-          const mP = proj(-210, -165, 420, fov);
-          if (mP) { ctx.fillStyle = "#fff3c4"; ctx.beginPath(); ctx.arc(mP.x, mP.y, 18 * mP.sc, 0, 6.28); ctx.fill(); ctx.fillStyle = "#060814"; ctx.beginPath(); ctx.arc(mP.x + 6 * mP.sc, mP.y - 2 * mP.sc, 16 * mP.sc, 0, 6.28); ctx.fill(); }
-          for (let w = 0; w < 8; w++) line3D({x:-480,y:gy+6,z:40+w*62},{x:-125+Math.sin(st.time*2+w)*14,y:gy+6,z:40+w*62},"rgba(0,240,255,0.28)",1.5,fov);
-          line3D({x:-120,y:gy-14,z:-120},{x:-120,y:gy-14,z:500},"#00f0ff",2,fov);
-          line3D({x:-55,y:gy,z:-120},{x:-55,y:gy,z:500},"#ffb800",2,fov);
-          line3D({x:235,y:gy,z:-120},{x:235,y:gy,z:500},"#ff2e88",2,fov);
-          for (let z = -100; z < 480; z += 60) line3D({x:90,y:gy,z:z-cr*0.5},{x:90,y:gy,z:z+28-cr*0.5},"#ffb800",2.2,fov);
-          const pN = st.palm === "lush" ? 6 : (st.palm === "standard" ? 4 : 0);
-          for (let i = 0; i < pN; i++) { const pz = ((i * 110 - cr) % 660 + 660) % 660 - 90; drawPalm(-88, gy, pz, 240, -22, i * 1.4, i % 2 ? "#00f0ff" : "#ffb800", fov); }
-        } else {
-          drawPalm(-290, gy, 220, 240, -26, 0.9, "#ffb800", fov);
-          drawPalm(290, gy, 220, 240, 26, 2.4, "#00f0ff", fov);
-          LMX.render(ctx, W, H, st.time, st.seed, { sub, bass: sub, mid: 0.22 + sub * 0.4, air: 0.2 }, { bloom: 0.9, particles: 0.6 });
+        let sub = st.kick * 0.42, mid = 0.16, air = 0.14;
+        if (analyser && st.playing) {
+          analyser.getByteFrequencyData(freqData);
+          let s0=0, m0=0, a0=0;
+          for (let i=0;i<8;i++) s0 += freqData[i];
+          for (let i=8;i<40;i++) m0 += freqData[i];
+          for (let i=40;i<96;i++) a0 += freqData[i];
+          sub = Math.max(sub, s0/(8*255)); mid = m0/(32*255); air = a0/(56*255);
         }
 
+        const fov = 500 + sub * 48 + (st.turbo ? 38 : 0), gy = 115;
+        renderSkyAndMoon(sub, mid, air, fov);
+        LMX.renderStarryDust(ctx, W, H, dt, (st.turbo ? 0.72 : 0.16) + sub * 0.32, { p1: "#ffb800", p2: "#00f0ff", p3: "#ff2e88" }, st.stars, W * 0.5, H * 0.34);
+
+        if (st.scene === "beachroad") renderBeachRoad(sub, mid, air, fov, gy);
+        else if (st.scene === "rohae") renderRotHaeWall(sub, mid, air, fov, gy);
+        else if (st.scene === "kranok") renderKranokVortex(sub, mid, air);
+        else renderCyberTruck(sub, mid, air, fov, gy);
+
+        // Songkran Water Splash Particles
         for (let i = st.splash.length - 1; i >= 0; i--) {
-          const p = st.splash[i]; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 380 * dt; p.life -= dt * 1.4;
+          const p = st.splash[i]; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 380 * dt; p.life -= dt * 1.3;
           if (p.life <= 0) { st.splash.splice(i, 1); continue; }
-          ctx.fillStyle = "#00f0ff"; ctx.globalAlpha = p.life; ctx.beginPath(); ctx.arc(p.x, p.y, p.sz, 0, 6.28); ctx.fill();
+          drawGlowDot(p.x, p.y, p.sz * 3.2, GLOW.cyan, p.life);
         }
-        ctx.globalAlpha = 1;
         if (window.PRIOVEX_REC_STUDIO && window.PRIOVEX_REC_STUDIO.shouldStamp() && window.PRIOVEX_MEDIA) window.PRIOVEX_MEDIA.drawWatermark(ctx, W, H);
       }
 

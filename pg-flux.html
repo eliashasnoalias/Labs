@@ -36,7 +36,7 @@ touch-action: none; cursor: crosshair; z-index: 1;
 #entryVeil {
 position: fixed; inset: 0; z-index: 60;
 display: flex; align-items: center; justify-content: center; padding: 24px;
-background: radial-gradient(circle at 50% 45%, rgba(4, 8, 16, 0.30), rgba(2, 4, 9, 0.82) 100%);
+background: radial-gradient(circle at 50% 45%, rgba(8, 16, 32, 0.14), rgba(4, 8, 18, 0.40) 100%);
 backdrop-filter: none; -webkit-backdrop-filter: none;
 cursor: pointer; transition: opacity 0.4s ease;
 }
@@ -151,7 +151,7 @@ animation: pulseWhisper 5s ease-in-out infinite;
 #hudLayer { top: 44px !important; } #entryVeil { top: 42px !important; }
 @media (max-width: 680px) { #hudLayer { top: 40px !important; } #entryVeil { top: 38px !important; } }
 </style>
-<link rel="preload" href="./priovex-core.js?v=0.18" as="script" />
+<link rel="preload" href="./priovex-core.js?v=0.19" as="script" />
 <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
 <link rel="icon" type="image/png" href="./favicon.png" />
 </head>
@@ -173,7 +173,7 @@ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 #pvxUnifiedBar .ub-r > * { flex-shrink: 0; }
 #pvxUnifiedBar .ub-btn {
 appearance: none; border: 1px solid rgba(56, 189, 248, 0.34); background: rgba(11, 20, 38, 0.94);
-color: #e2f3ff; font-size: 10.5px; font-weight: 700; height: 26px; padding: 0 9px; border-radius: 999px;
+color: #e2f3ff; font-size: 10.5px; font-weight: 700; height: 30px; padding: 0 9px; border-radius: 999px;
 cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
 }
 #pvxUnifiedBar .ub-btn.on { background: rgba(56, 189, 248, 0.22); border-color: #38bdf8; color: #fff; }
@@ -182,7 +182,7 @@ cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-spac
 @media (max-width: 680px) {
 #pvxUnifiedBar { height: 38px; padding: 0 7px; }
 #pvxUnifiedBar .ub-title, #pvxUnifiedBar .ub-hide-sm { display: none !important; }
-#pvxUnifiedBar .ub-btn { height: 25px; padding: 0 7px; font-size: 10px; }
+#pvxUnifiedBar .ub-btn { height: 29px; padding: 0 8px; font-size: 10px; }
 }
 </style>
 <div id="pvxUnifiedBar" role="navigation" aria-label="PRIOVEX App Bar">
@@ -192,27 +192,18 @@ cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-spac
 </div>
 <div class="ub-r">
 <button type="button" id="pvxQuickAudioBtn" class="ub-btn" aria-pressed="false">Audio: OFF</button>
-<button type="button" id="pvxUbMoreBtn" class="ub-btn" title="Language, Haptics, Share, Guide &amp; Fullscreen">&#9776; More</button>
+<button type="button" id="pvxPgShuffleBtn" class="ub-btn" style="border-color:rgba(245,166,66,0.58);color:#fde68a;" title="Shuffle Sound &amp; Visuals">&#127922; Shuffle</button>
+<button type="button" class="pvx-ma-mute on" style="width:28px;height:28px;font-size:12px;" data-pvx-master-mute aria-pressed="true">&#128266;</button>
+<input type="range" class="pvx-ma-sl" style="width:52px;height:24px;" min="0" max="100" value="96" data-pvx-master-vol aria-label="Master Volume" />
+<button type="button" class="ub-btn" data-pvx-mav-toggle="1" title="Master Audio, Tone &amp; Video Controls">&#127898; Mix</button>
+<button type="button" class="ub-btn" style="border-color:rgba(56,189,248,0.5);color:#bae6fd;" data-pvx-share="pg-flux" data-share-file="pg-flux.html" title="Share">&#8599; Share</button>
+<button type="button" class="ub-btn" data-pvx-haptics="1" data-compact="1" title="Toggle Haptic Feedback">&#128243; ON</button>
+<span id="priovexLangSlot"></span>
+<button type="button" id="pvxUbGuideBtn" class="ub-btn" title="Quick Guide">?</button>
+<button type="button" class="ub-btn" data-pvx-fullscreen title="Toggle Fullscreen">&#x26F6;</button>
 <button type="button" class="ub-btn exit" data-pvx-exit="./playground.html" title="Exit to Playground">&#10005; Exit</button>
 </div>
 </div>
-<div id="pvxUbPop" class="pvx-menu-pop" role="menu">
-<span id="priovexLangSlot"></span>
-<button type="button" class="pvx-core-btn" data-pvx-haptics="1" title="Toggle Haptic Feedback">&#128243; Haptics: ON</button>
-<button type="button" class="pvx-core-btn pvx-share-btn" data-pvx-share="pg-flux" data-share-file="pg-flux.html" title="Share">&#8599; Share</button>
-<button type="button" class="pvx-core-btn" data-pvx-mav-toggle="1" title="Master Audio, Tone &amp; 60fps Video Controls">&#127898; Master Audio &amp; Video</button>
-<button type="button" id="pvxUbGuideBtn" class="pvx-core-btn" title="Quick Guide">? Guide</button>
-<button type="button" class="pvx-core-btn" data-pvx-fullscreen title="Toggle Fullscreen">&#x26F6; Fullscreen</button>
-</div>
-<script>
-(() => {
-  const mb = document.getElementById("pvxUbMoreBtn"), pop = document.getElementById("pvxUbPop");
-  if (mb && pop) {
-    mb.addEventListener("click", (e) => { e.stopPropagation(); pop.classList.toggle("open"); if (window.PRIOVEX_HAPTICS) window.PRIOVEX_HAPTICS.trigger("tap"); });
-    document.addEventListener("click", (e) => { if (!pop.contains(e.target) && e.target !== mb) pop.classList.remove("open"); });
-  }
-})();
-</script>
 <canvas id="fluxCanvas"></canvas>
 <div id="entryVeil" role="button" tabindex="0" aria-label="Enter FLUX">
 <div class="entry-box">
@@ -278,7 +269,7 @@ cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-spac
 <div id="blackoutVeil" role="button" tabindex="0" aria-label="Tap to wake visuals">
 <div class="blackout-txt">BLACKOUT · PURE AMBIENT &amp; BINAURAL FIELD<br>Tap anywhere to return</div>
 </div>
-<script src="./priovex-core.js?v=0.18" data-pvx-app="pg-flux"></script>
+<script src="./priovex-core.js?v=0.19" data-pvx-app="pg-flux"></script>
 <script>
 (function () {
 'use strict';
@@ -596,10 +587,18 @@ ctx.beginPath(); ctx.arc(o.x, o.y, o.r * 0.55, 0, Math.PI * 2); ctx.fill();
 let lastTs = performance.now();
 let stepTick = 0;
 function frame(now) {
+for (let k = 0; k < 4; k++) injectSplat(W * (0.25 + k * 0.16), H * (0.35 + (k % 2) * 0.25), (k % 2 ? 1 : -1) * 18, (k % 2 ? -1 : 1) * 14);
+const _pgShuf = document.getElementById('pvxPgShuffleBtn');
+if (_pgShuf) _pgShuf.addEventListener('click', () => {
+  st.matIdx = window.PRIOVEX_RNG ? window.PRIOVEX_RNG.pickIndex(MATERIALS.length, 'flux_mat') : ((st.matIdx + 1) % MATERIALS.length);
+  st.scaleIdx = window.PRIOVEX_RNG ? window.PRIOVEX_RNG.pickIndex(SCALES.length, 'flux_sc') : ((st.scaleIdx + 1) % SCALES.length);
+  injectSplat(W * 0.5, H * 0.5, 22, -18);
+  if (window.PRIOVEX_HAPTICS) window.PRIOVEX_HAPTICS.trigger('shuffle');
+});
 requestAnimationFrame(frame);
 if (document.hidden) return;
 const dt = Math.min(0.05, (now - lastTs) / 1000);
-if (isMobile && dt < 0.028) return;
+// Full 60fps fluid silk on mobile & desktop
 lastTs = now;
 st.time += dt;
 st.fluidEnergy = Math.max(0, st.fluidEnergy - dt * 0.6);
