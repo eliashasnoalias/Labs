@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#030710">
 <title>THE SUNKEN NAVE — 3D Submerged Cathedral &amp; Octobass-Cello Studio | PRIOVEX LABS</title>
 <link rel="canonical" href="https://labs.priovex.app/sunken-nave.html" />
-  <link rel="preload" href="./priovex-core.js?v=0.19" as="script" />
+  <link rel="preload" href="./priovex-core.js?v=0.20" as="script" />
   <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
   <link rel="icon" type="image/png" href="./favicon.png" />
 <style>
@@ -100,7 +100,7 @@
  .brand-sub { font-size: 0.6rem; letter-spacing: 0.07em; color: var(--muted); display: block; }
  .brand-sub a { color: #7dd3fc; text-decoration: none; }
 
- .transport-group {
+ .transport-group { flex-wrap: wrap; justify-content: flex-end; 
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -665,7 +665,7 @@
  </section>
 </div>
 
-<script src="./priovex-core.js?v=0.19" data-pvx-app="sunken-nave"></script>
+<script src="./priovex-core.js?v=0.20" data-pvx-app="sunken-nave"></script>
 <script>
 (function () {
   "use strict";
@@ -860,7 +860,7 @@
         if (i < preSamples) { data[i] = 0; continue; }
         const t = (i - preSamples) / (length - preSamples);
         const env = Math.pow(1 - t, cfg.decay);
-        const white = (Math.random() * 2 - 1) * env;
+        const white = (Math.sin(i * 0.37) * 0.45 + Math.sin(i * 0.79) * 0.35 + Math.sin(i * 1.43) * 0.20) * env;
         lp = lp * (1 - cfg.damp) + white * cfg.damp;
         // Subtle vertical stone reflections
         const tap = Math.floor(sr * (0.064 + ch * 0.011));
@@ -1380,7 +1380,7 @@
       if (step === 8) trigCavernClap(time, 0.95);
       if (step % 4 === 0) trigSubmergedHat(time, 0.55, step === 12);
     } else {
-      if (state.bar >= 1 && kit.kick[step]) trigRumbleKick(time, state.bar === 1 ? 0.72 : 1.0);
+      if (kit.kick[step]) trigRumbleKick(time, state.bar === 0 ? 0.78 : 1.0);
       if (kit.snare[step]) trigCavernClap(time, 0.9);
       if (kit.hat[step]) trigSubmergedHat(time, step % 4 === 2 ? 0.72 : 0.45, step === 14);
     }

@@ -8,7 +8,7 @@
  <title>VELVET VOLTAGE — 3D Binaural Cello &amp; Organic Electronic Sanctuary | PRIOVEX LABS</title>
  <meta name="description" content="Binaural Cello and organic electronic audio-visual sanctuary with 8 gallery art installations, Tropical Dusk mode, Trip mode, Master LPF, Sample Vault, and Dual A+V / 24-bit WAV studio recording." />
  <link rel="canonical" href="https://labs.priovex.app/velvet-voltage.html" />
-   <link rel="preload" href="./priovex-core.js?v=0.19" as="script" />
+   <link rel="preload" href="./priovex-core.js?v=0.20" as="script" />
   <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
   <link rel="icon" type="image/png" href="./favicon.png" />
  <style>
@@ -134,7 +134,7 @@
    pointer-events: none;
   }
 
-  .top-left, .top-right {
+  .top-left, .top-right { flex-wrap: wrap; justify-content: flex-end; 
    display: flex;
    align-items: center;
    gap: 8px;
@@ -1441,7 +1441,7 @@
   </div>
  </aside>
 
- <script src="./priovex-core.js?v=0.19" data-pvx-app="velvet-voltage"></script>
+ <script src="./priovex-core.js?v=0.20" data-pvx-app="velvet-voltage"></script>
  <script>
     (function () {
       'use strict';
@@ -1738,7 +1738,7 @@
           for (let i = 0; i < len; i++) {
             const t = i / len;
             const env = Math.pow(1 - t, cfg.decay);
-            const w = (Math.random() * 2 - 1) * env;
+            const w = (Math.sin(i * 0.37) * 0.45 + Math.sin(i * 0.79) * 0.35 + Math.sin(i * 1.43) * 0.20) * env;
             lp = lp * (1 - cfg.damp) + w * cfg.damp;
             d[i] = lp * 0.48;
           }
@@ -2447,7 +2447,7 @@
         }
 
         // 1. GRACEFUL INTRO & WARM FELT SUB-KICK (Smooth 2-bar lush harmonic intro before groove enters!)
-        const introFade = state.barCount < 2 ? 0 : (state.barCount === 2 ? 0.58 : 1.0);
+        const introFade = state.barCount === 0 ? 0.76 : 1.0;
         const chordIdx = activeSeed && activeSeed.chordOrder ? activeSeed.chordOrder[Math.floor(state.barCount / 2) % activeSeed.chordOrder.length] : (Math.floor(state.barCount / 2) % sc.prog.length);
         const seedChordObj = sc.prog[chordIdx % sc.prog.length];
         const kickPat = kit === 'liquid' ? [0, 10] : (kit === 'afro' ? [0, 4, 8, 12, 14] : [0, 4, 8, 12]);

@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#06070c" />
   <title>PRIOPHONK — 10-Variant Phonk Studio &amp; Vocal Chop Sequencer | PRIOVEX | LABS</title>
   <link rel="canonical" href="https://labs.priovex.app/priophonk.html" />
-  <link rel="preload" href="./priovex-core.js?v=0.19" as="script" />
+  <link rel="preload" href="./priovex-core.js?v=0.20" as="script" />
   <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
   <link rel="icon" type="image/png" href="./favicon.png" />
   <style>
@@ -41,7 +41,7 @@
     .bl { display:flex; align-items:center; gap:8px; flex-shrink:0; }
     .bl img { height:21px; width:auto; display:block; }
     .st-lbl { font-family:var(--mono); font-size:11px; font-weight:900; letter-spacing:0.12em; color:var(--pink); white-space:nowrap; }
-    .cr { display:flex; align-items:center; gap:5px; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; }
+    .cr { display:flex; align-items:center; gap:5px; flex-wrap:wrap; justify-content:flex-end; }
     .cr::-webkit-scrollbar { display:none; }
     .cr > * { flex-shrink:0; }
     .hbtn {
@@ -64,8 +64,8 @@
     .dock-panel.open { display:block; }
     .dock-nav {
       pointer-events:auto; width:min(860px,100%); display:flex; align-items:center; gap:5px;
-      padding:5px 7px; border-radius:999px; background:var(--panel); border:1px solid var(--border);
-      overflow-x:auto; scrollbar-width:none; box-shadow:0 10px 28px rgba(0,0,0,0.62);
+      padding:6px 8px; border-radius:16px; background:var(--panel); border:1px solid var(--border);
+      flex-wrap:wrap; justify-content:center; box-shadow:0 10px 28px rgba(0,0,0,0.62);
     }
     .dock-nav::-webkit-scrollbar { display:none; }
     .dock-nav > * { flex-shrink:0; }
@@ -131,9 +131,9 @@
     </div>
     <div class="cr">
       <button id="playBtn" type="button" class="hbtn on">&#9646;&#9646; Pause</button>
-      <button id="vocalBtn" type="button" class="hbtn on">&#127908; Vocals: ON</button>
-      <button id="screwBtn" type="button" class="hbtn">Screwed: OFF</button>
-      <button id="shuffleBtn" type="button" class="hbtn" title="Randomize Phonk variant, tempo &amp; visuals">&#127922; Shuffle</button>
+      <button id="shuffleBtn" type="button" class="hbtn" style="border-color:rgba(255,42,133,0.62);color:#fbcfe8;" title="Randomize Phonk variant, tempo &amp; visuals">&#127922; Shuffle</button>
+      <button id="vocalBtn" type="button" class="hbtn on">&#127908; ON</button>
+      <button id="screwBtn" type="button" class="hbtn">Screw</button>
       <button id="recBtn" type="button" class="hbtn">&#9679; Rec</button>
       <div id="priovexCoreSlot"></div>
     </div>
@@ -213,11 +213,11 @@
       <button type="button" class="dtab" data-pane="mix">&#127898; 6-Stem Mix</button>
       <button type="button" class="dtab" data-pane="perf">&#9889; FX &amp; Cowbells</button>
       <button type="button" class="dtab" data-pane="vault">&#128190; Vault &amp; Rec</button>
-      <button type="button" class="dtab" id="collapseDockBtn" style="margin-left:auto;">&#9660; Hide</button>
+      <button type="button" class="dtab" id="collapseDockBtn">&#9660; Hide</button>
     </nav>
   </section>
 
-  <script src="./priovex-core.js?v=0.19" data-pvx-app="priophonk"></script>
+  <script src="./priovex-core.js?v=0.20" data-pvx-app="priophonk"></script>
   <script>
     (() => {
       "use strict";
@@ -367,7 +367,7 @@
             o.connect(lp).connect(g).connect(stemGains.pad); o.start(t); o.stop(t + 2.3);
           });
         }
-        if (bar === 0) return;
+        // Immediate engaging Bar-0 studio groove
 
         const kickHit = beatSeq ? beatSeq.isHit(0, s16, s16 === 0 || s16 === 6 || s16 === 10) : (s16 === 0 || s16 === 6 || s16 === 10);
         if (kickHit) {
@@ -525,8 +525,8 @@
       document.getElementById("igniteBtn").addEventListener("click", () => { document.getElementById("igniteOverlay").classList.add("hidden"); startPlay(); });
       document.getElementById("playBtn").addEventListener("click", () => { if (st.playing) pausePlay(); else startPlay(); });
       document.getElementById("shuffleBtn").addEventListener("click", () => shuffleAll(false));
-      document.getElementById("vocalBtn").addEventListener("click", (e) => { if (!initAudio()) return; st.vocals = !st.vocals; if (vocalEng) vocalEng.setEnabled(st.vocals); e.currentTarget.textContent = st.vocals ? "🎤 Vocals: ON" : "🎤 Vocals: OFF"; e.currentTarget.classList.toggle("on", st.vocals); });
-      document.getElementById("screwBtn").addEventListener("click", (e) => { st.screwed = !st.screwed; e.currentTarget.textContent = st.screwed ? "Screwed: ON" : "Screwed: OFF"; e.currentTarget.classList.toggle("cy", st.screwed); });
+      document.getElementById("vocalBtn").addEventListener("click", (e) => { if (!initAudio()) return; st.vocals = !st.vocals; if (vocalEng) vocalEng.setEnabled(st.vocals); e.currentTarget.textContent = st.vocals ? "🎤 ON" : "🎤 Vocals"; e.currentTarget.classList.toggle("on", st.vocals); });
+      document.getElementById("screwBtn").addEventListener("click", (e) => { st.screwed = !st.screwed; e.currentTarget.textContent = st.screwed ? "Screw: ON" : "Screw"; e.currentTarget.classList.toggle("cy", st.screwed); });
       document.getElementById("randSeqBtn").addEventListener("click", () => { for (let i = 0; i < 16; i++) { st.seq[i] = RNG.float01() < 0.36 ? 1 : 0; stepEls[i].classList.toggle("on", !!st.seq[i]); } });
       document.getElementById("clrSeqBtn").addEventListener("click", () => { for (let i = 0; i < 16; i++) { st.seq[i] = 0; stepEls[i].classList.remove("on"); } });
       const openRec = () => { window.PRIOVEX_REC_STUDIO.register({ slug: "priophonk", getCanvas: () => cv, ensureAudio: initAudio, getAudioCtx: () => ac, getMasterNode: () => masterOut, getAudioStream: () => mediaDest ? mediaDest.stream : null, getAnalyser: () => analyser, toast: showToast }); window.PRIOVEX_REC_STUDIO.open(); };
@@ -540,6 +540,7 @@
       });
       document.addEventListener("visibilitychange", () => { if (!document.hidden && !rafId) { lastTs = 0; rafId = requestAnimationFrame(render); } });
 
+      cv.addEventListener("pointerdown", (e) => { const deg = Math.floor((e.clientX / Math.max(1, W)) * 8); playCowbell(0, deg, 0.80); st.kick = Math.min(1, st.kick + 0.65); window.PRIOVEX_HAPTICS.trigger("pluck"); });
       shuffleAll(true);
       rafId = requestAnimationFrame(render);
     })();

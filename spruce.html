@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b0704">
 <title>INSIDE THE SPRUCE — 3D Binaural Acoustic Cello Studio | PRIOVEX LABS</title>
 <meta name="description" content="Step inside the resonant amber soundbox of a concert cello with real-time physical modeling, 4 procedural stereo convolver rooms, 120Hz mono-sub mastering, touch string strumming, and universal HD recording." />
-  <link rel="preload" href="./priovex-core.js?v=0.19" as="script" />
+  <link rel="preload" href="./priovex-core.js?v=0.20" as="script" />
   <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
   <link rel="icon" type="image/png" href="./favicon.png" />
 <style>
@@ -81,7 +81,7 @@
  .brand-home-a img { height: 24px; width: auto; display: block; }
  .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 10px var(--amber); }
  .brand-title { font-size: 12.5px; font-weight: 800; letter-spacing: 0.14em; color: var(--amber-bright); }
- .transport-controls { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+ .transport-controls { flex-wrap: wrap; justify-content: flex-end;  display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
  .transport-controls::-webkit-scrollbar { display: none; }
  .transport-controls > * { flex-shrink: 0; }
  .pill-btn {
@@ -315,7 +315,7 @@
  </div>
 </section>
 
-<script src="./priovex-core.js?v=0.19" data-pvx-app="inside-the-spruce"></script>
+<script src="./priovex-core.js?v=0.20" data-pvx-app="inside-the-spruce"></script>
 <script>
 (() => {
   'use strict';
@@ -393,8 +393,8 @@
     const alpha = Math.max(0.05, Math.min(0.95, brightness));
     for (let i = 0; i < length; i++) {
       const env = Math.pow(1 - i / length, decayPower);
-      lpL += alpha * ((Math.random() * 2 - 1) - lpL);
-      lpR += alpha * ((Math.random() * 2 - 1) - lpR);
+      lpL += alpha * ((Math.sin(i * 0.37) * 0.45 + Math.sin(i * 0.79) * 0.35 + Math.sin(i * 1.43) * 0.20) - lpL);
+      lpR += alpha * ((Math.sin(i * 0.37) * 0.45 + Math.sin(i * 0.79) * 0.35 + Math.sin(i * 1.43) * 0.20) - lpR);
       L[i] += lpL * env * 0.36; R[i] += lpR * env * 0.36;
     }
     return buffer;
@@ -648,7 +648,7 @@
     const kit = KITS[state.kitIdx], stepDur = (60 / state.bpm) / 4;
     const t = time + ((step % 2 === 1) ? stepDur * kit.swing : 0);
     const humanVel = 0.86 + Math.random() * 0.24;
-    if (state.bar >= 1 && kit.kick[step]) triggerKick(t, humanVel);
+    if (kit.kick[step]) triggerKick(t, humanVel);
     if (kit.hat[step]) triggerBrushedHat(t, humanVel * 0.85, step % 4 === 2);
     if (kit.spruce[step]) triggerSprucePerc(t, humanVel);
     if (kit.orbit[step]) triggerOrbitPerc(t, humanVel);

@@ -7,7 +7,7 @@
 <title>AETHER — 3D Hyperspace Flight | PRIOVEX | LABS</title>
 <meta name="description" content="Pilot a 3D Delta Craft through multi-level v0.021 cosmic warp tunnels, ignite Turbo Starry Dust, ride v0.021 rhythms, and climb the PRIOVEX Sitewide High Score Leaderboard." />
 <link rel="canonical" href="https://labs.priovex.app/game-aether.html" />
-  <link rel="preload" href="./priovex-core.js?v=0.19" as="script" />
+  <link rel="preload" href="./priovex-core.js?v=0.20" as="script" />
   <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
   <link rel="icon" type="image/png" href="./favicon.png" />
 <style>
@@ -23,7 +23,7 @@
 
  /* Compact Integrated Top HUD */
  .top-hud {
-  position: fixed; top: max(8px, env(safe-area-inset-top)); left: 10px; right: 10px; z-index: 25;
+  position: fixed; flex-wrap: wrap; top: max(8px, env(safe-area-inset-top)); left: 10px; right: 10px; z-index: 25;
   display: flex; align-items: center; justify-content: space-between; gap: 6px;
   padding: 6px 10px; border-radius: 13px; background: var(--panel); border: 1px solid var(--border);
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48);
@@ -31,7 +31,7 @@
  .hud-l { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
  .hud-l img { height: 22px; width: auto; display: block; }
  .g-title { font-family: var(--mono); font-size: 12px; font-weight: 900; letter-spacing: 0.16em; color: var(--cyan); }
- .hud-r { display: flex; align-items: center; gap: 5px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+ .hud-r { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; justify-content: flex-end; row-gap: 5px; }
  .hud-r::-webkit-scrollbar { display: none; }
  .hud-r > * { flex-shrink: 0; }
  .chip {
@@ -138,7 +138,7 @@
  @media (max-width: 720px) {
   .top-hud { padding: 5px 8px; }
   .g-title, .seed-mini { display: none; }
-  .hbtn { height: 26px; padding: 0 7px; font-size: 10px; }
+  .hbtn { height: 29px; padding: 0 8px; font-size: 10px; }
   .bar-track { width: 52px; }
  }
 </style>
@@ -196,7 +196,18 @@
  </div>
 </section>
 
-<script src="./priovex-core.js?v=0.19" data-pvx-app="aether"></script>
+<div id="pvxPauseBackdrop" style="position:fixed;inset:0;z-index:85;background:rgba(4,7,16,0.74);display:none;align-items:center;justify-content:center;padding:18px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+ <div style="width:min(360px,100%);background:rgba(9,14,26,0.96);border:1px solid rgba(56,189,248,0.45);border-radius:18px;padding:22px;text-align:center;color:#f8fafc;box-shadow:0 24px 60px rgba(0,0,0,0.75);display:flex;flex-direction:column;gap:12px;">
+  <div style="font-family:ui-monospace,monospace;font-size:10px;color:#38bdf8;letter-spacing:0.16em;">PAUSED</div>
+  <h2 style="font-size:24px;font-weight:900;letter-spacing:0.12em;">GAME PAUSED</h2>
+  <button type="button" id="pvxResumeBtn" style="height:44px;border-radius:12px;border:none;background:linear-gradient(135deg,#22d3ee,#0ea5e9);color:#04101d;font-weight:900;font-size:13px;cursor:pointer;">&#9654; Resume</button>
+  <button type="button" id="pvxPauseShareBtn" style="height:38px;border-radius:12px;border:1px solid rgba(56,189,248,0.45);background:rgba(14,165,233,0.16);color:#bae6fd;font-weight:700;font-size:12px;cursor:pointer;">&#8599; Share Aether</button>
+    <button type="button" id="pvxRestartBtn" style="height:40px;border-radius:12px;border:1px solid rgba(56,189,248,0.4);background:rgba(56,189,248,0.12);color:#e2f3ff;font-weight:700;font-size:12px;cursor:pointer;">&#127922; Shuffle &amp; Restart</button>
+  <button type="button" data-pvx-exit="./games.html" style="height:38px;border-radius:12px;border:1px solid rgba(251,113,133,0.5);background:rgba(88,16,34,0.6);color:#ffe4e6;font-weight:700;font-size:12px;cursor:pointer;">&#10005; Exit to Games</button>
+ </div>
+</div>
+
+<script src="./priovex-core.js?v=0.20" data-pvx-app="aether"></script>
 <script>
 (() => {
   "use strict";
@@ -704,7 +715,7 @@
     lastTap = tNow;
   });
   cv.addEventListener("pointermove", (e) => {
-    if ((!ptrDown && e.pointerType === "touch") || !st.running) return;
+    if (!ptrDown && e.pointerType === "touch") return;
     const pt = window.PRIOVEX_TOUCH ? window.PRIOVEX_TOUCH.getPoint(e) : e;
     setSteer(pt);
   });
@@ -738,10 +749,10 @@
     window.PRIOVEX_HAPTICS.trigger("pause");
   }
   document.getElementById("pauseBtn").addEventListener("click", () => setPaused(!st.paused));
-  document.getElementById("pvxResumeBtn").addEventListener("click", () => setPaused(false));
+  const _rsm = document.getElementById("pvxResumeBtn"); if (_rsm) _rsm.addEventListener("click", () => setPaused(false));
   const ssb = document.getElementById("shareScoreBtn"); if (ssb) ssb.addEventListener("click", () => window.PRIOVEX_SHARE && window.PRIOVEX_SHARE.share({ id: "aether", score: Math.round(st.score), level: st.level }));
   const psb = document.getElementById("pvxPauseShareBtn"); if (psb) psb.addEventListener("click", () => window.PRIOVEX_SHARE && window.PRIOVEX_SHARE.share({ id: "aether", score: Math.round(st.score), level: st.level }));
-  document.getElementById("pvxRestartBtn").addEventListener("click", () => { setPaused(false); rerollAll(true); startFlight(); });
+  const _rst = document.getElementById("pvxRestartBtn"); if (_rst) _rst.addEventListener("click", () => { setPaused(false); rerollAll(true); startFlight(); });
   window.addEventListener("keydown", (e) => { if ((e.key === "p" || e.key === "P" || e.key === "Escape") && st.running) { e.preventDefault(); setPaused(!st.paused); } });
 
   document.getElementById("dropBtn").addEventListener("click", firePhaseDrop);
@@ -769,16 +780,7 @@
 })();
 </script>
 
-<div id="pvxPauseBackdrop" style="position:fixed;inset:0;z-index:85;background:rgba(4,7,16,0.74);display:none;align-items:center;justify-content:center;padding:18px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
- <div style="width:min(360px,100%);background:rgba(9,14,26,0.96);border:1px solid rgba(56,189,248,0.45);border-radius:18px;padding:22px;text-align:center;color:#f8fafc;box-shadow:0 24px 60px rgba(0,0,0,0.75);display:flex;flex-direction:column;gap:12px;">
-  <div style="font-family:ui-monospace,monospace;font-size:10px;color:#38bdf8;letter-spacing:0.16em;">PAUSED</div>
-  <h2 style="font-size:24px;font-weight:900;letter-spacing:0.12em;">GAME PAUSED</h2>
-  <button type="button" id="pvxResumeBtn" style="height:44px;border-radius:12px;border:none;background:linear-gradient(135deg,#22d3ee,#0ea5e9);color:#04101d;font-weight:900;font-size:13px;cursor:pointer;">&#9654; Resume</button>
-  <button type="button" id="pvxPauseShareBtn" style="height:38px;border-radius:12px;border:1px solid rgba(56,189,248,0.45);background:rgba(14,165,233,0.16);color:#bae6fd;font-weight:700;font-size:12px;cursor:pointer;">&#8599; Share Aether</button>
-    <button type="button" id="pvxRestartBtn" style="height:40px;border-radius:12px;border:1px solid rgba(56,189,248,0.4);background:rgba(56,189,248,0.12);color:#e2f3ff;font-weight:700;font-size:12px;cursor:pointer;">&#127922; Shuffle &amp; Restart</button>
-  <button type="button" data-pvx-exit="./games.html" style="height:38px;border-radius:12px;border:1px solid rgba(251,113,133,0.5);background:rgba(88,16,34,0.6);color:#ffe4e6;font-weight:700;font-size:12px;cursor:pointer;">&#10005; Exit to Games</button>
- </div>
-</div>
+
 
 </body>
 </html>

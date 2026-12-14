@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#06070c" />
   <title>GUOFENG PORTAL (国风声景) — Chinese Acoustic Sanctuary | PRIOVEX | LABS</title>
   <link rel="canonical" href="https://labs.priovex.app/guofeng-portal.html" />
-  <link rel="preload" href="./priovex-core.js?v=0.19" as="script" />
+  <link rel="preload" href="./priovex-core.js?v=0.20" as="script" />
   <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
   <link rel="icon" type="image/png" href="./favicon.png" />
   <style>
@@ -46,7 +46,7 @@
     .bl { display:flex; align-items:center; gap:8px; flex-shrink:0; }
     .bl img { height:21px; width:auto; display:block; }
     .title-cn { font-family:var(--serif); font-size:13px; color:var(--gold); font-weight:700; white-space:nowrap; }
-    .cr { display:flex; align-items:center; gap:5px; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; }
+    .cr { display:flex; align-items:center; gap:5px; flex-wrap:wrap; justify-content:flex-end; }
     .cr::-webkit-scrollbar { display:none; }
     .cr > * { flex-shrink:0; }
     .hbtn {
@@ -71,8 +71,8 @@
     .dock-panel.open { display:block; }
     .dock-nav {
       pointer-events:auto; width:min(820px,100%); display:flex; align-items:center; gap:5px;
-      padding:5px 7px; border-radius:999px; background:var(--panel); border:1px solid var(--border);
-      overflow-x:auto; scrollbar-width:none; box-shadow:0 10px 28px rgba(0,0,0,0.62);
+      padding:6px 8px; border-radius:16px; background:var(--panel); border:1px solid var(--border);
+      flex-wrap:wrap; justify-content:center; box-shadow:0 10px 28px rgba(0,0,0,0.62);
     }
     .dock-nav::-webkit-scrollbar { display:none; }
     .dock-nav > * { flex-shrink:0; }
@@ -149,8 +149,8 @@
     </div>
     <div class="cr">
       <button id="playBtn" type="button" class="hbtn prim">&#9654; Play</button>
-      <button id="vocalBtn" type="button" class="hbtn">&#127908; Vocals: OFF</button>
-      <button id="shuffleBtn" type="button" class="hbtn" title="Randomize scale, rhythm &amp; sanctuary">&#127922; Shuffle</button>
+      <button id="shuffleBtn" type="button" class="hbtn" style="border-color:rgba(229,185,111,0.55);color:#fde68a;" title="Randomize scale, rhythm &amp; sanctuary">&#127922; Shuffle</button>
+      <button id="vocalBtn" type="button" class="hbtn">&#127908; Vocals</button>
       <button id="recBtn" type="button" class="hbtn">&#9679; Rec</button>
       <div id="priovexCoreSlot"></div>
     </div>
@@ -243,11 +243,11 @@
       <button type="button" class="dtab" data-pane="fx">&#127898; FX &amp; XY</button>
       <button type="button" class="dtab" data-pane="vis">&#127756; Worlds</button>
       <button type="button" class="dtab" data-pane="vault">&#128190; Vault &amp; Rec</button>
-      <button type="button" class="dtab" id="collapseDockBtn" style="margin-left:auto;">&#9660; Hide</button>
+      <button type="button" class="dtab" id="collapseDockBtn">&#9660; Hide</button>
     </nav>
   </section>
 
-  <script src="./priovex-core.js?v=0.19" data-pvx-app="guofeng-portal"></script>
+  <script src="./priovex-core.js?v=0.20" data-pvx-app="guofeng-portal"></script>
   <script>
     (() => {
       "use strict";
@@ -690,7 +690,7 @@
       document.getElementById("enterBtn").addEventListener("click", () => { document.getElementById("entryOverlay").classList.add("hidden"); startPlay(); });
       document.getElementById("playBtn").addEventListener("click", () => { if (st.playing) pausePlay(); else startPlay(); });
       document.getElementById("shuffleBtn").addEventListener("click", () => shuffleAll(false));
-      document.getElementById("vocalBtn").addEventListener("click", (e) => { if (!initAudio()) return; st.vocals = !st.vocals; if (vocalEng) vocalEng.setEnabled(st.vocals); e.currentTarget.textContent = st.vocals ? "🎤 Vocals: ON" : "🎤 Vocals: OFF"; e.currentTarget.classList.toggle("on", st.vocals); });
+      document.getElementById("vocalBtn").addEventListener("click", (e) => { if (!initAudio()) return; st.vocals = !st.vocals; if (vocalEng) vocalEng.setEnabled(st.vocals); e.currentTarget.textContent = st.vocals ? "🎤 ON" : "🎤 Vocals"; e.currentTarget.classList.toggle("on", st.vocals); });
       kSel.addEventListener("change", () => { st.keyIdx = Number(kSel.value); syncUI(); });
       mSel.addEventListener("change", () => { st.modeIdx = Number(mSel.value); syncUI(); });
       eSel.addEventListener("change", () => { st.eucIdx = Number(eSel.value); syncUI(); });
@@ -704,7 +704,7 @@
       document.getElementById("openRecBtn").addEventListener("click", openRec);
 
       let sDrag = false, slx = 0, sly = 0;
-      cv.addEventListener("pointerdown", (e) => { sDrag = true; slx = e.clientX; sly = e.clientY; });
+      cv.addEventListener("pointerdown", (e) => { sDrag = true; slx = e.clientX; sly = e.clientY; const idx = Math.floor((e.clientX / Math.max(1, W)) * 15); playGuzheng(idx, 0.70, true); pulseGz(idx); window.PRIOVEX_HAPTICS.trigger("pluck"); });
       window.addEventListener("pointermove", (e) => { if (!sDrag) return; st.yaw += (e.clientX - slx) * 0.006; st.pitch = Math.max(-0.8, Math.min(0.9, st.pitch + (e.clientY - sly) * 0.004)); slx = e.clientX; sly = e.clientY; }, { passive: true });
       window.addEventListener("pointerup", () => { sDrag = false; }, { passive: true });
       window.addEventListener("keydown", (e) => {

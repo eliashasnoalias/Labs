@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#050811" />
   <title>SONIC ATLAS — Pure Harmonic Focus Soundscape | PRIOVEX | LABS</title>
-  <link rel="preload" href="./priovex-core.js?v=0.19" as="script" />
+  <link rel="preload" href="./priovex-core.js?v=0.20" as="script" />
   <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
   <link rel="icon" type="image/png" href="./favicon.png" />
   <style>
@@ -65,19 +65,19 @@
       <span class="ub-title">SONIC ATLAS</span>
     </div>
     <div class="ub-r">
-<button type="button" id="pvxQuickAudioBtn" class="ub-btn" aria-pressed="false">Audio: OFF</button>
-<button type="button" id="pvxPgShuffleBtn" class="ub-btn" style="border-color:rgba(245,166,66,0.58);color:#fde68a;" title="Shuffle Sound &amp; Visuals">&#127922; Shuffle</button>
-<button type="button" class="pvx-ma-mute on" style="width:28px;height:28px;font-size:12px;" data-pvx-master-mute aria-pressed="true">&#128266;</button>
-<input type="range" class="pvx-ma-sl" style="width:52px;height:24px;" min="0" max="100" value="96" data-pvx-master-vol aria-label="Master Volume" />
-<button type="button" class="ub-btn" data-pvx-mav-toggle="1" title="Master Audio, Tone &amp; Video Controls">&#127898; Mix</button>
-<button type="button" class="ub-btn" style="border-color:rgba(56,189,248,0.5);color:#bae6fd;" data-pvx-share="pg-sonic-atlas" data-share-file="pg-sonic-atlas.html" title="Share">&#8599; Share</button>
-<button type="button" class="ub-btn" data-pvx-haptics="1" data-compact="1" title="Toggle Haptic Feedback">&#128243; ON</button>
-<span id="priovexLangSlot"></span>
-<button type="button" id="pvxUbGuideBtn" class="ub-btn" title="Quick Guide">?</button>
-<button type="button" class="ub-btn" data-pvx-fullscreen title="Toggle Fullscreen">&#x26F6;</button>
-<button type="button" class="ub-btn exit" data-pvx-exit="./playground.html" title="Exit to Playground">&#10005; Exit</button>
+<button type="button" id="pvxQuickAudioBtn" class="ub-btn" aria-pressed="false">&#9654; Play</button>
+<button type="button" id="pvxPgShuffleBtn" class="ub-btn" style="border-color:rgba(245,166,66,0.62);color:#fde68a;" title="Shuffle Sound &amp; Visuals">&#127922; Shuffle</button>
+<button type="button" id="pvxPgRecBtn" class="ub-btn" style="border-color:rgba(251,113,133,0.58);color:#fecdd3;" title="Full Universal Rec Studio">&#9679; Rec</button>
+<button type="button" class="ub-btn" data-pvx-mav-toggle="1" title="Master Audio, Haptics, Share, Guide, Fullscreen &amp; Lang">&#127898;</button>
+<button type="button" class="ub-btn exit" data-pvx-exit="./playground.html" title="Quick Exit (Alt+X)">&#10005; Exit</button>
 </div>
 </div>
+<script>
+(() => {
+  const rb = document.getElementById("pvxPgRecBtn");
+  if (rb) rb.addEventListener("click", () => { if (window.PRIOVEX_VIDEO_ENGINE) window.PRIOVEX_VIDEO_ENGINE.openUniversalRecorder("pg-sonic-atlas"); });
+})();
+</script>
 
   <section class="sa-dock" aria-label="Sonic Atlas Focus Mixer">
     <div class="sa-head">
@@ -101,7 +101,7 @@
     </div>
   </section>
 
-  <script src="./priovex-core.js?v=0.19" data-pvx-app="pg-sonic-atlas"></script>
+  <script src="./priovex-core.js?v=0.20" data-pvx-app="pg-sonic-atlas"></script>
   <script>
     (function () {
       "use strict";

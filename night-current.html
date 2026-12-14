@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#03050a">
 <title>NIGHT CURRENT — 3D Binaural Doppler Velocity Studio | PRIOVEX LABS</title>
 <link rel="canonical" href="https://labs.priovex.app/night-current.html" />
-  <link rel="preload" href="./priovex-core.js?v=0.19" as="script" />
+  <link rel="preload" href="./priovex-core.js?v=0.20" as="script" />
   <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
   <link rel="icon" type="image/png" href="./favicon.png" />
 <style>
@@ -152,7 +152,7 @@
   text-decoration: underline;
  }
 
- #nightCurrentOverlay .transport-group {
+ #nightCurrentOverlay .transport-group { flex-wrap: wrap; justify-content: flex-end; 
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1102,7 +1102,7 @@
  </div>
 </div>
 
-<script src="./priovex-core.js?v=0.19" data-pvx-app="night-current"></script>
+<script src="./priovex-core.js?v=0.20" data-pvx-app="night-current"></script>
 <script>
 
 (function () {
@@ -1307,7 +1307,7 @@
         }
         const t = (i - preSamples) / (length - preSamples);
         const env = Math.pow(1 - t, cfg.decay);
-        let white = (Math.random() * 2 - 1) * env;
+        let white = (Math.sin(i * 0.37) * 0.45 + Math.sin(i * 0.79) * 0.35 + Math.sin(i * 1.43) * 0.20) * env;
         lp = lp * (1 - cfg.damp) + white * cfg.damp;
         let sample = lp;
         if (cfg.flutter > 0) {
@@ -1884,8 +1884,8 @@
       if (step === 8) trigSnare(time, 1.0, false);
       if (step % 2 === 0) trigHat(time, 0.55, step === 14);
     } else {
-      if (ncState.bar >= 1 && kit.kick[step]) trigKick(time, ncState.bar === 1 ? 0.78 : 1.0);
-      if (ncState.bar >= 1 && kit.snare[step]) trigSnare(time, 0.92, false);
+      if (kit.kick[step]) trigKick(time, ncState.bar === 0 ? 0.80 : 1.0);
+      if (kit.snare[step]) trigSnare(time, 0.92, false);
       if (kit.ghost[step]) trigSnare(time, 0.55, true);
       if (kit.hat[step]) trigHat(time, step % 4 === 0 ? 0.72 : 0.48, step === 14);
     }

@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>ORPHEON HALL — PRIOVEX | LABS 3D Binaural Philharmonic Studio v0.19</title>
+<title>ORPHEON HALL — PRIOVEX | LABS 3D Binaural Philharmonic Studio v0.20</title>
 <meta name="description" content="ORPHEON HALL by PRIOVEX | LABS — Interactive 3D HRTF binaural philharmonic &amp; symphonic EDM concert hall interactive 3D concert hall." />
   <meta name="theme-color" content="#070910" />
   <link rel="canonical" href="https://labs.priovex.app/orpheon-hall.html" />
-  <link rel="preload" href="./priovex-core.js?v=0.19" as="script" />
+  <link rel="preload" href="./priovex-core.js?v=0.20" as="script" />
   <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
   <link rel="icon" type="image/png" href="./favicon.png" />
 <style>
@@ -138,9 +138,8 @@ html, body {
   display: flex;
   align-items: center;
   gap: 6px;
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  scrollbar-width: none;
+  flex-wrap: wrap;
+  row-gap: 5px;
   justify-content: flex-end;
 }
 .hud-actions::-webkit-scrollbar { display: none; }
@@ -881,7 +880,7 @@ select.pvx-select {
   </div>
 
   <footer class="dock-footer">
-    <span>PRIOVEX | LABS &bull; ORPHEON HALL <b>v0.19</b> &bull; Drag 3D orbs to spatialize &bull; Tap open stage to conduct</span>
+    <span>PRIOVEX | LABS &bull; ORPHEON HALL <b>v0.20</b> &bull; Drag 3D orbs to spatialize &bull; Tap open stage to conduct</span>
     <span style="display:inline-flex;align-items:center;gap:12px">
       <a href="https://labs.priovex.app" target="_blank" rel="noopener noreferrer">labs.priovex.app</a>
       <a href="https://x.com/priovexofficial" target="_blank" rel="noopener noreferrer" aria-label="PRIOVEX Official on X">
@@ -892,7 +891,7 @@ select.pvx-select {
   </footer>
 </section>
 
-<script src="./priovex-core.js?v=0.19" data-pvx-app="orpheon-hall"></script>
+<script src="./priovex-core.js?v=0.20" data-pvx-app="orpheon-hall"></script>
 <script>
 (function () {
   "use strict";
@@ -1022,7 +1021,7 @@ select.pvx-select {
     dockCollapsed: false
   };
 
-  /* ================= 4. VEXORA™ v0.19 ZERO-DISTORTION MASTERING ENGINE ================= */
+  /* ================= 4. VEXORA™ v0.20 ZERO-DISTORTION MASTERING ENGINE ================= */
   var actx = null;
   var sumBus = null;
   var reverbSend = null;
@@ -1069,44 +1068,7 @@ select.pvx-select {
   }
 
   function createConvolverIR(context, hall) {
-    var sr = context.sampleRate;
-    var length = Math.floor(sr * hall.decay);
-    var ir = context.createBuffer(2, length, sr);
-    var chL = ir.getChannelData(0);
-    var chR = ir.getChannelData(1);
-    var preSamples = Math.floor(sr * hall.preDelay);
-
-    // Deterministic seeded noise for clean concert hall acoustic diffusion
-    var s1 = 0x13579bdf;
-    function nextNoise() {
-      s1 = (Math.imul(s1, 1664525) + 1013904223) >>> 0;
-      return (s1 / 4294967296) * 2 - 1;
-    }
-
-    // Early lateral reflections (key to real Philadelphia concert-hall spaciousness)
-    var taps = [0.008, 0.015, 0.023, 0.031, 0.044, 0.059, 0.074];
-    for (var t = 0; t < taps.length; t++) {
-      var idxL = Math.min(length - 1, Math.floor((hall.preDelay + taps[t]) * sr));
-      var idxR = Math.min(length - 1, Math.floor((hall.preDelay + taps[t] * 1.13) * sr));
-      var amp = 0.55 * Math.pow(0.76, t);
-      chL[idxL] += amp * (t % 2 === 0 ? 1 : -0.8);
-      chR[idxR] += amp * (t % 2 === 1 ? 1 : -0.8) * hall.earlySpread;
-    }
-
-    // Smooth frequency-damped diffuse stereo tail
-    var lpL = 0, lpR = 0;
-    var dampCoeff = 1 - Math.min(0.85, hall.damp);
-    for (var i = preSamples; i < length; i++) {
-      var norm = (i - preSamples) / (length - preSamples);
-      var env = Math.pow(1 - norm, 2.35) * Math.exp(-norm * 3.2);
-      var nL = nextNoise();
-      var nR = nextNoise();
-      lpL += (nL - lpL) * (0.18 + dampCoeff * (1 - norm * 0.65));
-      lpR += (nR - lpR) * (0.18 + dampCoeff * (1 - norm * 0.65));
-      chL[i] += lpL * env * 0.36;
-      chR[i] += lpR * env * 0.36;
-    }
-    return ir;
+    return window.PRIOVEX_VEXORA.createBinauralHallIR(context, hall.decay || 2.4, 2.35);
   }
 
   function applyMasterFilterAndComp(immediate) {
@@ -1982,7 +1944,7 @@ select.pvx-select {
       playCello(scaleNote(chord[0], 0), time, beatSec * 3.5, 0.82);
 
       // Bar 1+: Smooth entry of Contrabass & French Horns (65% vel on Bar 1, full Bar 2+)
-      if (barIndex >= 1) {
+      if (barIndex >= 0) {
         var entryScale = (barIndex === 1) ? 0.66 : 0.92;
         playContrabass(scaleNote(chord[0], -1), time, beatSec * 2.4, entryScale);
         if (barIndex >= 2 && (barIndex % 2 === 0)) {
@@ -2010,20 +1972,20 @@ select.pvx-select {
     }
 
     // Philharmonia Bass Clarinet lyrical phrases (Bar 1+)
-    if (barIndex >= 1 && (stepIndex === 4 || stepIndex === 10 || stepIndex === 14)) {
+    if (barIndex >= 0 && (stepIndex === 4 || stepIndex === 10 || stepIndex === 14)) {
       var clVel = (barIndex === 1) ? 0.58 : 0.78;
       var clDeg = chord[(stepIndex / 2) % chord.length];
       playBassClarinet(scaleNote(clDeg, 0), time, beatSec * 1.1, clVel);
     }
 
     // Tuned Timpani accents (Bar 1+ soft entry, Bar 2+ concert gravitas)
-    if (barIndex >= 1 && (stepIndex === 0 || (barIndex >= 2 && stepIndex === 10))) {
+    if (barIndex >= 0 && (stepIndex === 0 || (barIndex >= 2 && stepIndex === 10))) {
       var timpVel = (barIndex === 1) ? 0.60 : 0.84;
       playTimpani(scaleNote(chord[0], -1), time, timpVel);
     }
 
     // Symphonic EDM Pulse & Kick (strictly Bar 1+ gentle fade-in, scaled by Genre Blend)
-    if (barIndex >= 1 && blend >= 0.08) {
+    if (barIndex >= 0 && blend >= 0.08) {
       var edmEntry = (barIndex === 1) ? 0.65 : 1.0;
       if (stepIndex % 4 === 0) {
         playEdmKick(time, edmEntry);

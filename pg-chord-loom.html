@@ -603,7 +603,7 @@ white-space: nowrap;
 .corner-pill, .audio-reactive-btn { padding: 5px 8px !important; font-size: 10px !important; }
 }
 </style>
-<link rel="preload" href="./priovex-core.js?v=0.19" as="script" />
+<link rel="preload" href="./priovex-core.js?v=0.20" as="script" />
 <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
 <link rel="icon" type="image/png" href="./favicon.png" />
 </head>
@@ -643,19 +643,19 @@ cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-spac
 <span class="ub-title">CHORD LOOM</span>
 </div>
 <div class="ub-r">
-<button type="button" id="pvxQuickAudioBtn" class="ub-btn" aria-pressed="false">Audio: OFF</button>
-<button type="button" id="pvxPgShuffleBtn" class="ub-btn" style="border-color:rgba(245,166,66,0.58);color:#fde68a;" title="Shuffle Sound &amp; Visuals">&#127922; Shuffle</button>
-<button type="button" class="pvx-ma-mute on" style="width:28px;height:28px;font-size:12px;" data-pvx-master-mute aria-pressed="true">&#128266;</button>
-<input type="range" class="pvx-ma-sl" style="width:52px;height:24px;" min="0" max="100" value="96" data-pvx-master-vol aria-label="Master Volume" />
-<button type="button" class="ub-btn" data-pvx-mav-toggle="1" title="Master Audio, Tone &amp; Video Controls">&#127898; Mix</button>
-<button type="button" class="ub-btn" style="border-color:rgba(56,189,248,0.5);color:#bae6fd;" data-pvx-share="pg-chord-loom" data-share-file="pg-chord-loom.html" title="Share">&#8599; Share</button>
-<button type="button" class="ub-btn" data-pvx-haptics="1" data-compact="1" title="Toggle Haptic Feedback">&#128243; ON</button>
-<span id="priovexLangSlot"></span>
-<button type="button" id="pvxUbGuideBtn" class="ub-btn" title="Quick Guide">?</button>
-<button type="button" class="ub-btn" data-pvx-fullscreen title="Toggle Fullscreen">&#x26F6;</button>
-<button type="button" class="ub-btn exit" data-pvx-exit="./playground.html" title="Exit to Playground">&#10005; Exit</button>
+<button type="button" id="pvxQuickAudioBtn" class="ub-btn" aria-pressed="false">&#9654; Play</button>
+<button type="button" id="pvxPgShuffleBtn" class="ub-btn" style="border-color:rgba(245,166,66,0.62);color:#fde68a;" title="Shuffle Sound &amp; Visuals">&#127922; Shuffle</button>
+<button type="button" id="pvxPgRecBtn" class="ub-btn" style="border-color:rgba(251,113,133,0.58);color:#fecdd3;" title="Full Universal Rec Studio">&#9679; Rec</button>
+<button type="button" class="ub-btn" data-pvx-mav-toggle="1" title="Master Audio, Haptics, Share, Guide, Fullscreen &amp; Lang">&#127898;</button>
+<button type="button" class="ub-btn exit" data-pvx-exit="./playground.html" title="Quick Exit (Alt+X)">&#10005; Exit</button>
 </div>
 </div>
+<script>
+(() => {
+  const rb = document.getElementById("pvxPgRecBtn");
+  if (rb) rb.addEventListener("click", () => { if (window.PRIOVEX_VIDEO_ENGINE) window.PRIOVEX_VIDEO_ENGINE.openUniversalRecorder("pg-chord-loom"); });
+})();
+</script>
 <canvas id="stageCanvas"></canvas>
 <div id="entryOverlay" role="button" tabindex="0">
 <div class="entry-orb">
@@ -702,7 +702,7 @@ cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-spac
 <div id="telemetryPill"></div>
 <aside id="controlsDrawer" role="region" aria-label="PRIOVEX Audio Lab Controls">
 <div class="drawer-head">
-<span>PRIOVEX | LABS · v0.19</span>
+<span>PRIOVEX | LABS · v0.20</span>
 <button type="button" class="chip-btn" id="closeDrawerBtn" style="padding:5px 10px;">HIDE ✕</button>
 </div>
 <div class="sec" style="border-top:none;padding-top:0;" id="progSpecificSec"></div>
@@ -783,7 +783,7 @@ cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-spac
 <div class="blind-txt">OLED BLIND MODE · PURE 3D BINAURAL AUDIO<br>Tap anywhere to restore visuals</div>
 </div>
 <div id="toast"></div>
-<script src="./priovex-core.js?v=0.19" data-pvx-app="pg-chord-loom"></script>
+<script src="./priovex-core.js?v=0.20" data-pvx-app="pg-chord-loom"></script>
 <script>
 (() => {
 'use strict';
@@ -1095,7 +1095,7 @@ for (let c = 0; c < 2; c++) {
 const d = buf.getChannelData(c); let lp1 = 0, lp2 = 0;
 for (let i = 0; i < len; i++) {
 const t = i / len, env = Math.pow(1 - t, decay) * Math.min(1, i / (sr * 0.015)), damp = 0.66 + t * 0.26;
-lp1 = lp1 * damp + (Math.random() * 2 - 1) * (1 - damp); lp2 = lp2 * 0.72 + lp1 * 0.28; d[i] = lp2 * env * 0.68;
+lp1 = lp1 * damp + Math.sin(i * 0.43 + (i % 7) * 0.91) * (1 - damp); lp2 = lp2 * 0.72 + lp1 * 0.28; d[i] = lp2 * env * 0.68;
 }
 }
 return buf;
@@ -1115,7 +1115,7 @@ const sLen = Math.floor(sr * 0.18); this.snareBuf = this.ctx.createBuffer(1, sLe
 const sd = this.snareBuf.getChannelData(0); let sph = 0, lp = 0;
 for (let i = 0; i < sLen; i++) {
 const t = i / sr; sph += (2 * Math.PI * (190 * Math.exp(-t * 14) + 95)) / sr;
-const w = Math.random() * 2 - 1; lp = lp * 0.56 + w * 0.44;
+const w = (Math.sin(i * 0.37) * 0.45 + Math.sin(i * 0.79) * 0.35 + Math.sin(i * 1.43) * 0.20); lp = lp * 0.56 + w * 0.44;
 sd[i] = Math.tanh((Math.sin(sph) * Math.exp(-t * 24) * 0.62 + (w - lp) * Math.exp(-t * 26) * 0.72) * 1.2) * 0.84;
 }
 const cLen = Math.floor(sr * 0.22); this.clapBuf = this.ctx.createBuffer(1, cLen, sr);
@@ -1123,11 +1123,11 @@ const cd = this.clapBuf.getChannelData(0); const offs = [0, 0.010, 0.021, 0.032]
 for (let i = 0; i < cLen; i++) {
 const t = i / sr; let env = 0;
 for (let k = 0; k < offs.length; k++) { const dt = t - offs[k]; if (dt >= 0) env += Math.exp(-dt * (k === 3 ? 22 : 92)) * (k === 3 ? 0.85 : 0.45); }
-const w = Math.random() * 2 - 1; b1 = b1 * 0.62 + w * 0.38; b2 = b2 * 0.82 + b1 * 0.18; cd[i] = (b1 - b2) * env * 1.4;
+const w = (Math.sin(i * 0.37) * 0.45 + Math.sin(i * 0.79) * 0.35 + Math.sin(i * 1.43) * 0.20); b1 = b1 * 0.62 + w * 0.38; b2 = b2 * 0.82 + b1 * 0.18; cd[i] = (b1 - b2) * env * 1.4;
 }
 const mkHat = (dur, rate) => {
 const len = Math.floor(sr * dur), buf = this.ctx.createBuffer(1, len, sr), hd = buf.getChannelData(0); let p1 = 0, p2 = 0;
-for (let i = 0; i < len; i++) { const w = Math.random() * 2 - 1; hd[i] = (w - p1 * 0.86 + p2 * 0.2) * Math.exp(-(i / sr) * rate) * 0.42; p2 = p1; p1 = w; }
+for (let i = 0; i < len; i++) { const w = (Math.sin(i * 0.37) * 0.45 + Math.sin(i * 0.79) * 0.35 + Math.sin(i * 1.43) * 0.20); hd[i] = (w - p1 * 0.86 + p2 * 0.2) * Math.exp(-(i / sr) * rate) * 0.42; p2 = p1; p1 = w; }
 return buf;
 };
 this.hatCBuf = mkHat(0.055, 76); this.hatOBuf = mkHat(0.24, 13.5);
@@ -2301,6 +2301,8 @@ if (_pgShuf) _pgShuf.addEventListener('click', () => {
   appState.scaleKey = rng ? rng.pickItem(scKeys, 'pg_sc') : scKeys[Math.floor(Math.random() * scKeys.length)];
   const thKeys = Object.keys(THEMES);
   appState.themeKey = rng ? rng.pickItem(thKeys, 'pg_th') : thKeys[Math.floor(Math.random() * thKeys.length)];
+  if (typeof appState.bpm === 'number') appState.bpm = rng ? rng.rangeInt(88, 134) : 112;
+  if (typeof showToast === 'function') showToast('🎲 ' + SCALES[appState.scaleKey].name + ' · ' + THEMES[appState.themeKey].name);
   applyThemeUI();
   if (typeof updateTopReadout === 'function') updateTopReadout();
   if (window.PRIOVEX_HAPTICS) window.PRIOVEX_HAPTICS.trigger('shuffle');
