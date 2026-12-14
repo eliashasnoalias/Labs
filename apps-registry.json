@@ -1,5 +1,5 @@
 {
-  "hubVersion": "0.17",
+  "hubVersion": "0.18",
   "brand": {
     "name": "PRIOVEX | LABS",
     "url": "./index.html",
@@ -10,14 +10,14 @@
   },
   "engine": {
     "name": "VEXORA™",
-    "version": "0.081",
-    "fullName": "PRIOVEX VEXORA™ Studio Audio Engine v0.081",
-    "tagline": "Unified Master Bus · Zero-Noise · 12-Mode · 10-Rhythm · Natural Vocal Engine"
+    "version": "0.091",
+    "fullName": "PRIOVEX VEXORA™ Studio Audio Engine v0.091",
+    "tagline": "Transparent Studio Mastering · Velvet Transient Percussion · Natural Vocals"
   },
   "visualEngine": {
     "name": "LUMAVEX™",
-    "version": "0.081",
-    "fullName": "PRIOVEX LUMAVEX™ Video & Visual Engine v0.081",
+    "version": "0.091",
+    "fullName": "PRIOVEX LUMAVEX™ Video & Visual Engine v0.091",
     "tagline": "60fps Video Engine · 12 Worlds · 10 Geometries · Smooth Physics & Universal Capture"
   },
   "ecosystem": [

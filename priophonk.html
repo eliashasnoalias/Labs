@@ -1,156 +1,224 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
- <meta charset="UTF-8" />
- <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
- <meta name="theme-color" content="#06070c" />
- <title>PRIOPHONK — 10-Variant Phonk Studio &amp; Vocal Chop Sequencer | PRIOVEX | LABS</title>
- <link rel="canonical" href="https://labs.priovex.app/priophonk.html" />
-   <link rel="preload" href="./priovex-core.js?v=0.17" as="script" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#06070c" />
+  <title>PRIOPHONK — 10-Variant Phonk Studio &amp; Vocal Chop Sequencer | PRIOVEX | LABS</title>
+  <link rel="canonical" href="https://labs.priovex.app/priophonk.html" />
+  <link rel="preload" href="./priovex-core.js?v=0.18" as="script" />
   <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
   <link rel="icon" type="image/png" href="./favicon.png" />
- <style>
-  :root {
-   --bg:#06070c; --panel:rgba(10,12,20,0.94); --card:rgba(15,18,30,0.94); --border:rgba(148,163,184,0.20);
-   --pink:#ff2a85; --cyan:#00f0ff; --violet:#a855f7; --ink:#f1f5f9; --muted:#94a3b8;
-   --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  }
-  * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; user-select:none; }
-  html, body { width:100%; height:100%; height:100dvh; overflow:hidden; overscroll-behavior:none; background:var(--bg); color:var(--ink); font-family:var(--font); font-size:12px; }
-  #stageCanvas { position:fixed; inset:0; width:100%; height:100%; display:block; z-index:1; touch-action:none; }
-  button, a { touch-action:manipulation; }
-  input[type="range"] { touch-action:none; width:100%; accent-color:var(--pink); cursor:pointer; }
+  <style>
+    :root {
+      --bg:#06070c; --panel:rgba(10,12,20,0.95); --card:rgba(15,18,30,0.94); --border:rgba(148,163,184,0.22);
+      --pink:#ff2a85; --cyan:#00f0ff; --violet:#a855f7; --ink:#f1f5f9; --muted:#94a3b8;
+      --font:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;
+      --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    }
+    * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; user-select:none; }
+    html, body { width:100%; height:100%; height:100dvh; overflow:hidden; overscroll-behavior:none; background:var(--bg); color:var(--ink); font-family:var(--font); font-size:12px; }
+    #stageCanvas { position:fixed; inset:0; width:100%; height:100%; display:block; z-index:1; touch-action:none; }
+    button, a, label { touch-action:manipulation; }
+    input[type="range"] { touch-action:none; width:100%; accent-color:var(--pink); cursor:pointer; height:20px; }
 
-  #igniteOverlay {
-   position:fixed; inset:0; z-index:90; display:flex; align-items:center; justify-content:center; padding:18px;
-   background:radial-gradient(circle at 50% 42%, rgba(26,10,36,0.48), rgba(5,6,11,0.92));
-   transition:opacity 0.3s ease, visibility 0.3s ease;
-  }
-  #igniteOverlay.hidden { opacity:0; visibility:hidden; pointer-events:none; }
-  .start-card { max-width:450px; width:100%; background:rgba(10,12,20,0.94); border:1px solid rgba(255,42,133,0.48); border-radius:18px; padding:26px 22px; text-align:center; box-shadow:0 24px 64px rgba(0,0,0,0.82); }
-  .start-card h1 { font-size:clamp(26px,6vw,40px); font-weight:900; letter-spacing:0.12em; color:#fff; margin:6px 0; }
-  .start-card p { font-size:12.5px; color:var(--muted); line-height:1.5; margin-bottom:16px; }
-  .ign-btn { width:100%; height:46px; border-radius:12px; border:none; cursor:pointer; background:linear-gradient(135deg,#ff2a85,#a855f7); color:#fff; font-family:var(--mono); font-size:13.5px; font-weight:900; letter-spacing:0.12em; }
+    #igniteOverlay {
+      position:fixed; inset:0; z-index:90; display:flex; align-items:center; justify-content:center; padding:18px;
+      background:radial-gradient(circle at 50% 42%, rgba(26,10,36,0.28), rgba(5,6,11,0.62));
+      transition:opacity 0.3s ease, visibility 0.3s ease;
+    }
+    #igniteOverlay.hidden { opacity:0; visibility:hidden; pointer-events:none; }
+    .start-card { max-width:440px; width:100%; background:rgba(10,12,20,0.94); border:1px solid rgba(255,42,133,0.48); border-radius:20px; padding:26px 22px; text-align:center; box-shadow:0 24px 64px rgba(0,0,0,0.82); }
+    .start-card h1 { font-size:clamp(26px,6vw,40px); font-weight:900; letter-spacing:0.12em; color:#fff; margin:6px 0; }
+    .start-card p { font-size:12.5px; color:var(--muted); line-height:1.5; margin-bottom:16px; }
+    .ign-btn { width:100%; height:46px; border-radius:12px; border:none; cursor:pointer; background:linear-gradient(135deg,#ff2a85,#a855f7); color:#fff; font-family:var(--mono); font-size:13.5px; font-weight:900; letter-spacing:0.12em; }
 
-  .top-bar {
-   position:fixed; top:max(8px,env(safe-area-inset-top)); left:10px; right:10px; z-index:30;
-   display:flex; align-items:center; justify-content:space-between; gap:6px;
-   padding:6px 10px; border-radius:12px; background:var(--panel); border:1px solid var(--border);
-  }
-  .bl { display:flex; align-items:center; gap:8px; flex-shrink:0; }
-  .bl img { height:21px; width:auto; display:block; }
-  .st-lbl { font-family:var(--mono); font-size:11px; font-weight:900; letter-spacing:0.12em; color:var(--pink); }
-  .cr { display:flex; align-items:center; gap:5px; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; }
-  .cr::-webkit-scrollbar { display:none; }
-  .cr > * { flex-shrink:0; }
-  .hbtn {
-   appearance:none; border:1px solid var(--border); background:var(--card); color:var(--ink);
-   font-family:var(--mono); font-size:10.5px; font-weight:700; height:28px; padding:0 9px; border-radius:999px; cursor:pointer; white-space:nowrap;
-  }
-  .hbtn.on { background:rgba(255,42,133,0.24); border-color:var(--pink); color:#fff; }
-  .hbtn.cy { background:rgba(0,240,255,0.16); border-color:var(--cyan); color:var(--cyan); }
+    .top-bar {
+      position:fixed; top:max(8px,env(safe-area-inset-top)); left:10px; right:10px; z-index:30;
+      display:flex; align-items:center; justify-content:space-between; gap:6px;
+      padding:6px 10px; border-radius:12px; background:var(--panel); border:1px solid var(--border);
+    }
+    .bl { display:flex; align-items:center; gap:8px; flex-shrink:0; }
+    .bl img { height:21px; width:auto; display:block; }
+    .st-lbl { font-family:var(--mono); font-size:11px; font-weight:900; letter-spacing:0.12em; color:var(--pink); white-space:nowrap; }
+    .cr { display:flex; align-items:center; gap:5px; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; }
+    .cr::-webkit-scrollbar { display:none; }
+    .cr > * { flex-shrink:0; }
+    .hbtn {
+      appearance:none; border:1px solid var(--border); background:var(--card); color:var(--ink);
+      font-family:var(--mono); font-size:10.5px; font-weight:700; height:28px; padding:0 9px; border-radius:999px; cursor:pointer; white-space:nowrap;
+    }
+    .hbtn.on { background:rgba(255,42,133,0.24); border-color:var(--pink); color:#fff; }
+    .hbtn.cy { background:rgba(0,240,255,0.18); border-color:var(--cyan); color:var(--cyan); }
 
-  .dock {
-   position:fixed; left:10px; right:10px; bottom:max(8px,env(safe-area-inset-bottom)); z-index:25;
-   background:var(--panel); border:1px solid var(--border); border-radius:14px; overflow:hidden; overscroll-behavior:none;
-   display:flex; flex-direction:column; max-height:46vh;
-  }
-  body.dock-closed .dock { max-height:38px; }
-  .dhead { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 10px; background:rgba(7,9,16,0.96); border-bottom:1px solid var(--border); overflow-x:auto; }
-  .dtabs { display:flex; gap:4px; }
-  .dtab { border:1px solid transparent; background:none; color:var(--muted); font-family:var(--mono); font-size:10px; font-weight:800; padding:4px 9px; border-radius:7px; cursor:pointer; white-space:nowrap; }
-  .dtab.active { background:rgba(255,42,133,0.24); border-color:rgba(255,42,133,0.55); color:#fff; }
-  .dbody { padding:10px; overflow-y:auto; flex:1; }
-  .pane { display:none; }
-  .pane.active { display:block; }
+    /* Always-Visible Main-Screen 5-Tab Studio Command Deck */
+    .studio-dock {
+      position:fixed; left:10px; right:10px; bottom:max(8px,env(safe-area-inset-bottom)); z-index:26;
+      display:flex; flex-direction:column; align-items:center; gap:6px; pointer-events:none;
+    }
+    .dock-panel {
+      pointer-events:auto; width:min(860px,100%); max-height:46dvh; overflow-y:auto;
+      background:var(--panel); border:1px solid var(--border); border-radius:16px;
+      padding:10px 12px; box-shadow:0 18px 50px rgba(0,0,0,0.74); display:none;
+    }
+    .dock-panel.open { display:block; }
+    .dock-nav {
+      pointer-events:auto; width:min(860px,100%); display:flex; align-items:center; gap:5px;
+      padding:5px 7px; border-radius:999px; background:var(--panel); border:1px solid var(--border);
+      overflow-x:auto; scrollbar-width:none; box-shadow:0 10px 28px rgba(0,0,0,0.62);
+    }
+    .dock-nav::-webkit-scrollbar { display:none; }
+    .dock-nav > * { flex-shrink:0; }
+    .dtab {
+      appearance:none; height:30px; padding:0 11px; border-radius:999px;
+      border:1px solid rgba(255,255,255,0.12); background:var(--card);
+      color:var(--muted); font-family:var(--mono); font-size:10.5px; font-weight:800; cursor:pointer; white-space:nowrap;
+    }
+    .dtab.active { background:rgba(255,42,133,0.24); border-color:var(--pink); color:#fff; }
 
-  .vgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); gap:5px; }
-  .vpill { border:1px solid var(--border); background:#0d101b; border-radius:8px; padding:6px 8px; text-align:left; color:var(--ink); cursor:pointer; }
-  .vpill.active { border-color:var(--pink); background:rgba(255,42,133,0.22); }
-  .vpill b { display:block; font-size:11px; }
-  .vpill small { font-family:var(--mono); font-size:9px; color:var(--muted); }
+    .pane { display:none; flex-direction:column; gap:9px; }
+    .pane.active { display:flex; }
+    .g2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+    .g3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+    .sl-top { display:flex; justify-content:space-between; font-family:var(--mono); font-size:10px; color:var(--muted); margin-bottom:2px; }
+    .sl-top strong { color:var(--cyan); }
+    .vgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(112px,1fr)); gap:5px; }
+    .vpill { border:1px solid var(--border); background:#0d101b; border-radius:8px; padding:6px 8px; text-align:left; color:var(--ink); cursor:pointer; }
+    .vpill.active { border-color:var(--pink); background:rgba(255,42,133,0.24); }
+    .vpill b { display:block; font-size:10.5px; }
+    .vpill small { font-family:var(--mono); font-size:9px; color:var(--muted); }
 
-  .seq-grid { display:grid; grid-template-columns:repeat(16,minmax(0,1fr)); gap:3px; margin:7px 0; }
-  .step { height:28px; border-radius:5px; border:1px solid var(--border); background:#0d101b; color:var(--muted); font-family:var(--mono); font-size:9px; font-weight:700; cursor:pointer; }
-  .step.on { background:rgba(255,42,133,0.38); border-color:var(--pink); color:#fff; }
-  .step.now { box-shadow:inset 0 0 0 2px var(--cyan); }
-  .pads8 { display:grid; grid-template-columns:repeat(8,1fr); gap:5px; }
-  .pad { border:1px solid var(--border); background:#0e121e; border-radius:8px; padding:7px 4px; color:var(--ink); font-family:var(--mono); font-size:9.5px; font-weight:800; cursor:pointer; text-align:center; }
-  .pad.hit { background:rgba(0,240,255,0.26); border-color:var(--cyan); color:#fff; }
+    .seq-grid { display:grid; grid-template-columns:repeat(16,minmax(0,1fr)); gap:3px; margin:5px 0; }
+    .step { height:26px; border-radius:5px; border:1px solid var(--border); background:#0d101b; color:var(--muted); font-family:var(--mono); font-size:9px; font-weight:700; cursor:pointer; }
+    .step.on { background:rgba(255,42,133,0.40); border-color:var(--pink); color:#fff; }
+    .step.now { box-shadow:inset 0 0 0 2px var(--cyan); }
+    .pads8 { display:grid; grid-template-columns:repeat(8,1fr); gap:5px; }
+    .pad { border:1px solid var(--border); background:#0e121e; border-radius:8px; padding:7px 4px; color:var(--ink); font-family:var(--mono); font-size:9.5px; font-weight:800; cursor:pointer; text-align:center; }
+    .pad.hit, .pad.active { background:rgba(0,240,255,0.26); border-color:var(--cyan); color:#fff; }
 
-  #toast { position:fixed; top:92px; left:50%; transform:translateX(-50%); z-index:95; background:var(--panel); border:1px solid var(--cyan); color:#fff; padding:6px 14px; border-radius:999px; font-family:var(--mono); font-size:11px; opacity:0; pointer-events:none; transition:opacity 0.2s; }
-  #toast.show { opacity:1; }
-  @media (max-width:720px) { .st-lbl { display:none; } .seq-grid { grid-template-columns:repeat(8,1fr); } .pads8 { grid-template-columns:repeat(4,1fr); } }
- </style>
+    .xy-pad {
+      position:relative; width:100%; height:106px; border-radius:10px;
+      background:radial-gradient(circle at 50% 50%, rgba(255,42,133,0.16), rgba(9,11,19,0.98));
+      border:1px solid var(--border); touch-action:none; cursor:crosshair; overflow:hidden;
+    }
+    .xy-puck { position:absolute; width:16px; height:16px; border-radius:50%; background:var(--pink); border:2px solid #fff; transform:translate(-50%,-50%); pointer-events:none; }
+    .xy-lbl { position:absolute; bottom:5px; left:8px; right:8px; display:flex; justify-content:space-between; font-family:var(--mono); font-size:9px; color:var(--muted); pointer-events:none; }
+    .vault-row { display:flex; align-items:center; justify-content:space-between; gap:6px; padding:5px 8px; border-radius:8px; background:var(--card); border:1px solid var(--border); font-size:10.5px; }
+
+    #toast { position:fixed; top:92px; left:50%; transform:translateX(-50%); z-index:95; background:var(--panel); border:1px solid var(--cyan); color:#fff; padding:6px 14px; border-radius:999px; font-family:var(--mono); font-size:11px; opacity:0; pointer-events:none; transition:opacity 0.2s; }
+    #toast.show { opacity:1; }
+    @media (max-width:680px) { .st-lbl { display:none; } .seq-grid { grid-template-columns:repeat(8,1fr); } .pads8 { grid-template-columns:repeat(4,1fr); } .g2 { grid-template-columns:1fr; } }
+  </style>
 </head>
 <body>
- <canvas id="stageCanvas"></canvas>
- <div id="toast" role="status" aria-live="polite"></div>
+  <canvas id="stageCanvas"></canvas>
+  <div id="toast" role="status" aria-live="polite"></div>
 
- <div id="igniteOverlay">
-  <div class="start-card">
-   <div style="font-family:var(--mono);font-size:10.5px;color:var(--cyan);letter-spacing:0.14em;">PRIOVEX | LABS · NEW RELEASE</div>
-   <h1>PRIOPHONK</h1>
-   <p>10 Phonk variants, warm bronze TR-808 cowbells, split-band unclipped 808s, 16-step Loopable Vocal Chop Sequencer, and Memphis dark formant vocals.</p>
-   <button id="igniteBtn" type="button" class="ign-btn">&#9654; IGNITE PRIOPHONK</button>
-   <div style="margin-top:11px;font-size:11px;color:var(--muted);">Best with headphones &middot; Keys A–K: Cowbells &middot; Keys Z–M: Vocal Chops</div>
-  </div>
- </div>
-
- <header class="top-bar">
-  <div class="bl">
-   <a href="./index.html" target="_top" title="PRIOVEX | LABS Home"><img data-pvx-logo="wide" src="./priovex-logo-wide.webp" alt="PRIOVEX | LABS" /></a>
-   <span class="st-lbl">PRIOPHONK</span>
-  </div>
-  <div class="cr">
-   <button id="playBtn" type="button" class="hbtn on">&#9646;&#9646; Pause</button>
-   <button id="vocalBtn" type="button" class="hbtn on">&#127908; Vocals: ON</button>
-   <button id="screwBtn" type="button" class="hbtn pvx-mob-hide">Screwed: OFF</button>
-   <button id="shuffleBtn" type="button" class="hbtn" title="Randomize Phonk variant, tempo &amp; visuals">&#127922; Shuffle</button>
-   <button id="recBtn" type="button" class="hbtn pvx-mob-hide">&#9679; Rec</button>
-   <button id="hudBtn" type="button" class="hbtn">▼ Deck</button>
-   <div id="priovexCoreSlot"></div>
-  </div>
- </header>
-
- <section class="dock">
-  <div class="dhead">
-   <div class="dtabs">
-    <button type="button" class="dtab active" data-tab="vars">10 VARIANTS</button>
-    <button type="button" class="dtab" data-tab="voc">VOCAL SEQUENCER</button>
-    <button type="button" class="dtab" data-tab="cb">COWBELLS &amp; FX</button>
-   </div>
-   <div style="font-family:var(--mono);font-size:10px;color:var(--cyan);white-space:nowrap;" id="telLine">OG MEMPHIS · 76 BPM</div>
-  </div>
-  <div class="dbody">
-   <div class="pane active" id="pane-vars">
-<div id="pvxPpSeqMount"></div>
-    <div class="vgrid" id="varGrid"></div>
-   </div>
-   <div class="pane" id="pane-voc">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px;">
-     <span style="font-family:var(--mono);font-size:10px;color:var(--cyan);">16-STEP LOOPABLE VOCAL CHOP SEQUENCER</span>
-     <div style="display:flex;gap:5px;">
-      <button type="button" id="randSeqBtn" class="hbtn">&#127922; Rand Chops</button>
-      <button type="button" id="clrSeqBtn" class="hbtn">Clear</button>
-     </div>
+  <div id="igniteOverlay">
+    <div class="start-card">
+      <div style="font-family:var(--mono);font-size:10.5px;color:var(--cyan);letter-spacing:0.14em;">PRIOVEX | LABS</div>
+      <h1>PRIOPHONK</h1>
+      <p>10 Phonk variants, warm bronze TR-808 cowbells, 6-stem mixer, 16-step Vocal Chop &amp; Beat Sequencers, 6 vocal chains, Chopped &amp; Screwed FX, and latched XY filter.</p>
+      <button id="igniteBtn" type="button" class="ign-btn">&#9654; IGNITE PRIOPHONK</button>
+      <div style="margin-top:11px;font-size:11px;color:var(--muted);">Best with headphones &middot; Keys A–K: Cowbells &middot; Keys Z–,: Vocal Chops</div>
     </div>
-    <div class="seq-grid" id="seqGrid"></div>
-    <div class="pads8" id="vocPads"></div>
-   </div>
-   <div class="pane" id="pane-cb">
-    <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;flex-wrap:wrap;">
-     <span style="font-family:var(--mono);font-size:10px;color:var(--muted);">WARM LP FILTER <strong id="lpLbl" style="color:#fff;">8.4 kHz</strong></span>
-     <input id="lpSl" type="range" min="0" max="100" value="84" style="max-width:220px;" />
-    </div>
-    <div class="pads8" id="cbStrip"></div>
-   </div>
   </div>
- </section>
 
- <script src="./priovex-core.js?v=0.17" data-pvx-app="priophonk"></script>
- <script>
+  <header class="top-bar">
+    <div class="bl">
+      <a href="./index.html" target="_top" title="PRIOVEX | LABS Home"><img data-pvx-logo="wide" src="./priovex-logo-wide.webp" alt="PRIOVEX | LABS" /></a>
+      <span class="st-lbl">PRIOPHONK</span>
+    </div>
+    <div class="cr">
+      <button id="playBtn" type="button" class="hbtn on">&#9646;&#9646; Pause</button>
+      <button id="vocalBtn" type="button" class="hbtn on">&#127908; Vocals: ON</button>
+      <button id="screwBtn" type="button" class="hbtn">Screwed: OFF</button>
+      <button id="shuffleBtn" type="button" class="hbtn" title="Randomize Phonk variant, tempo &amp; visuals">&#127922; Shuffle</button>
+      <button id="recBtn" type="button" class="hbtn">&#9679; Rec</button>
+      <div id="priovexCoreSlot"></div>
+    </div>
+  </header>
+
+  <section class="studio-dock" aria-label="PrioPhonk Studio Controls">
+    <div id="dockPanel" class="dock-panel open">
+      <!-- TAB 1: 10 VARIANTS & 5 ROOMS -->
+      <div class="pane active" id="pane-vars">
+        <div class="sl-top"><span>10 PHONK VARIANTS</span><strong id="telLine">OG MEMPHIS · 76 BPM</strong></div>
+        <div class="vgrid" id="varGrid"></div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;" id="roomRow">
+          <span style="font-family:var(--mono);font-size:9.5px;color:var(--muted);">ROOM:</span>
+        </div>
+      </div>
+
+      <!-- TAB 2: VOCAL CHOP SEQUENCER, 6 CHAINS & 16-STEP BEAT SEQUENCER -->
+      <div class="pane" id="pane-voc">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+          <span style="font-family:var(--mono);font-size:10px;color:var(--cyan);">16-STEP VOCAL CHOP SEQUENCER &amp; 6 CHAINS</span>
+          <div style="display:flex;gap:5px;">
+            <button type="button" id="randSeqBtn" class="hbtn">&#127922; Rand Chops</button>
+            <button type="button" id="clrSeqBtn" class="hbtn">Clear</button>
+          </div>
+        </div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;" id="chainRow"></div>
+        <div class="seq-grid" id="seqGrid"></div>
+        <div class="pads8" id="vocPads"></div>
+        <div id="pvxPpSeqMount"></div>
+      </div>
+
+      <!-- TAB 3: 6-STEM MIXER -->
+      <div class="pane" id="pane-mix">
+        <div class="g2" id="stemMixer"></div>
+      </div>
+
+      <!-- TAB 4: XY FILTER, CHOPPED & SCREWED FX & WARM BRONZE COWBELLS -->
+      <div class="pane" id="pane-perf">
+        <div class="g2">
+          <div>
+            <div class="sl-top"><span>XY PERFORMANCE FILTER</span><label style="color:var(--cyan);cursor:pointer;"><input id="xyLatchCb" type="checkbox" checked /> LATCH</label></div>
+            <div id="xyPad" class="xy-pad">
+              <div id="xyPuck" class="xy-puck" style="left:86%;top:32%;"></div>
+              <div class="xy-lbl"><span id="xyCutLbl">Cutoff: 9.2 kHz</span><span id="xyRevLbl">Room: 34%</span></div>
+            </div>
+          </div>
+          <div>
+            <div class="sl-top"><span>CHOPPED &amp; SCREWED FX PADS</span><strong style="color:var(--pink);">TAP TOGGLES</strong></div>
+            <div class="g3" id="fxGrid"></div>
+          </div>
+        </div>
+        <div>
+          <div class="sl-top"><span>WARM BRONZE TR-808 COWBELL STRIP (KEYS A–K)</span></div>
+          <div class="pads8" id="cbStrip"></div>
+        </div>
+      </div>
+
+      <!-- TAB 5: SAMPLE VAULT & REC -->
+      <div class="pane" id="pane-vault">
+        <div class="g2">
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <label class="hbtn on" style="height:34px;justify-content:center;display:inline-flex;align-items:center;">
+              <input id="vaultFileIn" type="file" accept="audio/*" style="display:none;" />+ Import Audio to Vault
+            </label>
+            <div id="vaultList" style="display:flex;flex-direction:column;gap:4px;max-height:95px;overflow-y:auto;"></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <button type="button" id="openRecBtn" class="hbtn cy" style="height:36px;">&#9679; Open 60fps Dual A+V / WAV / PNG Recorder</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="dock-nav" id="dockNav" role="tablist">
+      <button type="button" class="dtab active" data-pane="vars">&#128293; 10 Variants</button>
+      <button type="button" class="dtab" data-pane="voc">&#127908; Sequencers</button>
+      <button type="button" class="dtab" data-pane="mix">&#127898; 6-Stem Mix</button>
+      <button type="button" class="dtab" data-pane="perf">&#9889; FX &amp; Cowbells</button>
+      <button type="button" class="dtab" data-pane="vault">&#128190; Vault &amp; Rec</button>
+      <button type="button" class="dtab" id="collapseDockBtn" style="margin-left:auto;">&#9660; Hide</button>
+    </nav>
+  </section>
+
+  <script src="./priovex-core.js?v=0.18" data-pvx-app="priophonk"></script>
+  <script>
     (() => {
       "use strict";
       const VEX = window.PRIOVEX_VEXORA, LMX = window.PRIOVEX_LUMAVEX, RNG = window.PRIOVEX_RNG;
@@ -166,49 +234,95 @@
         { name:"G-Phonk", bpm:98, root:43, iv:[0,3,5,7,10] },
         { name:"Jungle Phonk", bpm:156, root:42, iv:[0,2,3,5,7,8,10] }
       ];
+      const ROOMS = ["Tape Booth", "Garage", "Touge Tunnel", "Cathedral", "Sub-Zero"];
+      const VOC_CHAINS = [
+        { n:"Memphis Tape", pitch:-2 }, { n:"Screwed Demon", pitch:-6 },
+        { n:"Radio Ghost", pitch:1 },   { n:"3D Choir", pitch:0 },
+        { n:"Drift Stutter", pitch:-1 },{ n:"Clean Dry", pitch:0 }
+      ];
+      const STEM_DEFS = [
+        { id:"sub", n:"Sub / 808", v:0.86 }, { id:"drums", n:"Drums", v:0.82 },
+        { id:"cb", n:"Bronze Cowbell", v:0.68 }, { id:"pad", n:"Dark Pad", v:0.58 },
+        { id:"voc", n:"Vocal Deck", v:0.82 }, { id:"vault", n:"Vault / Ext", v:0.78 }
+      ];
+      const FX_PADS = [
+        { id:"screw", n:"SCREW -22%" }, { id:"half", n:"HALF-TIME" }, { id:"stut", n:"1/16 STUTTER" },
+        { id:"cbstut", n:"CB ROLL" },   { id:"dark", n:"UNDERWATER" }, { id:"wide", n:"3D WIDE" }
+      ];
       const CHOPS = ["YUH","AYE","PHONK","DRIFT","LOW","GHOST","SMOKE","CREEP"];
       const CB_KEYS = ["a","s","d","f","g","h","j","k"];
       const VOC_KEYS = ["z","x","c","v","b","n","m",","];
 
-      let ac = null, sumBus, lpFilt, masterOut, analyser, mediaDest, noiseBuf, vocalEng = null;
-      const freqData = new Uint8Array(128);
+      let ac = null, sumBus, xyLP, xyComp, masterOut, analyser, mediaDest, percBuf, revNode, revSend, vocalEng = null, vaultSrc = null;
+      const stemGains = {}, freqData = new Uint8Array(128);
       const st = {
-        playing: false, vocals: true, screwed: false, varIdx: 0, bpm: 76, step: 0, bar: 0, nextTime: 0, timer: null,
-        kick: 0, time: 0, seed: LMX.createSeed(), stars: LMX.createStarfield(130),
-        seq: [1,0,0,1, 0,0,1,0, 1,0,0,0, 0,1,0,1]
+        playing:false, vocals:true, screwed:false, varIdx:0, roomIdx:0, chainIdx:0, bpm:76, step:0, bar:0, nextTime:0, timer:null,
+        xyX:0.86, xyY:0.32, xyLatch:true, fx:{ screw:false, half:false, stut:false, cbstut:false, dark:false, wide:false },
+        kick:0, time:0, seed:LMX.createSeed(), stars:LMX.createStarfield(140),
+        seq:[1,0,0,1, 0,0,1,0, 1,0,0,0, 0,1,0,1]
       };
+
+      const beatSeq = window.PRIOVEX_SEQUENCER ? window.PRIOVEX_SEQUENCER.mount(document.getElementById("pvxPpSeqMount"), "priophonk", { labels: ["808","SNARE","HAT","COWBELL"] }) : null;
 
       let toastT = null;
       function showToast(m) { const e = document.getElementById("toast"); e.textContent = m; e.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove("show"), 1900); }
+
+      function buildIR(idx) {
+        if (!ac || !revNode) return;
+        const specs = [[1.1,3.4],[1.9,2.8],[2.6,2.4],[3.2,2.0],[3.8,1.7]][idx] || [1.8,2.8];
+        const sr = ac.sampleRate, len = Math.floor(sr * specs[0]), ir = ac.createBuffer(2, len, sr);
+        for (let c = 0; c < 2; c++) {
+          const d = ir.getChannelData(c); let lp = 0;
+          for (let i = 0; i < len; i++) { const e = Math.pow(1 - i / len, specs[1]); const sig = Math.sin(i * 0.21 + c) * 0.5 + Math.sin(i * 0.53 + c * 2) * 0.5; lp += 0.08 * (sig * e - lp); d[i] = lp * 0.52; }
+        }
+        revNode.buffer = ir;
+      }
 
       function initAudio() {
         if (ac) { if (ac.state === "suspended" || ac.state === "interrupted") ac.resume().catch(() => {}); return true; }
         const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
         ac = new AC({ latencyHint: "interactive" }); if (ac.state === "suspended" || ac.state === "interrupted") ac.resume().catch(() => {});
-        noiseBuf = VEX.createHarmonicPercBuffer(ac, 1, 1.5);
+        percBuf = VEX.createStudioPercBuffer(ac, 1, 1.5);
 
-        sumBus = ac.createGain(); sumBus.gain.value = 0.48;
-        const hpf = ac.createBiquadFilter(); hpf.type = "highpass"; hpf.frequency.value = 38; hpf.Q.value = 0.7071;
-        const deH = ac.createBiquadFilter(); deH.type = "peaking"; deH.frequency.value = 3100; deH.Q.value = 1.3; deH.gain.value = -4.0;
-        lpFilt = ac.createBiquadFilter(); lpFilt.type = "lowpass"; lpFilt.frequency.value = 8400; lpFilt.Q.value = 0.7071;
-        const lim = ac.createDynamicsCompressor(); lim.threshold.value = -2.2; lim.knee.value = 6; lim.ratio.value = 12; lim.attack.value = 0.003; lim.release.value = 0.12;
-        masterOut = ac.createGain(); masterOut.gain.value = 0.84;
+        sumBus = ac.createGain(); sumBus.gain.value = 0.50;
+        const hpf = ac.createBiquadFilter(); hpf.type = "highpass"; hpf.frequency.value = 34; hpf.Q.value = 0.7071;
+        const deH = ac.createBiquadFilter(); deH.type = "peaking"; deH.frequency.value = 3100; deH.Q.value = 1.3; deH.gain.value = -3.8;
+        xyLP = ac.createBiquadFilter(); xyLP.type = "lowpass"; xyLP.frequency.value = 9200; xyLP.Q.value = 0.7071;
+        xyComp = ac.createGain(); xyComp.gain.value = 1.0;
+        const lim = ac.createDynamicsCompressor(); lim.threshold.value = -2.0; lim.knee.value = 6; lim.ratio.value = 12; lim.attack.value = 0.003; lim.release.value = 0.12;
+        masterOut = ac.createGain(); masterOut.gain.value = 0.90;
         analyser = ac.createAnalyser(); analyser.fftSize = 256;
         if (ac.createMediaStreamDestination) mediaDest = ac.createMediaStreamDestination();
-        sumBus.connect(hpf).connect(deH).connect(lpFilt).connect(lim).connect(masterOut).connect(analyser).connect(ac.destination);
+        sumBus.connect(hpf).connect(deH).connect(xyLP).connect(xyComp).connect(lim).connect(masterOut).connect(analyser).connect(ac.destination);
         if (mediaDest) masterOut.connect(mediaDest);
 
-        // Natural Memphis Phonk Vocal Engine
-        vocalEng = VEX.createVocalEngine(ac, sumBus, "phonk");
+        revSend = ac.createGain(); revSend.gain.value = 0.34;
+        revNode = ac.createConvolver(); buildIR(st.roomIdx);
+        revSend.connect(revNode).connect(sumBus);
+
+        STEM_DEFS.forEach((d) => { const g = ac.createGain(); g.gain.value = d.v; g.connect(sumBus); if (d.id === "cb" || d.id === "pad" || d.id === "voc") g.connect(revSend); stemGains[d.id] = g; });
+
+        vocalEng = VEX.createVocalEngine(ac, stemGains.voc, "phonk");
         vocalEng.setEnabled(st.vocals);
+        syncFX();
         return true;
       }
 
-      // Warm Bronze TR-808 Cowbell (De-harished, safe register <= MIDI 74!)
+      function syncFX() {
+        const cut = st.fx.dark ? 620 : (280 * Math.pow(46, st.xyX));
+        const revAmt = Math.min(0.85, (1 - st.xyY) * 0.65);
+        document.getElementById("xyCutLbl").textContent = "Cutoff: " + (cut >= 1000 ? (cut / 1000).toFixed(1) + " kHz" : Math.round(cut) + " Hz");
+        document.getElementById("xyRevLbl").textContent = "Room: " + Math.round(revAmt * 100) + "%";
+        if (!ac) return;
+        xyLP.frequency.setTargetAtTime(cut, ac.currentTime, 0.015);
+        xyComp.gain.setTargetAtTime(0.70 + 0.30 * st.xyX, ac.currentTime, 0.015);
+        revSend.gain.setTargetAtTime(revAmt, ac.currentTime, 0.02);
+      }
+
       function playCowbell(t, deg, vel) {
         if (!initAudio()) return;
         const v = VARIANTS[st.varIdx], now = t || ac.currentTime;
-        const rawMidi = v.root + 12 + v.iv[deg % v.iv.length] + (st.screwed ? -4 : 0);
+        const rawMidi = v.root + 12 + v.iv[deg % v.iv.length] + ((st.screwed || st.fx.screw) ? -4 : 0);
         const f = VEX.midiToFreq(Math.min(72, rawMidi), "melodic");
         const o1 = ac.createOscillator(), o2 = ac.createOscillator();
         o1.type = "triangle"; o2.type = "square";
@@ -216,15 +330,16 @@
         o2.frequency.setValueAtTime(VEX.clampFreq(f * 1.4815, "melodic"), now);
         const bp = ac.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = Math.min(2200, f * 1.25); bp.Q.value = 1.5;
         const dlp = ac.createBiquadFilter(); dlp.type = "lowpass"; dlp.frequency.setValueAtTime(2400, now); dlp.frequency.exponentialRampToValueAtTime(920, now + 0.11);
-        const env = ac.createGain(); env.gain.setValueAtTime(0.0005, now); env.gain.linearRampToValueAtTime((vel || 0.7) * 0.28, now + 0.005); env.gain.exponentialRampToValueAtTime(0.0006, now + 0.26);
-        const g2 = ac.createGain(); g2.gain.value = 0.34;
-        o1.connect(bp); o2.connect(g2).connect(bp); bp.connect(dlp).connect(env).connect(sumBus);
+        const env = ac.createGain(); env.gain.setValueAtTime(0.0005, now); env.gain.linearRampToValueAtTime((vel || 0.72) * 0.28, now + 0.005); env.gain.exponentialRampToValueAtTime(0.0006, now + 0.26);
+        const g2 = ac.createGain(); g2.gain.value = 0.32;
+        o1.connect(bp); o2.connect(g2).connect(bp); bp.connect(dlp).connect(env).connect(stemGains.cb);
         o1.start(now); o2.start(now); o1.stop(now + 0.3); o2.stop(now + 0.3);
       }
 
       function playVocalChop(idx) {
         if (!initAudio()) return;
-        const v = VARIANTS[st.varIdx], m = v.root + 12 + v.iv[idx % v.iv.length] + (st.screwed ? -5 : 0);
+        const v = VARIANTS[st.varIdx], ch = VOC_CHAINS[st.chainIdx] || VOC_CHAINS[0];
+        const m = v.root + 12 + v.iv[idx % v.iv.length] + ch.pitch + ((st.screwed || st.fx.screw) ? -4 : 0);
         if (vocalEng) {
           const wasOn = vocalEng.isEnabled();
           if (!wasOn) vocalEng.setEnabled(true);
@@ -240,40 +355,60 @@
         const v = VARIANTS[st.varIdx];
         setTimeout(() => { stepEls.forEach((el, i) => el.classList.toggle("now", i === s16)); }, Math.max(0, (t - ac.currentTime) * 1000));
         if (st.vocals && st.seq[s16]) setTimeout(() => playVocalChop((s16 + bar) % 8), Math.max(0, (t - ac.currentTime) * 1000));
-        if (s16 === 0 || s16 === 3 || s16 === 6 || s16 === 10 || s16 === 14) playCowbell(t, (s16 + bar) % v.iv.length, 0.62);
+
+        const cbHit = st.fx.cbstut ? true : (beatSeq ? beatSeq.isHit(3, s16, s16 === 0 || s16 === 3 || s16 === 6 || s16 === 10 || s16 === 14) : (s16 === 0 || s16 === 3 || s16 === 6 || s16 === 10 || s16 === 14));
+        if (cbHit) playCowbell(t, (s16 + bar) % v.iv.length, st.fx.cbstut ? 0.45 : 0.64);
+        if (s16 === 0 && bar % 2 === 0) {
+          [0, 2, 4].forEach((d) => {
+            const o = ac.createOscillator(), lp = ac.createBiquadFilter(), g = ac.createGain();
+            o.type = "triangle"; o.frequency.setValueAtTime(VEX.midiToFreq(v.root + v.iv[d % v.iv.length], "melodic"), t);
+            lp.type = "lowpass"; lp.frequency.value = 820;
+            g.gain.setValueAtTime(0.0005, t); g.gain.linearRampToValueAtTime(0.08, t + 0.3); g.gain.exponentialRampToValueAtTime(0.0005, t + 2.2);
+            o.connect(lp).connect(g).connect(stemGains.pad); o.start(t); o.stop(t + 2.3);
+          });
+        }
         if (bar === 0) return;
-        const _ppSeq = window.PRIOVEX_SEQUENCER ? window.PRIOVEX_SEQUENCER.mount(document.getElementById('pvxPpSeqMount'), 'priophonk', { labels: ['808','SNARE','COWBELL','CHOP'] }) : null;
-        if (_ppSeq ? _ppSeq.isHit(0, s16, s16 === 0 || s16 === 6 || s16 === 10) : (s16 === 0 || s16 === 6 || s16 === 10)) {
+
+        const kickHit = beatSeq ? beatSeq.isHit(0, s16, s16 === 0 || s16 === 6 || s16 === 10) : (s16 === 0 || s16 === 6 || s16 === 10);
+        if (kickHit) {
           const o = ac.createOscillator(), g = ac.createGain();
           o.type = "sine"; o.frequency.setValueAtTime(VEX.midiToFreq(v.root - 12 + (s16 === 10 ? 5 : 0), "bass"), t);
-          g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(0.46, t + 0.008); g.gain.exponentialRampToValueAtTime(0.001, t + 0.36);
-          o.connect(g).connect(sumBus); o.start(t); o.stop(t + 0.38);
+          g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(0.48, t + 0.008); g.gain.exponentialRampToValueAtTime(0.001, t + 0.36);
+          o.connect(g).connect(stemGains.sub); o.start(t); o.stop(t + 0.38);
           setTimeout(() => { st.kick = 1; }, Math.max(0, (t - ac.currentTime) * 1000));
         }
-        if (_ppSeq ? _ppSeq.isHit(1, s16, s16 === 4 || s16 === 12) : (s16 === 4 || s16 === 12)) {
-          const n = ac.createBufferSource(); n.buffer = noiseBuf;
-          const bp = ac.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 1520;
-          const g = ac.createGain(); g.gain.setValueAtTime(0.22, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
-          n.connect(bp).connect(g).connect(sumBus); n.start(t, Math.random()); n.stop(t + 0.16);
+        const snHit = beatSeq ? beatSeq.isHit(1, s16, s16 === 4 || s16 === 12) : (s16 === 4 || s16 === 12);
+        if (snHit) {
+          const n = ac.createBufferSource(); n.buffer = percBuf;
+          const bp = ac.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 1620;
+          const g = ac.createGain(); g.gain.setValueAtTime(0.24, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.13);
+          n.connect(bp).connect(g).connect(stemGains.drums); n.start(t, (t % 0.6)); n.stop(t + 0.15);
+        }
+        const hatHit = beatSeq ? beatSeq.isHit(2, s16, s16 % 2 === 0) : (s16 % 2 === 0);
+        if (hatHit) {
+          const h = ac.createBufferSource(); h.buffer = percBuf;
+          const hp = ac.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 5400;
+          const g = ac.createGain(); g.gain.setValueAtTime(0.08, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.045);
+          h.connect(hp).connect(g).connect(stemGains.drums); h.start(t, ((t * 1.4) % 0.7)); h.stop(t + 0.055);
         }
       }
 
       function startPlay() {
         if (!initAudio()) return;
         st.playing = true; st.nextTime = ac.currentTime + 0.04;
-        masterOut.gain.setTargetAtTime(0.84, ac.currentTime, 0.04);
+        masterOut.gain.setTargetAtTime(0.90, ac.currentTime, 0.04);
         clearInterval(st.timer);
         st.timer = setInterval(() => {
           if (!st.playing || !ac || ac.state !== "running") return;
-          const effBpm = st.screwed ? st.bpm * 0.78 : st.bpm;
+          let effBpm = (st.screwed || st.fx.screw) ? st.bpm * 0.78 : st.bpm;
+          if (st.fx.half) effBpm *= 0.55;
           while (st.nextTime < ac.currentTime + 0.12) {
             schedStep(st.step, st.bar, st.nextTime);
             st.nextTime += (60 / effBpm) / 4;
             st.step++; if (st.step >= 16) { st.step = 0; st.bar++; }
           }
         }, 24);
-        document.getElementById("playBtn").innerHTML = "&#9646;&#9646; Pause";
-        document.getElementById("playBtn").classList.add("on");
+        document.getElementById("playBtn").innerHTML = "&#9646;&#9646; Pause"; document.getElementById("playBtn").classList.add("on");
       }
       function pausePlay() { st.playing = false; clearInterval(st.timer); if (ac && masterOut) masterOut.gain.setTargetAtTime(0.0001, ac.currentTime, 0.04); document.getElementById("playBtn").innerHTML = "&#9654; Play"; document.getElementById("playBtn").classList.remove("on"); }
 
@@ -285,7 +420,6 @@
         if (!silent) { window.PRIOVEX_HAPTICS.trigger("shuffle"); showToast(`${VARIANTS[st.varIdx].name} · ${st.bpm} BPM`); }
       }
 
-      // 60fps 3D Phonk Drift Visual Stage
       const cv = document.getElementById("stageCanvas"), ctx = cv.getContext("2d", { alpha: false });
       let W = 900, H = 640, rafId = null, lastTs = 0;
       function resize() { const dpr = Math.min(window.devicePixelRatio || 1, 1.5); W = window.innerWidth; H = window.innerHeight; cv.width = Math.floor(W * dpr); cv.height = Math.floor(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
@@ -299,54 +433,89 @@
         let sub = st.kick * 0.45, mid = 0.16;
         if (analyser && st.playing) { analyser.getByteFrequencyData(freqData); let s0=0,m0=0; for(let i=0;i<8;i++)s0+=freqData[i]; for(let i=8;i<40;i++)m0+=freqData[i]; sub=Math.max(sub,s0/(8*255)); mid=m0/(32*255); }
 
-        const pal = st.seed.palette, cx = W * 0.5, hy = H * 0.42;
+        const cx = W * 0.5, hy = H * 0.42;
         ctx.fillStyle = "#06070c"; ctx.fillRect(0, 0, W, H);
         LMX.renderStarryDust(ctx, W, H, dt, 0.22 + sub * 0.65, { p1: "#ff2a85", p2: "#00f0ff", p3: "#a855f7" }, st.stars, cx, hy);
         LMX.render(ctx, W, H, st.time, st.seed, { sub, bass: sub, mid, air: 0.2 }, { bloom: 0.85, particles: 0.5 });
 
-        // Synthwave Touge Perspective Grid
         ctx.save(); ctx.globalCompositeOperation = "lighter";
-        for (let i = -5; i <= 5; i++) {
-          ctx.strokeStyle = i === 0 ? "rgba(0,240,255,0.48)" : "rgba(255,42,133,0.30)"; ctx.lineWidth = 1.4;
-          ctx.beginPath(); ctx.moveTo(cx + i * 16, hy); ctx.lineTo(cx + i * W * 0.22, H); ctx.stroke();
-        }
-        for (let r = 0; r < 8; r++) {
-          const p = ((r / 8 + st.time * (st.screwed ? 0.18 : 0.36)) % 1), y = hy + Math.pow(p, 2.0) * (H - hy);
-          ctx.strokeStyle = `rgba(255,42,133,${(0.15 + p * 0.55).toFixed(2)})`; ctx.lineWidth = 1 + p * 1.6;
-          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
-        }
+        for (let i = -5; i <= 5; i++) { ctx.strokeStyle = i === 0 ? "rgba(0,240,255,0.48)" : "rgba(255,42,133,0.30)"; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(cx + i * 16, hy); ctx.lineTo(cx + i * W * 0.22, H); ctx.stroke(); }
+        for (let r = 0; r < 8; r++) { const p = ((r / 8 + st.time * ((st.screwed || st.fx.screw) ? 0.18 : 0.36)) % 1), y = hy + Math.pow(p, 2.0) * (H - hy); ctx.strokeStyle = `rgba(255,42,133,${(0.15 + p * 0.55).toFixed(2)})`; ctx.lineWidth = 1 + p * 1.6; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
         ctx.restore();
         if (window.PRIOVEX_REC_STUDIO && window.PRIOVEX_REC_STUDIO.shouldStamp() && window.PRIOVEX_MEDIA) window.PRIOVEX_MEDIA.drawWatermark(ctx, W, H);
       }
 
-      // Build UI Grids
+      // Build All Controls
       const vg = document.getElementById("varGrid");
-      VARIANTS.forEach((v, i) => {
-        const b = document.createElement("button"); b.type = "button"; b.className = "vpill"; b.dataset.vi = String(i);
-        b.innerHTML = `<b>${v.name}</b><small>${v.bpm} BPM</small>`;
-        b.addEventListener("click", () => { st.varIdx = i; st.bpm = v.bpm; syncUI(); });
-        vg.appendChild(b);
-      });
+      VARIANTS.forEach((v, i) => { const b = document.createElement("button"); b.type = "button"; b.className = "vpill"; b.dataset.vi = i; b.innerHTML = `<b>${v.name}</b><small>${v.bpm} BPM</small>`; b.addEventListener("click", () => { st.varIdx = i; st.bpm = v.bpm; syncUI(); }); vg.appendChild(b); });
+      const rr = document.getElementById("roomRow");
+      ROOMS.forEach((n, i) => { const b = document.createElement("button"); b.type = "button"; b.className = "hbtn" + (i === 0 ? " cy" : ""); b.dataset.rm = i; b.textContent = n; b.addEventListener("click", () => { st.roomIdx = i; buildIR(i); rr.querySelectorAll("button").forEach((x) => x.classList.toggle("cy", Number(x.dataset.rm) === i)); }); rr.appendChild(b); });
+      const cr = document.getElementById("chainRow");
+      VOC_CHAINS.forEach((c, i) => { const b = document.createElement("button"); b.type = "button"; b.className = "hbtn" + (i === 0 ? " on" : ""); b.dataset.ch = i; b.textContent = c.n; b.addEventListener("click", () => { st.chainIdx = i; cr.querySelectorAll("button").forEach((x) => x.classList.toggle("on", Number(x.dataset.ch) === i)); }); cr.appendChild(b); });
+
       const sg = document.getElementById("seqGrid");
-      for (let i = 0; i < 16; i++) {
-        const b = document.createElement("button"); b.type = "button"; b.className = "step" + (st.seq[i] ? " on" : ""); b.textContent = String(i + 1);
-        b.addEventListener("click", () => { st.seq[i] = st.seq[i] ? 0 : 1; b.classList.toggle("on", !!st.seq[i]); });
-        sg.appendChild(b); stepEls.push(b);
-      }
+      for (let i = 0; i < 16; i++) { const b = document.createElement("button"); b.type = "button"; b.className = "step" + (st.seq[i] ? " on" : ""); b.textContent = String(i + 1); b.addEventListener("click", () => { st.seq[i] = st.seq[i] ? 0 : 1; b.classList.toggle("on", !!st.seq[i]); }); sg.appendChild(b); stepEls.push(b); }
       const vp = document.getElementById("vocPads");
-      CHOPS.forEach((lbl, i) => {
-        const b = document.createElement("button"); b.type = "button"; b.className = "pad"; b.dataset.vp = String(i);
-        b.innerHTML = `<div>${lbl}</div><small style="color:var(--cyan);">${VOC_KEYS[i].toUpperCase()}</small>`;
-        b.addEventListener("pointerdown", () => { playVocalChop(i); window.PRIOVEX_HAPTICS.trigger("pluck"); });
-        vp.appendChild(b);
-      });
+      CHOPS.forEach((lbl, i) => { const b = document.createElement("button"); b.type = "button"; b.className = "pad"; b.dataset.vp = i; b.innerHTML = `<div>${lbl}</div><small style="color:var(--cyan);">${VOC_KEYS[i].toUpperCase()}</small>`; b.addEventListener("pointerdown", () => { playVocalChop(i); window.PRIOVEX_HAPTICS.trigger("pluck"); }); vp.appendChild(b); });
       const cs = document.getElementById("cbStrip");
-      CB_KEYS.forEach((k, i) => {
-        const b = document.createElement("button"); b.type = "button"; b.className = "pad";
-        b.innerHTML = `<div>CB ${i + 1}</div><small style="color:var(--pink);">${k.toUpperCase()}</small>`;
-        b.addEventListener("pointerdown", () => { playCowbell(0, i, 0.85); b.classList.add("hit"); setTimeout(() => b.classList.remove("hit"), 140); window.PRIOVEX_HAPTICS.trigger("pluck"); });
-        cs.appendChild(b);
+      CB_KEYS.forEach((k, i) => { const b = document.createElement("button"); b.type = "button"; b.className = "pad"; b.innerHTML = `<div>CB ${i + 1}</div><small style="color:var(--pink);">${k.toUpperCase()}</small>`; b.addEventListener("pointerdown", () => { playCowbell(0, i, 0.85); b.classList.add("hit"); setTimeout(() => b.classList.remove("hit"), 140); window.PRIOVEX_HAPTICS.trigger("pluck"); }); cs.appendChild(b); });
+
+      const sm = document.getElementById("stemMixer");
+      STEM_DEFS.forEach((d) => {
+        const div = document.createElement("div");
+        div.innerHTML = `<div class="sl-top"><span>${d.n}</span><strong>${Math.round(d.v * 100)}%</strong></div><input type="range" min="0" max="100" value="${Math.round(d.v * 100)}" />`;
+        const sl = div.querySelector("input"), vl = div.querySelector("strong");
+        sl.addEventListener("input", () => { const v = Number(sl.value) / 100; vl.textContent = sl.value + "%"; if (ac && stemGains[d.id]) stemGains[d.id].gain.setTargetAtTime(v, ac.currentTime, 0.02); });
+        sm.appendChild(div);
       });
+
+      const fg = document.getElementById("fxGrid");
+      FX_PADS.forEach((f) => {
+        const b = document.createElement("button"); b.type = "button"; b.className = "pad"; b.textContent = f.n;
+        b.addEventListener("click", () => { st.fx[f.id] = !st.fx[f.id]; b.classList.toggle("active", st.fx[f.id]); syncFX(); window.PRIOVEX_HAPTICS.trigger("tap"); });
+        fg.appendChild(b);
+      });
+
+      // Dock Tabs
+      const panel = document.getElementById("dockPanel"), colBtn = document.getElementById("collapseDockBtn");
+      document.querySelectorAll("#dockNav .dtab[data-pane]").forEach((btn) => btn.addEventListener("click", () => {
+        const already = btn.classList.contains("active") && panel.classList.contains("open");
+        if (already) { panel.classList.remove("open"); colBtn.innerHTML = "&#9650; Open"; return; }
+        document.querySelectorAll("#dockNav .dtab[data-pane]").forEach((x) => x.classList.toggle("active", x === btn));
+        document.querySelectorAll(".pane").forEach((p) => p.classList.toggle("active", p.id === "pane-" + btn.dataset.pane));
+        panel.classList.add("open"); colBtn.innerHTML = "&#9660; Hide";
+      }));
+      colBtn.addEventListener("click", () => { const op = panel.classList.toggle("open"); colBtn.innerHTML = op ? "&#9660; Hide" : "&#9650; Open"; });
+
+      // XY Pad
+      const xyPad = document.getElementById("xyPad"), xyPuck = document.getElementById("xyPuck"); let xyDown = false;
+      function setXY(cx, cy) { const r = xyPad.getBoundingClientRect(); st.xyX = Math.max(0, Math.min(1, (cx - r.left) / Math.max(1, r.width))); st.xyY = Math.max(0, Math.min(1, (cy - r.top) / Math.max(1, r.height))); xyPuck.style.left = (st.xyX * 100) + "%"; xyPuck.style.top = (st.xyY * 100) + "%"; syncFX(); }
+      xyPad.addEventListener("pointerdown", (e) => { e.preventDefault(); xyDown = true; if (xyPad.setPointerCapture) try { xyPad.setPointerCapture(e.pointerId); } catch (_) {} setXY(e.clientX, e.clientY); });
+      xyPad.addEventListener("pointermove", (e) => { if (!xyDown) return; const pt = window.PRIOVEX_TOUCH ? window.PRIOVEX_TOUCH.getPoint(e) : e; setXY(pt.clientX, pt.clientY); });
+      window.addEventListener("pointerup", () => { if (!xyDown) return; xyDown = false; if (!st.xyLatch) { st.xyX = 0.86; st.xyY = 0.32; xyPuck.style.left = "86%"; xyPuck.style.top = "32%"; syncFX(); } }, { passive: true });
+      document.getElementById("xyLatchCb").addEventListener("change", (e) => { st.xyLatch = e.target.checked; });
+
+      // Sample Vault
+      const Vault = {
+        db: null,
+        open() { return new Promise((res) => { if (!window.indexedDB) return res(null); const r = indexedDB.open("VelvetVoltageSampleVault", 1); r.onupgradeneeded = (e) => { if (!e.target.result.objectStoreNames.contains("samples")) e.target.result.createObjectStore("samples", { keyPath: "id" }); }; r.onsuccess = (e) => { this.db = e.target.result; res(this.db); }; r.onerror = () => res(null); }); },
+        async save(name, ab) { if (!this.db) await this.open(); if (!this.db) return; const tx = this.db.transaction("samples", "readwrite"); tx.objectStore("samples").put({ id: "smp_" + Date.now(), name: String(name), data: ab, arrayBuffer: ab, createdAt: Date.now() }); },
+        async list() { if (!this.db) await this.open(); if (!this.db) return []; return new Promise((res) => { const req = this.db.transaction("samples", "readonly").objectStore("samples").getAll(); req.onsuccess = () => res(req.result || []); req.onerror = () => res([]); }); }
+      };
+      async function refreshVault() {
+        const list = document.getElementById("vaultList"), items = await Vault.list();
+        if (!items.length) { list.innerHTML = '<div style="font-size:10px;color:var(--muted);">No vault samples yet.</div>'; return; }
+        list.innerHTML = "";
+        items.slice(-5).reverse().forEach((it) => {
+          const row = document.createElement("div"); row.className = "vault-row";
+          const nm = document.createElement("span"); nm.textContent = it.name; nm.style.cssText = "overflow:hidden;text-overflow:ellipsis;white-space:nowrap;";
+          const btn = document.createElement("button"); btn.type = "button"; btn.className = "hbtn"; btn.style.height = "24px"; btn.textContent = "▶";
+          btn.onclick = async () => { if (!initAudio()) return; try { const raw = it.data || it.arrayBuffer; const buf = await ac.decodeAudioData(raw.slice(0)); if (vaultSrc) try { vaultSrc.stop(); } catch (_) {} vaultSrc = ac.createBufferSource(); vaultSrc.buffer = buf; vaultSrc.loop = true; vaultSrc.connect(stemGains.vault); vaultSrc.start(); showToast("Playing: " + it.name); } catch (_) { showToast("Decode failed"); } };
+          row.appendChild(nm); row.appendChild(btn); list.appendChild(row);
+        });
+      }
+      document.getElementById("vaultFileIn").addEventListener("change", async (e) => { const f = e.target.files && e.target.files[0]; if (!f) return; const ab = await f.arrayBuffer(); await Vault.save(f.name, ab.slice(0)); refreshVault(); showToast("Saved: " + f.name); });
+      refreshVault();
 
       function syncUI() {
         document.getElementById("telLine").textContent = `${VARIANTS[st.varIdx].name.toUpperCase()} · ${st.bpm} BPM`;
@@ -356,23 +525,13 @@
       document.getElementById("igniteBtn").addEventListener("click", () => { document.getElementById("igniteOverlay").classList.add("hidden"); startPlay(); });
       document.getElementById("playBtn").addEventListener("click", () => { if (st.playing) pausePlay(); else startPlay(); });
       document.getElementById("shuffleBtn").addEventListener("click", () => shuffleAll(false));
-      document.getElementById("vocalBtn").addEventListener("click", (e) => {
-        if (!initAudio()) return; st.vocals = !st.vocals; if (vocalEng) vocalEng.setEnabled(st.vocals);
-        e.currentTarget.textContent = st.vocals ? "🎤 Vocals: ON" : "🎤 Vocals: OFF"; e.currentTarget.classList.toggle("on", st.vocals);
-      });
+      document.getElementById("vocalBtn").addEventListener("click", (e) => { if (!initAudio()) return; st.vocals = !st.vocals; if (vocalEng) vocalEng.setEnabled(st.vocals); e.currentTarget.textContent = st.vocals ? "🎤 Vocals: ON" : "🎤 Vocals: OFF"; e.currentTarget.classList.toggle("on", st.vocals); });
       document.getElementById("screwBtn").addEventListener("click", (e) => { st.screwed = !st.screwed; e.currentTarget.textContent = st.screwed ? "Screwed: ON" : "Screwed: OFF"; e.currentTarget.classList.toggle("cy", st.screwed); });
-      document.getElementById("hudBtn").addEventListener("click", (e) => { const c = document.body.classList.toggle("dock-closed"); e.currentTarget.textContent = c ? "▲ Deck" : "▼ Deck"; });
-      document.querySelectorAll(".dtab").forEach((t) => t.addEventListener("click", () => {
-        document.querySelectorAll(".dtab").forEach((x) => x.classList.toggle("active", x === t));
-        document.querySelectorAll(".pane").forEach((p) => p.classList.toggle("active", p.id === "pane-" + t.dataset.tab));
-      }));
       document.getElementById("randSeqBtn").addEventListener("click", () => { for (let i = 0; i < 16; i++) { st.seq[i] = RNG.float01() < 0.36 ? 1 : 0; stepEls[i].classList.toggle("on", !!st.seq[i]); } });
       document.getElementById("clrSeqBtn").addEventListener("click", () => { for (let i = 0; i < 16; i++) { st.seq[i] = 0; stepEls[i].classList.remove("on"); } });
-      document.getElementById("lpSl").addEventListener("input", (e) => { const n = Number(e.target.value) / 100, f = 320 * Math.pow(36, n); document.getElementById("lpLbl").textContent = f >= 1000 ? (f / 1000).toFixed(1) + " kHz" : Math.round(f) + " Hz"; if (ac && lpFilt) lpFilt.frequency.setTargetAtTime(f, ac.currentTime, 0.02); });
-      document.getElementById("recBtn").addEventListener("click", () => {
-        window.PRIOVEX_REC_STUDIO.register({ slug: "priophonk", getCanvas: () => cv, ensureAudio: initAudio, getAudioCtx: () => ac, getMasterNode: () => masterOut, getAudioStream: () => mediaDest ? mediaDest.stream : null, getAnalyser: () => analyser, toast: showToast });
-        window.PRIOVEX_REC_STUDIO.open();
-      });
+      const openRec = () => { window.PRIOVEX_REC_STUDIO.register({ slug: "priophonk", getCanvas: () => cv, ensureAudio: initAudio, getAudioCtx: () => ac, getMasterNode: () => masterOut, getAudioStream: () => mediaDest ? mediaDest.stream : null, getAnalyser: () => analyser, toast: showToast }); window.PRIOVEX_REC_STUDIO.open(); };
+      document.getElementById("recBtn").addEventListener("click", openRec);
+      document.getElementById("openRecBtn").addEventListener("click", openRec);
       window.addEventListener("keydown", (e) => {
         const k = e.key.toLowerCase();
         const ci = CB_KEYS.indexOf(k); if (ci !== -1 && !e.repeat) { playCowbell(0, ci, 0.85); return; }

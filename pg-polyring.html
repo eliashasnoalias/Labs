@@ -603,7 +603,7 @@ white-space: nowrap;
 .corner-pill, .audio-reactive-btn { padding: 5px 8px !important; font-size: 10px !important; }
 }
 </style>
-<link rel="preload" href="./priovex-core.js?v=0.17" as="script" />
+<link rel="preload" href="./priovex-core.js?v=0.18" as="script" />
 <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
 <link rel="icon" type="image/png" href="./favicon.png" />
 </head>
@@ -711,11 +711,10 @@ cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-spac
 <div id="telemetryPill"></div>
 <aside id="controlsDrawer" role="region" aria-label="PRIOVEX Audio Lab Controls">
 <div class="drawer-head">
-<span>PRIOVEX | LABS · v0.17</span>
+<span>PRIOVEX | LABS · v0.18</span>
 <button type="button" class="chip-btn" id="closeDrawerBtn" style="padding:5px 10px;">HIDE ✕</button>
 </div>
 <div class="sec" style="border-top:none;padding-top:0;" id="progSpecificSec"></div>
-<div class="sec" id="pvxPgSeqMount"></div>
 <div class="sec">
 <div class="sec-h"><span>3D Binaural Engine</span><b id="spatialLbl">HRTF MAX</b></div>
 <div class="grid-3" id="spatialGrid">
@@ -793,7 +792,7 @@ cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-spac
 <div class="blind-txt">OLED BLIND MODE · PURE 3D BINAURAL AUDIO<br>Tap anywhere to restore visuals</div>
 </div>
 <div id="toast"></div>
-<script src="./priovex-core.js?v=0.17" data-pvx-app="pg-polyring"></script>
+<script src="./priovex-core.js?v=0.18" data-pvx-app="pg-polyring"></script>
 <script>
 (() => {
 'use strict';
@@ -1320,8 +1319,7 @@ if (step % div === 0) audio.playBuf(audio.snareBuf, audio.channels[2].input, tim
 if (step % 2 === 0) audio.playSpatialFM(audio.channels[4].input, time, scaleMidi(ch[step % 4] + Math.floor(this.tension * 6), 1), sixteenth * 1.4, 0.16, 2.0, 1.5);
 return;
 }
-const defKick = g.dnb > 0.5 ? (step === 0 || step === 10) : (g.half > 0.5 ? (step === 0 || step === 10) : (step % 4 === 0));
-const kickHit = _pgSeq ? _pgSeq.isHit(0, step, defKick) : defKick;
+const kickHit = g.dnb > 0.5 ? (step === 0 || step === 10) : (g.half > 0.5 ? (step === 0 || step === 10) : (step % 4 === 0));
 if (bar >= 1 && kickHit && !this.layers[0].muted) {
 audio.playBuf(audio.kickBuf, audio.subMonoBus, time, step === 0 ? 0.98 : 0.85);
 audio.playBuf(audio.kickBuf, audio.channels[0].input, time, 0.32);
@@ -2340,7 +2338,6 @@ if (currentExp.render) currentExp.render(ctx, W, H, theme, fft);
 }
 resize();
 applyThemeUI();
-const _pgSeq = window.PRIOVEX_SEQUENCER ? window.PRIOVEX_SEQUENCER.mount(document.getElementById('pvxPgSeqMount'), 'pg-polyring') : null;
 switchProgram(startProg);
 notifyHost();
 requestAnimationFrame(frame);

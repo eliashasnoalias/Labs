@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b0704">
 <title>INSIDE THE SPRUCE — 3D Binaural Acoustic Cello Studio | PRIOVEX LABS</title>
 <meta name="description" content="Step inside the resonant amber soundbox of a concert cello with real-time physical modeling, 4 procedural stereo convolver rooms, 120Hz mono-sub mastering, touch string strumming, and universal HD recording." />
-  <link rel="preload" href="./priovex-core.js?v=0.17" as="script" />
+  <link rel="preload" href="./priovex-core.js?v=0.18" as="script" />
   <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
   <link rel="icon" type="image/png" href="./favicon.png" />
 <style>
@@ -182,7 +182,7 @@
  <div class="transport-controls">
   <button id="btn-play" class="pill-btn">&#9654; Play</button>
   <button id="recStudioDrawerBtn" type="button" class="pill-btn" style="border-color:rgba(251,113,133,0.55);color:#fecdd3;">&#9679; Rec Studio</button>
-  <button id="exportPngBtn" type="button" class="pill-btn pvx-mob-hide">PNG</button>
+  <button id="exportPngBtn" type="button" class="pill-btn">PNG</button>
   <button id="lxMutateStudioBtn" type="button" class="pill-btn" title="Roll Fresh Audio + Visual Seed">&#127922; Shuffle</button>
   <select id="kit-select" class="select-styled" aria-label="Groove Kit">
    <option value="0">Deep Organic House (120)</option>
@@ -190,12 +190,12 @@
    <option value="2">Dusty Downtempo Dub (96)</option>
    <option value="3">Cinematic Progressive (126)</option>
   </select>
-  <div class="hud-metric pvx-mob-hide">
+  <div class="hud-metric">
    <span>BPM</span>
    <input type="range" id="bpm-slider" min="75" max="142" value="120">
    <span id="bpm-val">120</span>
   </div>
-  <div class="hud-metric pvx-mob-hide">
+  <div class="hud-metric">
    <span>VOL</span>
    <input type="range" id="master-vol" min="0" max="100" value="84">
   </div>
@@ -215,8 +215,7 @@
  </div>
 
  <div class="drawer-body">
-  <div class="tab-panel active" id="tab-mixer">
-   <div id="pvxSpruceSeqMount"></div><div class="mixer-grid" id="mixer-grid"></div></div>
+  <div class="tab-panel active" id="tab-mixer"><div class="mixer-grid" id="mixer-grid"></div></div>
 
   <div class="tab-panel" id="tab-fx">
    <div class="fx-layout">
@@ -316,7 +315,7 @@
  </div>
 </section>
 
-<script src="./priovex-core.js?v=0.17" data-pvx-app="inside-the-spruce"></script>
+<script src="./priovex-core.js?v=0.18" data-pvx-app="inside-the-spruce"></script>
 <script>
 (() => {
   'use strict';
@@ -649,10 +648,9 @@
     const kit = KITS[state.kitIdx], stepDur = (60 / state.bpm) / 4;
     const t = time + ((step % 2 === 1) ? stepDur * kit.swing : 0);
     const humanVel = 0.86 + Math.random() * 0.24;
-    const _spSeq = window.PRIOVEX_SEQUENCER ? window.PRIOVEX_SEQUENCER.mount(document.getElementById('pvxSpruceSeqMount'), 'inside-the-spruce') : null;
-    if (state.bar >= 1 && (_spSeq ? _spSeq.isHit(0, step, kit.kick[step]) : kit.kick[step])) triggerKick(t, humanVel);
-    if (_spSeq ? _spSeq.isHit(2, step, kit.hat[step]) : kit.hat[step]) triggerBrushedHat(t, humanVel * 0.85, step % 4 === 2);
-    if (_spSeq ? _spSeq.isHit(1, step, kit.spruce[step]) : kit.spruce[step]) triggerSprucePerc(t, humanVel);
+    if (state.bar >= 1 && kit.kick[step]) triggerKick(t, humanVel);
+    if (kit.hat[step]) triggerBrushedHat(t, humanVel * 0.85, step % 4 === 2);
+    if (kit.spruce[step]) triggerSprucePerc(t, humanVel);
     if (kit.orbit[step]) triggerOrbitPerc(t, humanVel);
     if (kit.chordSteps.includes(step)) triggerWarmChord(t, kit.chords[state.bar % kit.chords.length], stepDur * 4.5, 0.72 * humanVel);
     if (step === 0 || step === 6 || (step === 12 && state.bar % 2 === 1)) {

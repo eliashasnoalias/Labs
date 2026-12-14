@@ -1,160 +1,227 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
- <meta charset="UTF-8" />
- <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
- <meta name="theme-color" content="#070812" />
- <title>SIAM VOLTAGE — Thai Midnight Sound System &amp; Isaan Phin | PRIOVEX | LABS</title>
- <link rel="canonical" href="https://labs.priovex.app/siam-voltage.html" />
-   <link rel="preload" href="./priovex-core.js?v=0.17" as="script" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#070812" />
+  <title>SIAM VOLTAGE — Thai Midnight Sound System &amp; Isaan Phin | PRIOVEX | LABS</title>
+  <link rel="canonical" href="https://labs.priovex.app/siam-voltage.html" />
+  <link rel="preload" href="./priovex-core.js?v=0.18" as="script" />
   <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
   <link rel="icon" type="image/png" href="./favicon.png" />
- <style>
-  :root {
-   --bg:#070812; --panel:rgba(9,12,20,0.92); --border:rgba(255,184,0,0.28);
-   --gold:#ffb800; --cyan:#00f0ff; --emerald:#19e68c; --rose:#ff2e88; --ink:#f1f5f9; --muted:#94a3b8;
-   --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  }
-  * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; user-select:none; }
-  html, body { width:100%; height:100%; height:100dvh; overflow:hidden; overscroll-behavior:none; background:var(--bg); color:var(--ink); font-family:var(--font); font-size:12px; }
-  #stageCanvas { position:fixed; inset:0; width:100%; height:100%; display:block; z-index:1; touch-action:none; cursor:grab; }
-  button, a { touch-action:manipulation; }
-  input[type="range"] { touch-action:none; width:100%; accent-color:var(--gold); cursor:pointer; }
+  <style>
+    :root {
+      --bg:#070812; --panel:rgba(9,12,20,0.94); --card:rgba(16,20,34,0.92); --border:rgba(255,184,0,0.28);
+      --gold:#ffb800; --cyan:#00f0ff; --emerald:#19e68c; --rose:#ff2e88; --ink:#f1f5f9; --muted:#94a3b8;
+      --font:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;
+      --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    }
+    * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; user-select:none; }
+    html, body { width:100%; height:100%; height:100dvh; overflow:hidden; overscroll-behavior:none; background:var(--bg); color:var(--ink); font-family:var(--font); font-size:12px; }
+    #stageCanvas { position:fixed; inset:0; width:100%; height:100%; display:block; z-index:1; touch-action:none; cursor:grab; }
+    button, a, label { touch-action:manipulation; }
+    input[type="range"] { touch-action:none; width:100%; accent-color:var(--gold); cursor:pointer; height:20px; }
 
-  #startOverlay {
-   position:fixed; inset:0; z-index:90; display:flex; align-items:center; justify-content:center; padding:18px;
-   background:radial-gradient(circle at 50% 42%, rgba(16,12,28,0.40), rgba(5,7,14,0.88));
-   transition:opacity 0.35s ease, visibility 0.35s ease;
-  }
-  #startOverlay.hidden { opacity:0; visibility:hidden; pointer-events:none; }
-  .start-card { max-width:450px; width:100%; background:rgba(9,12,20,0.94); border:1px solid var(--border); border-radius:18px; padding:26px 22px; text-align:center; box-shadow:0 24px 64px rgba(0,0,0,0.82); }
-  .start-card h1 { font-size:clamp(24px,6vw,36px); font-weight:900; letter-spacing:0.12em; background:linear-gradient(90deg,#ffb800,#00f0ff,#ff2e88); -webkit-background-clip:text; background-clip:text; color:transparent; margin:6px 0; }
-  .start-card p { font-size:12.5px; color:var(--muted); line-height:1.5; margin-bottom:16px; }
-  .ignite-btn { width:100%; height:46px; border-radius:12px; border:none; cursor:pointer; background:linear-gradient(135deg,#ffb800,#ff2e88); color:#070812; font-family:var(--mono); font-size:13px; font-weight:900; letter-spacing:0.1em; }
+    #startOverlay {
+      position:fixed; inset:0; z-index:90; display:flex; align-items:center; justify-content:center; padding:18px;
+      background:radial-gradient(circle at 50% 42%, rgba(16,12,28,0.24), rgba(5,7,14,0.62));
+      transition:opacity 0.35s ease, visibility 0.35s ease;
+    }
+    #startOverlay.hidden { opacity:0; visibility:hidden; pointer-events:none; }
+    .start-card { max-width:440px; width:100%; background:rgba(9,12,20,0.94); border:1px solid var(--border); border-radius:20px; padding:26px 22px; text-align:center; box-shadow:0 24px 64px rgba(0,0,0,0.82); }
+    .start-card h1 { font-size:clamp(24px,6vw,36px); font-weight:900; letter-spacing:0.12em; background:linear-gradient(90deg,#ffb800,#00f0ff,#ff2e88); -webkit-background-clip:text; background-clip:text; color:transparent; margin:6px 0; }
+    .start-card p { font-size:12.5px; color:var(--muted); line-height:1.5; margin-bottom:16px; }
+    .ignite-btn { width:100%; height:46px; border-radius:12px; border:none; cursor:pointer; background:linear-gradient(135deg,#ffb800,#ff2e88); color:#070812; font-family:var(--mono); font-size:13px; font-weight:900; letter-spacing:0.1em; }
 
-  .top-bar {
-   position:fixed; top:max(8px,env(safe-area-inset-top)); left:10px; right:10px; z-index:30;
-   display:flex; align-items:center; justify-content:space-between; gap:6px;
-   padding:6px 10px; border-radius:12px; background:var(--panel); border:1px solid var(--border);
-  }
-  .bl { display:flex; align-items:center; gap:8px; flex-shrink:0; }
-  .bl img { height:21px; width:auto; display:block; }
-  .st-lbl { font-family:var(--mono); font-size:11px; font-weight:900; letter-spacing:0.12em; color:var(--gold); }
-  .cr { display:flex; align-items:center; gap:5px; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; }
-  .cr::-webkit-scrollbar { display:none; }
-  .cr > * { flex-shrink:0; }
-  .hbtn {
-   appearance:none; border:1px solid rgba(255,255,255,0.14); background:rgba(16,20,34,0.92);
-   color:var(--ink); font-family:var(--mono); font-size:10.5px; font-weight:700;
-   height:28px; padding:0 9px; border-radius:999px; cursor:pointer; white-space:nowrap;
-  }
-  .hbtn.on { background:rgba(0,240,255,0.18); border-color:var(--cyan); color:var(--cyan); }
-  .hbtn.gold { background:rgba(255,184,0,0.18); border-color:var(--gold); color:var(--gold); }
+    .top-bar {
+      position:fixed; top:max(8px,env(safe-area-inset-top)); left:10px; right:10px; z-index:30;
+      display:flex; align-items:center; justify-content:space-between; gap:6px;
+      padding:6px 10px; border-radius:12px; background:var(--panel); border:1px solid var(--border);
+    }
+    .bl { display:flex; align-items:center; gap:8px; flex-shrink:0; }
+    .bl img { height:21px; width:auto; display:block; }
+    .st-lbl { font-family:var(--mono); font-size:11px; font-weight:900; letter-spacing:0.12em; color:var(--gold); white-space:nowrap; }
+    .cr { display:flex; align-items:center; gap:5px; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; }
+    .cr::-webkit-scrollbar { display:none; }
+    .cr > * { flex-shrink:0; }
+    .hbtn {
+      appearance:none; border:1px solid rgba(255,255,255,0.14); background:var(--card);
+      color:var(--ink); font-family:var(--mono); font-size:10.5px; font-weight:700;
+      height:28px; padding:0 9px; border-radius:999px; cursor:pointer; white-space:nowrap;
+    }
+    .hbtn.on { background:rgba(0,240,255,0.18); border-color:var(--cyan); color:var(--cyan); }
+    .hbtn.gold { background:rgba(255,184,0,0.18); border-color:var(--gold); color:var(--gold); }
+    .hbtn.turbo { background:linear-gradient(135deg,#ff2e88,#ffb800); border-color:#fff; color:#070812; }
 
-  /* Bottom Compact Scene Bar + Dock */
-  .bottom-wrap {
-   position:fixed; left:10px; right:10px; bottom:max(8px,env(safe-area-inset-bottom)); z-index:25;
-   display:flex; flex-direction:column; align-items:center; gap:6px; pointer-events:none;
-  }
-  .scene-bar {
-   pointer-events:auto; display:flex; align-items:center; gap:4px; padding:4px 8px; border-radius:999px;
-   background:var(--panel); border:1px solid rgba(255,255,255,0.14); max-width:100%; overflow-x:auto; scrollbar-width:none;
-  }
-  .scene-bar::-webkit-scrollbar { display:none; }
-  .qs { border:1px solid transparent; background:none; color:var(--muted); font-family:var(--mono); font-size:10px; font-weight:700; padding:4px 8px; border-radius:999px; cursor:pointer; white-space:nowrap; }
-  .qs.active { background:rgba(0,240,255,0.16); border-color:rgba(0,240,255,0.45); color:var(--cyan); }
+    /* Always-Visible Main-Screen 5-Tab Studio Dock */
+    .studio-dock {
+      position:fixed; left:10px; right:10px; bottom:max(8px,env(safe-area-inset-bottom)); z-index:26;
+      display:flex; flex-direction:column; align-items:center; gap:6px; pointer-events:none;
+    }
+    .dock-panel {
+      pointer-events:auto; width:min(820px,100%); max-height:44dvh; overflow-y:auto;
+      background:var(--panel); border:1px solid var(--border); border-radius:16px;
+      padding:10px 12px; box-shadow:0 18px 50px rgba(0,0,0,0.74); display:none;
+    }
+    .dock-panel.open { display:block; }
+    .dock-nav {
+      pointer-events:auto; width:min(820px,100%); display:flex; align-items:center; gap:5px;
+      padding:5px 7px; border-radius:999px; background:var(--panel); border:1px solid var(--border);
+      overflow-x:auto; scrollbar-width:none; box-shadow:0 10px 28px rgba(0,0,0,0.62);
+    }
+    .dock-nav::-webkit-scrollbar { display:none; }
+    .dock-nav > * { flex-shrink:0; }
+    .dtab {
+      appearance:none; height:30px; padding:0 11px; border-radius:999px;
+      border:1px solid rgba(255,255,255,0.12); background:var(--card);
+      color:var(--muted); font-family:var(--mono); font-size:10.5px; font-weight:800; cursor:pointer; white-space:nowrap;
+    }
+    .dtab.active { background:rgba(255,184,0,0.22); border-color:var(--gold); color:var(--gold); }
 
-  .dock {
-   pointer-events:auto; width:min(760px,100%); background:var(--panel); border:1px solid var(--border);
-   border-radius:14px; padding:9px 11px; display:flex; flex-direction:column; gap:8px;
-  }
-  body.dock-closed .dock { display:none; }
-  .row-flex { display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; }
-  .sfx-row { display:grid; grid-template-columns:repeat(5,1fr); gap:5px; }
-  .sfx-btn {
-   border:1px solid rgba(255,184,0,0.34); background:rgba(255,184,0,0.10); color:#ffe7a8;
-   border-radius:8px; padding:6px 4px; font-family:var(--mono); font-size:9.5px; font-weight:800; cursor:pointer;
-  }
-  .sfx-btn:active { background:var(--gold); color:#070812; }
-  .phin-strip { display:grid; grid-template-columns:repeat(12,1fr); gap:3px; touch-action:none; }
-  .fret {
-   height:34px; border-radius:6px; border:1px solid rgba(255,255,255,0.14); background:rgba(22,16,32,0.92);
-   color:var(--gold); font-family:var(--mono); font-size:9.5px; font-weight:800; cursor:pointer; touch-action:none;
-  }
-  .fret.lit { background:var(--cyan); color:#04101d; border-color:#fff; }
-  #toast { position:fixed; top:92px; left:50%; transform:translateX(-50%); z-index:95; background:var(--panel); border:1px solid var(--cyan); color:#fff; padding:6px 14px; border-radius:999px; font-family:var(--mono); font-size:11px; opacity:0; pointer-events:none; transition:opacity 0.2s; }
-  #toast.show { opacity:1; }
-  @media (max-width:720px) { .st-lbl { display:none; } .sfx-row { grid-template-columns:repeat(3,1fr); } .phin-strip { grid-template-columns:repeat(6,1fr); } }
- </style>
+    .pane { display:none; flex-direction:column; gap:9px; }
+    .pane.active { display:flex; }
+    .g2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
+    .sl-top { display:flex; justify-content:space-between; font-family:var(--mono); font-size:10px; color:var(--muted); margin-bottom:2px; }
+    .sl-top strong { color:var(--gold); }
+    .sfx-row { display:grid; grid-template-columns:repeat(5,1fr); gap:5px; }
+    .sfx-btn { border:1px solid rgba(255,184,0,0.34); background:rgba(255,184,0,0.10); color:#ffe7a8; border-radius:8px; padding:7px 4px; font-family:var(--mono); font-size:9.5px; font-weight:800; cursor:pointer; }
+    .sfx-btn:active { background:var(--gold); color:#070812; }
+    .phin-strip { display:grid; grid-template-columns:repeat(12,1fr); gap:3px; touch-action:none; }
+    .fret { height:38px; border-radius:6px; border:1px solid rgba(255,255,255,0.14); background:rgba(22,16,32,0.92); color:var(--gold); font-family:var(--mono); font-size:9.5px; font-weight:800; cursor:pointer; touch-action:none; }
+    .fret.lit { background:var(--cyan); color:#04101d; border-color:#fff; }
+
+    .xy-pad {
+      position:relative; width:100%; height:106px; border-radius:10px;
+      background:radial-gradient(circle at 75% 25%, rgba(0,240,255,0.16), rgba(7,9,14,0.96) 72%);
+      border:1px solid rgba(0,240,255,0.36); touch-action:none; cursor:crosshair; overflow:hidden;
+    }
+    .xy-puck { position:absolute; width:16px; height:16px; border-radius:50%; background:var(--cyan); border:2px solid #04101d; transform:translate(-50%,-50%); pointer-events:none; box-shadow:0 0 12px rgba(0,240,255,0.85); }
+    .xy-lbl { position:absolute; bottom:5px; left:8px; right:8px; display:flex; justify-content:space-between; font-family:var(--mono); font-size:9px; color:var(--muted); pointer-events:none; }
+    .vault-row { display:flex; align-items:center; justify-content:space-between; gap:6px; padding:5px 8px; border-radius:8px; background:var(--card); border:1px solid rgba(255,255,255,0.12); font-size:10.5px; }
+
+    #toast { position:fixed; top:92px; left:50%; transform:translateX(-50%); z-index:95; background:var(--panel); border:1px solid var(--cyan); color:#fff; padding:6px 14px; border-radius:999px; font-family:var(--mono); font-size:11px; opacity:0; pointer-events:none; transition:opacity 0.2s; }
+    #toast.show { opacity:1; }
+    @media (max-width:680px) { .st-lbl { display:none; } .sfx-row { grid-template-columns:repeat(3,1fr); } .phin-strip { grid-template-columns:repeat(6,1fr); } }
+  </style>
 </head>
 <body>
- <canvas id="stageCanvas"></canvas>
- <div id="toast" role="status" aria-live="polite"></div>
+  <canvas id="stageCanvas"></canvas>
+  <div id="toast" role="status" aria-live="polite"></div>
 
- <div id="startOverlay">
-  <div class="start-card">
-   <div style="font-family:var(--mono);font-size:10.5px;color:var(--cyan);letter-spacing:0.14em;">PRIOVEX | LABS · NEW RELEASE</div>
-   <h1>SIAM VOLTAGE</h1>
-   <p>Beach Road Midnight Palm Cruise · Rot Hae Sound Wall · Kranok Vortex · 12-Fret Isaan Phin · Sai Yor, Sam Cha &amp; Mor Lam Sing with natural Mor Lam vocals.</p>
-   <button id="igniteBtn" type="button" class="ignite-btn">&#9889; IGNITE SOUND SYSTEM</button>
-   <div style="margin-top:11px;font-size:11px;color:var(--muted);">Best with headphones &middot; Tap Temple Bell or Songkran Splash live</div>
-  </div>
- </div>
-
- <header class="top-bar">
-  <div class="bl">
-   <a href="./index.html" target="_top" title="PRIOVEX | LABS Home"><img data-pvx-logo="wide" src="./priovex-logo-wide.webp" alt="PRIOVEX | LABS" /></a>
-   <span class="st-lbl">SIAM VOLTAGE</span>
-  </div>
-  <div class="cr">
-   <button id="playBtn" type="button" class="hbtn gold">&#9646;&#9646; Pause</button>
-   <button id="vocalBtn" type="button" class="hbtn">&#127908; Vocals: OFF</button>
-   <button id="shuffleBtn" type="button" class="hbtn" title="Randomize groove, scale &amp; scene">&#127922; Shuffle</button>
-   <button id="recBtn" type="button" class="hbtn pvx-mob-hide">&#9679; Rec</button>
-   <button id="dockBtn" type="button" class="hbtn on">Deck</button>
-   <div id="priovexCoreSlot"></div>
-  </div>
- </header>
-
- <div class="bottom-wrap">
-  <div class="scene-bar" id="sceneBar">
-<button type="button" class="qs active" data-sc="beachroad">&#127796; Beach Road</button>
-   <button type="button" class="qs" data-sc="rohae">&#128266; Rot Hae</button>
-   <button type="button" class="qs" data-sc="kranok">&#10022; Kranok</button>
-   <button type="button" class="qs" data-sc="truck">&#128666; Truck</button>
-   <button type="button" class="qs active" id="palmBtn">&#127796; Palms: Lush</button>
-   <button type="button" class="qs active" id="cruiseBtn">&#128739; Cruise: ON</button>
-  </div>
-
-  <section class="dock">
-<div id="pvxSvSeqMount"></div>
-   <div class="row-flex">
-    <div style="display:flex;gap:5px;flex-wrap:wrap;" id="genreRow">
-     <button type="button" class="hbtn gold" data-g="saiyor">Sai Yor สายย่อ</button>
-     <button type="button" class="hbtn" data-g="samcha">Sam Cha สามช่า</button>
-     <button type="button" class="hbtn" data-g="morlam">Mor Lam หมอลำซิ่ง</button>
+  <div id="startOverlay">
+    <div class="start-card">
+      <div style="font-family:var(--mono);font-size:10.5px;color:var(--cyan);letter-spacing:0.14em;">PRIOVEX | LABS</div>
+      <h1>SIAM VOLTAGE</h1>
+      <p>Beach Road Midnight Palm Cruise · Rot Hae Sound Wall · Kranok Vortex · 12-Fret Isaan Phin · 6-Stem Mixer · Latched XY Filter · Sai Yor, Sam Cha &amp; Mor Lam Sing with natural vocals.</p>
+      <button id="igniteBtn" type="button" class="ignite-btn">&#9889; IGNITE SOUND SYSTEM</button>
+      <div style="margin-top:11px;font-size:11px;color:var(--muted);">Best with headphones &middot; All 5 studio tabs live on the bottom bar</div>
     </div>
-    <div style="display:flex;align-items:center;gap:8px;min-width:160px;">
-     <span style="font-family:var(--mono);font-size:10px;color:var(--muted);">BPM <strong id="bpmLbl" style="color:var(--gold);">136</strong></span>
-     <input id="bpmSl" type="range" min="110" max="156" value="136" style="width:92px;" />
+  </div>
+
+  <header class="top-bar">
+    <div class="bl">
+      <a href="./index.html" target="_top" title="PRIOVEX | LABS Home"><img data-pvx-logo="wide" src="./priovex-logo-wide.webp" alt="PRIOVEX | LABS" /></a>
+      <span class="st-lbl">SIAM VOLTAGE</span>
     </div>
-   </div>
+    <div class="cr">
+      <button id="playBtn" type="button" class="hbtn gold">&#9646;&#9646; Pause</button>
+      <button id="vocalBtn" type="button" class="hbtn">&#127908; Vocals: OFF</button>
+      <button id="turboBtn" type="button" class="hbtn">&#128293; Turbo</button>
+      <button id="shuffleBtn" type="button" class="hbtn" title="Randomize groove, scale &amp; scene">&#127922; Shuffle</button>
+      <button id="recBtn" type="button" class="hbtn">&#9679; Rec</button>
+      <div id="priovexCoreSlot"></div>
+    </div>
+  </header>
 
-   <div class="sfx-row">
-    <button type="button" class="sfx-btn" data-sfx="chime">&#128276; Temple Bell</button>
-    <button type="button" class="sfx-btn" data-sfx="horn">&#128227; Truck Horn</button>
-    <button type="button" class="sfx-btn" data-sfx="subdrop">&#128165; 808 Drop</button>
-    <button type="button" class="sfx-btn" data-sfx="ching">&#10024; Ching Roll</button>
-    <button type="button" class="sfx-btn" data-sfx="splash">&#128166; Songkran</button>
-   </div>
+  <section class="studio-dock" aria-label="Siam Voltage Studio Controls">
+    <div id="dockPanel" class="dock-panel open">
+      <!-- TAB 1: GROOVE & SCENES -->
+      <div class="pane active" id="pane-groove">
+        <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;justify-content:space-between;">
+          <div style="display:flex;gap:5px;flex-wrap:wrap;" id="genreRow">
+            <button type="button" class="hbtn gold" data-g="saiyor">Sai Yor สายย่อ</button>
+            <button type="button" class="hbtn" data-g="samcha">Sam Cha สามช่า</button>
+            <button type="button" class="hbtn" data-g="morlam">Mor Lam หมอลำซิ่ง</button>
+          </div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;" id="sceneRow">
+            <button type="button" class="hbtn on" data-sc="beachroad">&#127796; Beach Road</button>
+            <button type="button" class="hbtn" data-sc="rohae">&#128266; Rot Hae</button>
+            <button type="button" class="hbtn" data-sc="kranok">&#10022; Kranok</button>
+            <button type="button" class="hbtn" data-sc="truck">&#128666; Truck</button>
+          </div>
+        </div>
+        <div class="g2">
+          <div><div class="sl-top"><span>TEMPO (BPM)</span><strong id="bpmLbl">136 BPM</strong></div><input id="bpmSl" type="range" min="110" max="158" value="136" /></div>
+          <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
+            <button type="button" class="hbtn on" id="palmBtn">&#127796; Palms: Lush</button>
+            <button type="button" class="hbtn on" id="cruiseBtn">&#128739; Cruise: ON</button>
+          </div>
+        </div>
+        <div class="sfx-row">
+          <button type="button" class="sfx-btn" data-sfx="chime">&#128276; Temple Bell</button>
+          <button type="button" class="sfx-btn" data-sfx="horn">&#128227; Truck Horn</button>
+          <button type="button" class="sfx-btn" data-sfx="subdrop">&#128165; 808 Drop</button>
+          <button type="button" class="sfx-btn" data-sfx="ching">&#10024; Ching Roll</button>
+          <button type="button" class="sfx-btn" data-sfx="splash">&#128166; Songkran</button>
+        </div>
+      </div>
 
-   <div class="phin-strip" id="phinStrip" aria-label="12-Fret Isaan Phin"></div>
+      <!-- TAB 2: 12-FRET ISAAN PHIN -->
+      <div class="pane" id="pane-phin">
+        <div class="sl-top"><span>12-FRET ISAAN PHIN (SLIDE / TAP)</span><strong id="scaleLbl">Lai Yai (ลายใหญ่)</strong></div>
+        <div class="phin-strip" id="phinStrip" aria-label="12-Fret Isaan Phin"></div>
+      </div>
+
+      <!-- TAB 3: 6-STEM MIXER -->
+      <div class="pane" id="pane-mix">
+        <div class="g2" id="stemMixer"></div>
+      </div>
+
+      <!-- TAB 4: FX & LATCHED XY PAD -->
+      <div class="pane" id="pane-fx">
+        <div class="g2">
+          <div>
+            <div class="sl-top"><span>TOUCH XY FILTER &amp; GATE</span><label style="color:var(--cyan);cursor:pointer;"><input id="xyLatchCb" type="checkbox" checked /> LATCH</label></div>
+            <div id="xyPad" class="xy-pad">
+              <div id="xyPuck" class="xy-puck" style="left:86%;top:22%;"></div>
+              <div class="xy-lbl"><span id="xyCutLbl">Cutoff: 11.2 kHz</span><span id="xyGateLbl">Echo: 28%</span></div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div><div class="sl-top"><span>KHAEN ORGAN PAD</span><strong id="khaenLbl">42%</strong></div><input id="khaenSl" type="range" min="0" max="100" value="42" /></div>
+            <div><div class="sl-top"><span>DUB ECHO SEND</span><strong id="echoLbl">28%</strong></div><input id="echoSl" type="range" min="0" max="80" value="28" /></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5: SAMPLE VAULT & REC -->
+      <div class="pane" id="pane-vault">
+        <div class="g2">
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <label class="hbtn gold" style="height:34px;justify-content:center;display:inline-flex;align-items:center;">
+              <input id="vaultFileIn" type="file" accept="audio/*" style="display:none;" />+ Import Audio to Vault
+            </label>
+            <div id="vaultList" style="display:flex;flex-direction:column;gap:4px;max-height:95px;overflow-y:auto;"></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <button type="button" id="openRecBtn" class="hbtn on" style="height:36px;">&#9679; Open 60fps Dual A+V / WAV / PNG Recorder</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="dock-nav" id="dockNav" role="tablist">
+      <button type="button" class="dtab active" data-pane="groove">&#127796; Groove &amp; Scene</button>
+      <button type="button" class="dtab" data-pane="phin">&#127928; 12-Fret Phin</button>
+      <button type="button" class="dtab" data-pane="mix">&#127898; 6-Stem Mix</button>
+      <button type="button" class="dtab" data-pane="fx">&#9889; FX &amp; XY</button>
+      <button type="button" class="dtab" data-pane="vault">&#128190; Vault &amp; Rec</button>
+      <button type="button" class="dtab" id="collapseDockBtn" style="margin-left:auto;">&#9660; Hide</button>
+    </nav>
   </section>
- </div>
 
- <script src="./priovex-core.js?v=0.17" data-pvx-app="siam-voltage"></script>
- <script>
+  <script src="./priovex-core.js?v=0.18" data-pvx-app="siam-voltage"></script>
+  <script>
     (() => {
       "use strict";
       const VEX = window.PRIOVEX_VEXORA, LMX = window.PRIOVEX_LUMAVEX, RNG = window.PRIOVEX_RNG;
@@ -164,14 +231,19 @@
         { name:"Lai Po Sai (โป๊งซ้าย)", root:52, iv:[0,2,4,7,9] },
         { name:"Lai Sut Sanaen (สุดสะแนน)", root:55, iv:[0,2,4,7,9] }
       ];
+      const STEM_DEFS = [
+        { id:"sub", n:"Sub / 808", v:0.86 }, { id:"drums", n:"Drums & Perc", v:0.84 },
+        { id:"phin", n:"Isaan Phin พิณ", v:0.82 }, { id:"khaen", n:"Khaen Organ แคน", v:0.42 },
+        { id:"voc", n:"Mor Lam Vocals", v:0.78 }, { id:"sfx", n:"SFX & Vault", v:0.80 }
+      ];
 
-      let ac = null, sumBus, masterOut, analyser, mediaDest, noiseBuf, vocalEng = null;
-      const freqData = new Uint8Array(128);
+      let ac = null, sumBus, xyLP, xyComp, masterOut, analyser, mediaDest, percBuf, echoSend, khaenGain, khaenOscs = [], vocalEng = null, vaultSrc = null;
+      const stemGains = {}, freqData = new Uint8Array(128);
       const st = {
-        started: false, playing: false, vocals: false, genre: "saiyor", scene: "beachroad",
-        palm: "lush", cruise: true, scaleIdx: 0, bpm: 136, step: 0, bar: 0, nextTime: 0, timer: null,
-        rotY: 0, rotX: 0.14, time: 0, kick: 0,
-        seed: LMX.createSeed(), splash: [], stars: LMX.createStarfield(120)
+        started:false, playing:false, vocals:false, turbo:false, genre:"saiyor", scene:"beachroad",
+        palm:"lush", cruise:true, scaleIdx:0, bpm:136, step:0, bar:0, nextTime:0, timer:null,
+        xyX:0.86, xyY:0.22, xyLatch:true, echo:0.28, khaen:0.42,
+        rotY:0, rotX:0.14, time:0, kick:0, seed:LMX.createSeed(), splash:[], stars:LMX.createStarfield(130)
       };
 
       let toastT = null;
@@ -181,23 +253,50 @@
         if (ac) { if (ac.state === "suspended" || ac.state === "interrupted") ac.resume().catch(() => {}); return true; }
         const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
         ac = new AC({ latencyHint: "interactive" }); if (ac.state === "suspended" || ac.state === "interrupted") ac.resume().catch(() => {});
-        noiseBuf = VEX.createHarmonicPercBuffer(ac, 1, 1.5);
+        percBuf = VEX.createStudioPercBuffer(ac, 1, 1.5);
 
-        sumBus = ac.createGain(); sumBus.gain.value = 0.48;
-        const hpf = ac.createBiquadFilter(); hpf.type = "highpass"; hpf.frequency.value = 38; hpf.Q.value = 0.7071;
-        const deH = ac.createBiquadFilter(); deH.type = "peaking"; deH.frequency.value = 3100; deH.Q.value = 1.2; deH.gain.value = -2.5;
-        const air = ac.createBiquadFilter(); air.type = "lowpass"; air.frequency.value = 11000; air.Q.value = 0.7071;
-        const lim = ac.createDynamicsCompressor(); lim.threshold.value = -2.2; lim.knee.value = 6; lim.ratio.value = 12; lim.attack.value = 0.003; lim.release.value = 0.12;
-        masterOut = ac.createGain(); masterOut.gain.value = 0.84;
+        sumBus = ac.createGain(); sumBus.gain.value = 0.50;
+        const hpf = ac.createBiquadFilter(); hpf.type = "highpass"; hpf.frequency.value = 34; hpf.Q.value = 0.7071;
+        xyLP = ac.createBiquadFilter(); xyLP.type = "lowpass"; xyLP.frequency.value = 11200; xyLP.Q.value = 0.7071;
+        xyComp = ac.createGain(); xyComp.gain.value = 1.0;
+        const lim = ac.createDynamicsCompressor(); lim.threshold.value = -2.0; lim.knee.value = 6; lim.ratio.value = 12; lim.attack.value = 0.003; lim.release.value = 0.12;
+        masterOut = ac.createGain(); masterOut.gain.value = 0.90;
         analyser = ac.createAnalyser(); analyser.fftSize = 256;
         if (ac.createMediaStreamDestination) mediaDest = ac.createMediaStreamDestination();
-        sumBus.connect(hpf).connect(deH).connect(air).connect(lim).connect(masterOut).connect(analyser).connect(ac.destination);
+        sumBus.connect(hpf).connect(xyLP).connect(xyComp).connect(lim).connect(masterOut).connect(analyser).connect(ac.destination);
         if (mediaDest) masterOut.connect(mediaDest);
 
-        // Natural Isaan Mor Lam Vocal Engine
-        vocalEng = VEX.createVocalEngine(ac, sumBus, "morlam");
+        echoSend = ac.createGain(); echoSend.gain.value = st.echo;
+        const dL = ac.createDelay(1.2), dR = ac.createDelay(1.2), dLp = ac.createBiquadFilter(), dFb = ac.createGain(), dM = ac.createChannelMerger(2);
+        dL.delayTime.value = 0.33; dR.delayTime.value = 0.44; dLp.type = "lowpass"; dLp.frequency.value = 1850; dFb.gain.value = 0.34;
+        echoSend.connect(dLp).connect(dL); dL.connect(dFb).connect(dR); dR.connect(dFb); dL.connect(dM,0,0); dR.connect(dM,0,1); dM.connect(sumBus);
+
+        STEM_DEFS.forEach((d) => { const g = ac.createGain(); g.gain.value = d.v; g.connect(sumBus); if (d.id === "phin" || d.id === "voc" || d.id === "sfx") g.connect(echoSend); stemGains[d.id] = g; });
+
+        // Warm Khaen Bamboo Organ Drone Pad
+        khaenGain = ac.createGain(); khaenGain.gain.value = st.khaen * 0.08;
+        const kLp = ac.createBiquadFilter(); kLp.type = "lowpass"; kLp.frequency.value = 1150;
+        const rootHz = VEX.midiToFreq(LAI_SCALES[st.scaleIdx].root - 12, "melodic");
+        khaenOscs = [1, 1.5, 2].map((mult, i) => {
+          const o = ac.createOscillator(); o.type = i === 1 ? "triangle" : "sine"; o.frequency.value = VEX.clampFreq(rootHz * mult, "melodic");
+          o.connect(kLp); o.start(); return o;
+        });
+        kLp.connect(khaenGain).connect(stemGains.khaen);
+
+        vocalEng = VEX.createVocalEngine(ac, stemGains.voc, "morlam");
         vocalEng.setEnabled(st.vocals);
+        syncFX();
         return true;
+      }
+
+      function syncFX() {
+        const cut = 280 * Math.pow(52, st.xyX), echoAmt = Math.min(0.8, st.echo * 0.6 + (1 - st.xyY) * 0.4);
+        document.getElementById("xyCutLbl").textContent = "Cutoff: " + (cut >= 1000 ? (cut / 1000).toFixed(1) + " kHz" : Math.round(cut) + " Hz");
+        document.getElementById("xyGateLbl").textContent = "Echo: " + Math.round(echoAmt * 100) + "%";
+        if (!ac) return;
+        xyLP.frequency.setTargetAtTime(cut, ac.currentTime, 0.015);
+        xyComp.gain.setTargetAtTime(0.70 + 0.30 * st.xyX, ac.currentTime, 0.015);
+        echoSend.gain.setTargetAtTime(echoAmt, ac.currentTime, 0.02);
       }
 
       const fretBtns = [];
@@ -207,99 +306,83 @@
         const midi = sc.root + Math.floor(fret / iv.length) * 12 + iv[fret % iv.length];
         const f = VEX.midiToFreq(midi, "melodic");
         const o = ac.createOscillator(), lp = ac.createBiquadFilter(), g = ac.createGain();
-        o.type = "triangle"; o.frequency.setValueAtTime(f * 0.97, now); o.frequency.exponentialRampToValueAtTime(f, now + 0.03);
-        lp.type = "lowpass"; lp.frequency.setValueAtTime(Math.min(2800, f * 4), now); lp.frequency.exponentialRampToValueAtTime(Math.max(380, f * 1.3), now + 0.5);
-        g.gain.setValueAtTime(0.001, now); g.gain.linearRampToValueAtTime((vel || 0.72) * 0.28, now + 0.008); g.gain.exponentialRampToValueAtTime(0.0008, now + 0.58);
-        o.connect(lp).connect(g).connect(sumBus); o.start(now); o.stop(now + 0.62);
+        o.type = "triangle"; o.frequency.setValueAtTime(f * 0.97, now); o.frequency.exponentialRampToValueAtTime(f, now + 0.028);
+        lp.type = "lowpass"; lp.frequency.setValueAtTime(Math.min(3100, f * 4.2), now); lp.frequency.exponentialRampToValueAtTime(Math.max(380, f * 1.25), now + 0.48);
+        g.gain.setValueAtTime(0.001, now); g.gain.linearRampToValueAtTime((vel || 0.72) * 0.30, now + 0.008); g.gain.exponentialRampToValueAtTime(0.0008, now + 0.56);
+        o.connect(lp).connect(g).connect(stemGains.phin); o.start(now); o.stop(now + 0.6);
         const fb = fretBtns[fret % fretBtns.length]; if (fb) { fb.classList.add("lit"); setTimeout(() => fb.classList.remove("lit"), 150); }
       }
 
       function triggerSFX(type) {
         if (!initAudio()) return;
-        const now = ac.currentTime;
-        window.PRIOVEX_HAPTICS.trigger("heavy");
+        const now = ac.currentTime; window.PRIOVEX_HAPTICS.trigger("heavy");
         if (type === "chime") {
-          [659.25, 523.25].forEach((f, idx) => {
-            const t0 = now + idx * 0.22, o = ac.createOscillator(), g = ac.createGain();
-            o.type = "sine"; o.frequency.setValueAtTime(f, t0);
-            g.gain.setValueAtTime(0.001, t0); g.gain.linearRampToValueAtTime(0.22, t0 + 0.01); g.gain.exponentialRampToValueAtTime(0.0008, t0 + 0.48);
-            o.connect(g).connect(sumBus); o.start(t0); o.stop(t0 + 0.52);
-          });
+          [659.25, 523.25].forEach((f, idx) => { const t0 = now + idx * 0.22, o = ac.createOscillator(), g = ac.createGain(); o.type = "sine"; o.frequency.setValueAtTime(f, t0); g.gain.setValueAtTime(0.001, t0); g.gain.linearRampToValueAtTime(0.22, t0 + 0.01); g.gain.exponentialRampToValueAtTime(0.0008, t0 + 0.48); o.connect(g).connect(stemGains.sfx); o.start(t0); o.stop(t0 + 0.52); });
           showToast("🔔 THAI TEMPLE BELL");
         } else if (type === "splash") {
-          [1174.66, 987.77, 880.0, 783.99, 659.25, 587.33].forEach((f, idx) => {
-            const t0 = now + idx * 0.042, o = ac.createOscillator(), g = ac.createGain();
-            o.type = "sine"; o.frequency.setValueAtTime(f, t0); o.frequency.exponentialRampToValueAtTime(f * 1.12, t0 + 0.14);
-            g.gain.setValueAtTime(0.001, t0); g.gain.linearRampToValueAtTime(0.11, t0 + 0.008); g.gain.exponentialRampToValueAtTime(0.0006, t0 + 0.22);
-            o.connect(g).connect(sumBus); o.start(t0); o.stop(t0 + 0.25);
-          });
+          [1174.66, 987.77, 880.0, 783.99, 659.25, 587.33].forEach((f, idx) => { const t0 = now + idx * 0.04, o = ac.createOscillator(), g = ac.createGain(); o.type = "sine"; o.frequency.setValueAtTime(f, t0); o.frequency.exponentialRampToValueAtTime(f * 1.12, t0 + 0.14); g.gain.setValueAtTime(0.001, t0); g.gain.linearRampToValueAtTime(0.11, t0 + 0.008); g.gain.exponentialRampToValueAtTime(0.0006, t0 + 0.22); o.connect(g).connect(stemGains.sfx); o.start(t0); o.stop(t0 + 0.25); });
           for (let i = 0; i < 36; i++) { const a = Math.random() * 6.28, s = 120 + Math.random() * 240; st.splash.push({ x: W * 0.5 + (Math.random() - 0.5) * 140, y: H * 0.55, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 140, life: 1, sz: 2.5 + Math.random() * 3 }); }
           showToast("💦 SONGKRAN WATER SPLASH");
         } else if (type === "horn") {
-          [233, 293.66].forEach((f) => {
-            const o = ac.createOscillator(), lp = ac.createBiquadFilter(), g = ac.createGain();
-            o.type = "sawtooth"; o.frequency.setValueAtTime(f, now); lp.type = "lowpass"; lp.frequency.value = 1100;
-            g.gain.setValueAtTime(0.001, now); g.gain.linearRampToValueAtTime(0.14, now + 0.02); g.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
-            o.connect(lp).connect(g).connect(sumBus); o.start(now); o.stop(now + 0.45);
-          });
+          [233, 293.66].forEach((f) => { const o = ac.createOscillator(), lp = ac.createBiquadFilter(), g = ac.createGain(); o.type = "sawtooth"; o.frequency.setValueAtTime(f, now); lp.type = "lowpass"; lp.frequency.value = 1100; g.gain.setValueAtTime(0.001, now); g.gain.linearRampToValueAtTime(0.14, now + 0.02); g.gain.exponentialRampToValueAtTime(0.001, now + 0.42); o.connect(lp).connect(g).connect(stemGains.sfx); o.start(now); o.stop(now + 0.45); });
           showToast("📢 ROT HAE TRUCK HORN");
         } else if (type === "subdrop") {
-          const o = ac.createOscillator(), g = ac.createGain();
-          o.type = "sine"; o.frequency.setValueAtTime(118, now); o.frequency.exponentialRampToValueAtTime(48, now + 0.72);
-          g.gain.setValueAtTime(0.001, now); g.gain.linearRampToValueAtTime(0.42, now + 0.015); g.gain.exponentialRampToValueAtTime(0.001, now + 0.78);
-          o.connect(g).connect(sumBus); o.start(now); o.stop(now + 0.82);
-          st.kick = 1; showToast("💥 808 SUB DROP");
+          const o = ac.createOscillator(), g = ac.createGain(); o.type = "sine"; o.frequency.setValueAtTime(118, now); o.frequency.exponentialRampToValueAtTime(48, now + 0.72); g.gain.setValueAtTime(0.001, now); g.gain.linearRampToValueAtTime(0.42, now + 0.015); g.gain.exponentialRampToValueAtTime(0.001, now + 0.78); o.connect(g).connect(stemGains.sub); o.start(now); o.stop(now + 0.82); st.kick = 1; showToast("💥 808 SUB DROP");
         } else if (type === "ching") {
-          [0, 0.1, 0.2].forEach((d) => {
-            const o = ac.createOscillator(), g = ac.createGain();
-            o.type = "sine"; o.frequency.setValueAtTime(1320, now + d);
-            g.gain.setValueAtTime(0.001, now + d); g.gain.linearRampToValueAtTime(0.11, now + d + 0.005); g.gain.exponentialRampToValueAtTime(0.001, now + d + 0.08);
-            o.connect(g).connect(sumBus); o.start(now + d); o.stop(now + d + 0.1);
-          });
+          [0, 0.1, 0.2].forEach((d) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = "sine"; o.frequency.setValueAtTime(1320, now + d); g.gain.setValueAtTime(0.001, now + d); g.gain.linearRampToValueAtTime(0.11, now + d + 0.005); g.gain.exponentialRampToValueAtTime(0.001, now + d + 0.08); o.connect(g).connect(stemGains.sfx); o.start(now + d); o.stop(now + d + 0.1); });
           showToast("✨ CHING ROLL ฉิ่ง");
         }
       }
 
+      // Authentic Genre-Native Thai Rhythm Engine (Sai Yor / Sam Cha / Mor Lam Sing!)
       function schedStep(s16, bar, t) {
         const sc = LAI_SCALES[st.scaleIdx];
-        if (s16 === 0 && vocalEng && vocalEng.isEnabled() && bar % 2 === 0) {
-          vocalEng.singNote(VEX.clampMidi(sc.root + sc.iv[(bar + 1) % sc.iv.length], "vocal"));
-        }
+        if (s16 === 0 && vocalEng && vocalEng.isEnabled() && bar % 2 === 0) vocalEng.singNote(VEX.clampMidi(sc.root + sc.iv[(bar + 1) % sc.iv.length], "vocal"));
         const phinHit = st.genre === "morlam" ? (s16 % 2 === 0) : (s16 === 0 || s16 === 3 || s16 === 6 || s16 === 10 || s16 === 14);
-        if (phinHit) {
-          const deg = (bar * 2 + s16) % 10;
-          setTimeout(() => pluckPhin(deg, 0.56), Math.max(0, (t - ac.currentTime) * 1000));
-        }
+        if (phinHit) setTimeout(() => pluckPhin((bar * 2 + s16) % 10, 0.58), Math.max(0, (t - ac.currentTime) * 1000));
         if (bar === 0) return;
-        const _svSeq = window.PRIOVEX_SEQUENCER ? window.PRIOVEX_SEQUENCER.mount(document.getElementById('pvxSvSeqMount'), 'siam-voltage', { labels: ['KICK','CHING','PHIN','BASS'] }) : null;
-        const defKick = st.genre === "samcha" ? (s16 === 0 || s16 === 6 || s16 === 10 || s16 === 12) : (s16 % 4 === 0);
-        const kickHit = _svSeq ? _svSeq.isHit(0, s16, defKick) : defKick;
+
+        const kickHit = st.genre === "samcha" ? (s16 === 0 || s16 === 6 || s16 === 10 || s16 === 12) : (s16 % 4 === 0);
         if (kickHit) {
           const o = ac.createOscillator(), g = ac.createGain();
           o.type = "sine"; o.frequency.setValueAtTime(126, t); o.frequency.exponentialRampToValueAtTime(48, t + 0.07);
-          g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(0.55, t + 0.005); g.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
-          o.connect(g).connect(sumBus); o.start(t); o.stop(t + 0.26);
+          g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(0.56, t + 0.005); g.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
+          o.connect(g).connect(stemGains.drums); o.start(t); o.stop(t + 0.26);
           setTimeout(() => { st.kick = 1; }, Math.max(0, (t - ac.currentTime) * 1000));
+        }
+        // Studio Velvet Snare / Rim & Crisp Offbeat Hat
+        if (s16 === 4 || s16 === 12 || (st.genre === "samcha" && s16 === 14)) {
+          const n = ac.createBufferSource(); n.buffer = percBuf;
+          const bp = ac.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 1650; bp.Q.value = 1.2;
+          const g = ac.createGain(); g.gain.setValueAtTime(0.20, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.11);
+          n.connect(bp).connect(g).connect(stemGains.drums); n.start(t, (t % 0.6)); n.stop(t + 0.13);
+        }
+        if (s16 % 2 === 1) {
+          const h = ac.createBufferSource(); h.buffer = percBuf;
+          const hp = ac.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 5200;
+          const g = ac.createGain(); g.gain.setValueAtTime(0.075, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.045);
+          h.connect(hp).connect(g).connect(stemGains.drums); h.start(t, ((t * 1.3) % 0.7)); h.stop(t + 0.055);
         }
         if (s16 === 2 || s16 === 6 || s16 === 10 || s16 === 14) {
           const o = ac.createOscillator(), lp = ac.createBiquadFilter(), g = ac.createGain();
           o.type = "triangle"; o.frequency.setValueAtTime(VEX.midiToFreq(sc.root - 12 + (s16 === 10 ? 5 : 0), "bass"), t);
           lp.type = "lowpass"; lp.frequency.value = 260;
-          g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(0.32, t + 0.01); g.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
-          o.connect(lp).connect(g).connect(sumBus); o.start(t); o.stop(t + 0.2);
+          g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(0.36, t + 0.01); g.gain.exponentialRampToValueAtTime(0.001, t + 0.19);
+          o.connect(lp).connect(g).connect(stemGains.sub); o.start(t); o.stop(t + 0.21);
         }
       }
 
       function startPlay() {
         if (!initAudio()) return;
         st.playing = true; st.nextTime = ac.currentTime + 0.04;
-        masterOut.gain.setTargetAtTime(0.84, ac.currentTime, 0.04);
+        masterOut.gain.setTargetAtTime(0.90, ac.currentTime, 0.04);
         clearInterval(st.timer);
         st.timer = setInterval(() => {
           if (!st.playing || !ac || ac.state !== "running") return;
+          const effBpm = st.turbo ? Math.min(168, st.bpm + 12) : st.bpm;
           while (st.nextTime < ac.currentTime + 0.12) {
             schedStep(st.step, st.bar, st.nextTime);
-            st.nextTime += (60 / st.bpm) / 4;
+            st.nextTime += (60 / effBpm) / 4;
             st.step++; if (st.step >= 16) { st.step = 0; st.bar++; }
           }
         }, 24);
@@ -315,27 +398,23 @@
         st.bpm = st.genre === "morlam" ? RNG.rangeInt(142, 154) : (st.genre === "samcha" ? RNG.rangeInt(118, 130) : RNG.rangeInt(132, 142));
         st.seed = LMX.createSeed();
         syncUI();
-        if (!silent) { window.PRIOVEX_HAPTICS.trigger("shuffle"); showToast(`${st.genre.toUpperCase()} · ${st.bpm} BPM · ${st.scene}`); }
+        if (!silent) { window.PRIOVEX_HAPTICS.trigger("shuffle"); showToast(`${st.genre.toUpperCase()} · ${st.bpm} BPM`); }
       }
 
-      // 3D Canvas Stage (Beach Road, 3D Swaying Palms, Rot Hae, Kranok, Truck)
+      // 3D Stage Renderer (Beach Road, 3D Swaying Palms, Rot Hae, Kranok, Truck)
       const cv = document.getElementById("stageCanvas"), ctx = cv.getContext("2d", { alpha: false });
       let W = 900, H = 640, rafId = null, lastTs = 0;
       function resize() { const dpr = Math.min(window.devicePixelRatio || 1, 1.5); W = window.innerWidth; H = window.innerHeight; cv.width = Math.floor(W * dpr); cv.height = Math.floor(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
       resize(); window.addEventListener("resize", resize, { passive: true });
 
       function proj(x, y, z, fov) {
-        const cy = Math.cos(st.rotY), sy = Math.sin(st.rotY);
-        const rx = x * cy - z * sy, rz = x * sy + z * cy + 360;
-        if (rz < 25) return null;
-        const sc = fov / rz;
-        return { x: W * 0.5 + rx * sc, y: H * 0.44 + (y + st.rotX * 160) * sc, sc };
+        const cy = Math.cos(st.rotY), sy = Math.sin(st.rotY), rx = x * cy - z * sy, rz = x * sy + z * cy + 360;
+        if (rz < 25) return null; const sc = fov / rz;
+        return { x: W * 0.5 + rx * sc, y: H * 0.43 + (y + st.rotX * 160) * sc, sc };
       }
       function line3D(a, b, col, lw, fov) {
-        const pA = proj(a.x, a.y, a.z, fov), pB = proj(b.x, b.y, b.z, fov);
-        if (!pA || !pB) return;
-        ctx.strokeStyle = col; ctx.lineWidth = Math.max(0.8, lw * pA.sc);
-        ctx.beginPath(); ctx.moveTo(pA.x, pA.y); ctx.lineTo(pB.x, pB.y); ctx.stroke();
+        const pA = proj(a.x, a.y, a.z, fov), pB = proj(b.x, b.y, b.z, fov); if (!pA || !pB) return;
+        ctx.strokeStyle = col; ctx.lineWidth = Math.max(0.8, lw * pA.sc); ctx.beginPath(); ctx.moveTo(pA.x, pA.y); ctx.lineTo(pB.x, pB.y); ctx.stroke();
       }
       function drawPalm(bx, by, bz, h, lean, ph, rim, fov) {
         if (st.palm === "off") return;
@@ -343,16 +422,13 @@
         let prev = { x: bx, y: by, z: bz }, top = prev;
         for (let i = 1; i <= 6; i++) {
           const u = i / 6, c = u * u, cur = { x: bx + lean * c + sway * c * 0.5, y: by - h * u, z: bz + Math.sin(ph) * 12 * c };
-          line3D(prev, cur, "#1f2436", 8 * (1 - u * 0.5), fov);
-          line3D(prev, cur, rim, 1.5, fov);
-          prev = cur; top = cur;
+          line3D(prev, cur, "#1f2436", 8 * (1 - u * 0.5), fov); line3D(prev, cur, rim, 1.5, fov); prev = cur; top = cur;
         }
         const fN = st.palm === "lush" ? 7 : 5, fLen = h * 0.44;
         for (let f = 0; f < fN; f++) {
           const a = (f / fN) * 6.28 + ph, p0 = proj(top.x, top.y, top.z, fov), p1 = proj(top.x + Math.cos(a) * fLen * 0.55, top.y - fLen * 0.2, top.z + Math.sin(a) * fLen * 0.55, fov), p2 = proj(top.x + Math.cos(a) * fLen, top.y + fLen * 0.24 + sway * 0.3, top.z + Math.sin(a) * fLen, fov);
           if (!p0 || !p1 || !p2) continue;
-          ctx.strokeStyle = "#19543e"; ctx.lineWidth = Math.max(1.4, 3 * p0.sc);
-          ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.quadraticCurveTo(p1.x, p1.y, p2.x, p2.y); ctx.stroke();
+          ctx.strokeStyle = "#19543e"; ctx.lineWidth = Math.max(1.4, 3 * p0.sc); ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.quadraticCurveTo(p1.x, p1.y, p2.x, p2.y); ctx.stroke();
           ctx.strokeStyle = rim; ctx.globalAlpha = 0.35; ctx.lineWidth = 1; ctx.stroke(); ctx.globalAlpha = 1;
         }
       }
@@ -365,12 +441,14 @@
         let sub = st.kick * 0.4;
         if (analyser && st.playing) { analyser.getByteFrequencyData(freqData); let s0=0; for(let i=0;i<8;i++)s0+=freqData[i]; sub=Math.max(sub, s0/(8*255)); }
 
-        const pal = st.seed.palette, fov = 490 + sub * 45, gy = 115;
+        const fov = 490 + sub * 45 + (st.turbo ? 35 : 0), gy = 115;
         ctx.fillStyle = "#060814"; ctx.fillRect(0, 0, W, H);
-        LMX.renderStarryDust(ctx, W, H, dt, 0.14 + sub * 0.35, { p1: "#ffb800", p2: "#00f0ff", p3: "#ff2e88" }, st.stars, W * 0.5, H * 0.32);
+        LMX.renderStarryDust(ctx, W, H, dt, (st.turbo ? 0.65 : 0.16) + sub * 0.35, { p1: "#ffb800", p2: "#00f0ff", p3: "#ff2e88" }, st.stars, W * 0.5, H * 0.32);
 
         if (st.scene === "beachroad") {
-          const cr = st.cruise ? (st.time * 120) % 120 : 0;
+          const cr = st.cruise ? (st.time * (st.turbo ? 210 : 120)) % 120 : 0;
+          const mP = proj(-210, -165, 420, fov);
+          if (mP) { ctx.fillStyle = "#fff3c4"; ctx.beginPath(); ctx.arc(mP.x, mP.y, 18 * mP.sc, 0, 6.28); ctx.fill(); ctx.fillStyle = "#060814"; ctx.beginPath(); ctx.arc(mP.x + 6 * mP.sc, mP.y - 2 * mP.sc, 16 * mP.sc, 0, 6.28); ctx.fill(); }
           for (let w = 0; w < 8; w++) line3D({x:-480,y:gy+6,z:40+w*62},{x:-125+Math.sin(st.time*2+w)*14,y:gy+6,z:40+w*62},"rgba(0,240,255,0.28)",1.5,fov);
           line3D({x:-120,y:gy-14,z:-120},{x:-120,y:gy-14,z:500},"#00f0ff",2,fov);
           line3D({x:-55,y:gy,z:-120},{x:-55,y:gy,z:500},"#ffb800",2,fov);
@@ -379,7 +457,6 @@
           const pN = st.palm === "lush" ? 6 : (st.palm === "standard" ? 4 : 0);
           for (let i = 0; i < pN; i++) { const pz = ((i * 110 - cr) % 660 + 660) % 660 - 90; drawPalm(-88, gy, pz, 240, -22, i * 1.4, i % 2 ? "#00f0ff" : "#ffb800", fov); }
         } else {
-          // Rot Hae Wall / Kranok Vortex / Truck
           drawPalm(-290, gy, 220, 240, -26, 0.9, "#ffb800", fov);
           drawPalm(290, gy, 220, 240, 26, 2.4, "#00f0ff", fov);
           LMX.render(ctx, W, H, st.time, st.seed, { sub, bass: sub, mid: 0.22 + sub * 0.4, air: 0.2 }, { bloom: 0.9, particles: 0.6 });
@@ -394,42 +471,88 @@
         if (window.PRIOVEX_REC_STUDIO && window.PRIOVEX_REC_STUDIO.shouldStamp() && window.PRIOVEX_MEDIA) window.PRIOVEX_MEDIA.drawWatermark(ctx, W, H);
       }
 
-      // Build 12-Fret Phin Strip
+      // Build Controls
       const phinStrip = document.getElementById("phinStrip");
-      for (let i = 0; i < 12; i++) {
-        const b = document.createElement("button"); b.type = "button"; b.className = "fret"; b.dataset.f = String(i);
-        b.textContent = "F" + (i + 1); phinStrip.appendChild(b); fretBtns.push(b);
-      }
+      for (let i = 0; i < 12; i++) { const b = document.createElement("button"); b.type = "button"; b.className = "fret"; b.dataset.f = String(i); b.textContent = "F" + (i + 1); phinStrip.appendChild(b); fretBtns.push(b); }
       let fDown = false, lastF = -1;
       function hitFret(x, y) { const b = document.elementFromPoint(x, y)?.closest(".fret"); if (!b) return; const f = Number(b.dataset.f); if (f !== lastF) { lastF = f; pluckPhin(f, 0.78); window.PRIOVEX_HAPTICS.trigger("pluck"); } }
       phinStrip.addEventListener("pointerdown", (e) => { e.preventDefault(); fDown = true; lastF = -1; hitFret(e.clientX, e.clientY); });
       phinStrip.addEventListener("pointermove", (e) => { if (!fDown) return; const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e]; evs.forEach((ev) => hitFret(ev.clientX, ev.clientY)); });
       window.addEventListener("pointerup", () => { fDown = false; lastF = -1; }, { passive: true });
 
+      const sm = document.getElementById("stemMixer");
+      STEM_DEFS.forEach((d) => {
+        const div = document.createElement("div");
+        div.innerHTML = `<div class="sl-top"><span>${d.n}</span><strong>${Math.round(d.v * 100)}%</strong></div><input type="range" min="0" max="100" value="${Math.round(d.v * 100)}" />`;
+        const sl = div.querySelector("input"), vl = div.querySelector("strong");
+        sl.addEventListener("input", () => { const v = Number(sl.value) / 100; vl.textContent = sl.value + "%"; if (ac && stemGains[d.id]) stemGains[d.id].gain.setTargetAtTime(v, ac.currentTime, 0.02); });
+        sm.appendChild(div);
+      });
+
+      // Dock Tabs
+      const panel = document.getElementById("dockPanel"), colBtn = document.getElementById("collapseDockBtn");
+      document.querySelectorAll("#dockNav .dtab[data-pane]").forEach((btn) => btn.addEventListener("click", () => {
+        const already = btn.classList.contains("active") && panel.classList.contains("open");
+        if (already) { panel.classList.remove("open"); colBtn.innerHTML = "&#9650; Open"; return; }
+        document.querySelectorAll("#dockNav .dtab[data-pane]").forEach((x) => x.classList.toggle("active", x === btn));
+        document.querySelectorAll(".pane").forEach((p) => p.classList.toggle("active", p.id === "pane-" + btn.dataset.pane));
+        panel.classList.add("open"); colBtn.innerHTML = "&#9660; Hide";
+      }));
+      colBtn.addEventListener("click", () => { const op = panel.classList.toggle("open"); colBtn.innerHTML = op ? "&#9660; Hide" : "&#9650; Open"; });
+
+      // XY Pad
+      const xyPad = document.getElementById("xyPad"), xyPuck = document.getElementById("xyPuck"); let xyDown = false;
+      function setXY(cx, cy) { const r = xyPad.getBoundingClientRect(); st.xyX = Math.max(0, Math.min(1, (cx - r.left) / Math.max(1, r.width))); st.xyY = Math.max(0, Math.min(1, (cy - r.top) / Math.max(1, r.height))); xyPuck.style.left = (st.xyX * 100) + "%"; xyPuck.style.top = (st.xyY * 100) + "%"; syncFX(); }
+      xyPad.addEventListener("pointerdown", (e) => { e.preventDefault(); xyDown = true; if (xyPad.setPointerCapture) try { xyPad.setPointerCapture(e.pointerId); } catch (_) {} setXY(e.clientX, e.clientY); });
+      xyPad.addEventListener("pointermove", (e) => { if (!xyDown) return; const pt = window.PRIOVEX_TOUCH ? window.PRIOVEX_TOUCH.getPoint(e) : e; setXY(pt.clientX, pt.clientY); });
+      window.addEventListener("pointerup", () => { if (!xyDown) return; xyDown = false; if (!st.xyLatch) { st.xyX = 0.86; st.xyY = 0.22; xyPuck.style.left = "86%"; xyPuck.style.top = "22%"; syncFX(); } }, { passive: true });
+      document.getElementById("xyLatchCb").addEventListener("change", (e) => { st.xyLatch = e.target.checked; });
+
+      // Sample Vault
+      const Vault = {
+        db: null,
+        open() { return new Promise((res) => { if (!window.indexedDB) return res(null); const r = indexedDB.open("VelvetVoltageSampleVault", 1); r.onupgradeneeded = (e) => { if (!e.target.result.objectStoreNames.contains("samples")) e.target.result.createObjectStore("samples", { keyPath: "id" }); }; r.onsuccess = (e) => { this.db = e.target.result; res(this.db); }; r.onerror = () => res(null); }); },
+        async save(name, ab) { if (!this.db) await this.open(); if (!this.db) return; const tx = this.db.transaction("samples", "readwrite"); tx.objectStore("samples").put({ id: "smp_" + Date.now(), name: String(name), data: ab, arrayBuffer: ab, createdAt: Date.now() }); },
+        async list() { if (!this.db) await this.open(); if (!this.db) return []; return new Promise((res) => { const req = this.db.transaction("samples", "readonly").objectStore("samples").getAll(); req.onsuccess = () => res(req.result || []); req.onerror = () => res([]); }); }
+      };
+      async function refreshVault() {
+        const list = document.getElementById("vaultList"), items = await Vault.list();
+        if (!items.length) { list.innerHTML = '<div style="font-size:10px;color:var(--muted);">No vault samples yet.</div>'; return; }
+        list.innerHTML = "";
+        items.slice(-5).reverse().forEach((it) => {
+          const row = document.createElement("div"); row.className = "vault-row";
+          const nm = document.createElement("span"); nm.textContent = it.name; nm.style.cssText = "overflow:hidden;text-overflow:ellipsis;white-space:nowrap;";
+          const btn = document.createElement("button"); btn.type = "button"; btn.className = "hbtn"; btn.style.height = "24px"; btn.textContent = "▶";
+          btn.onclick = async () => { if (!initAudio()) return; try { const raw = it.data || it.arrayBuffer; const buf = await ac.decodeAudioData(raw.slice(0)); if (vaultSrc) try { vaultSrc.stop(); } catch (_) {} vaultSrc = ac.createBufferSource(); vaultSrc.buffer = buf; vaultSrc.loop = true; vaultSrc.connect(stemGains.sfx); vaultSrc.start(); showToast("Playing: " + it.name); } catch (_) { showToast("Decode failed"); } };
+          row.appendChild(nm); row.appendChild(btn); list.appendChild(row);
+        });
+      }
+      document.getElementById("vaultFileIn").addEventListener("change", async (e) => { const f = e.target.files && e.target.files[0]; if (!f) return; const ab = await f.arrayBuffer(); await Vault.save(f.name, ab.slice(0)); refreshVault(); showToast("Saved: " + f.name); });
+      refreshVault();
+
       function syncUI() {
-        document.getElementById("bpmSl").value = st.bpm; document.getElementById("bpmLbl").textContent = String(st.bpm);
-        document.querySelectorAll("#sceneBar [data-sc]").forEach((b) => b.classList.toggle("active", b.dataset.sc === st.scene));
+        document.getElementById("bpmSl").value = st.bpm; document.getElementById("bpmLbl").textContent = st.bpm + " BPM";
+        document.getElementById("scaleLbl").textContent = LAI_SCALES[st.scaleIdx].name;
+        document.querySelectorAll("#sceneRow [data-sc]").forEach((b) => b.classList.toggle("on", b.dataset.sc === st.scene));
         document.querySelectorAll("#genreRow [data-g]").forEach((b) => b.classList.toggle("gold", b.dataset.g === st.genre));
       }
 
       document.getElementById("igniteBtn").addEventListener("click", () => { st.started = true; document.getElementById("startOverlay").classList.add("hidden"); startPlay(); });
       document.getElementById("playBtn").addEventListener("click", () => { if (st.playing) pausePlay(); else startPlay(); });
       document.getElementById("shuffleBtn").addEventListener("click", () => shuffleAll(false));
-      document.getElementById("vocalBtn").addEventListener("click", (e) => {
-        if (!initAudio()) return; st.vocals = !st.vocals; if (vocalEng) vocalEng.setEnabled(st.vocals);
-        e.currentTarget.textContent = st.vocals ? "🎤 Vocals: ON" : "🎤 Vocals: OFF"; e.currentTarget.classList.toggle("on", st.vocals);
-      });
-      document.getElementById("dockBtn").addEventListener("click", (e) => { const c = document.body.classList.toggle("dock-closed"); e.currentTarget.classList.toggle("on", !c); });
-      document.querySelectorAll("#sceneBar [data-sc]").forEach((b) => b.addEventListener("click", () => { st.scene = b.dataset.sc; syncUI(); }));
+      document.getElementById("turboBtn").addEventListener("click", (e) => { st.turbo = !st.turbo; e.currentTarget.classList.toggle("turbo", st.turbo); showToast(st.turbo ? "🔥 TURBO DROP ENGAGED" : "Turbo OFF"); });
+      document.getElementById("vocalBtn").addEventListener("click", (e) => { if (!initAudio()) return; st.vocals = !st.vocals; if (vocalEng) vocalEng.setEnabled(st.vocals); e.currentTarget.textContent = st.vocals ? "🎤 Vocals: ON" : "🎤 Vocals: OFF"; e.currentTarget.classList.toggle("on", st.vocals); });
+      document.querySelectorAll("#sceneRow [data-sc]").forEach((b) => b.addEventListener("click", () => { st.scene = b.dataset.sc; syncUI(); }));
       document.querySelectorAll("#genreRow [data-g]").forEach((b) => b.addEventListener("click", () => { st.genre = b.dataset.g; st.bpm = st.genre === "morlam" ? 148 : (st.genre === "samcha" ? 124 : 136); syncUI(); }));
-      document.getElementById("bpmSl").addEventListener("input", (e) => { st.bpm = Number(e.target.value); document.getElementById("bpmLbl").textContent = String(st.bpm); });
+      document.getElementById("bpmSl").addEventListener("input", (e) => { st.bpm = Number(e.target.value); syncUI(); });
+      document.getElementById("khaenSl").addEventListener("input", (e) => { st.khaen = Number(e.target.value) / 100; document.getElementById("khaenLbl").textContent = e.target.value + "%"; if (ac && khaenGain) khaenGain.gain.setTargetAtTime(st.khaen * 0.08, ac.currentTime, 0.04); });
+      document.getElementById("echoSl").addEventListener("input", (e) => { st.echo = Number(e.target.value) / 100; document.getElementById("echoLbl").textContent = e.target.value + "%"; syncFX(); });
       document.querySelectorAll("[data-sfx]").forEach((b) => b.addEventListener("click", () => triggerSFX(b.dataset.sfx)));
-      document.getElementById("palmBtn").addEventListener("click", (e) => { const o = ["lush","standard","off"]; st.palm = o[(o.indexOf(st.palm)+1)%3]; e.currentTarget.textContent = "🌴 Palms: " + st.palm[0].toUpperCase() + st.palm.slice(1); e.currentTarget.classList.toggle("active", st.palm !== "off"); });
-      document.getElementById("cruiseBtn").addEventListener("click", (e) => { st.cruise = !st.cruise; e.currentTarget.textContent = "🛣 Cruise: " + (st.cruise ? "ON" : "OFF"); e.currentTarget.classList.toggle("active", st.cruise); });
-      document.getElementById("recBtn").addEventListener("click", () => {
-        window.PRIOVEX_REC_STUDIO.register({ slug: "siam-voltage", getCanvas: () => cv, ensureAudio: initAudio, getAudioCtx: () => ac, getMasterNode: () => masterOut, getAudioStream: () => mediaDest ? mediaDest.stream : null, getAnalyser: () => analyser, toast: showToast });
-        window.PRIOVEX_REC_STUDIO.open();
-      });
+      document.getElementById("palmBtn").addEventListener("click", (e) => { const o = ["lush","standard","off"]; st.palm = o[(o.indexOf(st.palm)+1)%3]; e.currentTarget.textContent = "🌴 Palms: " + st.palm[0].toUpperCase() + st.palm.slice(1); e.currentTarget.classList.toggle("on", st.palm !== "off"); });
+      document.getElementById("cruiseBtn").addEventListener("click", (e) => { st.cruise = !st.cruise; e.currentTarget.textContent = "🛣 Cruise: " + (st.cruise ? "ON" : "OFF"); e.currentTarget.classList.toggle("on", st.cruise); });
+      const openRec = () => { window.PRIOVEX_REC_STUDIO.register({ slug: "siam-voltage", getCanvas: () => cv, ensureAudio: initAudio, getAudioCtx: () => ac, getMasterNode: () => masterOut, getAudioStream: () => mediaDest ? mediaDest.stream : null, getAnalyser: () => analyser, toast: showToast }); window.PRIOVEX_REC_STUDIO.open(); };
+      document.getElementById("recBtn").addEventListener("click", openRec);
+      document.getElementById("openRecBtn").addEventListener("click", openRec);
 
       let drag = false, dlx = 0;
       cv.addEventListener("pointerdown", (e) => { drag = true; dlx = e.clientX; });

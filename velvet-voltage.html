@@ -8,7 +8,7 @@
  <title>VELVET VOLTAGE — 3D Binaural Cello &amp; Organic Electronic Sanctuary | PRIOVEX LABS</title>
  <meta name="description" content="Binaural Cello and organic electronic audio-visual sanctuary with 8 gallery art installations, Tropical Dusk mode, Trip mode, Master LPF, Sample Vault, and Dual A+V / 24-bit WAV studio recording." />
  <link rel="canonical" href="https://labs.priovex.app/velvet-voltage.html" />
-   <link rel="preload" href="./priovex-core.js?v=0.17" as="script" />
+   <link rel="preload" href="./priovex-core.js?v=0.18" as="script" />
   <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
   <link rel="icon" type="image/png" href="./favicon.png" />
  <style>
@@ -1035,12 +1035,12 @@
 
   <div class="top-right">
    <button type="button" class="glass-pill" id="btn-new-seed" title="Randomize Sound + Visuals">&#127922; <span>Shuffle</span></button>
-   <button type="button" class="glass-pill pvx-mob-hide" id="btn-tropical" title="Tropical Dusk Sanctuary">
+   <button type="button" class="glass-pill" id="btn-tropical" title="Tropical Dusk Sanctuary">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V10"/><path d="M12 10C12 5 7 3 3 5c2 3 5 5 9 5Z"/><path d="M12 10c0-5 5-7 9-5-2 3-5 5-9 5Z"/><path d="M12 14c-4 0-7 2-8 5 3-1 6-1 8-5Z"/></svg>
     <span>Tropical</span>
    </button>
 
-   <button type="button" class="glass-pill pvx-mob-hide" id="btn-trip" title="Psychedelic Optical Trails">
+   <button type="button" class="glass-pill" id="btn-trip" title="Psychedelic Optical Trails">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/></svg>
     <span>Trip</span>
    </button>
@@ -1050,7 +1050,7 @@
     <span id="rec-top-lbl" class="mono">Rec</span>
    </button>
 
-   <button type="button" class="glass-pill pvx-mob-hide" id="btn-full" title="Fullscreen Cinema Mode (F)">
+   <button type="button" class="glass-pill" id="btn-full" title="Fullscreen Cinema Mode (F)">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
     <span class="pill-lbl-hide-sm">Full</span>
    </button>
@@ -1208,7 +1208,6 @@
 
  <!-- 2. SOUND & GROOVE DRAWER -->
  <aside class="drawer" id="drawer-sound" aria-hidden="true">
-   <div id="pvxVvSeqMount" style="padding:8px 12px 0;"></div>
   <div class="drawer-head">
    <div>
     <h2>Sound &amp; FX Studio</h2>
@@ -1442,7 +1441,7 @@
   </div>
  </aside>
 
- <script src="./priovex-core.js?v=0.17" data-pvx-app="velvet-voltage"></script>
+ <script src="./priovex-core.js?v=0.18" data-pvx-app="velvet-voltage"></script>
  <script>
     (function () {
       'use strict';
@@ -2451,10 +2450,8 @@
         const introFade = state.barCount < 2 ? 0 : (state.barCount === 2 ? 0.58 : 1.0);
         const chordIdx = activeSeed && activeSeed.chordOrder ? activeSeed.chordOrder[Math.floor(state.barCount / 2) % activeSeed.chordOrder.length] : (Math.floor(state.barCount / 2) % sc.prog.length);
         const seedChordObj = sc.prog[chordIdx % sc.prog.length];
-        const _vvSeq = window.PRIOVEX_SEQUENCER ? window.PRIOVEX_SEQUENCER.mount(document.getElementById('pvxVvSeqMount'), 'velvet-voltage') : null;
         const kickPat = kit === 'liquid' ? [0, 10] : (kit === 'afro' ? [0, 4, 8, 12, 14] : [0, 4, 8, 12]);
-        const doVvKick = _vvSeq ? _vvSeq.isHit(0, step, kickPat.includes(step)) : kickPat.includes(step);
-        if (introFade > 0 && phase !== 3 && doVvKick) {
+        if (introFade > 0 && phase !== 3 && kickPat.includes(step)) {
           playWarmSubKick(time, introFade * (step === 14 ? 0.52 : 0.84) * (0.94 + Math.random() * 0.1));
           visualKickImpact = Math.min(1.5, visualKickImpact + 0.92);
           if ($('pulse-led')) {
@@ -2465,7 +2462,7 @@
 
         // 2. ORGANIC BRUSHED SHAKER GROOVE
         const shakerVel = [0.72, 0.24, 0.56, 0.30][step % 4] * humanVel;
-        if (!_vvSeq || _vvSeq.isHit(2, step, true)) playOrganicShaker(time + microTime, shakerVel * (phase === 2 ? 1.12 : 0.92), (step % 2 === 0 ? -0.34 : 0.34));
+        playOrganicShaker(time + microTime, shakerVel * (phase === 2 ? 1.12 : 0.92), (step % 2 === 0 ? -0.34 : 0.34));
 
         // 3. HAND-DRUM CONGA / DJEMBE & WOOD RIM POLYRHYTHM
         if (state.edm.riserHeld) {
