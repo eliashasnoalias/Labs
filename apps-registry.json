@@ -1,12 +1,22 @@
 {
-  "hubVersion": "0.05",
+  "hubVersion": "0.07",
   "brand": {
     "name": "PRIOVEX | LABS",
     "url": "./index.html",
     "canonicalOrigin": "https://labs.priovex.app",
     "socialHandle": "@priovexofficial",
     "socialUrl": "https://x.com/priovexofficial",
-    "tagline": "Headphones · Touch · 3D Binaural Sound"
+    "tagline": "Touch · Sound · Visuals"
+  },
+  "engine": {
+    "name": "VEXORA™",
+    "fullName": "PRIOVEX VEXORA™ Audio Engine",
+    "tagline": "Generative 3D HRTF Binaural Audio Engine"
+  },
+  "visualEngine": {
+    "name": "LUMAVEX™",
+    "fullName": "PRIOVEX LUMAVEX™ Visual Engine",
+    "tagline": "Algorithmic 60fps Audio-Reactive Visual Engine"
   },
   "ecosystem": [
     {
@@ -33,7 +43,7 @@
       "bpm": "92–126 BPM",
       "accent": "#e8b86d",
       "accentSecondary": "#58c9ec",
-      "description": "Powered by VEXORA™ Audio & LUMAVEX™ Algorithmic Visuals: every launch composes a fresh, ear-pleasing musical progression AND a brand-new multi-layer algorithmic visual world using color harmony theory, Lissajous/Chladni/phyllotaxis geometry, and 8 classic gallery installations.",
+      "description": "Powered by VEXORA™ Audio & LUMAVEX™ Algorithmic Visuals: every launch composes a fresh, ear-pleasing musical progression and a brand-new multi-layer algorithmic visual world with 8 classic gallery installations, consolidated 3-tab dock, and Dual A+V / 24-bit WAV recording.",
       "tags": [
         "VEXORA™ Audio",
         "LUMAVEX™ Visuals",
@@ -42,16 +52,16 @@
       ],
       "tutorial": [
         {
-          "title": "Put On Headphones — Unique Seed Every Startup",
-          "body": "Every startup rolls a unique VEXORA™ musical seed AND a unique LUMAVEX™ algorithmic visual genome (color harmony, atmospheric field, and harmonic geometry). Tap '↻ New Seed' anytime to generate a brand-new world."
+          "title": "Unique Seed Every Startup",
+          "body": "Every launch rolls a unique VEXORA™ musical seed and LUMAVEX™ algorithmic visual genome. Tap '↻ New Seed' anytime to generate a brand-new world."
         },
         {
-          "title": "Touch & Bow Directly on the Canvas",
-          "body": "Tap or glide across the full-screen canvas to bow luminous cello harmonics and spark ribbons with ultra-responsive zero-lag touch."
+          "title": "Touch & Play Directly on Canvas",
+          "body": "Tap or glide across the full-screen canvas to play luminous harmonics and spark ribbons with zero-lag coalesced touch."
         },
         {
           "title": "Consolidated 3-Tab Studio Dock",
-          "body": "All studio controls are streamlined into 3 focused hubs right on the bottom dock: Visuals (8 Art Worlds & Trip FX), Sound & FX (Groove/Stems + Master LPF/XY Pad), and Rec & Vault (Dual A+V, 24-bit WAV, Visual Only & 6 Hot-Cues)."
+          "body": "All controls are streamlined into 3 hubs: Visuals, Sound & FX (Groove/Stems + Master LPF/XY Pad), and Rec & Vault."
         }
       ]
     },
@@ -78,16 +88,16 @@
       ],
       "tutorial": [
         {
-          "title": "Put On Headphones for 3D Cathedral Depth",
+          "title": "3D Cathedral Depth",
           "body": "Tap PLAY to awaken the submerged gothic cathedral and its 10 mixable HRTF spatial stems. Drag across the canvas to steer through the flooded arches."
         },
         {
-          "title": "Clean Hydro Pressure & Latched XY Pad",
-          "body": "Open FX & Touch XY to sweep the distortion-free Hydro Pressure filter and smooth beat-synced cathedral gate. Hold / Latch is ON by default so your sculpted tone locks in place when you lift your finger."
+          "title": "Clean Hydro Pressure & Latched XY",
+          "body": "Open FX & Touch XY to sweep the distortion-free Hydro Pressure filter and smooth beat-synced gate. Hold / Latch is ON by default."
         },
         {
-          "title": "Universal Rec Studio & Sample Vault",
-          "body": "Tap Rec Studio to capture Dual A+V (60fps HD), Silent Video Only, or Lossless 24/32-bit WAV, preview your take, download it, or save directly to your shared Sample Vault."
+          "title": "Universal Rec Studio & Vault",
+          "body": "Tap Rec Studio to capture Dual A+V (60fps HD), Silent Video, or Lossless 24/32-bit WAV."
         }
       ]
     },
@@ -105,7 +115,7 @@
       "bpm": "134–174 BPM",
       "accent": "#22e6ff",
       "accentSecondary": "#ff922b",
-      "description": "3D nocturnal wet-asphalt highway engine with 10-stem HRTF mixer, Cello legato lead, 4 DnB / UKG / Breakbeat kits, Latched Touch XY Doppler velocity & smooth slicer, zero-distortion M/S mastering, and Universal Rec Studio.",
+      "description": "3D nocturnal wet-asphalt highway engine with 10-stem HRTF mixer, 4 DnB / UKG / Breakbeat kits, Latched Touch XY Doppler velocity & smooth slicer, zero-distortion M/S mastering, and Universal Rec Studio.",
       "tags": [
         "Liquid DnB",
         "Doppler HRTF",
@@ -114,12 +124,12 @@
       ],
       "tutorial": [
         {
-          "title": "Headphones Recommended — Nocturnal Doppler",
+          "title": "Nocturnal Doppler Velocity",
           "body": "Tap PLAY to ignite the wet-asphalt highway engine across Liquid DnB (174), Deep Roller (172), Nocturnal UKG (134), and Cinematic Breakbeat (140)."
         },
         {
           "title": "3D Highway & Latched Doppler XY",
-          "body": "Drag the canvas to steer camera yaw/pitch. Open FX & Touch XY to lock Doppler fly-by speed and smooth beat slicing (Hold / Latch enabled by default)."
+          "body": "Drag the canvas to steer camera yaw/pitch. Open FX & Touch XY to lock Doppler fly-by speed and smooth beat slicing."
         },
         {
           "title": "Universal Rec Studio",
@@ -131,7 +141,7 @@
       "id": "inside-the-spruce",
       "num": "04",
       "title": "INSIDE THE SPRUCE",
-      "subtitle": "3D Concert Cello Soundbox · 4 Procedural Wood Chambers",
+      "subtitle": "3D Acoustic Soundbox · 4 Procedural Wood Chambers",
       "category": "Flagship 3D Studio",
       "file": "spruce.html",
       "visualTheme": "spruce",
@@ -141,7 +151,7 @@
       "bpm": "96–126 BPM",
       "accent": "#f5a642",
       "accentSecondary": "#49b6a8",
-      "description": "Step inside the resonant amber soundbox of a concert cello. Swipe directly across the 4 glowing strings to bow live harmonics, switch 4 procedural stereo wood convolver rooms, shape 10 HRTF stems, and capture Dual A+V or 24-bit WAV.",
+      "description": "Step inside a resonant amber acoustic soundbox. Swipe directly across the 4 glowing strings to play live harmonics, switch 4 procedural stereo wood convolver rooms, shape 10 HRTF stems, and capture Dual A+V or 24-bit WAV.",
       "tags": [
         "Touch Strings",
         "4 Wood Rooms",
@@ -150,28 +160,55 @@
       ],
       "tutorial": [
         {
-          "title": "Step Inside the Cello Soundbox",
-          "body": "Put on headphones and tap Enter the Soundbox. Swipe or tap directly across the 4 illuminated cello strings on the canvas to bow live harmonic phrases."
+          "title": "Step Inside the Soundbox",
+          "body": "Tap Enter the Soundbox and swipe directly across the 4 illuminated strings on the canvas to play live harmonic phrases."
         },
         {
           "title": "4 Procedural Acoustic Wood Rooms",
           "body": "Open Rooms & Master to morph between Inside the Soundbox (0.45s), Luthier's Cedar Workshop (1.1s), Stradivari Recital Hall (2.4s), and Alpine Spruce Forest (4.2s)."
         },
         {
-          "title": "Universal Rec Studio & Shared Vault",
-          "body": "Tap Rec Studio in the top bar for Dual A+V (60fps HD), Lossless 24/32-bit WAV, or Visual Only capture, or import samples into Stem 10."
+          "title": "Universal Rec Studio & Vault",
+          "body": "Tap Rec Studio in the top bar for Dual A+V (60fps HD), Lossless 24/32-bit WAV, or Visual Only capture."
+        }
+      ]
+    },
+    {
+      "id": "pulse-drift",
+      "num": "05",
+      "title": "PULSE DRIFT",
+      "subtitle": "Tactile Harmonic Reflex Game · VEXORA™ + LUMAVEX™",
+      "category": "Flagship Game",
+      "file": "pulse-drift.html",
+      "visualTheme": "pulsedrift",
+      "standalone": true,
+      "featured": true,
+      "badge": "New Game · VEXORA™ + LUMAVEX™",
+      "bpm": "Adaptive",
+      "accent": "#38bdf8",
+      "accentSecondary": "#c084fc",
+      "description": "Standalone tactile reflex game built on the universal PRIOVEX architecture. Guide your Resonance Core to chain harmonic orbs, dodge Fracture Shards, and fire Phase Bursts inside a brand-new randomized LUMAVEX™ visual world and VEXORA™ musical scale every run.",
+      "tags": [
+        "Standalone Game",
+        "Anti-Repeat Seeds",
+        "VEXORA™ Audio",
+        "LUMAVEX™ Visuals",
+        "60fps Touch"
+      ],
+      "tutorial": [
+        {
+          "title": "Every Run Rolls a Unique World",
+          "body": "Pulse Drift generates a fresh LUMAVEX™ visual genome and VEXORA™ musical scale on every launch. Tap '↻ Seed' anytime to roll a new palette and key."
+        },
+        {
+          "title": "Direct Touch, Mouse, or Keys",
+          "body": "Drag anywhere on the canvas (or use WASD / Arrow keys) to steer your Resonance Core, collect glowing Harmonic Orbs to stack combos, and weave past rose Fracture Shards."
+        },
+        {
+          "title": "Fire Phase Bursts & Record Runs",
+          "body": "At 100% charge, tap Phase Burst (or double-tap / press Space) to shatter every shard on screen into points and harmonic chimes. Tap Rec anytime to capture 60fps HD gameplay."
         }
       ]
     }
-  ],
-  "engine": {
-    "name": "VEXORA™",
-    "fullName": "PRIOVEX VEXORA™ Audio Engine",
-    "tagline": "Generative 3D HRTF Binaural Audio Engine"
-  },
-  "visualEngine": {
-    "name": "LUMAVEX™",
-    "fullName": "PRIOVEX LUMAVEX™ Visual Engine",
-    "tagline": "Algorithmic 60fps Audio-Reactive Visual Engine"
-  }
+  ]
 }

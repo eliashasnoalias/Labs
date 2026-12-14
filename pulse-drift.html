@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#050811" />
+<title>PULSE DRIFT — Tactile Harmonic Reflex Game | PRIOVEX | LABS</title>
+<meta name="description" content="Guide a luminous Resonance Core through a living LUMAVEX™ algorithmic field, chain harmonic orbs powered by VEXORA™ adaptive audio, dodge Fracture Shards, and detonate Phase Bursts." />
+<link rel="canonical" href="https://labs.priovex.app/pulse-drift.html" />
+<link rel="icon" type="image/png" href="./favicon.png" />
+<style>
+  :root {
+    --bg: #050811;
+    --panel: rgba(9, 15, 28, 0.94);
+    --border: rgba(56, 189, 248, 0.28);
+    --ink: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --gold: #f5a642;
+    --rose: #fb7185;
+    --font: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
+  html, body {
+    width: 100%; height: 100%; height: 100dvh; overflow: hidden;
+    background: var(--bg); color: var(--ink); font-family: var(--font);
+    touch-action: none;
+  }
+  #gameCanvas {
+    position: fixed; inset: 0; width: 100%; height: 100%; display: block;
+    z-index: 1; touch-action: none; cursor: crosshair;
+  }
+  .top-hud {
+    position: fixed; top: max(8px, env(safe-area-inset-top)); left: 10px; right: 10px; z-index: 20;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    padding: 7px 11px; border-radius: 14px; background: var(--panel); border: 1px solid var(--border);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+  }
+  .hud-left { display: flex; align-items: center; gap: 10px; }
+  .brand-a { display: inline-flex; align-items: center; text-decoration: none; }
+  .brand-a img { height: 24px; width: auto; display: block; }
+  .game-title { font-size: 12.5px; font-weight: 900; letter-spacing: 0.14em; color: var(--accent); }
+  .hud-stats { display: flex; align-items: center; gap: 7px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .hud-stats::-webkit-scrollbar { display: none; }
+  .stat-chip {
+    display: inline-flex; align-items: baseline; gap: 5px; padding: 4px 10px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.10);
+    font-family: var(--mono); font-size: 10.5px; color: var(--muted); white-space: nowrap;
+  }
+  .stat-chip strong { color: #fff; font-size: 12.5px; }
+  .stat-chip.combo strong { color: var(--gold); }
+  .hud-btn {
+    appearance: none; border: 1px solid var(--border); background: rgba(14, 24, 44, 0.94);
+    color: var(--ink); font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px;
+    cursor: pointer; white-space: nowrap; touch-action: manipulation;
+  }
+  .hud-btn:hover { border-color: var(--accent); color: #fff; }
+  .hud-btn.rec { border-color: rgba(251, 113, 133, 0.55); color: #fecdd3; }
+
+  .bottom-bar {
+    position: fixed; left: 50%; bottom: max(12px, env(safe-area-inset-bottom)); transform: translateX(-50%);
+    z-index: 20; display: flex; align-items: center; gap: 10px;
+    padding: 7px 12px; border-radius: 999px; background: var(--panel); border: 1px solid var(--border);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55); max-width: calc(100vw - 20px);
+  }
+  .burst-btn {
+    appearance: none; border: 1px solid rgba(56, 189, 248, 0.45); background: rgba(56, 189, 248, 0.12);
+    color: var(--muted); font-family: var(--mono); font-size: 11px; font-weight: 800; letter-spacing: 0.06em;
+    padding: 7px 14px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+    transition: transform 0.12s ease, background 0.16s ease, color 0.16s ease;
+  }
+  .burst-btn.ready {
+    background: linear-gradient(135deg, #38bdf8, #c084fc); border-color: #e9d5ff; color: #04101d;
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
+  }
+  .burst-track { width: 96px; height: 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.10); overflow: hidden; }
+  #burstFill { width: 0%; height: 100%; background: linear-gradient(90deg, #38bdf8, #f5a642, #c084fc); transition: width 0.1s linear; }
+  .seed-tag { font-family: var(--mono); font-size: 10px; color: var(--muted); white-space: nowrap; }
+
+  .overlay {
+    position: fixed; inset: 0; z-index: 40; display: flex; align-items: center; justify-content: center;
+    padding: 20px; background: radial-gradient(circle at 50% 42%, rgba(12, 22, 42, 0.84), rgba(4, 7, 15, 0.94));
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+  }
+  .overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+  .panel {
+    width: min(460px, 100%); padding: 26px 24px 22px; border-radius: 22px;
+    background: var(--panel); border: 1px solid rgba(56, 189, 248, 0.36);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72); text-align: center;
+    display: flex; flex-direction: column; align-items: center; gap: 14px;
+  }
+  .panel h1 {
+    font-size: clamp(26px, 6vw, 40px); font-weight: 900; letter-spacing: 0.14em;
+    background: linear-gradient(90deg, #eef6ff 0%, #38bdf8 50%, #c084fc 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .panel p { font-size: 13.5px; color: var(--muted); line-height: 1.55; max-width: 38ch; }
+  .engine-row { display: flex; gap: 7px; flex-wrap: wrap; justify-content: center; }
+  .play-cta {
+    width: 100%; height: 48px; border-radius: 14px; border: none; cursor: pointer;
+    background: linear-gradient(135deg, #38bdf8, #0ea5e9); color: #04101d;
+    font-size: 14px; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase;
+    box-shadow: 0 12px 30px rgba(14, 165, 233, 0.34);
+  }
+  .play-cta:active { transform: scale(0.98); }
+  .seed-preview { font-family: var(--mono); font-size: 11px; color: #7dd3fc; }
+  .subtle-cue { font-size: 11px; color: var(--muted); opacity: 0.82; }
+  .score-summary {
+    display: none; width: 100%; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    padding: 10px; border-radius: 12px; background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08); font-family: var(--mono);
+  }
+  .score-summary.show { display: grid; }
+  .score-summary span { display: block; font-size: 9.5px; color: var(--muted); }
+  .score-summary strong { font-size: 16px; color: #fff; }
+  #toast {
+    position: fixed; top: 64px; left: 50%; transform: translateX(-50%) translateY(-10px); z-index: 60;
+    background: var(--panel); border: 1px solid var(--accent); color: #fff;
+    padding: 7px 16px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+    opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  @media (max-width: 680px) { .seed-tag { display: none; } .game-title { font-size: 11px; } }
+</style>
+</head>
+<body>
+
+<canvas id="gameCanvas"></canvas>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<header class="top-hud">
+  <div class="hud-left">
+    <a href="./index.html" target="_top" class="brand-a" title="PRIOVEX | LABS Home"><img data-pvx-logo="wide" src="./priovex-logo-wide.webp" alt="PRIOVEX | LABS" /></a>
+    <span class="game-title">PULSE DRIFT</span>
+  </div>
+  <div class="hud-stats">
+    <span class="stat-chip">SCORE <strong id="scoreVal">0</strong></span>
+    <span class="stat-chip combo">COMBO <strong id="comboVal">x1</strong></span>
+    <span class="stat-chip">BEST <strong id="bestVal">0</strong></span>
+    <button type="button" id="muteBtn" class="hud-btn">Sound: ON</button>
+    <button type="button" id="rerollBtn" class="hud-btn" title="Roll Fresh VEXORA™ + LUMAVEX™ Seed">&#8635; Seed</button>
+    <button type="button" id="recBtn" class="hud-btn rec">&#9679; Rec</button>
+    <div id="priovexCoreSlot"></div>
+  </div>
+</header>
+
+<div class="bottom-bar" aria-label="Phase Burst Controls">
+  <button type="button" id="burstBtn" class="burst-btn">PHASE BURST (0%)</button>
+  <div class="burst-track"><div id="burstFill"></div></div>
+  <span class="seed-tag" id="seedTag">LMX-0000</span>
+</div>
+
+<section id="overlay" class="overlay" aria-label="Pulse Drift Start Screen">
+  <div class="panel">
+    <div class="engine-row">
+      <span class="vexora-badge-pill" data-vexora-info role="button" tabindex="0"><span class="vx-kicker">AUDIO</span><span class="vx-name">VEXORA&trade;</span><span class="vexora-q-btn" aria-hidden="true">?</span></span>
+      <span class="lumavex-badge-pill" data-lumavex-info role="button" tabindex="0"><span class="lx-kicker">VISUALS</span><span class="lx-name">LUMAVEX&trade;</span><span class="lumavex-q-btn" aria-hidden="true">?</span></span>
+    </div>
+    <h1 id="overlayTitle">PULSE DRIFT</h1>
+    <p id="overlayDesc">Glide your Resonance Core with touch, mouse, or arrow keys. Thread glowing Harmonic Orbs to compose live melodies, dodge Fracture Shards, and fire Phase Bursts at 100% charge.</p>
+    <div class="score-summary" id="scoreSummary">
+      <div><span>RUN SCORE</span><strong id="endScore">0</strong></div>
+      <div><span>MAX COMBO</span><strong id="endCombo">x1</strong></div>
+      <div><span>BEST SCORE</span><strong id="endBest">0</strong></div>
+    </div>
+    <div class="seed-preview" id="overlaySeedLine">Rolling unique VEXORA™ + LUMAVEX™ world...</div>
+    <button type="button" id="startBtn" class="play-cta">Start Drift</button>
+    <div class="subtle-cue">Drag anywhere to steer &middot; Tap Phase Burst or Space when charged &middot; Best with headphones</div>
+  </div>
+</section>
+
+<script src="./priovex-core.js?v=0.07" data-pvx-app="pulse-drift"></script>
+<script>
+(() => {
+  "use strict";
+
+  const SCALES = [
+    { name: "Lydian Horizon",  root: 261.63, notes: [261.63, 293.66, 329.63, 369.99, 392.00, 440.00, 493.88, 523.25] },
+    { name: "Dorian Midnight", root: 220.00, notes: [220.00, 246.94, 261.63, 293.66, 329.63, 369.99, 392.00, 440.00] },
+    { name: "Velvet Minor",    root: 293.66, notes: [293.66, 329.63, 349.23, 392.00, 440.00, 466.16, 523.25, 587.33] },
+    { name: "Aurora Pent",     root: 246.94, notes: [246.94, 293.66, 329.63, 369.99, 440.00, 493.88, 587.33, 659.25] },
+    { name: "Golden Mixo",     root: 233.08, notes: [233.08, 261.63, 293.66, 311.13, 349.23, 392.00, 415.30, 466.16] }
+  ];
+
+  let ac = null, sumBus = null, masterGain = null, analyser = null, mediaDest = null;
+  let padGain = null, padOscs = [], soundOn = true, activeScale = SCALES[0];
+  let beatTimer = null, beatStep = 0;
+
+  function ensureAudio() {
+    if (ac) { if (ac.state === "suspended") ac.resume().catch(() => {}); return true; }
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    ac = new AC();
+    sumBus = ac.createGain(); sumBus.gain.value = 0.50;
+    const hpf = ac.createBiquadFilter(); hpf.type = "highpass"; hpf.frequency.value = 34; hpf.Q.value = 0.7071;
+    const limiter = ac.createDynamicsCompressor();
+    limiter.threshold.value = -2.0; limiter.knee.value = 6.0; limiter.ratio.value = 12; limiter.attack.value = 0.003; limiter.release.value = 0.12;
+    masterGain = ac.createGain(); masterGain.gain.value = soundOn ? 0.84 : 0.0001;
+    analyser = ac.createAnalyser(); analyser.fftSize = 256;
+    sumBus.connect(hpf).connect(limiter).connect(masterGain).connect(analyser).connect(ac.destination);
+    if (ac.createMediaStreamDestination) { mediaDest = ac.createMediaStreamDestination(); masterGain.connect(mediaDest); }
+
+    padGain = ac.createGain(); padGain.gain.value = 0.0001;
+    const padLp = ac.createBiquadFilter(); padLp.type = "lowpass"; padLp.frequency.value = 780; padLp.Q.value = 0.7071;
+    padLp.connect(padGain).connect(sumBus);
+    [0, 2, 4].forEach((deg, i) => {
+      const o = ac.createOscillator(); o.type = i === 0 ? "sine" : "triangle"; o.frequency.value = activeScale.notes[deg] * 0.5;
+      const g = ac.createGain(); g.gain.value = i === 0 ? 0.14 : 0.07;
+      o.connect(g).connect(padLp); o.start(); padOscs.push({ o, deg });
+    });
+    return true;
+  }
+
+  function syncPadScale() {
+    if (!ac || !padOscs.length) return;
+    padOscs.forEach(({ o, deg }) => o.frequency.setTargetAtTime(activeScale.notes[deg] * 0.5, ac.currentTime, 0.18));
+  }
+
+  function playHarmonicOrb(combo, normX) {
+    if (!soundOn || !ensureAudio()) return;
+    const now = ac.currentTime, note = activeScale.notes[(combo + beatStep) % activeScale.notes.length];
+    const osc = ac.createOscillator(), ov = ac.createOscillator();
+    osc.type = "sine"; ov.type = "triangle"; osc.frequency.setValueAtTime(note, now); ov.frequency.setValueAtTime(note * 2, now);
+    const ovG = ac.createGain(); ovG.gain.value = 0.14;
+    const g = ac.createGain(); g.gain.setValueAtTime(0.0008, now); g.gain.linearRampToValueAtTime(0.20, now + 0.01); g.gain.exponentialRampToValueAtTime(0.0006, now + 0.52);
+    let out = g;
+    if (ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = Math.max(-0.85, Math.min(0.85, (normX - 0.5) * 1.7)); g.connect(p); out = p; }
+    osc.connect(g); ov.connect(ovG).connect(g); out.connect(sumBus);
+    osc.start(now); ov.start(now); osc.stop(now + 0.56); ov.stop(now + 0.56);
+  }
+
+  function playPhaseBurstSfx() {
+    if (!soundOn || !ensureAudio()) return;
+    const now = ac.currentTime;
+    [0, 2, 4, 7].forEach((deg, i) => {
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = "triangle"; o.frequency.setValueAtTime(activeScale.notes[deg], now + i * 0.03); o.frequency.exponentialRampToValueAtTime(activeScale.notes[deg] * 1.5, now + 0.55);
+      g.gain.setValueAtTime(0.001, now + i * 0.03); g.gain.linearRampToValueAtTime(0.14, now + i * 0.03 + 0.02); g.gain.exponentialRampToValueAtTime(0.0006, now + 0.72);
+      o.connect(g).connect(sumBus); o.start(now + i * 0.03); o.stop(now + 0.76);
+    });
+  }
+
+  function playSoftHitSfx() {
+    if (!soundOn || !ensureAudio()) return;
+    const now = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+    o.type = "sine"; o.frequency.setValueAtTime(160, now); o.frequency.exponentialRampToValueAtTime(48, now + 0.34);
+    g.gain.setValueAtTime(0.001, now); g.gain.linearRampToValueAtTime(0.28, now + 0.01); g.gain.exponentialRampToValueAtTime(0.0008, now + 0.38);
+    o.connect(g).connect(sumBus); o.start(now); o.stop(now + 0.4);
+  }
+
+  function startAdaptivePulse() {
+    clearInterval(beatTimer); beatStep = 0;
+    beatTimer = setInterval(() => {
+      if (!game.running || !soundOn || !ac) return;
+      beatStep = (beatStep + 1) % 8;
+      if (game.combo >= 2 && beatStep % 2 === 0) {
+        const now = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+        o.type = "sine"; o.frequency.setValueAtTime(activeScale.root * 0.25 * (beatStep === 0 ? 1 : 1.12), now); o.frequency.exponentialRampToValueAtTime(44, now + 0.14);
+        g.gain.setValueAtTime(0.001, now); g.gain.linearRampToValueAtTime(Math.min(0.22, 0.10 + game.combo * 0.012), now + 0.008); g.gain.exponentialRampToValueAtTime(0.0008, now + 0.22);
+        o.connect(g).connect(sumBus); o.start(now); o.stop(now + 0.24);
+        game.beatFlash = 0.75;
+      }
+    }, 260);
+  }
+
+  const STORE_KEY = "pvx_pulse_drift_v1";
+  let savedBest = 0;
+  try { savedBest = Number(JSON.parse(localStorage.getItem(STORE_KEY) || "{}").bestScore) || 0; } catch (e) {}
+
+  const game = {
+    running: false, score: 0, combo: 1, maxCombo: 1, charge: 0, time: 0, beatFlash: 0, burstWave: 0, seed: null,
+    player: { x: 0.5, y: 0.65, tx: 0.5, ty: 0.65, r: 14, trail: [] },
+    orbs: [], shards: [], sparks: [], keys: {}
+  };
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show");
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
+  }
+
+  function rollWorldSeed(silent) {
+    const rng = window.PRIOVEX_RNG;
+    activeScale = rng ? rng.pickItem(SCALES, "pd_scale") : SCALES[Math.floor(Math.random() * SCALES.length)];
+    game.seed = window.PRIOVEX_LUMAVEX ? window.PRIOVEX_LUMAVEX.createSeed() : null;
+    syncPadScale();
+    const hash = game.seed ? game.seed.hash : "LMX-DRFT";
+    const geom = game.seed ? game.seed.geometry : "Orbital Field";
+    const line = `${activeScale.name} · ${geom} [${hash}]`;
+    document.getElementById("seedTag").textContent = hash;
+    document.getElementById("overlaySeedLine").textContent = "Active Seed: " + line;
+    if (!silent) showToast("New World: " + line);
+  }
+
+  function updateHud() {
+    document.getElementById("scoreVal").textContent = String(game.score);
+    document.getElementById("comboVal").textContent = "x" + game.combo;
+    document.getElementById("bestVal").textContent = String(Math.max(savedBest, game.score));
+    const pct = Math.min(100, Math.round(game.charge));
+    document.getElementById("burstFill").style.width = pct + "%";
+    const bb = document.getElementById("burstBtn");
+    bb.classList.toggle("ready", pct >= 100);
+    bb.textContent = pct >= 100 ? "⚡ FIRE PHASE BURST!" : `PHASE BURST (${pct}%)`;
+  }
+
+  function spawnOrb() {
+    game.orbs.push({ x: 0.1 + Math.random() * 0.8, y: 0.12 + Math.random() * 0.76, r: 12, ph: Math.random() * 6.28 });
+  }
+
+  function spawnShard() {
+    const side = Math.floor(Math.random() * 4);
+    let x = 0.5, y = -0.04;
+    if (side === 0) { x = Math.random(); y = -0.04; }
+    else if (side === 1) { x = 1.04; y = Math.random(); }
+    else if (side === 2) { x = Math.random(); y = 1.04; }
+    else { x = -0.04; y = Math.random(); }
+    const spd = 0.16 + Math.min(0.24, game.score * 0.00014) + Math.random() * 0.09;
+    const ang = Math.atan2(game.player.y - y, game.player.x - x) + (Math.random() - 0.5) * 0.72;
+    game.shards.push({ x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, r: 10 + Math.random() * 6, rot: Math.random() * 6.28, vrot: (Math.random() - 0.5) * 4 });
+  }
+
+  function emitSparks(px, py, col, count) {
+    for (let i = 0; i < count; i++) {
+      const a = Math.random() * 6.28, spd = 50 + Math.random() * 170;
+      game.sparks.push({ x: px, y: py, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd, r: 2 + Math.random() * 2.5, life: 1.0, col });
+    }
+    if (game.sparks.length > 140) game.sparks.splice(0, game.sparks.length - 140);
+  }
+
+  function triggerPhaseBurst() {
+    if (!game.running || game.charge < 100) return;
+    game.charge = 0; game.burstWave = 1.0; playPhaseBurstSfx();
+    if (window.PRIOVEX_TACTILE) window.PRIOVEX_TACTILE.pulse("heavy");
+    const pal = game.seed ? game.seed.palette : { p3: "#c084fc" };
+    let cleared = 0;
+    for (let i = game.shards.length - 1; i >= 0; i--) {
+      emitSparks(game.shards[i].x * W, game.shards[i].y * H, pal.p3, 10);
+      game.shards.splice(i, 1); cleared++;
+    }
+    game.score += cleared * 35 * game.combo; updateHud();
+    showToast(`PHASE BURST! +${cleared * 35 * game.combo}`);
+  }
+
+  function startRun() {
+    ensureAudio();
+    if (padGain && ac) padGain.gain.setTargetAtTime(soundOn ? 0.24 : 0.0001, ac.currentTime, 0.35);
+    game.running = true; game.score = 0; game.combo = 1; game.maxCombo = 1; game.charge = 25; game.burstWave = 0;
+    game.orbs = []; game.shards = []; game.sparks = [];
+    game.player.x = game.player.tx = 0.5; game.player.y = game.player.ty = 0.55; game.player.trail = [];
+    for (let i = 0; i < 3; i++) spawnOrb();
+    document.getElementById("overlay").classList.add("hidden");
+    updateHud(); startAdaptivePulse();
+  }
+
+  function endRun() {
+    game.running = false; clearInterval(beatTimer); playSoftHitSfx();
+    if (window.PRIOVEX_TACTILE) window.PRIOVEX_TACTILE.pulse("heavy");
+    if (padGain && ac) padGain.gain.setTargetAtTime(0.06, ac.currentTime, 0.4);
+    if (game.score > savedBest) {
+      savedBest = game.score;
+      try { localStorage.setItem(STORE_KEY, JSON.stringify({ bestScore: savedBest, bestCombo: game.maxCombo })); } catch (e) {}
+    }
+    document.getElementById("overlayTitle").textContent = "DRIFT COMPLETE";
+    document.getElementById("overlayDesc").textContent = "Every new drift rolls a fresh VEXORA™ harmonic scale and LUMAVEX™ algorithmic world.";
+    document.getElementById("endScore").textContent = String(game.score);
+    document.getElementById("endCombo").textContent = "x" + game.maxCombo;
+    document.getElementById("endBest").textContent = String(savedBest);
+    document.getElementById("scoreSummary").classList.add("show");
+    document.getElementById("startBtn").textContent = "New Seed & Play Again";
+    rollWorldSeed(true);
+    document.getElementById("overlay").classList.remove("hidden");
+    updateHud();
+  }
+
+  const cv = document.getElementById("gameCanvas"), ctx = cv.getContext("2d", { alpha: false });
+  let W = 800, H = 600, DPR = 1, rafId = null, lastTs = 0, spawnAcc = 0;
+  const freqBuf = new Uint8Array(128);
+
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 1.5);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = Math.floor(W * DPR); cv.height = Math.floor(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  resize();
+  window.addEventListener("resize", resize, { passive: true });
+
+  function step(now) {
+    if (document.hidden) { rafId = null; return; }
+    rafId = requestAnimationFrame(step);
+    const dt = lastTs ? Math.min(0.05, (now - lastTs) / 1000) : 0.016;
+    lastTs = now; game.time += dt; game.beatFlash *= 0.90;
+    if (game.burstWave > 0) game.burstWave = Math.max(0, game.burstWave - dt * 1.9);
+
+    const kSpd = 0.62 * dt;
+    if (game.keys["ArrowLeft"] || game.keys["a"]) game.player.tx = Math.max(0.04, game.player.tx - kSpd);
+    if (game.keys["ArrowRight"] || game.keys["d"]) game.player.tx = Math.min(0.96, game.player.tx + kSpd);
+    if (game.keys["ArrowUp"] || game.keys["w"]) game.player.ty = Math.max(0.08, game.player.ty - kSpd);
+    if (game.keys["ArrowDown"] || game.keys["s"]) game.player.ty = Math.min(0.92, game.player.ty + kSpd);
+
+    const lk = Math.min(1, dt * 18);
+    game.player.x += (game.player.tx - game.player.x) * lk;
+    game.player.y += (game.player.ty - game.player.y) * lk;
+
+    const pal = game.seed ? game.seed.palette : { bg1: "#0c1428", bg2: "#050811", p1: "#38bdf8", p2: "#f5a642", p3: "#c084fc" };
+    const px = game.player.x * W, py = game.player.y * H;
+
+    if (game.running) {
+      game.player.trail.push({ x: px, y: py });
+      if (game.player.trail.length > 18) game.player.trail.shift();
+      spawnAcc += dt;
+      if (spawnAcc >= Math.max(0.45, 1.32 - Math.min(0.82, game.score * 0.00025))) {
+        spawnAcc = 0; if (game.shards.length < 18) spawnShard();
+      }
+      for (let i = game.orbs.length - 1; i >= 0; i--) {
+        const o = game.orbs[i], ox = o.x * W, oy = o.y * H;
+        if (Math.hypot(px - ox, py - oy) < game.player.r + o.r + 8) {
+          game.orbs.splice(i, 1);
+          game.combo = Math.min(12, game.combo + 1);
+          if (game.combo > game.maxCombo) game.maxCombo = game.combo;
+          game.score += 25 * game.combo; game.charge = Math.min(100, game.charge + 18);
+          playHarmonicOrb(game.combo, o.x); emitSparks(ox, oy, pal.p1, 14); spawnOrb(); updateHud();
+        }
+      }
+      for (let i = game.shards.length - 1; i >= 0; i--) {
+        const sh = game.shards[i]; sh.x += sh.vx * dt; sh.y += sh.vy * dt; sh.rot += sh.vrot * dt;
+        if (sh.x < -0.1 || sh.x > 1.1 || sh.y < -0.1 || sh.y > 1.1) { game.shards.splice(i, 1); continue; }
+        if (Math.hypot(px - sh.x * W, py - sh.y * H) < game.player.r + sh.r - 4) { emitSparks(px, py, "#fb7185", 26); endRun(); break; }
+      }
+    }
+
+    const bg = ctx.createRadialGradient(W * 0.5, H * 0.5, 10, W * 0.5, H * 0.5, Math.max(W, H) * 0.78);
+    bg.addColorStop(0, pal.bg1); bg.addColorStop(1, pal.bg2);
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+    let sub = 0.14 + game.beatFlash * 0.25, mid = 0.14 + Math.min(0.4, game.combo * 0.03);
+    if (analyser && game.running) {
+      analyser.getByteFrequencyData(freqBuf);
+      let s0 = 0, m0 = 0; for (let i = 0; i < 8; i++) s0 += freqBuf[i]; for (let i = 8; i < 40; i++) m0 += freqBuf[i];
+      sub = Math.max(sub, s0 / (8 * 255)); mid = Math.max(mid, m0 / (32 * 255));
+    }
+    if (game.seed && window.PRIOVEX_LUMAVEX) {
+      window.PRIOVEX_LUMAVEX.render(ctx, W, H, game.time, game.seed, { sub, bass: sub, mid, air: 0.12 + game.charge * 0.002, pointer: { x: game.player.x, y: game.player.y, active: game.running } }, { bloom: 0.75, particles: 0.65 });
+    }
+    if (game.burstWave > 0.01) {
+      ctx.strokeStyle = pal.p3; ctx.globalAlpha = game.burstWave * 0.85; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.arc(px, py, (1 - game.burstWave) * Math.max(W, H) * 0.72, 0, Math.PI * 2); ctx.stroke(); ctx.globalAlpha = 1;
+    }
+    for (let i = 0; i < game.orbs.length; i++) {
+      const o = game.orbs[i], ox = o.x * W, oy = o.y * H, pulse = 1 + 0.18 * Math.sin(game.time * 4 + o.ph);
+      ctx.fillStyle = pal.p1; ctx.globalAlpha = 0.22; ctx.beginPath(); ctx.arc(ox, oy, o.r * 2.1 * pulse, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = 0.95; ctx.beginPath(); ctx.arc(ox, oy, o.r * pulse, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(ox, oy, o.r * 0.42, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    for (let i = 0; i < game.shards.length; i++) {
+      const sh = game.shards[i]; ctx.save(); ctx.translate(sh.x * W, sh.y * H); ctx.rotate(sh.rot);
+      ctx.beginPath(); ctx.moveTo(0, -sh.r * 1.25); ctx.lineTo(sh.r * 0.95, 0); ctx.lineTo(0, sh.r * 1.25); ctx.lineTo(-sh.r * 0.95, 0); ctx.closePath();
+      ctx.fillStyle = "rgba(251, 113, 133, 0.26)"; ctx.fill(); ctx.strokeStyle = "#fb7185"; ctx.lineWidth = 2; ctx.stroke(); ctx.restore();
+    }
+    if (game.player.trail.length > 1) {
+      ctx.beginPath(); for (let i = 0; i < game.player.trail.length; i++) { const pt = game.player.trail[i]; if (i === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y); }
+      ctx.strokeStyle = pal.p2; ctx.globalAlpha = 0.42; ctx.lineWidth = 6; ctx.lineCap = "round"; ctx.stroke(); ctx.globalAlpha = 1;
+    }
+    ctx.fillStyle = pal.p2; ctx.globalAlpha = 0.24; ctx.beginPath(); ctx.arc(px, py, game.player.r * 2.1, 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = 1; ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(px, py, game.player.r * 0.72, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = pal.p2; ctx.lineWidth = 2.6; ctx.beginPath(); ctx.arc(px, py, game.player.r, 0, Math.PI * 2); ctx.stroke();
+    for (let i = game.sparks.length - 1; i >= 0; i--) {
+      const s = game.sparks[i]; s.x += s.vx * dt; s.y += s.vy * dt; s.vx *= 0.94; s.vy *= 0.94; s.life -= dt * 1.8;
+      if (s.life <= 0) { game.sparks.splice(i, 1); continue; }
+      ctx.fillStyle = s.col; ctx.globalAlpha = s.life; ctx.beginPath(); ctx.arc(s.x, s.y, s.r * s.life, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    if (window.PRIOVEX_REC_STUDIO && window.PRIOVEX_REC_STUDIO.shouldStamp() && window.PRIOVEX_MEDIA) window.PRIOVEX_MEDIA.drawWatermark(ctx, W, H);
+  }
+
+  let ptrDown = false, lastTapMs = 0;
+  function setTarget(e) { game.player.tx = Math.max(0.03, Math.min(0.97, e.clientX / Math.max(1, W))); game.player.ty = Math.max(0.07, Math.min(0.93, e.clientY / Math.max(1, H))); }
+  cv.addEventListener("pointerdown", (e) => {
+    ptrDown = true; if (cv.setPointerCapture) { try { cv.setPointerCapture(e.pointerId); } catch (_) {} }
+    setTarget(e); const n = performance.now(); if (n - lastTapMs < 280 && game.charge >= 100) triggerPhaseBurst(); lastTapMs = n;
+  });
+  cv.addEventListener("pointermove", (e) => {
+    if ((!ptrDown && e.pointerType === "touch") || !game.running) return;
+    const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e]; setTarget(evs[evs.length - 1] || e);
+  });
+  window.addEventListener("pointerup", () => { ptrDown = false; }, { passive: true });
+  window.addEventListener("pointercancel", () => { ptrDown = false; }, { passive: true });
+  window.addEventListener("keydown", (e) => { game.keys[e.key] = true; if (e.key === " " && game.running) { e.preventDefault(); triggerPhaseBurst(); } });
+  window.addEventListener("keyup", (e) => { game.keys[e.key] = false; });
+
+  document.getElementById("startBtn").addEventListener("click", startRun);
+  document.getElementById("burstBtn").addEventListener("click", triggerPhaseBurst);
+  document.getElementById("rerollBtn").addEventListener("click", () => rollWorldSeed(false));
+  document.getElementById("muteBtn").addEventListener("click", (e) => {
+    soundOn = !soundOn; e.currentTarget.textContent = soundOn ? "Sound: ON" : "Sound: OFF";
+    if (masterGain && ac) masterGain.gain.setTargetAtTime(soundOn ? 0.84 : 0.0001, ac.currentTime, 0.03);
+  });
+  document.getElementById("recBtn").addEventListener("click", () => {
+    if (!window.PRIOVEX_REC_STUDIO) return;
+    window.PRIOVEX_REC_STUDIO.register({ slug: "pulse-drift", getCanvas: () => cv, ensureAudio, getAudioCtx: () => ac, getMasterNode: () => masterGain, getAudioStream: () => mediaDest ? mediaDest.stream : null, getAnalyser: () => analyser, toast: showToast });
+    window.PRIOVEX_REC_STUDIO.open();
+  });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && !rafId) { lastTs = 0; rafId = requestAnimationFrame(step); } });
+
+  rollWorldSeed(true); updateHud(); rafId = requestAnimationFrame(step);
+})();
+</script>
+</body>
+</html>
