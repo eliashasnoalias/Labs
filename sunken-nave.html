@@ -6,7 +6,9 @@
 <meta name="theme-color" content="#030710">
 <title>THE SUNKEN NAVE — 3D Submerged Cathedral &amp; Octobass-Cello Studio | PRIOVEX LABS</title>
 <link rel="canonical" href="https://labs.priovex.app/sunken-nave.html" />
-<link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="preload" href="./priovex-core.js?v=0.13" as="script" />
+  <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
+  <link rel="icon" type="image/png" href="./favicon.png" />
 <style>
  :root {
   --abyss-0: #02050b;
@@ -37,7 +39,7 @@
  html, body {
   width: 100%;
   height: 100%;
-  overflow: hidden;
+  overflow: hidden; overscroll-behavior: none;
   background: var(--abyss-0);
   color: var(--text);
   font-family: var(--font-sans);
@@ -305,7 +307,7 @@
  }
 
  .stem-name { font-size: 0.66rem; font-weight: 600; text-align: center; color: var(--text); line-height: 1.2; height: 24px; display: flex; align-items: center; justify-content: center; }
- .stem-meter-wrap { width: 100%; height: 6px; background: rgba(0, 0, 0, 0.55); border-radius: 3px; overflow: hidden; }
+ .stem-meter-wrap { width: 100%; height: 6px; background: rgba(0, 0, 0, 0.55); border-radius: 3px; overflow: hidden; overscroll-behavior: none; }
  .stem-meter-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--cyan), var(--violet) 75%, var(--emerald)); transition: width 0.06s linear; }
  .stem-btns { display: flex; gap: 3px; width: 100%; }
  .ms-btn { flex: 1; border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(0, 0, 0, 0.35); color: var(--muted); font-size: 0.62rem; font-weight: 700; padding: 4px 0; border-radius: 5px; cursor: pointer; }
@@ -319,7 +321,7 @@
  .panel-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; color: var(--cyan); text-transform: uppercase; }
 
- .xy-pad-wrap { position: relative; width: 100%; height: 168px; border-radius: 10px; overflow: hidden; border: 1px solid rgba(34, 211, 238, 0.36); background: radial-gradient(circle at center, rgba(14, 70, 120, 0.28), rgba(2, 5, 11, 0.96)); touch-action: none; cursor: crosshair; }
+ .xy-pad-wrap { position: relative; width: 100%; height: 168px; border-radius: 10px; overflow: hidden; overscroll-behavior: none; border: 1px solid rgba(34, 211, 238, 0.36); background: radial-gradient(circle at center, rgba(14, 70, 120, 0.28), rgba(2, 5, 11, 0.96)); touch-action: none; cursor: crosshair; }
  #xyCanvas { width: 100%; height: 100%; display: block; }
  .xy-telemetry { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.66rem; color: var(--muted); margin-top: 6px; }
  .xy-telemetry strong { color: #c7d2fe; }
@@ -663,7 +665,7 @@
  </section>
 </div>
 
-<script src="./priovex-core.js?v=0.12" data-pvx-app="sunken-nave"></script>
+<script src="./priovex-core.js?v=0.13" data-pvx-app="sunken-nave"></script>
 <script>
 (function () {
   "use strict";

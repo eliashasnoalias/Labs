@@ -6,14 +6,16 @@
 <meta name="theme-color" content="#03050a">
 <title>NIGHT CURRENT — 3D Binaural Doppler Velocity Studio | PRIOVEX LABS</title>
 <link rel="canonical" href="https://labs.priovex.app/night-current.html" />
-<link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="preload" href="./priovex-core.js?v=0.13" as="script" />
+  <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
+  <link rel="icon" type="image/png" href="./favicon.png" />
 <style>
  html, body {
   margin: 0;
   padding: 0;
   width: 100%;
   height: 100%;
-  overflow: hidden;
+  overflow: hidden; overscroll-behavior: none;
   background: #03050a;
  }
 
@@ -42,7 +44,7 @@
   z-index: 999;
   width: 100%;
   height: 100%;
-  overflow: hidden;
+  overflow: hidden; overscroll-behavior: none;
   background: var(--night-0);
   color: var(--nc-text);
   font-family: var(--font-sans);
@@ -469,7 +471,7 @@
   height: 6px;
   background: rgba(0, 0, 0, 0.55);
   border-radius: 3px;
-  overflow: hidden;
+  overflow: hidden; overscroll-behavior: none;
  }
 
  #nightCurrentOverlay .stem-meter-fill {
@@ -557,7 +559,7 @@
   width: 100%;
   height: 168px;
   border-radius: 10px;
-  overflow: hidden;
+  overflow: hidden; overscroll-behavior: none;
   border: 1px solid rgba(34, 230, 255, 0.36);
   background: radial-gradient(circle at center, rgba(14, 70, 120, 0.28), rgba(3, 5, 10, 0.95));
   touch-action: none;
@@ -1100,7 +1102,7 @@
  </div>
 </div>
 
-<script src="./priovex-core.js?v=0.12" data-pvx-app="night-current"></script>
+<script src="./priovex-core.js?v=0.13" data-pvx-app="night-current"></script>
 <script>
 
 (function () {

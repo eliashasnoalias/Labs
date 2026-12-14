@@ -6,7 +6,9 @@
  <meta name="theme-color" content="#070812" />
  <title>SIAM VOLTAGE — Thai Midnight Sound System &amp; Isaan Phin | PRIOVEX | LABS</title>
  <link rel="canonical" href="https://labs.priovex.app/siam-voltage.html" />
- <link rel="icon" type="image/png" href="./favicon.png" />
+   <link rel="preload" href="./priovex-core.js?v=0.13" as="script" />
+  <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
+  <link rel="icon" type="image/png" href="./favicon.png" />
  <style>
   :root {
    --bg:#070812; --panel:rgba(9,12,20,0.92); --border:rgba(255,184,0,0.28);
@@ -15,7 +17,7 @@
    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   }
   * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; user-select:none; }
-  html, body { width:100%; height:100%; height:100dvh; overflow:hidden; background:var(--bg); color:var(--ink); font-family:var(--font); font-size:12px; }
+  html, body { width:100%; height:100%; height:100dvh; overflow:hidden; overscroll-behavior:none; background:var(--bg); color:var(--ink); font-family:var(--font); font-size:12px; }
   #stageCanvas { position:fixed; inset:0; width:100%; height:100%; display:block; z-index:1; touch-action:none; cursor:grab; }
   button, a { touch-action:manipulation; }
   input[type="range"] { touch-action:none; width:100%; accent-color:var(--gold); cursor:pointer; }
@@ -151,7 +153,7 @@
   </section>
  </div>
 
- <script src="./priovex-core.js?v=0.12" data-pvx-app="siam-voltage"></script>
+ <script src="./priovex-core.js?v=0.13" data-pvx-app="siam-voltage"></script>
  <script>
     (() => {
       "use strict";
@@ -314,7 +316,7 @@
       }
 
       // 3D Canvas Stage (7-11 Parking Lot, Beach Road, 3D Swaying Palms, Rot Hae, Kranok, Truck)
-      const cv = document.getElementById("stageCanvas"), ctx = cv.getContext("2d", { alpha: false });
+      const cv = document.getElementById("stageCanvas"), ctx = cv.getContext("2d", { alpha: false, desynchronized: true });
       let W = 900, H = 640, rafId = null, lastTs = 0;
       function resize() { const dpr = Math.min(window.devicePixelRatio || 1, 1.5); W = window.innerWidth; H = window.innerHeight; cv.width = Math.floor(W * dpr); cv.height = Math.floor(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
       resize(); window.addEventListener("resize", resize, { passive: true });

@@ -8,7 +8,9 @@
  <title>VELVET VOLTAGE — 3D Binaural Cello &amp; Organic Electronic Sanctuary | PRIOVEX LABS</title>
  <meta name="description" content="Binaural Cello and organic electronic audio-visual sanctuary with 8 gallery art installations, Tropical Dusk mode, Trip mode, Master LPF, Sample Vault, and Dual A+V / 24-bit WAV studio recording." />
  <link rel="canonical" href="https://labs.priovex.app/velvet-voltage.html" />
- <link rel="icon" type="image/png" href="./favicon.png" />
+   <link rel="preload" href="./priovex-core.js?v=0.13" as="script" />
+  <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
+  <link rel="icon" type="image/png" href="./favicon.png" />
  <style>
   /* =========================================================================
     1. LUXURY STUDIO DESIGN TOKENS (OBSIDIAN GLASS & HAIRLINE TELEMETRY)
@@ -47,7 +49,7 @@
    padding: 0;
    width: 100%;
    height: 100%;
-   overflow: hidden;
+   overflow: hidden; overscroll-behavior: none;
    background: var(--bg);
    color: var(--ink);
    font-family: var(--font-sans);
@@ -620,7 +622,7 @@
    flex-direction: column;
    transform: translateX(calc(100% + 24px));
    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-   overflow: hidden;
+   overflow: hidden; overscroll-behavior: none;
   }
 
   .drawer.open { transform: translateX(0); }
@@ -838,7 +840,7 @@
     linear-gradient(0deg, rgba(255,255,255,0.035) 1px, transparent 1px);
    background-size: 100% 100%, 24px 24px, 24px 24px;
    touch-action: none;
-   overflow: hidden;
+   overflow: hidden; overscroll-behavior: none;
    cursor: crosshair;
   }
 
@@ -938,7 +940,7 @@
    height: 8px;
    border-radius: 999px;
    background: rgba(255, 255, 255, 0.08);
-   overflow: hidden;
+   overflow: hidden; overscroll-behavior: none;
   }
 
   #rec-meter-fill {
@@ -1439,7 +1441,7 @@
   </div>
  </aside>
 
- <script src="./priovex-core.js?v=0.12" data-pvx-app="velvet-voltage"></script>
+ <script src="./priovex-core.js?v=0.13" data-pvx-app="velvet-voltage"></script>
  <script>
     (function () {
       'use strict';
@@ -2942,7 +2944,7 @@
           row.className = 'sample-row' + (rec.id === state.sample.activeId ? ' active' : '');
           const mb = ((rec.size || (rec.arrayBuffer ? rec.arrayBuffer.byteLength : 0)) / 1048576).toFixed(2);
           const safeName = window.PRIOVEX_ESC ? window.PRIOVEX_ESC(rec.name) : String(rec.name).replace(/[<>]/g, "");
-          row.innerHTML = `<div style="min-width:0;flex:1;"><div style="font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${safeName}</div><div class="mono" style="font-size:10px;color:var(--muted);">${mb} MB</div></div><button type="button" class="ctrl-btn danger" style="min-height:26px;padding:2px 8px;font-size:10px;">Del</button>`;
+          row.innerHTML = `<div style="min-width:0;flex:1;"><div style="font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden; overscroll-behavior:none;text-overflow:ellipsis;">${safeName}</div><div class="mono" style="font-size:10px;color:var(--muted);">${mb} MB</div></div><button type="button" class="ctrl-btn danger" style="min-height:26px;padding:2px 8px;font-size:10px;">Del</button>`;
           row.addEventListener('click', e => { if (e.target.tagName !== 'BUTTON') selectSampleById(rec.id); });
           row.querySelector('button').addEventListener('click', async () => {
             if (state.sample.activeId === rec.id) { stopSamplePlay(); state.sample.activeId = null; state.sample.buffer = null; }

@@ -6,7 +6,9 @@
  <meta name="theme-color" content="#06070c" />
  <title>GUOFENG PORTAL (国风声景) — Chinese Acoustic Sanctuary | PRIOVEX | LABS</title>
  <link rel="canonical" href="https://labs.priovex.app/guofeng-portal.html" />
- <link rel="icon" type="image/png" href="./favicon.png" />
+   <link rel="preload" href="./priovex-core.js?v=0.13" as="script" />
+  <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
+  <link rel="icon" type="image/png" href="./favicon.png" />
  <style>
   :root {
    --bg:#06070c; --panel:rgba(10,12,18,0.92); --border:rgba(229,185,111,0.30);
@@ -16,7 +18,7 @@
    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   }
   * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; user-select:none; }
-  html, body { width:100%; height:100%; height:100dvh; overflow:hidden; background:var(--bg); color:var(--ink); font-family:var(--font); font-size:12.5px; }
+  html, body { width:100%; height:100%; height:100dvh; overflow:hidden; overscroll-behavior:none; background:var(--bg); color:var(--ink); font-family:var(--font); font-size:12.5px; }
   #gfCanvas { position:fixed; inset:0; width:100%; height:100%; display:block; z-index:1; touch-action:none; cursor:grab; }
   button, a { touch-action:manipulation; }
   input[type="range"] { touch-action:none; width:100%; accent-color:var(--gold); cursor:pointer; }
@@ -62,7 +64,7 @@
   /* Studio Drawer */
   .drawer {
    position:fixed; top:54px; right:10px; bottom:116px; width:328px; max-width:calc(100vw - 20px); z-index:26;
-   background:var(--panel); border:1px solid var(--border); border-radius:14px; display:flex; flex-direction:column; overflow:hidden;
+   background:var(--panel); border:1px solid var(--border); border-radius:14px; display:flex; flex-direction:column; overflow:hidden; overscroll-behavior:none;
    transition:transform 0.22s ease, opacity 0.22s ease;
   }
   body.drawer-closed .drawer { transform:translateX(calc(100% + 20px)); opacity:0; pointer-events:none; }
@@ -176,7 +178,7 @@
   <div id="gzTray" class="gz-tray"><div id="gzGrid" class="gz-grid"></div></div>
  </section>
 
- <script src="./priovex-core.js?v=0.12" data-pvx-app="guofeng-portal"></script>
+ <script src="./priovex-core.js?v=0.13" data-pvx-app="guofeng-portal"></script>
  <script>
     (() => {
       "use strict";
@@ -324,7 +326,7 @@
       }
 
       // Zero-Dependency 3D Ink-Wash Sanctuary Renderer (6 Worlds, 60fps!)
-      const cv = document.getElementById("gfCanvas"), ctx = cv.getContext("2d", { alpha: false });
+      const cv = document.getElementById("gfCanvas"), ctx = cv.getContext("2d", { alpha: false, desynchronized: true });
       let W = 900, H = 640, rafId = null, lastTs = 0;
       function resize() { const dpr = Math.min(window.devicePixelRatio || 1, 1.5); W = window.innerWidth; H = window.innerHeight; cv.width = Math.floor(W * dpr); cv.height = Math.floor(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
       resize(); window.addEventListener("resize", resize, { passive: true });
