@@ -1,5 +1,5 @@
 {
-  "hubVersion": "4.0.0",
+  "hubVersion": "5.0.0",
   "brand": {
     "name": "PRIOVEX | LABS",
     "url": "https://labs.priovex.app",
@@ -12,35 +12,36 @@
       "subtitle": "Submerged Gothic Cathedral \u00b7 Octobass-Cello & Hydro-Organ Studio",
       "category": "3D Binaural Studio",
       "file": "sunken-nave.html",
+      "standalone": true,
       "featured": true,
-      "badge": "Flagship \u00b7 3D Cathedral \u00b7 10-Stem",
+      "badge": "Flagship Standalone \u00b7 3D Cathedral",
       "bpm": "118\u2013132 BPM",
       "accent": "#22d3ee",
       "accentSecondary": "#818cf8",
-      "description": "Zero-dependency 3D submerged gothic cathedral visualizer powered by an Octobass-Cello hybrid & Hydro-Organ physical modeling engine, 4 dark techno kits, 120 Hz LR4 mono sub + M/S widening, lossless WAV/Video recorder, and IndexedDB Sample Vault.",
+      "description": "Zero-dependency 3D submerged gothic cathedral visualizer powered by an Octobass-Cello hybrid & Hydro-Organ physical modeling engine, 4 dark techno kits, 120 Hz LR4 mono sub + M/S widening, HD 60fps Video / 24-bit & 32-bit Float WAV export, HD PNG snapshots, and IndexedDB Sample Vault.",
       "tags": [
         "Octobass-Cello",
         "Hydro-Organ",
         "HRTF 3D",
-        "Dark Techno",
-        "WAV + Video Rec"
+        "60fps HD Rec",
+        "24/32-bit WAV"
       ],
       "tutorial": [
         {
           "title": "Welcome to The Sunken Nave",
-          "body": "Put on headphones for true 3D HRTF binaural depth. Tap PLAY in the top transport bar to awaken the submerged cathedral engine and its 10 mixable stems."
+          "body": "Put on headphones for full 3D vertical HRTF binaural immersion. Tap PLAY in the top transport bar to awaken the submerged cathedral engine and its 10 mixable stems."
         },
         {
-          "title": "Explore the 3D Flooded Cathedral",
-          "body": "Drag anywhere across the cathedral canvas to steer your camera through the gothic arches. Tap Zen to hide the HUD for pure visual immersion (press Esc or Show HUD to return)."
+          "title": "Steer the 3D Flooded Cathedral",
+          "body": "Drag anywhere across the cathedral canvas to glide through the gothic arches. Tap Zen to hide the HUD for pure visual immersion (press Esc or Show HUD to return)."
         },
         {
           "title": "Shape Sound Across 4 Console Tabs",
-          "body": "Use 10-Stem Mixer to solo/mute or orbit stems in 3D space (including Octobass Sub, Cello Hybrid, and Hydro-Organ). Open FX & Touch XY to modulate submersion depth and beat-synced gating, or trigger the 6 one-shot pads."
+          "body": "Use 10-Stem Mixer to solo/mute or orbit stems in 3D space (Octobass Sub, Cello Hybrid, Hydro-Organ). Open FX & Touch XY to sweep hydro-pressure filtering and beat-synced gating, or trigger the 6 one-shot pads."
         },
         {
-          "title": "Rooms, Mastering, Recording & Vault",
-          "body": "Switch between 4 procedural stereo convolver rooms and dial in 120 Hz mono sub + M/S stereo width. Hit REC to export Lossless WAV or synchronized 3D Video+Audio, and save takes directly into the persistent Sample Vault."
+          "title": "HD Recording, Export & Sample Vault",
+          "body": "Select HD Video + Audio (60fps / 16Mbps), Lossless 24-bit WAV, or Studio 32-bit Float WAV and hit REC. Tap PNG anytime for a full-resolution watermarked visual frame export, or save WAV takes straight into your persistent Sample Vault."
         }
       ]
     },
@@ -50,18 +51,19 @@
       "subtitle": "3D Binaural Doppler Velocity Studio",
       "category": "3D Binaural Studio",
       "file": "night-current.html",
+      "standalone": true,
       "featured": true,
-      "badge": "3D Doppler \u00b7 HRTF \u00b7 10-Stem",
+      "badge": "Standalone \u00b7 3D Doppler HRTF",
       "bpm": "134\u2013174 BPM",
       "accent": "#22e6ff",
       "accentSecondary": "#ff922b",
-      "description": "Full-screen 3D nocturnal highway visual engine with 10-stem mixer, Cello legato lead, 4 DnB / UKG / Breakbeat groove kits, Touch XY Doppler velocity & beat-slicer, 120 Hz LR4 M/S mastering, WAV/Video capture, and Sample Vault.",
+      "description": "Full-screen 3D nocturnal highway engine with 10-stem mixer, Cello legato lead, 4 DnB / UKG / Breakbeat groove kits, Touch XY Doppler velocity & beat-slicer, 120 Hz LR4 M/S mastering, 60fps HD Video & 24/32-bit WAV capture, HD PNG frame export, and Sample Vault.",
       "tags": [
         "Liquid DnB",
         "Doppler HRTF",
         "Cello Legato",
-        "Touch XY",
-        "WAV + Video Rec"
+        "60fps HD Rec",
+        "24/32-bit WAV"
       ],
       "tutorial": [
         {
@@ -74,40 +76,50 @@
         },
         {
           "title": "Touch XY & One-Shot Pads",
-          "body": "Open FX & Touch XY to sweep Doppler fly-by speed (X) and beat-synced slicing (Y). Toggle Hold/Latch to lock a slicer pattern, or hit the 6 kinetic one-shot pads for sirens, Amen rolls, and cello glissandos."
+          "body": "Open FX & Touch XY to sweep Doppler fly-by velocity (X) and beat-synced slicing (Y). Toggle Hold/Latch to lock a pattern, or hit the 6 kinetic pads for sirens, Amen rolls, and cello glissandos."
         },
         {
-          "title": "Mastering & Recording Suite",
-          "body": "Fine-tune stereo width (>120 Hz), mono sub pressure (<120 Hz), and 4 convolver rooms. Record Lossless Stereo WAV or Canvas Video + Audio and store takes in your local IndexedDB Sample Vault."
+          "title": "Highest-Definition Recording & Export",
+          "body": "Record 60fps 16Mbps HD Video + Audio, Lossless 24-bit PCM WAV, or 32-bit Float WAV directly from the top bar. Tap PNG for a full-resolution visual frame export, and save takes directly to IndexedDB."
         }
       ]
     },
     {
-      "id": "binaural-lab",
+      "id": "harmonic-field",
       "title": "HARMONIC FIELD STUDIO",
-      "subtitle": "Tactile Stereo Binaural Frequency & Wave Lab",
-      "category": "Binaural Tool",
-      "file": "index.html#interactive-lab",
+      "subtitle": "Tactile Stereo Binaural Frequency & Harmonic Wave Standalone",
+      "category": "Binaural Studio",
+      "file": "harmonic-field.html",
+      "standalone": true,
       "featured": true,
-      "badge": "Interactive \u00b7 Delta to Gamma",
+      "badge": "Standalone \u00b7 Delta to Gamma",
       "bpm": "Free-Flow",
       "accent": "#38bdf8",
       "accentSecondary": "#0ea5e9",
-      "description": "Touch-reactive stereo binaural carrier studio right on the PRIOVEX | LABS home deck. Sculpt Delta (2 Hz), Theta (6 Hz), Alpha (10 Hz), and Gamma (40 Hz) entrainment fields with bowed harmonics and instant touch ripples.",
+      "description": "Full-screen standalone binaural frequency & tactile harmonic visualizer. Sculpt Delta (2 Hz) through Gamma (40 Hz) stereo entrainment fields with bowed string harmonics, touch ripples, and built-in 60fps HD Video, 24/32-bit WAV, and HD PNG frame export.",
       "tags": [
         "Binaural Beats",
         "Touch Ripples",
-        "Zero-Dependency",
-        "Instant Play"
+        "60fps HD Rec",
+        "24/32-bit WAV",
+        "HD PNG"
       ],
       "tutorial": [
         {
-          "title": "Enable Sound & Touch Anywhere",
-          "body": "Tap Launch Interactive Lab or Sound On in the header. Every tap or drag across the stage emits spatial harmonic ripples tuned to your carrier frequency."
+          "title": "Welcome to Harmonic Field Studio",
+          "body": "Put on stereo headphones and tap PLAY (or touch anywhere on the wave field) to activate the live binaural carrier and spatial harmonic ripples."
         },
         {
-          "title": "Dial In Your Wave State",
-          "body": "Choose Delta (2 Hz), Theta (6 Hz), Alpha (10 Hz), or Gamma (40 Hz) stereo phase differentials and adjust the carrier slider from 136 Hz to 432 Hz."
+          "title": "Touch & Drag to Sculpt Harmonics",
+          "body": "Tap or drag horizontally across the full-screen canvas to play harmonic intervals, and vertically to shape tonal warmth and filter brightness."
+        },
+        {
+          "title": "Dial In Your Brainwave State",
+          "body": "Switch between Delta (2 Hz), Theta (6 Hz), Alpha (10 Hz), Beta (16 Hz), and Gamma (40 Hz) stereo phase offsets, adjust the carrier from 136 Hz to 432 Hz, and pick from 4 analog-clean timbres."
+        },
+        {
+          "title": "HD Recording & Visual Export",
+          "body": "Record 60fps HD Video + Audio, Lossless 24-bit WAV, or 32-bit Float WAV directly from the top bar, or tap PNG to save a lossless high-resolution branded visual snapshot."
         }
       ]
     }
