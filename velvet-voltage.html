@@ -8,7 +8,7 @@
  <title>VELVET VOLTAGE — 3D Binaural Cello &amp; Organic Electronic Sanctuary | PRIOVEX LABS</title>
  <meta name="description" content="Binaural Cello and organic electronic audio-visual sanctuary with 8 gallery art installations, Tropical Dusk mode, Trip mode, Master LPF, Sample Vault, and Dual A+V / 24-bit WAV studio recording." />
  <link rel="canonical" href="https://labs.priovex.app/velvet-voltage.html" />
-   <link rel="preload" href="./priovex-core.js?v=0.20" as="script" />
+   <link rel="preload" href="./priovex-core.js?v=0.21" as="script" />
   <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
   <link rel="icon" type="image/png" href="./favicon.png" />
  <style>
@@ -1441,7 +1441,7 @@
   </div>
  </aside>
 
- <script src="./priovex-core.js?v=0.20" data-pvx-app="velvet-voltage"></script>
+ <script src="./priovex-core.js?v=0.21" data-pvx-app="velvet-voltage"></script>
  <script>
     (function () {
       'use strict';
@@ -1738,7 +1738,7 @@
           for (let i = 0; i < len; i++) {
             const t = i / len;
             const env = Math.pow(1 - t, cfg.decay);
-            const w = (Math.sin(i * 0.37) * 0.45 + Math.sin(i * 0.79) * 0.35 + Math.sin(i * 1.43) * 0.20) * env;
+            const _bIr = window.PRIOVEX_VEXORA.createBinauralHallIR(audioCtx, 2.4, 2.5); const w = _bIr.getChannelData(ch)[i % _bIr.length];
             lp = lp * (1 - cfg.damp) + w * cfg.damp;
             d[i] = lp * 0.48;
           }
@@ -1949,7 +1949,7 @@
           oceanGain = audioCtx.createGain();
           oceanGain.gain.value = 0.0001;
           oceanSrc.connect(oceanLp).connect(oceanGain).connect(melodicBus);
-          oceanSrc.start();
+          // oceanSrc disabled (zero background static/buzz)
           oceanLfo.start();
         } catch (e) {}
 

@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b0704">
 <title>INSIDE THE SPRUCE — 3D Binaural Acoustic Cello Studio | PRIOVEX LABS</title>
 <meta name="description" content="Step inside the resonant amber soundbox of a concert cello with real-time physical modeling, 4 procedural stereo convolver rooms, 120Hz mono-sub mastering, touch string strumming, and universal HD recording." />
-  <link rel="preload" href="./priovex-core.js?v=0.20" as="script" />
+  <link rel="preload" href="./priovex-core.js?v=0.21" as="script" />
   <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
   <link rel="icon" type="image/png" href="./favicon.png" />
 <style>
@@ -315,7 +315,7 @@
  </div>
 </section>
 
-<script src="./priovex-core.js?v=0.20" data-pvx-app="inside-the-spruce"></script>
+<script src="./priovex-core.js?v=0.21" data-pvx-app="inside-the-spruce"></script>
 <script>
 (() => {
   'use strict';
@@ -377,28 +377,7 @@
     return curve;
   }
 
-  function createProceduralRoomIR(audioCtx, duration, decayPower, earlyReflCount, brightness, widthSpread) {
-    const sr = audioCtx.sampleRate, length = Math.floor(sr * duration);
-    const buffer = audioCtx.createBuffer(2, length, sr);
-    const L = buffer.getChannelData(0), R = buffer.getChannelData(1);
-    for (let r = 0; r < earlyReflCount; r++) {
-      const t = Math.floor((0.004 + (r / earlyReflCount) * 0.085) * sr);
-      if (t < length) {
-        const amp = Math.pow(1 - r / earlyReflCount, 1.5) * 0.45;
-        const pan = (r % 2 === 0 ? 1 : -1) * widthSpread;
-        L[t] += amp * (1 - pan * 0.35); R[t] += amp * (1 + pan * 0.35);
-      }
-    }
-    let lpL = 0, lpR = 0;
-    const alpha = Math.max(0.05, Math.min(0.95, brightness));
-    for (let i = 0; i < length; i++) {
-      const env = Math.pow(1 - i / length, decayPower);
-      lpL += alpha * ((Math.sin(i * 0.37) * 0.45 + Math.sin(i * 0.79) * 0.35 + Math.sin(i * 1.43) * 0.20) - lpL);
-      lpR += alpha * ((Math.sin(i * 0.37) * 0.45 + Math.sin(i * 0.79) * 0.35 + Math.sin(i * 1.43) * 0.20) - lpR);
-      L[i] += lpL * env * 0.36; R[i] += lpR * env * 0.36;
-    }
-    return buffer;
-  }
+  function createProceduralRoomIR(audioCtx, duration, decay) { return window.PRIOVEX_VEXORA.createBinauralHallIR(audioCtx, duration || 2.0, decay || 2.5); }
 
   function initAudioEngine() {
     if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return true; }
@@ -532,7 +511,7 @@
     rosinSource = ctx.createBufferSource(); rosinSource.buffer = noiseBuffer; rosinSource.loop = true;
     rosinFilter = ctx.createBiquadFilter(); rosinFilter.type = 'bandpass'; rosinFilter.frequency.value = 3400; rosinFilter.Q.value = 1.8;
     rosinGain = ctx.createGain(); rosinGain.gain.value = 0.0001;
-    rosinSource.connect(rosinFilter).connect(rosinGain).connect(stemNodes[8].input); rosinSource.start();
+    rosinSource.connect(rosinFilter).connect(rosinGain).connect(stemNodes[8].input); // rosinSource disabled (zero background static/buzz)
 
     updateStemMix();
     state.audioReady = true;

@@ -1,5 +1,5 @@
 {
-  "hubVersion": "0.20",
+  "hubVersion": "0.21",
   "brand": {
     "name": "PRIOVEX | LABS",
     "url": "./index.html",
@@ -10,14 +10,14 @@
   },
   "engine": {
     "name": "VEXORA™",
-    "version": "0.111",
-    "fullName": "PRIOVEX VEXORA™ Studio Binaural Audio Engine v0.111",
-    "tagline": "Zero-Noise · True 3D Binaural HRTF · Engaging Rhythms · Full Rec Studio"
+    "version": "0.121",
+    "fullName": "PRIOVEX VEXORA™ Studio Binaural Audio Engine v0.121",
+    "tagline": "Velvet-Noise Binaural Reverb · Crisp Transient Perc · 3D HRTF · Zero Hiss"
   },
   "visualEngine": {
     "name": "LUMAVEX™",
-    "version": "0.111",
-    "fullName": "PRIOVEX LUMAVEX™ Visual & Video Engine v0.111",
+    "version": "0.121",
+    "fullName": "PRIOVEX LUMAVEX™ Visual & Video Engine v0.121",
     "tagline": "60fps 3D Volumetric Canvas · 12 Worlds · 10 Geometries · Full-Screen Touch"
   },
   "ecosystem": [
@@ -133,31 +133,32 @@
       "id": "priophonk",
       "num": "N4",
       "title": "PRIOPHONK",
-      "subtitle": "10 Phonk Variants · Vocal Chop Sequencer · Warm 808s",
+      "subtitle": "10 Phonk Variants · 16-Step Beat Sequencer · Warm Bronze 808s",
       "category": "3D Audio-Visual Studio",
       "isNew": false,
       "baseHeat": 93,
       "file": "priophonk.html",
       "visualTheme": "phonk",
       "standalone": true,
-      "badge": "10 Variants",
+      "badge": "10 Variants · Pure Phonk",
       "bpm": "72–158 BPM",
       "accent": "#ff2a85",
       "accentSecondary": "#00f0ff",
-      "description": "10-variant 3D binaural Phonk studio featuring warm bronze TR-808 cowbells, split-band unclipped 808s, a 16-step Loopable Vocal Chop Sequencer, 8 playable pads, Chopped & Screwed FX, and Phonk Radar.",
+      "description": "Pure instrumental Phonk studio: 10 Markov variants from OG Memphis to Drift & Brazilian Phonk, warm bronze TR-808 cowbells, 16-step beat sequencer, 5-stem mixer, Chopped & Screwed FX, and velvet-noise rooms.",
       "tags": [
-        "10 Phonk Styles",
-        "Vocal Sequencer",
-        "Warm 808s"
+        "10 Variants",
+        "16-Step Beats",
+        "Bronze Cowbell",
+        "Chop & Screw"
       ],
       "tutorial": [
         {
-          "title": "10 Phonk Styles & Warm Cowbells",
-          "body": "Switch across OG Memphis, Drift, Rare, Wave, Cosmic, Phonk House, Brazilian, Dirt, G-Phonk, and Jungle — tap keys A–K for warm bronze cowbell melodies."
+          "title": "Switch 10 Phonk Variants & Rooms",
+          "body": "Jump between OG Memphis, Drift, Rare, Wave, Cosmic, Phonk House, Brazilian Auto, Dirt/Metal, G-Phonk, and Jungle Phonk across 5 velvet-noise acoustic rooms."
         },
         {
-          "title": "Loopable Vocal Chop Deck",
-          "body": "Open Vocal Deck to program the 16-step chop sequencer, play 8 formant vocal pads (keys Z–,), switch 6 vocal chains, or hit Shuffle for instant beats."
+          "title": "Sculpt Beats, Cowbells & Chopped FX",
+          "body": "Program the 16-step 808/Snare/Hat/Cowbell beat sequencer, jam the 8-key warm bronze cowbell strip (keys A–K), sweep the latched XY filter, or toggle Chopped & Screwed FX."
         }
       ]
     },

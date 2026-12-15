@@ -900,7 +900,7 @@ transform: translate(-50%, 0);
 .top-bar, header { top: 44px !important; } #entryOverlay { top: 42px !important; } #studioDrawer { top: 44px !important; }
 @media (max-width: 680px) { .top-bar, header { top: 40px !important; } #entryOverlay { top: 38px !important; } }
 </style>
-<link rel="preload" href="./priovex-core.js?v=0.20" as="script" />
+<link rel="preload" href="./priovex-core.js?v=0.21" as="script" />
 <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
 <link rel="icon" type="image/png" href="./favicon.png" />
 </head>
@@ -1207,7 +1207,7 @@ cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-spac
 </div>
 <!-- 7. Non-Intrusive Toast Notification (Zero alert/confirm) -->
 <div id="toast"></div>
-<script src="./priovex-core.js?v=0.20" data-pvx-app="pg-pendulum-wave"></script>
+<script src="./priovex-core.js?v=0.21" data-pvx-app="pg-pendulum-wave"></script>
 <script>
 /**
 * =========================================================================
@@ -1523,7 +1523,7 @@ const d = buf.getChannelData(c);
 let lp = 0;
 for (let i = 0; i < len; i++) {
 const env = Math.pow(1 - i / len, decay);
-const white = (Math.sin(i * 0.37) * 0.45 + Math.sin(i * 0.79) * 0.35 + Math.sin(i * 1.43) * 0.20);
+const white = (((((i * 1103515245 + 12345) >>> 16) & 32767) / 16384 - 1) * 0.72);
 lp = lp * 0.72 + white * 0.28;
 d[i] = lp * env * 0.65;
 }

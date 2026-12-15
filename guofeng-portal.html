@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#06070c" />
   <title>GUOFENG PORTAL (国风声景) — Chinese Acoustic Sanctuary | PRIOVEX | LABS</title>
   <link rel="canonical" href="https://labs.priovex.app/guofeng-portal.html" />
-  <link rel="preload" href="./priovex-core.js?v=0.20" as="script" />
+  <link rel="preload" href="./priovex-core.js?v=0.21" as="script" />
   <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
   <link rel="icon" type="image/png" href="./favicon.png" />
   <style>
@@ -247,7 +247,7 @@
     </nav>
   </section>
 
-  <script src="./priovex-core.js?v=0.20" data-pvx-app="guofeng-portal"></script>
+  <script src="./priovex-core.js?v=0.21" data-pvx-app="guofeng-portal"></script>
   <script>
     (() => {
       "use strict";
@@ -308,17 +308,8 @@
 
       function buildIR(idx) {
         if (!ac || !revNode) return;
-        const specs = [[2.8,2.3],[3.4,2.0],[2.2,2.6],[1.4,3.0],[3.8,1.8]][idx] || [2.8,2.3];
-        const sr = ac.sampleRate, len = Math.floor(sr * specs[0]), ir = ac.createBuffer(2, len, sr);
-        for (let c = 0; c < 2; c++) {
-          const d = ir.getChannelData(c); let lp = 0;
-          for (let i = 0; i < len; i++) {
-            const e = Math.pow(1 - i / len, specs[1]);
-            const sig = Math.sin(i * 0.19 + c) * 0.45 + Math.sin(i * 0.47 + c * 2) * 0.35 + Math.sin(i * 0.89) * 0.20;
-            lp += 0.06 * (sig * e - lp); d[i] = lp * 0.58;
-          }
-        }
-        revNode.buffer = ir;
+        const specs = [[2.6,2.3],[3.2,2.0],[2.2,2.5],[1.4,2.9],[3.8,1.8]][idx] || [2.6,2.3];
+        revNode.buffer = VEX.createBinauralHallIR(ac, specs[0], specs[1]);
       }
 
       function initAudio() {

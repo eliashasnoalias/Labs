@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#030710">
 <title>THE SUNKEN NAVE — 3D Submerged Cathedral &amp; Octobass-Cello Studio | PRIOVEX LABS</title>
 <link rel="canonical" href="https://labs.priovex.app/sunken-nave.html" />
-  <link rel="preload" href="./priovex-core.js?v=0.20" as="script" />
+  <link rel="preload" href="./priovex-core.js?v=0.21" as="script" />
   <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
   <link rel="icon" type="image/png" href="./favicon.png" />
 <style>
@@ -287,7 +287,7 @@
   white-space: nowrap;
  }
  .tab-btn.active { background: var(--cyan-soft); border-color: var(--border); color: var(--cyan); }
- .console-body { padding: 12px 14px; overflow-y: auto; overflow-x: hidden; }
+ .console-body { padding: 0; overflow: hidden; }
  .tab-pane { display: none; }
  .tab-pane.active { display: block; }
 
@@ -467,67 +467,20 @@
 <div id="toast" role="status" aria-live="polite"></div>
 
 <div class="studio-shell">
- <header class="top-bar">
-  <div class="brand">
-   <a href="./index.html" target="_top" class="priovex-official-link" title="PRIOVEX | LABS — labs.priovex.app"><img data-pvx-logo="wide" src="./priovex-logo-wide.webp" alt="PRIOVEX | LABS" class="pvx-official-logo-wide" /></a>
-   <div class="brand-divider"></div>
-   <div>
-    <div class="brand-title">THE SUNKEN NAVE</div>
-    <span class="brand-sub">Octobass-Cello &amp; Hydro-Organ Cathedral &middot; <a href="./index.html" target="_top">labs.priovex.app</a></span>
-   </div>
+ <header class="top-bar" style="flex-direction:row;align-items:center;justify-content:space-between;padding:6px 10px;">
+  <div class="brand" style="gap:8px;min-width:0;">
+   <a href="./index.html" target="_top" class="priovex-official-link" title="PRIOVEX | LABS — labs.priovex.app"><img data-pvx-logo="wide" src="./priovex-logo-wide.webp" alt="PRIOVEX | LABS" class="pvx-official-logo-wide" style="height:21px;width:auto;" /></a>
+   <div class="brand-title" style="font-size:0.74rem;white-space:nowrap;">SUNKEN NAVE</div>
   </div>
-
-  <div class="transport-group">
+  <div class="transport-group" style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:flex-end;">
    <button id="playBtn" type="button" class="btn btn-play">&#9654; PLAY</button>
-
-   <button id="recBtn" type="button" class="btn btn-rec" title="Record Master Output (@priovex_labs)">
-    <span class="rec-dot"></span>
-    <span id="recLabel">REC</span>
-    <span id="recTimer" class="rec-timer"></span>
-   </button>
-
-   <select id="recFormatSelect" class="studio-select" aria-label="Recording Format">
-    <option value="video">REC: Video + Audio (60fps HD)</option>
-    <option value="videoOnly">REC: Video Only (60fps Silent)</option>
-    <option value="wav24">REC: Audio Only (24-bit WAV)</option>
-    <option value="wav32">REC: Audio Only (32-bit Float WAV)</option>
-   </select>
-   <button id="recStudioDrawerBtn" type="button" class="btn" title="Open Universal Rec Studio Drawer (Audio / Video / Both + Preview)">Rec Studio</button>
-   <button id="exportPngBtn" type="button" class="btn" title="Export Ultra-HD Branded Visual Snapshot (PNG)">PNG</button>
-
-   <button id="saveTakeVaultBtn" type="button" class="btn" style="display:none;">+ Save to Vault</button>
-
-   <div class="pill-readout">
-    <span>BPM</span>
-    <strong id="bpmDisplay">124</strong>
-   </div>
-
-   <select id="kitSelect" class="studio-select" aria-label="Dark Techno Groove Kit">
-    <option value="0">1. Abyssal Dub Techno (124)</option>
-    <option value="1">2. Cathedral Industrial (132)</option>
-    <option value="2">3. Submerged Minimal (126)</option>
-    <option value="3">4. Sunken Choir Doom (118)</option>
-   </select>
-
-   <select id="topRoomSelect" class="studio-select" aria-label="Convolver Room">
-    <option value="0">Room: Flooded Crypt (2.4s)</option>
-    <option value="1" selected>Room: Sunken Nave Vault (4.8s)</option>
-    <option value="2">Room: Abyssal Trench (6.5s)</option>
-    <option value="3">Room: Tidal Catacomb (3.6s)</option>
-   </select>
-
-   <div class="pill-readout">
-    <span>WIDTH</span>
-    <strong id="topWidthVal">130%</strong>
-   </div>
-
-   <span class="badge-binaural">3D HRTF &middot; Headphones</span><button id="lxMutateStudioBtn" type="button" class="btn" style="padding:4px 8px;font-size:0.68rem;" title="Roll Fresh Audio + Visual Seed">&#127922; Shuffle</button>
-   <button id="zenBtn" type="button" class="btn">Zen</button>
+   <button id="lxMutateStudioBtn" type="button" class="btn" style="border-color:rgba(56,189,248,0.55);color:#bae6fd;" title="Roll Fresh Audio + Visual Seed">&#127922; Shuffle</button>
+   <button id="recStudioDrawerBtn" type="button" class="btn" style="border-color:rgba(251,113,133,0.55);color:#fecdd3;" title="Open Universal Rec Studio">&#9679; Rec</button>
    <div id="priovexCoreSlot"></div>
   </div>
  </header>
 
- <section id="consoleDock" class="console-dock">
+ <section id="consoleDock" class="console-dock collapsed">
   <div class="console-tabs">
    <div class="tab-list">
     <button type="button" class="tab-btn active" data-tab="mixer">10-Stem Mixer</button>
@@ -535,7 +488,7 @@
     <button type="button" class="tab-btn" data-tab="master">Rooms &amp; Mastering</button>
     <button type="button" class="tab-btn" data-tab="vault">Sample Vault</button>
    </div>
-   <button id="collapseBtn" type="button" class="btn" style="padding:4px 10px; font-size:0.7rem;">&#9660; Dock</button>
+   <button id="collapseBtn" type="button" class="btn" style="padding:4px 10px; font-size:0.7rem;">&#9650; Open Dock</button>
   </div>
 
   <div class="console-body">
@@ -577,6 +530,32 @@
 
    <!-- TAB 3: ROOMS & MASTERING -->
    <div id="tab-master" class="tab-pane">
+<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(56,189,248,0.18);">
+    <select id="kitSelect" class="studio-select" aria-label="Dark Techno Groove Kit">
+     <option value="0">1. Abyssal Dub Techno (124)</option>
+     <option value="1">2. Cathedral Industrial (132)</option>
+     <option value="2">3. Submerged Minimal (126)</option>
+     <option value="3">4. Sunken Choir Doom (118)</option>
+    </select>
+    <select id="topRoomSelect" class="studio-select" aria-label="Convolver Room">
+     <option value="0">Room: Flooded Crypt (2.2s)</option>
+     <option value="1" selected>Room: Sunken Nave Vault (3.6s)</option>
+     <option value="2">Room: Abyssal Trench (4.5s)</option>
+     <option value="3">Room: Tidal Catacomb (3.0s)</option>
+    </select>
+    <div class="pill-readout"><span>BPM</span><strong id="bpmDisplay">124</strong></div>
+    <div class="pill-readout"><span>WIDTH</span><strong id="topWidthVal">130%</strong></div>
+    <button id="recBtn" type="button" class="btn btn-rec"><span class="rec-dot"></span><span id="recLabel">Quick REC</span><span id="recTimer" class="rec-timer"></span></button>
+    <select id="recFormatSelect" class="studio-select" aria-label="Recording Format">
+     <option value="video">REC: Video + Audio (60fps HD)</option>
+     <option value="videoOnly">REC: Video Only (60fps Silent)</option>
+     <option value="wav24">REC: Audio Only (24-bit WAV)</option>
+     <option value="wav32">REC: Audio Only (32-bit Float WAV)</option>
+    </select>
+    <button id="exportPngBtn" type="button" class="btn">HD PNG</button>
+    <button id="saveTakeVaultBtn" type="button" class="btn" style="display:none;">+ Save to Vault</button>
+    <button id="zenBtn" type="button" class="btn">Zen Mode</button>
+   </div>
     <div class="master-layout">
      <div class="panel-card">
       <div class="card-head"><span>4 Procedural Cathedral Convolver Rooms</span></div>
@@ -665,7 +644,7 @@
  </section>
 </div>
 
-<script src="./priovex-core.js?v=0.20" data-pvx-app="sunken-nave"></script>
+<script src="./priovex-core.js?v=0.21" data-pvx-app="sunken-nave"></script>
 <script>
 (function () {
   "use strict";
@@ -842,34 +821,13 @@
 
   function buildCathedralImpulse(audioCtx, roomIdx) {
     const configs = [
-      { dur: 2.4, decay: 2.6, pre: 0.016, damp: 0.52 }, // Flooded Crypt
-      { dur: 4.8, decay: 1.9, pre: 0.028, damp: 0.68 }, // Sunken Nave Vault
-      { dur: 6.5, decay: 1.5, pre: 0.042, damp: 0.36 }, // Abyssal Trench (dark low-pass)
-      { dur: 3.6, decay: 2.1, pre: 0.020, damp: 0.62 }  // Tidal Catacomb (sidechain ducked)
+      { dur: 2.2, decay: 2.6 }, // Flooded Crypt
+      { dur: 3.6, decay: 2.1 }, // Sunken Nave Vault
+      { dur: 4.5, decay: 1.8 }, // Abyssal Trench
+      { dur: 3.0, decay: 2.3 }  // Tidal Catacomb
     ];
     const cfg = configs[roomIdx] || configs[1];
-    const sr = audioCtx.sampleRate;
-    const length = Math.floor(sr * cfg.dur);
-    const impulse = audioCtx.createBuffer(2, length, sr);
-
-    for (let ch = 0; ch < 2; ch++) {
-      const data = impulse.getChannelData(ch);
-      const preSamples = Math.floor(sr * cfg.pre);
-      let lp = 0;
-      for (let i = 0; i < length; i++) {
-        if (i < preSamples) { data[i] = 0; continue; }
-        const t = (i - preSamples) / (length - preSamples);
-        const env = Math.pow(1 - t, cfg.decay);
-        const white = (Math.sin(i * 0.37) * 0.45 + Math.sin(i * 0.79) * 0.35 + Math.sin(i * 1.43) * 0.20) * env;
-        lp = lp * (1 - cfg.damp) + white * cfg.damp;
-        // Subtle vertical stone reflections
-        const tap = Math.floor(sr * (0.064 + ch * 0.011));
-        let val = lp;
-        if (i - tap >= preSamples) val += data[i - tap] * 0.28;
-        data[i] = Math.max(-1, Math.min(1, val * 0.62));
-      }
-    }
-    return impulse;
+    return window.PRIOVEX_VEXORA.createBinauralHallIR(audioCtx, cfg.dur, cfg.decay);
   }
 
   function applyWidth(widthVal) {
@@ -1055,31 +1013,19 @@
   }
 
   function startAbyssalTide() {
-    if (!ctx || !noiseBuffer || !stemNodes[8]) return;
+    if (!ctx || !stemNodes[8]) return;
     try {
-      if (tideSource) { tideSource.stop(); tideSource.disconnect(); }
-      const src = ctx.createBufferSource();
-      src.buffer = noiseBuffer;
-      src.loop = true;
-
-      const lp = ctx.createBiquadFilter();
-      lp.type = "bandpass";
-      lp.frequency.value = 240;
-      lp.Q.value = 1.2;
-
-      const lfo = ctx.createOscillator();
-      const lfoG = ctx.createGain();
-      lfo.frequency.value = 0.14;
-      lfoG.gain.value = 110;
-      lfo.connect(lfoG).connect(lp.frequency);
-      lfo.start();
-
-      const g = ctx.createGain();
-      g.gain.value = 0.14;
-
-      src.connect(lp).connect(g).connect(stemNodes[8].input);
-      src.start();
-      tideSource = src;
+      if (tideSource) { try { tideSource.stop(); tideSource.disconnect(); } catch (_) {} }
+      const o1 = ctx.createOscillator(), o2 = ctx.createOscillator();
+      o1.type = "sine"; o2.type = "sine";
+      o1.frequency.value = 55.0; o2.frequency.value = 82.5;
+      const g = ctx.createGain(); g.gain.value = 0.045;
+      const lfo = ctx.createOscillator(), lfoG = ctx.createGain();
+      lfo.frequency.value = 0.11; lfoG.gain.value = 0.025;
+      lfo.connect(lfoG).connect(g.gain);
+      o1.connect(g); o2.connect(g); g.connect(stemNodes[8].input);
+      o1.start(); o2.start(); lfo.start();
+      tideSource = { stop: () => { try { o1.stop(); o2.stop(); lfo.stop(); } catch (_) {} }, disconnect: () => { try { g.disconnect(); } catch (_) {} } };
     } catch (e) {}
   }
 

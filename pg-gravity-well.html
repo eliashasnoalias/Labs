@@ -603,7 +603,7 @@ white-space: nowrap;
 .corner-pill, .audio-reactive-btn { padding: 5px 8px !important; font-size: 10px !important; }
 }
 </style>
-<link rel="preload" href="./priovex-core.js?v=0.20" as="script" />
+<link rel="preload" href="./priovex-core.js?v=0.21" as="script" />
 <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
 <link rel="icon" type="image/png" href="./favicon.png" />
 </head>
@@ -702,7 +702,7 @@ cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-spac
 <div id="telemetryPill"></div>
 <aside id="controlsDrawer" role="region" aria-label="PRIOVEX Audio Lab Controls">
 <div class="drawer-head">
-<span>PRIOVEX | LABS · v0.20</span>
+<span>PRIOVEX | LABS · v0.21</span>
 <button type="button" class="chip-btn" id="closeDrawerBtn" style="padding:5px 10px;">HIDE ✕</button>
 </div>
 <div class="sec" style="border-top:none;padding-top:0;" id="progSpecificSec"></div>
@@ -783,7 +783,7 @@ cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-spac
 <div class="blind-txt">OLED BLIND MODE · PURE 3D BINAURAL AUDIO<br>Tap anywhere to restore visuals</div>
 </div>
 <div id="toast"></div>
-<script src="./priovex-core.js?v=0.20" data-pvx-app="pg-gravity-well"></script>
+<script src="./priovex-core.js?v=0.21" data-pvx-app="pg-gravity-well"></script>
 <script>
 (() => {
 'use strict';
@@ -1115,7 +1115,7 @@ const sLen = Math.floor(sr * 0.18); this.snareBuf = this.ctx.createBuffer(1, sLe
 const sd = this.snareBuf.getChannelData(0); let sph = 0, lp = 0;
 for (let i = 0; i < sLen; i++) {
 const t = i / sr; sph += (2 * Math.PI * (190 * Math.exp(-t * 14) + 95)) / sr;
-const w = (Math.sin(i * 0.37) * 0.45 + Math.sin(i * 0.79) * 0.35 + Math.sin(i * 1.43) * 0.20); lp = lp * 0.56 + w * 0.44;
+const w = (((((i * 1103515245 + 12345) >>> 16) & 32767) / 16384 - 1) * 0.72); lp = lp * 0.56 + w * 0.44;
 sd[i] = Math.tanh((Math.sin(sph) * Math.exp(-t * 24) * 0.62 + (w - lp) * Math.exp(-t * 26) * 0.72) * 1.2) * 0.84;
 }
 const cLen = Math.floor(sr * 0.22); this.clapBuf = this.ctx.createBuffer(1, cLen, sr);
@@ -1123,11 +1123,11 @@ const cd = this.clapBuf.getChannelData(0); const offs = [0, 0.010, 0.021, 0.032]
 for (let i = 0; i < cLen; i++) {
 const t = i / sr; let env = 0;
 for (let k = 0; k < offs.length; k++) { const dt = t - offs[k]; if (dt >= 0) env += Math.exp(-dt * (k === 3 ? 22 : 92)) * (k === 3 ? 0.85 : 0.45); }
-const w = (Math.sin(i * 0.37) * 0.45 + Math.sin(i * 0.79) * 0.35 + Math.sin(i * 1.43) * 0.20); b1 = b1 * 0.62 + w * 0.38; b2 = b2 * 0.82 + b1 * 0.18; cd[i] = (b1 - b2) * env * 1.4;
+const w = (((((i * 1103515245 + 12345) >>> 16) & 32767) / 16384 - 1) * 0.72); b1 = b1 * 0.62 + w * 0.38; b2 = b2 * 0.82 + b1 * 0.18; cd[i] = (b1 - b2) * env * 1.4;
 }
 const mkHat = (dur, rate) => {
 const len = Math.floor(sr * dur), buf = this.ctx.createBuffer(1, len, sr), hd = buf.getChannelData(0); let p1 = 0, p2 = 0;
-for (let i = 0; i < len; i++) { const w = (Math.sin(i * 0.37) * 0.45 + Math.sin(i * 0.79) * 0.35 + Math.sin(i * 1.43) * 0.20); hd[i] = (w - p1 * 0.86 + p2 * 0.2) * Math.exp(-(i / sr) * rate) * 0.42; p2 = p1; p1 = w; }
+for (let i = 0; i < len; i++) { const w = (((((i * 1103515245 + 12345) >>> 16) & 32767) / 16384 - 1) * 0.72); hd[i] = (w - p1 * 0.86 + p2 * 0.2) * Math.exp(-(i / sr) * rate) * 0.42; p2 = p1; p1 = w; }
 return buf;
 };
 this.hatCBuf = mkHat(0.055, 76); this.hatOBuf = mkHat(0.24, 13.5);
