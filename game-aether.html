@@ -7,7 +7,7 @@
 <title>AETHER — 3D Hyperspace Flight | PRIOVEX | LABS</title>
 <meta name="description" content="Pilot a 3D Delta Craft through multi-level v0.021 cosmic warp tunnels, ignite Turbo Starry Dust, ride v0.021 rhythms, and climb the PRIOVEX Sitewide High Score Leaderboard." />
 <link rel="canonical" href="https://labs.priovex.app/game-aether.html" />
-  <link rel="preload" href="./priovex-core.js?v=0.22" as="script" />
+  <link rel="preload" href="./priovex-core.js?v=0.23" as="script" />
   <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
   <link rel="icon" type="image/png" href="./favicon.png" />
 <style>
@@ -207,7 +207,7 @@
  </div>
 </div>
 
-<script src="./priovex-core.js?v=0.22" data-pvx-app="aether"></script>
+<script src="./priovex-core.js?v=0.23" data-pvx-app="aether"></script>
 <script>
 (() => {
   "use strict";
@@ -446,7 +446,7 @@
     if (st.keys["ArrowUp"] || st.keys["w"]) st.ty = Math.max(-0.74, st.ty - kSpd);
     if (st.keys["ArrowDown"] || st.keys["s"]) st.ty = Math.min(0.74, st.ty + kSpd);
 
-    const springK = 74, damp = 11.2;
+    const springK = 210, damp = 25.0;
     const ax = (st.tx - st.px) * springK - st.vx * damp;
     const ay = (st.ty - st.py) * springK - st.vy * damp;
     st.vx += ax * dt; st.vy += ay * dt;
@@ -701,26 +701,22 @@
     }
   }
 
-  // Controls (Coalesced Touch/Pointer + Turbo Hold + Keyboard)
-  let ptrDown = false, lastTap = 0;
-  function setSteer(e) {
-    st.tx = Math.max(-0.82, Math.min(0.82, ((e.clientX / Math.max(1, W)) - 0.5) * 1.85));
-    st.ty = Math.max(-0.74, Math.min(0.74, ((e.clientY / Math.max(1, H)) - 0.5) * 1.72));
+  // Ultra-Sensitive 120-240Hz Raw Touch + Coalesced Steering & Double-Tap Phase Drop
+  let lastTap = 0;
+  function setSteer(pt) {
+    // 1.32x thumb-sensitivity curve so full tunnel banking needs effortless small thumb motion!
+    st.tx = Math.max(-0.85, Math.min(0.85, ((pt.clientX / Math.max(1, W)) - 0.5) * 2.38));
+    st.ty = Math.max(-0.76, Math.min(0.76, ((pt.clientY / Math.max(1, H)) - 0.5) * 2.24));
   }
-  cv.addEventListener("pointerdown", (e) => {
-    ptrDown = true; if (cv.setPointerCapture) { try { cv.setPointerCapture(e.pointerId); } catch (_) {} }
-    setSteer(e);
-    const tNow = performance.now();
-    if (tNow - lastTap < 270 && st.dropCharge >= 100) firePhaseDrop();
-    lastTap = tNow;
+  window.PRIOVEX_TOUCH.bind(cv, {
+    onDown: (pt) => {
+      setSteer(pt);
+      const tNow = performance.now();
+      if (tNow - lastTap < 290 && st.dropCharge >= 100) firePhaseDrop();
+      lastTap = tNow;
+    },
+    onMove: (pt) => setSteer(pt)
   });
-  cv.addEventListener("pointermove", (e) => {
-    if (!ptrDown && e.pointerType === "touch") return;
-    const pt = window.PRIOVEX_TOUCH ? window.PRIOVEX_TOUCH.getPoint(e) : e;
-    setSteer(pt);
-  });
-  window.addEventListener("pointerup", () => { ptrDown = false; }, { passive: true });
-  window.addEventListener("pointercancel", () => { ptrDown = false; }, { passive: true });
 
   window.addEventListener("keydown", (e) => {
     st.keys[e.key] = true;

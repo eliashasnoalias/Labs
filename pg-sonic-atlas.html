@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#050811" />
   <title>SONIC ATLAS — Pure Harmonic Focus Soundscape | PRIOVEX | LABS</title>
-  <link rel="preload" href="./priovex-core.js?v=0.22" as="script" />
+  <link rel="preload" href="./priovex-core.js?v=0.23" as="script" />
   <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
   <link rel="icon" type="image/png" href="./favicon.png" />
   <style>
@@ -101,7 +101,7 @@
     </div>
   </section>
 
-  <script src="./priovex-core.js?v=0.22" data-pvx-app="pg-sonic-atlas"></script>
+  <script src="./priovex-core.js?v=0.23" data-pvx-app="pg-sonic-atlas"></script>
   <script>
     (function () {
       "use strict";
@@ -231,11 +231,22 @@
         if (ac && oscL && oscR) { oscL.frequency.setTargetAtTime(st.carrier - st.hz * 0.5, ac.currentTime, 0.12); oscR.frequency.setTargetAtTime(st.carrier + st.hz * 0.5, ac.currentTime, 0.12); }
       }));
 
-      cv.addEventListener("pointerdown", (e) => {
-        const nx = Math.max(0, Math.min(1, e.clientX / Math.max(1, W))), ny = Math.max(0, Math.min(1, e.clientY / Math.max(1, H)));
-        ripples.push({ x: e.clientX, y: e.clientY, r: 8, a: 0.85 });
+      let saLastNoteMs = 0, saLastBand = -1;
+      function triggerAtlasTouch(pt, isDown) {
+        const nx = Math.max(0, Math.min(1, pt.clientX / Math.max(1, W))), ny = Math.max(0, Math.min(1, pt.clientY / Math.max(1, H)));
+        const band = Math.min(DROP_MULTS.length - 1, Math.floor((1 - ny) * DROP_MULTS.length));
+        const nowMs = performance.now();
+        if (!isDown && band === saLastBand && nowMs - saLastNoteMs < 95) return;
+        saLastBand = band; saLastNoteMs = nowMs;
+        ripples.push({ x: pt.clientX, y: pt.clientY, r: 8, a: isDown ? 0.90 : 0.65 });
         if (!st.running) toggleSaAudio();
-        playCrystalDrop(nx, DROP_MULTS[Math.min(DROP_MULTS.length - 1, Math.floor((1 - ny) * DROP_MULTS.length))]);
+        playCrystalDrop(nx, DROP_MULTS[band]);
+        window.PRIOVEX_HAPTICS.trigger(isDown ? "pluck" : "light");
+      }
+      window.PRIOVEX_TOUCH.bind(cv, {
+        onDown: (pt) => triggerAtlasTouch(pt, true),
+        onMove: (pt) => triggerAtlasTouch(pt, false),
+        onUp: () => { saLastBand = -1; }
       });
 
       function draw() {

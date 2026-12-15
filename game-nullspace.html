@@ -7,7 +7,7 @@
 <title>NULLSPACE — 3D Vector Void &amp; Gravity-Slingshot Game | PRIOVEX | LABS</title>
 <meta name="description" content="Bend gravity wells inside an algorithmic vector void to slingshot incoming Void Pulses into golden Harmonic Anchors with neutral-entry adaptive audio." />
 <link rel="canonical" href="https://labs.priovex.app/game-nullspace.html" />
-  <link rel="preload" href="./priovex-core.js?v=0.22" as="script" />
+  <link rel="preload" href="./priovex-core.js?v=0.23" as="script" />
   <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
   <link rel="icon" type="image/png" href="./favicon.png" />
 <style>
@@ -157,7 +157,7 @@
  </div>
 </div>
 
-<script src="./priovex-core.js?v=0.22" data-pvx-app="nullspace"></script>
+<script src="./priovex-core.js?v=0.23" data-pvx-app="nullspace"></script>
 <script>
 (() => {
   "use strict";
@@ -362,7 +362,7 @@
     const dt = window.PRIOVEX_PHYSICS ? window.PRIOVEX_PHYSICS.clampDt(lastTs ? (now - lastTs) / 1000 : 0.016) : 0.016;
     lastTs = now; st.time += dt;
     if (st.collapseWave > 0) st.collapseWave = Math.max(0, st.collapseWave - dt * 1.8);
-    st.well.power += ((st.well.active ? 1 : 0) - st.well.power) * Math.min(1, dt * 18);
+    st.well.power += ((st.well.active ? 1 : 0) - st.well.power) * Math.min(1, dt * 30);
 
     if (ac && humGain && humOsc) {
       humGain.gain.setTargetAtTime(audioOn && st.well.active && st.running ? 0.14 : 0.0001, ac.currentTime, 0.05);
@@ -482,13 +482,22 @@
     if (window.PRIOVEX_REC_STUDIO && window.PRIOVEX_REC_STUDIO.shouldStamp() && window.PRIOVEX_MEDIA) window.PRIOVEX_MEDIA.drawWatermark(ctx, W, H);
   }
 
-  // Pointer & Keyboard Controls
-  function moveWell(e) { st.well.x = Math.max(0.04, Math.min(0.96, e.clientX / Math.max(1, W))); st.well.y = Math.max(0.08, Math.min(0.92, e.clientY / Math.max(1, H))); }
-  cv.addEventListener("pointerdown", (e) => { if (!st.running) return; st.well.active = true; if (cv.setPointerCapture) { try { cv.setPointerCapture(e.pointerId); } catch (_) {} } moveWell(e); });
-  cv.addEventListener("pointermove", (e) => { if (!st.well.active) return; moveWell(window.PRIOVEX_TOUCH ? window.PRIOVEX_TOUCH.getPoint(e) : e); });
-  const endWell = () => { st.well.active = false; };
-  window.addEventListener("pointerup", endWell, { passive: true });
-  window.addEventListener("pointercancel", endWell, { passive: true });
+  // Ultra-Sensitive 120-240Hz Raw Touch Gravity Well + Double-Tap Collapse
+  let lastTapNs = 0;
+  function moveWell(pt) {
+    st.well.x = Math.max(0.03, Math.min(0.97, pt.clientX / Math.max(1, W)));
+    st.well.y = Math.max(0.06, Math.min(0.94, pt.clientY / Math.max(1, H)));
+  }
+  window.PRIOVEX_TOUCH.bind(cv, {
+    onDown: (pt) => {
+      st.well.active = true; moveWell(pt);
+      const tNow = performance.now();
+      if (tNow - lastTapNs < 290 && st.running && st.charge >= 100) fireCollapse();
+      lastTapNs = tNow;
+    },
+    onMove: (pt) => { if (st.well.active || pt.pointerType !== "touch") moveWell(pt); },
+    onUp: () => { st.well.active = false; }
+  });
   window.addEventListener("keydown", (e) => { if (e.key === " " && st.running) { e.preventDefault(); fireCollapse(); } });
 
   document.getElementById("startBtn").addEventListener("click", () => { st.paused = false; startRun(); });

@@ -7,7 +7,7 @@
 <title>PULSE DRIFT — Tactile Harmonic Reflex Game | PRIOVEX | LABS</title>
 <meta name="description" content="Guide a luminous Resonance Core through a living algorithmic field, chain harmonic orbs powered by adaptive audio, dodge Fracture Shards, and detonate Phase Bursts." />
 <link rel="canonical" href="https://labs.priovex.app/pulse-drift.html" />
-  <link rel="preload" href="./priovex-core.js?v=0.22" as="script" />
+  <link rel="preload" href="./priovex-core.js?v=0.23" as="script" />
   <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
   <link rel="icon" type="image/png" href="./favicon.png" />
 <style>
@@ -181,7 +181,7 @@
  </div>
 </div>
 
-<script src="./priovex-core.js?v=0.22" data-pvx-app="pulse-drift"></script>
+<script src="./priovex-core.js?v=0.23" data-pvx-app="pulse-drift"></script>
 <script>
 (() => {
   "use strict";
@@ -412,8 +412,8 @@
     if (game.keys["ArrowUp"] || game.keys["w"]) game.player.ty = Math.max(0.08, game.player.ty - kSpd);
     if (game.keys["ArrowDown"] || game.keys["s"]) game.player.ty = Math.min(0.92, game.player.ty + kSpd);
 
-    const sx = window.PRIOVEX_PHYSICS.stepSpring(game.player.x, game.player.tx, game.player.vx || 0, 195, 22, dt);
-    const sy = window.PRIOVEX_PHYSICS.stepSpring(game.player.y, game.player.ty, game.player.vy || 0, 195, 22, dt);
+    const sx = window.PRIOVEX_PHYSICS.stepSpring(game.player.x, game.player.tx, game.player.vx || 0, 320, 30, dt);
+    const sy = window.PRIOVEX_PHYSICS.stepSpring(game.player.y, game.player.ty, game.player.vy || 0, 320, 30, dt);
     game.player.x = sx.val; game.player.vx = sx.vel; game.player.y = sy.val; game.player.vy = sy.vel;
 
     const pal = game.seed ? game.seed.palette : { bg1: "#0c1428", bg2: "#050811", p1: "#38bdf8", p2: "#f5a642", p3: "#c084fc" };
@@ -491,18 +491,23 @@
     if (window.PRIOVEX_REC_STUDIO && window.PRIOVEX_REC_STUDIO.shouldStamp() && window.PRIOVEX_MEDIA) window.PRIOVEX_MEDIA.drawWatermark(ctx, W, H);
   }
 
-  let ptrDown = false, lastTapMs = 0;
-  function setTarget(e) { game.player.tx = Math.max(0.03, Math.min(0.97, e.clientX / Math.max(1, W))); game.player.ty = Math.max(0.07, Math.min(0.93, e.clientY / Math.max(1, H))); }
-  cv.addEventListener("pointerdown", (e) => {
-    ptrDown = true; if (cv.setPointerCapture) { try { cv.setPointerCapture(e.pointerId); } catch (_) {} }
-    setTarget(e); const n = performance.now(); if (n - lastTapMs < 280 && game.charge >= 100) triggerPhaseBurst(); lastTapMs = n;
+  let lastTapMs = 0;
+  function setTarget(pt) {
+    // 1.24x thumb sensitivity curve from screen center so edges are effortless with one thumb!
+    const nx = 0.5 + ((pt.clientX / Math.max(1, W)) - 0.5) * 1.24;
+    const ny = 0.5 + ((pt.clientY / Math.max(1, H)) - 0.5) * 1.24;
+    game.player.tx = Math.max(0.03, Math.min(0.97, nx));
+    game.player.ty = Math.max(0.06, Math.min(0.94, ny));
+  }
+  window.PRIOVEX_TOUCH.bind(cv, {
+    onDown: (pt) => {
+      setTarget(pt);
+      const n = performance.now();
+      if (n - lastTapMs < 290 && game.charge >= 100) triggerPhaseBurst();
+      lastTapMs = n;
+    },
+    onMove: (pt) => setTarget(pt)
   });
-  cv.addEventListener("pointermove", (e) => {
-    if ((!ptrDown && e.pointerType === "touch") || !game.running) return;
-    setTarget(window.PRIOVEX_TOUCH ? window.PRIOVEX_TOUCH.getPoint(e) : e);
-  });
-  window.addEventListener("pointerup", () => { ptrDown = false; }, { passive: true });
-  window.addEventListener("pointercancel", () => { ptrDown = false; }, { passive: true });
   window.addEventListener("keydown", (e) => { game.keys[e.key] = true; if (e.key === " " && game.running) { e.preventDefault(); triggerPhaseBurst(); } });
   window.addEventListener("keyup", (e) => { game.keys[e.key] = false; });
 

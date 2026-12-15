@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#030710">
 <title>THE SUNKEN NAVE — 3D Submerged Cathedral &amp; Octobass-Cello Studio | PRIOVEX LABS</title>
 <link rel="canonical" href="https://labs.priovex.app/sunken-nave.html" />
-  <link rel="preload" href="./priovex-core.js?v=0.22" as="script" />
+  <link rel="preload" href="./priovex-core.js?v=0.23" as="script" />
   <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
   <link rel="icon" type="image/png" href="./favicon.png" />
 <style>
@@ -644,7 +644,7 @@
  </section>
 </div>
 
-<script src="./priovex-core.js?v=0.22" data-pvx-app="sunken-nave"></script>
+<script src="./priovex-core.js?v=0.23" data-pvx-app="sunken-nave"></script>
 <script>
 (function () {
   "use strict";
@@ -1715,7 +1715,7 @@
     xyWrap.setPointerCapture(e.pointerId);
     setXYFromEvent(e);
   });
-  xyWrap.addEventListener("pointermove", function (e) { if (!state.xyActive) return; const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e]; setXYFromEvent(evs[evs.length - 1] || e); });
+  xyWrap.addEventListener("onpointerrawupdate" in window ? "pointerrawupdate" : "pointermove", function (e) { if (!state.xyActive) return; const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e]; setXYFromEvent(evs[evs.length - 1] || e); });
   const endXY = function () {
     state.xyActive = false;
     if (!state.xyLatch) { state.xyY = 0; updateXYTelemetry(); }
@@ -1779,7 +1779,7 @@
 
   let dragCam = false, lastX = 0, lastY = 0;
   naveCanvas.addEventListener("pointerdown", function (e) { dragCam = true; lastX = e.clientX; lastY = e.clientY; });
-  window.addEventListener("pointermove", function (e) {
+  window.addEventListener("onpointerrawupdate" in window ? "pointerrawupdate" : "pointermove", function (e) {
     if (!dragCam) return;
     state.targetYaw = Math.max(-0.45, Math.min(0.45, state.targetYaw + (e.clientX - lastX) * 0.0022));
     state.targetPitch = Math.max(-0.24, Math.min(0.24, state.targetPitch + (e.clientY - lastY) * 0.0018));

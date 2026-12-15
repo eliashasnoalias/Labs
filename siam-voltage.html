@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#070812" />
   <title>SIAM VOLTAGE — Thai Midnight Sound System &amp; Isaan Phin | PRIOVEX | LABS</title>
   <link rel="canonical" href="https://labs.priovex.app/siam-voltage.html" />
-  <link rel="preload" href="./priovex-core.js?v=0.22" as="script" />
+  <link rel="preload" href="./priovex-core.js?v=0.23" as="script" />
   <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
   <link rel="icon" type="image/png" href="./favicon.png" />
   <style>
@@ -134,7 +134,7 @@
   </header>
 
   <section class="studio-dock" aria-label="Siam Voltage Studio Controls">
-    <div id="dockPanel" class="dock-panel open">
+    <div id="dockPanel" class="dock-panel">
       <!-- TAB 1: GROOVE & SCENES -->
       <div class="pane active" id="pane-groove">
         <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;justify-content:space-between;">
@@ -216,11 +216,11 @@
       <button type="button" class="dtab" data-pane="mix">&#127898; 6-Stem Mix</button>
       <button type="button" class="dtab" data-pane="fx">&#9889; FX &amp; XY</button>
       <button type="button" class="dtab" data-pane="vault">&#128190; Vault &amp; Rec</button>
-      <button type="button" class="dtab" id="collapseDockBtn">&#9660; Hide</button>
+      <button type="button" class="dtab" id="collapseDockBtn">&#9650; Open</button>
     </nav>
   </section>
 
-  <script src="./priovex-core.js?v=0.22" data-pvx-app="siam-voltage"></script>
+  <script src="./priovex-core.js?v=0.23" data-pvx-app="siam-voltage"></script>
   <script>
     (() => {
       "use strict";
@@ -768,7 +768,7 @@
       let fDown = false, lastF = -1;
       function hitFret(x, y) { const b = document.elementFromPoint(x, y)?.closest(".fret"); if (!b) return; const f = Number(b.dataset.f); if (f !== lastF) { lastF = f; pluckPhin(f, 0.78); window.PRIOVEX_HAPTICS.trigger("pluck"); } }
       phinStrip.addEventListener("pointerdown", (e) => { e.preventDefault(); fDown = true; lastF = -1; hitFret(e.clientX, e.clientY); });
-      phinStrip.addEventListener("pointermove", (e) => { if (!fDown) return; const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e]; evs.forEach((ev) => hitFret(ev.clientX, ev.clientY)); });
+      phinStrip.addEventListener("onpointerrawupdate" in window ? "pointerrawupdate" : "pointermove", (e) => { if (!fDown) return; const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e]; evs.forEach((ev) => hitFret(ev.clientX, ev.clientY)); });
       window.addEventListener("pointerup", () => { fDown = false; lastF = -1; }, { passive: true });
 
       const sm = document.getElementById("stemMixer");
@@ -795,7 +795,7 @@
       const xyPad = document.getElementById("xyPad"), xyPuck = document.getElementById("xyPuck"); let xyDown = false;
       function setXY(cx, cy) { const r = xyPad.getBoundingClientRect(); st.xyX = Math.max(0, Math.min(1, (cx - r.left) / Math.max(1, r.width))); st.xyY = Math.max(0, Math.min(1, (cy - r.top) / Math.max(1, r.height))); xyPuck.style.left = (st.xyX * 100) + "%"; xyPuck.style.top = (st.xyY * 100) + "%"; syncFX(); }
       xyPad.addEventListener("pointerdown", (e) => { e.preventDefault(); xyDown = true; if (xyPad.setPointerCapture) try { xyPad.setPointerCapture(e.pointerId); } catch (_) {} setXY(e.clientX, e.clientY); });
-      xyPad.addEventListener("pointermove", (e) => { if (!xyDown) return; const pt = window.PRIOVEX_TOUCH ? window.PRIOVEX_TOUCH.getPoint(e) : e; setXY(pt.clientX, pt.clientY); });
+      xyPad.addEventListener("onpointerrawupdate" in window ? "pointerrawupdate" : "pointermove", (e) => { if (!xyDown) return; const pt = window.PRIOVEX_TOUCH ? window.PRIOVEX_TOUCH.getPoint(e) : e; setXY(pt.clientX, pt.clientY); });
       window.addEventListener("pointerup", () => { if (!xyDown) return; xyDown = false; if (!st.xyLatch) { st.xyX = 0.86; st.xyY = 0.22; xyPuck.style.left = "86%"; xyPuck.style.top = "22%"; syncFX(); } }, { passive: true });
       document.getElementById("xyLatchCb").addEventListener("change", (e) => { st.xyLatch = e.target.checked; });
 
@@ -845,10 +845,25 @@
       document.getElementById("recBtn").addEventListener("click", openRec);
       document.getElementById("openRecBtn").addEventListener("click", openRec);
 
-      let drag = false, dlx = 0, dMoved = false;
-      cv.addEventListener("pointerdown", (e) => { drag = true; dlx = e.clientX; dMoved = false; const fret = Math.floor((e.clientX / Math.max(1, W)) * 12); pluckPhin(fret, 0.72); for (let i = 0; i < 8; i++) { const a = Math.random() * 6.28, sp = 70 + Math.random() * 140; st.splash.push({ x: e.clientX, y: e.clientY, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 40, life: 0.75, sz: 2.2 }); } window.PRIOVEX_HAPTICS.trigger("pluck"); });
-      window.addEventListener("pointermove", (e) => { if (!drag) return; st.rotY = Math.max(-0.7, Math.min(0.7, st.rotY + (e.clientX - dlx) * 0.004)); dlx = e.clientX; }, { passive: true });
-      window.addEventListener("pointerup", () => { drag = false; }, { passive: true });
+      let lastStageFret = -1;
+      window.PRIOVEX_TOUCH.bind(cv, {
+        onDown: (pt) => {
+          const fret = Math.floor((pt.clientX / Math.max(1, W)) * 12);
+          lastStageFret = fret; pluckPhin(fret, 0.78);
+          for (let i = 0; i < 10; i++) { const a = Math.random() * 6.28, sp = 80 + Math.random() * 160; st.splash.push({ x: pt.clientX, y: pt.clientY, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 45, life: 0.8, sz: 2.4 }); }
+          window.PRIOVEX_HAPTICS.trigger("pluck");
+        },
+        onMove: (pt) => {
+          st.rotY = Math.max(-0.75, Math.min(0.75, st.rotY + pt.dx * 0.0045));
+          const fret = Math.floor((pt.clientX / Math.max(1, W)) * 12);
+          if (fret !== lastStageFret) {
+            lastStageFret = fret; pluckPhin(fret, 0.68);
+            st.splash.push({ x: pt.clientX, y: pt.clientY, vx: (Math.random() - 0.5) * 90, vy: -90, life: 0.7, sz: 2.5 });
+            window.PRIOVEX_HAPTICS.trigger("light");
+          }
+        },
+        onUp: () => { lastStageFret = -1; }
+      });
       document.addEventListener("visibilitychange", () => { if (!document.hidden && !rafId) { lastTs = 0; rafId = requestAnimationFrame(render); } });
 
       shuffleAll(true);

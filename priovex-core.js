@@ -1,8 +1,8 @@
-/* PRIOVEX | LABS Core v0.22 · VEXORA™ v0.131 · LUMAVEX™ v0.131 */
+/* PRIOVEX | LABS Core v0.23 · VEXORA™ v0.141 · LUMAVEX™ v0.141 */
 (function () {
 "use strict";
-const CORE_VERSION = "0.22";
-const ENGINE_VERSION = "0.131";
+const CORE_VERSION = "0.23";
+const ENGINE_VERSION = "0.141";
 function escHtml(str) {
 return String(str == null ? "" : str)
 .replaceAll("&", "&amp;")
@@ -46,17 +46,93 @@ function pickItem(arr, scopeKey) { return (Array.isArray(arr) && arr.length) ? a
 return { u32, float01, rangeInt, pickIndex, pickItem };
 })();
 window.PRIOVEX_TOUCH = (function () {
-function getPoint(e) {
-let cx = e.clientX, cy = e.clientY;
+function getPoints(e) {
 try {
 if (typeof e.getCoalescedEvents === "function") {
 const evs = e.getCoalescedEvents();
-if (evs && evs.length) { const last = evs[evs.length - 1]; cx = last.clientX; cy = last.clientY; }
+if (evs && evs.length) return evs;
 }
 } catch (err) {}
-return { clientX: cx, clientY: cy };
+return [e];
 }
-return { getPoint };
+function getPoint(e) {
+const pts = getPoints(e);
+const last = pts[pts.length - 1] || e;
+return { clientX: last.clientX, clientY: last.clientY, pointerType: e.pointerType || "touch", pointerId: e.pointerId };
+}
+// Bind ultra-sensitive 120-240Hz raw pointer pipeline (pointerrawupdate + coalesced fallback + pointer capture)
+function bind(el, opts) {
+if (!el || !opts) return;
+const supportsRaw = "onpointerrawupdate" in window;
+let activeId = null, lastX = 0, lastY = 0;
+el.addEventListener("pointerdown", (e) => {
+if (opts.preventDefault !== false) e.preventDefault();
+activeId = e.pointerId;
+try { if (el.setPointerCapture) el.setPointerCapture(e.pointerId); } catch (_) {}
+lastX = e.clientX; lastY = e.clientY;
+if (opts.onDown) opts.onDown({ clientX: e.clientX, clientY: e.clientY, dx: 0, dy: 0, pointerType: e.pointerType, raw: e });
+});
+const handleMove = (e) => {
+if (activeId !== null && e.pointerId !== activeId) return;
+if (activeId === null && e.pointerType === "touch") return;
+const pts = getPoints(e);
+for (let i = 0; i < pts.length; i++) {
+const p = pts[i];
+const dx = p.clientX - lastX, dy = p.clientY - lastY;
+lastX = p.clientX; lastY = p.clientY;
+if (opts.onMove) opts.onMove({ clientX: p.clientX, clientY: p.clientY, dx, dy, pointerType: e.pointerType, raw: e });
+}
+};
+if (supportsRaw) el.addEventListener("pointerrawupdate", handleMove, { passive: true });
+else el.addEventListener("pointermove", handleMove, { passive: true });
+const end = (e) => {
+if (activeId !== null && e.pointerId !== activeId) return;
+activeId = null;
+if (opts.onUp) opts.onUp(e);
+};
+el.addEventListener("pointerup", end, { passive: true });
+el.addEventListener("pointercancel", end, { passive: true });
+}
+// Global Range Slider Touch-Capture Sensitivity Enhancer (zero vertical slip-off on phones!)
+function enhanceSliders() {
+let activeSl = null, slId = null;
+function applySl(sl, clientX) {
+const r = sl.getBoundingClientRect();
+if (r.width <= 0) return;
+const min = parseFloat(sl.min || "0"), max = parseFloat(sl.max || "100"), step = parseFloat(sl.step || "1");
+const t = Math.max(0, Math.min(1, (clientX - r.left) / r.width));
+let val = min + t * (max - min);
+if (Number.isFinite(step) && step > 0) val = Math.round((val - min) / step) * step + min;
+val = Math.max(min, Math.min(max, Number(val.toFixed(6))));
+if (String(sl.value) !== String(val)) {
+sl.value = String(val);
+sl.dispatchEvent(new Event("input", { bubbles: true }));
+}
+}
+document.addEventListener("pointerdown", (e) => {
+const sl = e.target && e.target.tagName === "INPUT" && e.target.type === "range" ? e.target : null;
+if (!sl) return;
+activeSl = sl; slId = e.pointerId;
+try { if (sl.setPointerCapture) sl.setPointerCapture(e.pointerId); } catch (_) {}
+applySl(sl, e.clientX);
+window.PRIOVEX_HAPTICS.trigger("light");
+}, { passive: true });
+const onMove = (e) => {
+if (!activeSl || (slId !== null && e.pointerId !== slId)) return;
+const pt = getPoint(e);
+applySl(activeSl, pt.clientX);
+};
+if ("onpointerrawupdate" in window) document.addEventListener("pointerrawupdate", onMove, { passive: true });
+else document.addEventListener("pointermove", onMove, { passive: true });
+const endSl = (e) => {
+if (!activeSl || (slId !== null && e.pointerId !== slId)) return;
+activeSl.dispatchEvent(new Event("change", { bubbles: true }));
+activeSl = null; slId = null;
+};
+document.addEventListener("pointerup", endSl, { passive: true });
+document.addEventListener("pointercancel", endSl, { passive: true });
+}
+return { getPoint, getPoints, bind, enhanceSliders };
 })();
 window.PRIOVEX_SHARE = (function () {
 const ORIGIN = "https://labs.priovex.app";
@@ -184,11 +260,11 @@ return { share, openShareModal, resolvePayload };
 })();
 
   // ==========================================================================
-  // UNIVERSAL CUSTOMIZABLE 16-STEP BEAT SEQUENCER (VEXORA™ v0.131)
+  // UNIVERSAL CUSTOMIZABLE 16-STEP BEAT SEQUENCER (VEXORA™ v0.141)
   // ==========================================================================
   
   // ==========================================================================
-  // PRIOVEX MASTER AUDIO ENGINE (VEXORA™ v0.131 — SITEWIDE STUDIO MASTER BUS)
+  // PRIOVEX MASTER AUDIO ENGINE (VEXORA™ v0.141 — SITEWIDE STUDIO MASTER BUS)
   // Auto-intercepts every AudioContext -> Unified Volume, Mute, Tone, Warmth,
   // De-Harsh Conditioning, Transparent Limiter, Live Meter & Capture Tap!
   // ==========================================================================
@@ -411,7 +487,7 @@ return { share, openShareModal, resolvePayload };
   })();
 
   // ==========================================================================
-  // PRIOVEX VIDEO ENGINE (LUMAVEX™ v0.131 — UNIVERSAL 60FPS VIDEO & CAPTURE)
+  // PRIOVEX VIDEO ENGINE (LUMAVEX™ v0.141 — UNIVERSAL 60FPS VIDEO & CAPTURE)
   // ==========================================================================
   window.PRIOVEX_VIDEO_ENGINE = (function () {
     const STORE_KEY = "pvx_video_prefs_v1";
@@ -624,6 +700,7 @@ window.PRIOVEX_SEQUENCER = (function () {
   // ==========================================================================
   window.PRIOVEX_FULL_TOUCH = (function () {
 function init() {
+if (window.PRIOVEX_TOUCH && window.PRIOVEX_TOUCH.enhanceSliders) window.PRIOVEX_TOUCH.enhanceSliders();
 requestAnimationFrame(() => window.dispatchEvent(new Event("resize")));
 setTimeout(() => window.dispatchEvent(new Event("resize")), 140);
 }
@@ -640,7 +717,7 @@ return { val: cur + nVel * d, vel: nVel };
 },
 expLerp: (a, b, rate, dt) => b + (a - b) * Math.exp(-rate * Math.min(0.05, dt || 0.016))
 };
-const FALLBACK_REGISTRY = {"hubVersion": "0.22", "brand": {"name": "PRIOVEX | LABS", "url": "./index.html", "canonicalOrigin": "https://labs.priovex.app", "socialHandle": "@priovexofficial", "socialUrl": "https://x.com/priovexofficial", "tagline": "Touch · Sound · Visuals · Games"}, "engine": {"name": "VEXORA™", "version": "0.131", "fullName": "PRIOVEX VEXORA™ Studio Binaural Audio Engine v0.131", "tagline": "Velvet-Noise Binaural Reverb · Crisp Transient Perc · 3D HRTF · Zero Hiss"}, "visualEngine": {"name": "LUMAVEX™", "version": "0.131", "fullName": "PRIOVEX LUMAVEX™ Visual & Video Engine v0.131", "tagline": "60fps 3D Volumetric Canvas · 12 Worlds · 10 Geometries · Full-Screen Touch"}, "ecosystem": [{"id": "quant-intel", "division": "QUANT & INTELLIGENCE", "label": "PRIOVEX Markets & Global Intelligence", "shortLabel": "Markets & Intel Terminal", "url": "https://markets.priovex.app", "description": "Live equity & options screening, technical charts, GDELT conflict radar, and real-time market intelligence."}], "apps": [{"id": "orpheon-hall", "num": "08", "title": "ORPHEON HALL", "subtitle": "3D Binaural Philharmonic & Symphonic EDM Chamber", "category": "3D Audio-Visual Studio", "isNew": false, "baseHeat": 96, "file": "orpheon-hall.html", "visualTheme": "orpheon", "standalone": true, "badge": "Philharmonic & EDM 3D", "bpm": "72–142 BPM", "accent": "#f2bd62", "accentSecondary": "#67c8ff", "description": "Step onto a 3D HRTF binaural philharmonic & symphonic EDM concert stage. Drag 10 orchestral orbs around your head, conduct open air for live harp swells, switch 4 concert halls, or drop Philharmonia ZIP packs into Stem 10.", "tags": ["10-Stem HRTF", "4 Concert Halls", "Philly Vault ZIP", "Conductor Touch"], "tutorial": [{"title": "Drag 10 3D Instrument Orbs", "body": "Drag any glowing orchestral orb (Violins, Cello, Contrabass, Bass Clarinet, French Horns, Harp, Timpani, Symphonic Pulse, Canopy Choir, Philly Vault) around the binaural listener sweet spot."}, {"title": "Conduct & Sculpt the Hall", "body": "Touch open stage space to conduct live harp swells, morph Philharmonic ↔ Symphonic EDM, drop Philharmonia MP3/WAV/ZIP packs into Stem 10, or hit Shuffle anytime."}]}, {"id": "guofeng-portal", "num": "N2", "title": "GUOFENG PORTAL", "subtitle": "国风声景 · 15-String Guzheng & Ink-Wash Sanctuary", "category": "3D Audio-Visual Studio", "isNew": false, "baseHeat": 92, "file": "guofeng-portal.html", "visualTheme": "guofeng", "standalone": true, "badge": "国风声景", "bpm": "64–112 BPM", "accent": "#e5b96f", "accentSecondary": "#4fd1a5", "description": "Chinese acoustic-visual sanctuary featuring a playable 15-string Guzheng ribbon, Guqin, Dizi, Erhu, ethereal silk falsetto vocals, 6 ink-wash 3D worlds, and 6-stage evolving Song Arcs.", "tags": ["15-String Guzheng", "Silk Vocals", "6 Sanctuaries"], "tutorial": [{"title": "Play the 15-String Guzheng", "body": "Swipe or tap across the bottom 15-string ribbon (or press A–; and Z–B) to strum warm pentatonic phrases with live shockwaves."}, {"title": "Explore 6 Sanctuaries & Vocals", "body": "Switch between Shan Shui, Lotus Mandala, Dragon Silk, Bianzhong, Pagoda, and Taiji worlds, toggle silk vocals, and hit Shuffle for instant new compositions."}]}, {"id": "siam-voltage", "num": "N3", "title": "SIAM VOLTAGE", "subtitle": "Beach Road · 3D Palms · Rot Hae · Isaan Phin & Mor Lam", "category": "3D Audio-Visual Studio", "isNew": false, "baseHeat": 95, "file": "siam-voltage.html", "visualTheme": "siam", "standalone": true, "badge": "Thai Street", "bpm": "116–154 BPM", "accent": "#ffb800", "accentSecondary": "#00f0ff", "description": "Midnight Thai street sound-system studio: cruise Beach Road flanked by 3D swaying palms, shred a 12-fret Isaan Phin, fire Temple Bells & Songkran splashes, with Mor Lam vocal chants.", "tags": ["Beach Road", "Mor Lam Vocals", "12-Fret Phin", "3D Palms"], "tutorial": [{"title": "Switch Thai Night Scenes", "body": "Jump between Beach Road Palm Cruise, Rot Hae Wall, Kranok Vortex, and Cyber Truck — tap the Temple Bell or Songkran Splash pads live."}, {"title": "Play Isaan Phin & Mor Lam Vocals", "body": "Swipe the 12-fret Phin strip or tap the stage to play melodies, switch Sai Yor / Sam Cha / Mor Lam Sing grooves, and toggle natural Mor Lam vocal chants."}]}, {"id": "priophonk", "num": "N4", "title": "PRIOPHONK", "subtitle": "10 Phonk Variants · 16-Step Beat Sequencer · Warm Bronze 808s", "category": "3D Audio-Visual Studio", "isNew": false, "baseHeat": 93, "file": "priophonk.html", "visualTheme": "phonk", "standalone": true, "badge": "10 Variants · Pure Phonk", "bpm": "72–158 BPM", "accent": "#ff2a85", "accentSecondary": "#00f0ff", "description": "Pure instrumental Phonk studio: 10 Markov variants from OG Memphis to Drift & Brazilian Phonk, warm bronze TR-808 cowbells, 16-step beat sequencer, 5-stem mixer, Chopped & Screwed FX, and velvet-noise rooms.", "tags": ["10 Variants", "16-Step Beats", "Bronze Cowbell", "Chop & Screw"], "tutorial": [{"title": "Switch 10 Phonk Variants & Rooms", "body": "Jump between OG Memphis, Drift, Rare, Wave, Cosmic, Phonk House, Brazilian Auto, Dirt/Metal, G-Phonk, and Jungle Phonk across 5 velvet-noise acoustic rooms."}, {"title": "Sculpt Beats, Cowbells & Chopped FX", "body": "Program the 16-step 808/Snare/Hat/Cowbell beat sequencer, jam the 8-key warm bronze cowbell strip (keys A–K), sweep the latched XY filter, or toggle Chopped & Screwed FX."}]}, {"id": "velvet-voltage", "num": "01", "title": "VELVET VOLTAGE", "subtitle": "Generative Organic Sanctuary · 8 Classic Worlds & Soul Vocals", "category": "3D Audio-Visual Studio", "isNew": false, "baseHeat": 91, "file": "velvet-voltage.html", "visualTheme": "velvet", "standalone": true, "badge": "8 Art Worlds", "bpm": "84–138 BPM", "accent": "#e8b86d", "accentSecondary": "#58c9ec", "description": "Every launch composes a fresh musical progression and algorithmic art world alongside 8 classic gallery installations, warm soulful vocal harmonies, 3-tab dock, and Dual A+V / 24-bit WAV recording.", "tags": ["Soul Vocals", "8 Art Worlds", "Touch Stage", "Dual A+V + WAV"], "tutorial": [{"title": "Shuffle Sound & Visuals Anytime", "body": "Tap Shuffle to roll a fresh musical mode, tempo, and visual world on the spot."}, {"title": "Touch & Play + Soul Vocals", "body": "Glide across the canvas to play harmonics and toggle warm soulful vocal harmonies from the top bar."}]}, {"id": "sunken-nave", "num": "02", "title": "THE SUNKEN NAVE", "subtitle": "Submerged Gothic Cathedral · Octobass & Cathedral Choir", "category": "3D Audio-Visual Studio", "isNew": false, "baseHeat": 87, "file": "sunken-nave.html", "visualTheme": "cathedral", "standalone": true, "badge": "Cathedral 3D", "bpm": "118–132 BPM", "accent": "#22d3ee", "accentSecondary": "#818cf8", "description": "3D submerged gothic cathedral with 10 spatial stems, resonant cathedral choir vocals, distortion-free Hydro Pressure filtering with Hold/Latch ON, 120 Hz mono sub, and Universal Rec Studio.", "tags": ["Cathedral Choir", "Hydro-Organ", "Latched XY", "10 Stems"], "tutorial": [{"title": "3D Cathedral Depth", "body": "Tap PLAY to awaken the submerged cathedral and drag the canvas to steer through flooded arches."}, {"title": "Choir Vocals & Latched XY", "body": "Toggle resonant Cathedral Choir vocals in the top bar and sculpt Hydro Pressure on the latched XY pad."}]}, {"id": "night-current", "num": "03", "title": "NIGHT CURRENT", "subtitle": "Nocturnal Doppler Highway · Liquid DnB & Airy Vocals", "category": "3D Audio-Visual Studio", "isNew": false, "baseHeat": 89, "file": "night-current.html", "visualTheme": "highway", "standalone": true, "badge": "Liquid DnB", "bpm": "134–174 BPM", "accent": "#22e6ff", "accentSecondary": "#ff922b", "description": "3D wet-asphalt highway studio with 10-stem spatial mixer, 4 DnB / UKG / Breakbeat kits, airy liquid vocal chops, Latched Touch XY Doppler velocity, and Universal Rec Studio.", "tags": ["Liquid Vocals", "Doppler 3D", "DnB & UKG", "60fps Rec"], "tutorial": [{"title": "Nocturnal Doppler Velocity", "body": "Tap PLAY to ignite the highway engine across Liquid DnB, Deep Roller, UKG, and Breakbeat."}, {"title": "Liquid Vocals & Touch XY", "body": "Toggle airy Liquid vocal chops in the top bar and steer camera yaw/pitch directly on the stage."}]}, {"id": "inside-the-spruce", "num": "04", "title": "INSIDE THE SPRUCE", "subtitle": "3D Acoustic Soundbox · 4 Wood Chambers & Chamber Vocals", "category": "3D Audio-Visual Studio", "isNew": false, "baseHeat": 86, "file": "spruce.html", "visualTheme": "spruce", "standalone": true, "badge": "Acoustic 3D", "bpm": "96–126 BPM", "accent": "#f5a642", "accentSecondary": "#49b6a8", "description": "Step inside a resonant amber acoustic soundbox. Swipe across 4 glowing strings, switch 4 stereo wood convolver rooms, layer intimate chamber vocal hums, and record Dual A+V or 24-bit WAV.", "tags": ["Chamber Vocals", "Touch Strings", "4 Wood Rooms", "Rec Studio"], "tutorial": [{"title": "Step Inside the Soundbox", "body": "Swipe directly across the 4 illuminated strings on the canvas to play warm acoustic harmonics."}, {"title": "Wood Chambers & Vocals", "body": "Toggle intimate chamber vocal hums and switch between 4 procedural stereo wood rooms."}]}], "games": [{"id": "aether", "num": "G1", "title": "AETHER", "subtitle": "3D Hyperspace Tunnel Flight · Multi-Level · Turbo Starry Dust", "category": "3D Flight Game", "isNew": false, "baseHeat": 96, "file": "game-aether.html", "visualTheme": "aether", "standalone": true, "badge": "Multi-Level · Turbo Dust", "bpm": "Adaptive", "accent": "#22d3ee", "accentSecondary": "#a855f7", "description": "Pilot a 3D Delta Craft through 8+ evolving cosmic warp sectors with fixed-step spring physics, hyperspace Starry Dust in Turbo Mode, instant Pause, Shuffle soundtracks, and Sitewide High Scoring.", "tags": ["Multi-Level", "Turbo Dust", "Instant Pause", "High Scores"], "tutorial": [{"title": "Smooth 3D Flight & Pause", "body": "Drag anywhere (or WASD / Arrows) to bank your Delta Craft. Press P or tap Pause anytime for instant freeze and clean audio mute."}, {"title": "Turbo Starry Dust & Phase Drop", "body": "Hold TURBO (or Shift) to ignite Starry Dust and earn 2x points. Tap Drop (Space / double-tap) at 100% to shatter barriers."}]}, {"id": "nullspace", "num": "G2", "title": "NULLSPACE", "subtitle": "3D Vector Void & Gravity-Slingshot Survival", "category": "Void Strategy Game", "isNew": false, "baseHeat": 90, "file": "game-nullspace.html", "visualTheme": "nullspace", "standalone": true, "badge": "Gravity Physics · Multi-Wave", "bpm": "Adaptive", "accent": "#a855f7", "accentSecondary": "#38bdf8", "description": "Place gravitational Singularity Wells inside a living vector void to bend Void Pulses into golden Harmonic Anchors, detonate Collapse Waves, pause instantaneously, and climb the Sitewide Leaderboard.", "tags": ["Gravity Physics", "Instant Pause", "Multi-Wave", "High Scores"], "tutorial": [{"title": "Bend Gravity in the Void", "body": "Hold and drag anywhere to open a Singularity Well that curves Void Pulses away from your Core into golden anchors."}, {"title": "Collapse Waves & Instant Pause", "body": "Fire Collapse (Space) at 100% energy to clear the void. Tap Pause or press P anytime."}]}, {"id": "pulse-drift", "num": "G3", "title": "PULSE DRIFT", "subtitle": "Tactile Harmonic Reflex Arcade · Overdrive Starry Dust", "category": "Reflex Arcade Game", "isNew": false, "baseHeat": 88, "file": "game-pulse-drift.html", "visualTheme": "pulsedrift", "standalone": true, "badge": "Reflex Arcade · Overdrive", "bpm": "Adaptive", "accent": "#38bdf8", "accentSecondary": "#f5a642", "description": "Guide your Resonance Core with silky spring-damper touch physics to chain harmonic orbs, enter Starry Dust Overdrive, weave past Fracture Shards, fire Phase Bursts, and set Sitewide records.", "tags": ["Spring Physics", "Instant Pause", "Overdrive Dust", "High Scores"], "tutorial": [{"title": "Fluid Spring Steering", "body": "Drag anywhere (or WASD / Arrows) to glide smoothly, stack orb combos up to x12, and enter Starry Dust Overdrive."}, {"title": "Phase Bursts & Pause", "body": "Fire Phase Burst (Space / double-tap) at 100% charge to shatter all shards. Tap Pause or press P anytime."}]}], "betaStatus": "beta"};
+const FALLBACK_REGISTRY = {"hubVersion": "0.23", "brand": {"name": "PRIOVEX | LABS", "url": "./index.html", "canonicalOrigin": "https://labs.priovex.app", "socialHandle": "@priovexofficial", "socialUrl": "https://x.com/priovexofficial", "tagline": "Touch · Sound · Visuals · Games"}, "engine": {"name": "VEXORA™", "version": "0.141", "fullName": "PRIOVEX VEXORA™ Studio Binaural Audio Engine v0.141", "tagline": "Velvet-Noise Binaural Reverb · Zero-Latency Touch · Crisp Perc · 3D HRTF"}, "visualEngine": {"name": "LUMAVEX™", "version": "0.141", "fullName": "PRIOVEX LUMAVEX™ Visual & Video Engine v0.141", "tagline": "60fps 3D Volumetric Canvas · 120Hz Raw Touch Pipeline · Mobile-First UI"}, "ecosystem": [{"id": "quant-intel", "division": "QUANT & INTELLIGENCE", "label": "PRIOVEX Markets & Global Intelligence", "shortLabel": "Markets & Intel Terminal", "url": "https://markets.priovex.app", "description": "Live equity & options screening, technical charts, GDELT conflict radar, and real-time market intelligence."}], "apps": [{"id": "orpheon-hall", "num": "08", "title": "ORPHEON HALL", "subtitle": "3D Binaural Philharmonic & Symphonic EDM Chamber", "category": "3D Audio-Visual Studio", "isNew": false, "baseHeat": 96, "file": "orpheon-hall.html", "visualTheme": "orpheon", "standalone": true, "badge": "Philharmonic & EDM 3D", "bpm": "72–142 BPM", "accent": "#f2bd62", "accentSecondary": "#67c8ff", "description": "Step onto a 3D HRTF binaural philharmonic & symphonic EDM concert stage. Drag 10 orchestral orbs around your head, conduct open air for live harp swells, switch 4 concert halls, or drop Philharmonia ZIP packs into Stem 10.", "tags": ["10-Stem HRTF", "4 Concert Halls", "Philly Vault ZIP", "Conductor Touch"], "tutorial": [{"title": "Drag 10 3D Instrument Orbs", "body": "Drag any glowing orchestral orb (Violins, Cello, Contrabass, Bass Clarinet, French Horns, Harp, Timpani, Symphonic Pulse, Canopy Choir, Philly Vault) around the binaural listener sweet spot."}, {"title": "Conduct & Sculpt the Hall", "body": "Touch open stage space to conduct live harp swells, morph Philharmonic ↔ Symphonic EDM, drop Philharmonia MP3/WAV/ZIP packs into Stem 10, or hit Shuffle anytime."}]}, {"id": "guofeng-portal", "num": "N2", "title": "GUOFENG PORTAL", "subtitle": "国风声景 · 15-String Guzheng & Ink-Wash Sanctuary", "category": "3D Audio-Visual Studio", "isNew": false, "baseHeat": 92, "file": "guofeng-portal.html", "visualTheme": "guofeng", "standalone": true, "badge": "国风声景", "bpm": "64–112 BPM", "accent": "#e5b96f", "accentSecondary": "#4fd1a5", "description": "Chinese acoustic-visual sanctuary featuring a playable 15-string Guzheng ribbon, Guqin, Dizi, Erhu, ethereal silk falsetto vocals, 6 ink-wash 3D worlds, and 6-stage evolving Song Arcs.", "tags": ["15-String Guzheng", "Silk Vocals", "6 Sanctuaries"], "tutorial": [{"title": "Play the 15-String Guzheng", "body": "Swipe or tap across the bottom 15-string ribbon (or press A–; and Z–B) to strum warm pentatonic phrases with live shockwaves."}, {"title": "Explore 6 Sanctuaries & Vocals", "body": "Switch between Shan Shui, Lotus Mandala, Dragon Silk, Bianzhong, Pagoda, and Taiji worlds, toggle silk vocals, and hit Shuffle for instant new compositions."}]}, {"id": "siam-voltage", "num": "N3", "title": "SIAM VOLTAGE", "subtitle": "Beach Road · 3D Palms · Rot Hae · Isaan Phin & Mor Lam", "category": "3D Audio-Visual Studio", "isNew": false, "baseHeat": 95, "file": "siam-voltage.html", "visualTheme": "siam", "standalone": true, "badge": "Thai Street", "bpm": "116–154 BPM", "accent": "#ffb800", "accentSecondary": "#00f0ff", "description": "Midnight Thai street sound-system studio: cruise Beach Road flanked by 3D swaying palms, shred a 12-fret Isaan Phin, fire Temple Bells & Songkran splashes, with Mor Lam vocal chants.", "tags": ["Beach Road", "Mor Lam Vocals", "12-Fret Phin", "3D Palms"], "tutorial": [{"title": "Switch Thai Night Scenes", "body": "Jump between Beach Road Palm Cruise, Rot Hae Wall, Kranok Vortex, and Cyber Truck — tap the Temple Bell or Songkran Splash pads live."}, {"title": "Play Isaan Phin & Mor Lam Vocals", "body": "Swipe the 12-fret Phin strip or tap the stage to play melodies, switch Sai Yor / Sam Cha / Mor Lam Sing grooves, and toggle natural Mor Lam vocal chants."}]}, {"id": "priophonk", "num": "N4", "title": "PRIOPHONK", "subtitle": "10 Phonk Variants · 16-Step Beat Sequencer · Warm Bronze 808s", "category": "3D Audio-Visual Studio", "isNew": false, "baseHeat": 93, "file": "priophonk.html", "visualTheme": "phonk", "standalone": true, "badge": "10 Variants · Pure Phonk", "bpm": "72–158 BPM", "accent": "#ff2a85", "accentSecondary": "#00f0ff", "description": "Pure instrumental Phonk studio: 10 Markov variants from OG Memphis to Drift & Brazilian Phonk, warm bronze TR-808 cowbells, 16-step beat sequencer, 5-stem mixer, Chopped & Screwed FX, and velvet-noise rooms.", "tags": ["10 Variants", "16-Step Beats", "Bronze Cowbell", "Chop & Screw"], "tutorial": [{"title": "Switch 10 Phonk Variants & Rooms", "body": "Jump between OG Memphis, Drift, Rare, Wave, Cosmic, Phonk House, Brazilian Auto, Dirt/Metal, G-Phonk, and Jungle Phonk across 5 velvet-noise acoustic rooms."}, {"title": "Sculpt Beats, Cowbells & Chopped FX", "body": "Program the 16-step 808/Snare/Hat/Cowbell beat sequencer, jam the 8-key warm bronze cowbell strip (keys A–K), sweep the latched XY filter, or toggle Chopped & Screwed FX."}]}, {"id": "velvet-voltage", "num": "01", "title": "VELVET VOLTAGE", "subtitle": "Generative Organic Sanctuary · 8 Classic Worlds & Soul Vocals", "category": "3D Audio-Visual Studio", "isNew": false, "baseHeat": 91, "file": "velvet-voltage.html", "visualTheme": "velvet", "standalone": true, "badge": "8 Art Worlds", "bpm": "84–138 BPM", "accent": "#e8b86d", "accentSecondary": "#58c9ec", "description": "Every launch composes a fresh musical progression and algorithmic art world alongside 8 classic gallery installations, warm soulful vocal harmonies, 3-tab dock, and Dual A+V / 24-bit WAV recording.", "tags": ["Soul Vocals", "8 Art Worlds", "Touch Stage", "Dual A+V + WAV"], "tutorial": [{"title": "Shuffle Sound & Visuals Anytime", "body": "Tap Shuffle to roll a fresh musical mode, tempo, and visual world on the spot."}, {"title": "Touch & Play + Soul Vocals", "body": "Glide across the canvas to play harmonics and toggle warm soulful vocal harmonies from the top bar."}]}, {"id": "sunken-nave", "num": "02", "title": "THE SUNKEN NAVE", "subtitle": "Submerged Gothic Cathedral · Octobass & Cathedral Choir", "category": "3D Audio-Visual Studio", "isNew": false, "baseHeat": 87, "file": "sunken-nave.html", "visualTheme": "cathedral", "standalone": true, "badge": "Cathedral 3D", "bpm": "118–132 BPM", "accent": "#22d3ee", "accentSecondary": "#818cf8", "description": "3D submerged gothic cathedral with 10 spatial stems, resonant cathedral choir vocals, distortion-free Hydro Pressure filtering with Hold/Latch ON, 120 Hz mono sub, and Universal Rec Studio.", "tags": ["Cathedral Choir", "Hydro-Organ", "Latched XY", "10 Stems"], "tutorial": [{"title": "3D Cathedral Depth", "body": "Tap PLAY to awaken the submerged cathedral and drag the canvas to steer through flooded arches."}, {"title": "Choir Vocals & Latched XY", "body": "Toggle resonant Cathedral Choir vocals in the top bar and sculpt Hydro Pressure on the latched XY pad."}]}, {"id": "night-current", "num": "03", "title": "NIGHT CURRENT", "subtitle": "Nocturnal Doppler Highway · Liquid DnB & Airy Vocals", "category": "3D Audio-Visual Studio", "isNew": false, "baseHeat": 89, "file": "night-current.html", "visualTheme": "highway", "standalone": true, "badge": "Liquid DnB", "bpm": "134–174 BPM", "accent": "#22e6ff", "accentSecondary": "#ff922b", "description": "3D wet-asphalt highway studio with 10-stem spatial mixer, 4 DnB / UKG / Breakbeat kits, airy liquid vocal chops, Latched Touch XY Doppler velocity, and Universal Rec Studio.", "tags": ["Liquid Vocals", "Doppler 3D", "DnB & UKG", "60fps Rec"], "tutorial": [{"title": "Nocturnal Doppler Velocity", "body": "Tap PLAY to ignite the highway engine across Liquid DnB, Deep Roller, UKG, and Breakbeat."}, {"title": "Liquid Vocals & Touch XY", "body": "Toggle airy Liquid vocal chops in the top bar and steer camera yaw/pitch directly on the stage."}]}, {"id": "inside-the-spruce", "num": "04", "title": "INSIDE THE SPRUCE", "subtitle": "3D Acoustic Soundbox · 4 Wood Chambers & Chamber Vocals", "category": "3D Audio-Visual Studio", "isNew": false, "baseHeat": 86, "file": "spruce.html", "visualTheme": "spruce", "standalone": true, "badge": "Acoustic 3D", "bpm": "96–126 BPM", "accent": "#f5a642", "accentSecondary": "#49b6a8", "description": "Step inside a resonant amber acoustic soundbox. Swipe across 4 glowing strings, switch 4 stereo wood convolver rooms, layer intimate chamber vocal hums, and record Dual A+V or 24-bit WAV.", "tags": ["Chamber Vocals", "Touch Strings", "4 Wood Rooms", "Rec Studio"], "tutorial": [{"title": "Step Inside the Soundbox", "body": "Swipe directly across the 4 illuminated strings on the canvas to play warm acoustic harmonics."}, {"title": "Wood Chambers & Vocals", "body": "Toggle intimate chamber vocal hums and switch between 4 procedural stereo wood rooms."}]}], "games": [{"id": "aether", "num": "G1", "title": "AETHER", "subtitle": "3D Hyperspace Tunnel Flight · Multi-Level · Turbo Starry Dust", "category": "3D Flight Game", "isNew": false, "baseHeat": 96, "file": "game-aether.html", "visualTheme": "aether", "standalone": true, "badge": "Multi-Level · Turbo Dust", "bpm": "Adaptive", "accent": "#22d3ee", "accentSecondary": "#a855f7", "description": "Pilot a 3D Delta Craft through 8+ evolving cosmic warp sectors with fixed-step spring physics, hyperspace Starry Dust in Turbo Mode, instant Pause, Shuffle soundtracks, and Sitewide High Scoring.", "tags": ["Multi-Level", "Turbo Dust", "Instant Pause", "High Scores"], "tutorial": [{"title": "Smooth 3D Flight & Pause", "body": "Drag anywhere (or WASD / Arrows) to bank your Delta Craft. Press P or tap Pause anytime for instant freeze and clean audio mute."}, {"title": "Turbo Starry Dust & Phase Drop", "body": "Hold TURBO (or Shift) to ignite Starry Dust and earn 2x points. Tap Drop (Space / double-tap) at 100% to shatter barriers."}]}, {"id": "nullspace", "num": "G2", "title": "NULLSPACE", "subtitle": "3D Vector Void & Gravity-Slingshot Survival", "category": "Void Strategy Game", "isNew": false, "baseHeat": 90, "file": "game-nullspace.html", "visualTheme": "nullspace", "standalone": true, "badge": "Gravity Physics · Multi-Wave", "bpm": "Adaptive", "accent": "#a855f7", "accentSecondary": "#38bdf8", "description": "Place gravitational Singularity Wells inside a living vector void to bend Void Pulses into golden Harmonic Anchors, detonate Collapse Waves, pause instantaneously, and climb the Sitewide Leaderboard.", "tags": ["Gravity Physics", "Instant Pause", "Multi-Wave", "High Scores"], "tutorial": [{"title": "Bend Gravity in the Void", "body": "Hold and drag anywhere to open a Singularity Well that curves Void Pulses away from your Core into golden anchors."}, {"title": "Collapse Waves & Instant Pause", "body": "Fire Collapse (Space) at 100% energy to clear the void. Tap Pause or press P anytime."}]}, {"id": "pulse-drift", "num": "G3", "title": "PULSE DRIFT", "subtitle": "Tactile Harmonic Reflex Arcade · Overdrive Starry Dust", "category": "Reflex Arcade Game", "isNew": false, "baseHeat": 88, "file": "game-pulse-drift.html", "visualTheme": "pulsedrift", "standalone": true, "badge": "Reflex Arcade · Overdrive", "bpm": "Adaptive", "accent": "#38bdf8", "accentSecondary": "#f5a642", "description": "Guide your Resonance Core with silky spring-damper touch physics to chain harmonic orbs, enter Starry Dust Overdrive, weave past Fracture Shards, fire Phase Bursts, and set Sitewide records.", "tags": ["Spring Physics", "Instant Pause", "Overdrive Dust", "High Scores"], "tutorial": [{"title": "Fluid Spring Steering", "body": "Drag anywhere (or WASD / Arrows) to glide smoothly, stack orb combos up to x12, and enter Starry Dust Overdrive."}, {"title": "Phase Bursts & Pause", "body": "Fire Phase Burst (Space / double-tap) at 100% charge to shatter all shards. Tap Pause or press P anytime."}]}], "betaStatus": "beta"};
 const PATHNAME = window.location.pathname || "";
 const IS_GAME_FLAT = /\/game-[a-z0-9-]+\.html$/i.test(PATHNAME) || /pulse-drift\.html$/i.test(PATHNAME);
 const IS_PG_FLAT = /\/pg-[a-z0-9-]+\.html$/i.test(PATHNAME);
@@ -991,6 +1068,27 @@ text-decoration: none; display: inline-flex; align-items: center; gap: 4px; whit
 .pvx-core-btn.pvx-exit-btn:hover { background: #e11d48; border-color: #fda4af; color: #fff; }
 
 
+
+
+/* Universal Mobile Touch Ergonomics & High-Sensitivity Feedback (v0.23) */
+html, body, canvas, button, a, [role="button"], input[type="range"] {
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+button, [role="button"], .pvx-core-btn {
+  transition: transform 0.08s ease, background 0.14s ease, border-color 0.14s ease;
+}
+button:active, [role="button"]:active, .pvx-core-btn:active { transform: scale(0.95); }
+input[type="range"] {
+  touch-action: none !important; cursor: pointer; min-height: 28px;
+}
+.pvx-core-slot-group { display: inline-flex; align-items: center; gap: 5px; flex-wrap: nowrap; }
+@media (max-width: 780px) {
+  .pvx-core-btn { min-height: 34px; padding: 0 11px; font-size: 11px; }
+  input[type="range"] { min-height: 32px; }
+  button, .hbtn, .btn, .dtab, .ub-btn, .pill-btn, .tab-btn, .dock-tab { min-height: 32px; }
+  .dock-panel, .console-body, .drawer-body, .dock-body { -webkit-overflow-scrolling: touch; }
+}
 
 /* Refined Universal Tactile Slider & Control Ergonomics */
 input[type="range"] { touch-action: none; cursor: pointer; }
@@ -1765,7 +1863,7 @@ return { sub: s / (8 * 255), mid: m / (32 * 255), air: a / (56 * 255) };
 };
 }
 const PILLARS = [
-{ label:"01 Safe Acoustics", title:"Zero-Noise Studio Acoustics & Warm Mastering (v0.131)", body:"Zero white-noise hiss across the entire platform. Pure harmonic metallic percussion, 36 Hz sub-rumble HPF, +1.5 dB warm low-shelf @ 110 Hz, -2.8 dB de-harsh notch @ 3.1 kHz, 10.8 kHz analog air LPF, and -2.0 dBFS studio limiter.", spec:"38 Hz HPF · De-Harsh 3.1kHz · Safe Pitch Clamp" },
+{ label:"01 Safe Acoustics", title:"Zero-Noise Studio Acoustics & Warm Mastering (v0.141)", body:"Zero white-noise hiss across the entire platform. Pure harmonic metallic percussion, 36 Hz sub-rumble HPF, +1.5 dB warm low-shelf @ 110 Hz, -2.8 dB de-harsh notch @ 3.1 kHz, 10.8 kHz analog air LPF, and -2.0 dBFS studio limiter.", spec:"38 Hz HPF · De-Harsh 3.1kHz · Safe Pitch Clamp" },
 { label:"02 Natural Vocals", title:"Genre-Adaptive 4-Formant Vocal Synthesis", body:"Synthesizes natural genre-relative vocal phrasing (Soul, Cathedral Choir, Liquid DnB, Chamber Hum, Jazz, Guofeng Falsetto, Mor Lam Chant, Memphis Phonk) with parallel F1–F4 formants, soft breath, and organic vibrato.", spec:"4-Formant Tract · Breath Aspiration · Delayed Vibrato" },
 { label:"03 12×10 Variety", title:"Zero-Bias 12 Modes × 10 Rhythms (78–174 BPM)", body:"3-step anti-repeat cryptographic memory across 12 musical modes, 12 chromatic keys, 10 Euclidean rhythm archetypes, and 6 warm timbres.", spec:"12 Modes · 10 Rhythms · PRIOVEX_RNG" },
 { label:"04 Instant Pause", title:"Click-Free Pause, Shuffle & Mobile Auto-Resume", body:"Zero-click setTargetAtTime audio pausing, instant shuffle randomization, and automatic Safari/Chrome 'interrupted' AudioContext recovery.", spec:"Click-Free Pause · Mobile Auto-Resume" }
@@ -1986,7 +2084,7 @@ ctx.beginPath(); ctx.arc(pt.x * W, pt.y * H, pt.r * (1 + sub * 0.45), 0, Math.PI
 ctx.restore();
 }
 const PILLARS = [
-{ label:"01 12 Worlds", title:"Zero-Bias 12-World Color Grammar (v0.131)", body:"Full 360° dark-luxury spectrum across 12 curated palettes with 3-step anti-repeat cryptographic memory.", spec:"12 Color Worlds · PRIOVEX_RNG Anti-Repeat" },
+{ label:"01 12 Worlds", title:"Zero-Bias 12-World Color Grammar (v0.141)", body:"Full 360° dark-luxury spectrum across 12 curated palettes with 3-step anti-repeat cryptographic memory.", spec:"12 Color Worlds · PRIOVEX_RNG Anti-Repeat" },
 { label:"02 10 Geometries", title:"10 Procedural 60fps Visual Engines", body:"Composes 3D Warp Tunnels, Lissajous Knots, Phyllotaxis Galaxies, Chladni Plates, Catenary Harps, Sacred Mandalas, Gyroscopic Rings, Hyperbolic Grids, Flow Ribbons, and Prism Lattices.", spec:"10 Geometries × 4 Atmospheres" },
 { label:"03 Smooth Physics", title:"Fixed-Step Spring Physics & Starry Dust", body:"Silky spring-damper motion, coalesced max-sensitivity touch input, haptic pulse integration, and 3D Starry Dust acceleration.", spec:"Fixed-Step Springs · Max Touch · Haptics" },
 { label:"04 60fps Clean GPU", title:"Zero-Lag Rendering Discipline", body:"Zero ctx.filter, zero backdrop-filter blur over canvases, zero per-frame shadowBlur, capped 1.5x DPR, and off-screen IntersectionObserver throttling.", spec:"60fps Capped DPR · 0% Idle CPU" }

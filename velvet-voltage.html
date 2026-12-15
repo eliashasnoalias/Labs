@@ -8,7 +8,7 @@
  <title>VELVET VOLTAGE — 3D Binaural Cello &amp; Organic Electronic Sanctuary | PRIOVEX LABS</title>
  <meta name="description" content="Binaural Cello and organic electronic audio-visual sanctuary with 8 gallery art installations, Tropical Dusk mode, Trip mode, Master LPF, Sample Vault, and Dual A+V / 24-bit WAV studio recording." />
  <link rel="canonical" href="https://labs.priovex.app/velvet-voltage.html" />
-   <link rel="preload" href="./priovex-core.js?v=0.22" as="script" />
+   <link rel="preload" href="./priovex-core.js?v=0.23" as="script" />
   <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
   <link rel="icon" type="image/png" href="./favicon.png" />
  <style>
@@ -1441,7 +1441,7 @@
   </div>
  </aside>
 
- <script src="./priovex-core.js?v=0.22" data-pvx-app="velvet-voltage"></script>
+ <script src="./priovex-core.js?v=0.23" data-pvx-app="velvet-voltage"></script>
  <script>
     (function () {
       'use strict';
@@ -4409,7 +4409,7 @@
           if (dubSendGain && audioCtx) dubSendGain.gain.setTargetAtTime(0.08 + (1 - ny) * 0.45, audioCtx.currentTime, 0.04);
         };
         xy.addEventListener('pointerdown', e => { xyDown = true; xy.setPointerCapture(e.pointerId); setXY(e.clientX, e.clientY); });
-        xy.addEventListener('pointermove', e => { if (!xyDown) return; const _evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e]; const _last = _evs[_evs.length - 1] || e; setXY(_last.clientX, _last.clientY); });
+        xy.addEventListener('onpointerrawupdate' in window ? 'pointerrawupdate' : 'pointermove', e => { if (!xyDown) return; const _evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e]; const _last = _evs[_evs.length - 1] || e; setXY(_last.clientX, _last.clientY); });
         xy.addEventListener('pointerup', () => { xyDown = false; });
 
         const bindHold = (id, onD, onU) => {
@@ -4491,14 +4491,14 @@
           if (canvas.setPointerCapture) { try { canvas.setPointerCapture(e.pointerId); } catch (err) {} }
           hapticPulse(9); handleCanvasDown(e.clientX, e.clientY);
         });
-        canvas.addEventListener('pointermove', e => {
+        canvas.addEventListener('onpointerrawupdate' in window ? 'pointerrawupdate' : 'pointermove', e => {
           wakeChrome();
           const _evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e]; const _last = _evs[_evs.length - 1] || e; handleCanvasMove(_last.clientX, _last.clientY);
         });
         window.addEventListener('pointerup', handleCanvasUp);
         window.addEventListener('pointercancel', handleCanvasUp);
         window.addEventListener('blur', handleCanvasUp);
-        window.addEventListener('pointermove', wakeChrome);
+        window.addEventListener('onpointerrawupdate' in window ? 'pointerrawupdate' : 'pointermove', wakeChrome);
 
         setInterval(() => {
           if (state.sample.orbitOn && samplePanner && audioCtx && samplePanner.pan) {

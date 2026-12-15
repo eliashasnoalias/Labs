@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#06070c" />
   <title>GUOFENG PORTAL (国风声景) — Chinese Acoustic Sanctuary | PRIOVEX | LABS</title>
   <link rel="canonical" href="https://labs.priovex.app/guofeng-portal.html" />
-  <link rel="preload" href="./priovex-core.js?v=0.22" as="script" />
+  <link rel="preload" href="./priovex-core.js?v=0.23" as="script" />
   <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
   <link rel="icon" type="image/png" href="./favicon.png" />
   <style>
@@ -158,7 +158,7 @@
 
   <!-- Always-Visible Main-Screen Studio Dock (Every Function 1 Tap Away!) -->
   <section class="studio-dock" aria-label="Guofeng Studio Controls">
-    <div id="dockPanel" class="dock-panel open">
+    <div id="dockPanel" class="dock-panel">
       <!-- TAB 1: 15-STRING GUZHENG -->
       <div class="pane active" id="pane-gz">
         <div class="sec-h"><span>古筝十五弦 · 15-STRING GUZHENG (SWIPE OR KEYS A–; / Z–B)</span><span id="gzModeTag" style="color:var(--jade);">D · Gong</span></div>
@@ -243,11 +243,11 @@
       <button type="button" class="dtab" data-pane="fx">&#127898; FX &amp; XY</button>
       <button type="button" class="dtab" data-pane="vis">&#127756; Worlds</button>
       <button type="button" class="dtab" data-pane="vault">&#128190; Vault &amp; Rec</button>
-      <button type="button" class="dtab" id="collapseDockBtn">&#9660; Hide</button>
+      <button type="button" class="dtab" id="collapseDockBtn">&#9650; Open</button>
     </nav>
   </section>
 
-  <script src="./priovex-core.js?v=0.22" data-pvx-app="guofeng-portal"></script>
+  <script src="./priovex-core.js?v=0.23" data-pvx-app="guofeng-portal"></script>
   <script>
     (() => {
       "use strict";
@@ -583,7 +583,7 @@
       let gDown = false, lastStr = -1;
       function hitStr(x, y) { const b = document.elementFromPoint(x, y)?.closest(".gz-str"); if (!b) return; const idx = Number(b.dataset.i); if (idx !== lastStr) { lastStr = idx; playGuzheng(idx, 0.74, false); pulseGz(idx); window.PRIOVEX_HAPTICS.trigger("pluck"); } }
       gzGrid.addEventListener("pointerdown", (e) => { e.preventDefault(); gDown = true; lastStr = -1; hitStr(e.clientX, e.clientY); });
-      gzGrid.addEventListener("pointermove", (e) => { if (!gDown) return; const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e]; evs.forEach((ev) => hitStr(ev.clientX, ev.clientY)); });
+      gzGrid.addEventListener("onpointerrawupdate" in window ? "pointerrawupdate" : "pointermove", (e) => { if (!gDown) return; const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e]; evs.forEach((ev) => hitStr(ev.clientX, ev.clientY)); });
       window.addEventListener("pointerup", () => { gDown = false; lastStr = -1; }, { passive: true });
 
       const kSel = document.getElementById("keySel"), mSel = document.getElementById("modeSel"), eSel = document.getElementById("eucSel");
@@ -636,7 +636,7 @@
         xyPuck.style.left = (st.xyX * 100) + "%"; xyPuck.style.top = (st.xyY * 100) + "%"; syncFX();
       }
       xyPad.addEventListener("pointerdown", (e) => { e.preventDefault(); xyDown = true; if (xyPad.setPointerCapture) try { xyPad.setPointerCapture(e.pointerId); } catch (_) {} setXY(e.clientX, e.clientY); });
-      xyPad.addEventListener("pointermove", (e) => { if (!xyDown) return; const pt = window.PRIOVEX_TOUCH ? window.PRIOVEX_TOUCH.getPoint(e) : e; setXY(pt.clientX, pt.clientY); });
+      xyPad.addEventListener("onpointerrawupdate" in window ? "pointerrawupdate" : "pointermove", (e) => { if (!xyDown) return; const pt = window.PRIOVEX_TOUCH ? window.PRIOVEX_TOUCH.getPoint(e) : e; setXY(pt.clientX, pt.clientY); });
       window.addEventListener("pointerup", () => { if (!xyDown) return; xyDown = false; if (!st.xyLatch) { st.xyX = 0.84; st.xyY = 0.28; xyPuck.style.left = "84%"; xyPuck.style.top = "28%"; syncFX(); } }, { passive: true });
       document.getElementById("xyLatchCb").addEventListener("change", (e) => { st.xyLatch = e.target.checked; });
 
@@ -694,10 +694,21 @@
       document.getElementById("recBtn").addEventListener("click", openRec);
       document.getElementById("openRecBtn").addEventListener("click", openRec);
 
-      let sDrag = false, slx = 0, sly = 0;
-      cv.addEventListener("pointerdown", (e) => { sDrag = true; slx = e.clientX; sly = e.clientY; const idx = Math.floor((e.clientX / Math.max(1, W)) * 15); playGuzheng(idx, 0.70, true); pulseGz(idx); window.PRIOVEX_HAPTICS.trigger("pluck"); });
-      window.addEventListener("pointermove", (e) => { if (!sDrag) return; st.yaw += (e.clientX - slx) * 0.006; st.pitch = Math.max(-0.8, Math.min(0.9, st.pitch + (e.clientY - sly) * 0.004)); slx = e.clientX; sly = e.clientY; }, { passive: true });
-      window.addEventListener("pointerup", () => { sDrag = false; }, { passive: true });
+      let lastStageStr = -1;
+      window.PRIOVEX_TOUCH.bind(cv, {
+        onDown: (pt) => {
+          const idx = Math.floor((pt.clientX / Math.max(1, W)) * 15);
+          lastStageStr = idx; playGuzheng(idx, 0.74, true); pulseGz(idx);
+          window.PRIOVEX_HAPTICS.trigger("pluck");
+        },
+        onMove: (pt) => {
+          st.yaw += pt.dx * 0.007;
+          st.pitch = Math.max(-0.85, Math.min(0.95, st.pitch + pt.dy * 0.005));
+          const idx = Math.floor((pt.clientX / Math.max(1, W)) * 15);
+          if (idx !== lastStageStr) { lastStageStr = idx; playGuzheng(idx, 0.64, false); pulseGz(idx); window.PRIOVEX_HAPTICS.trigger("light"); }
+        },
+        onUp: () => { lastStageStr = -1; }
+      });
       window.addEventListener("keydown", (e) => {
         if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
         const idx = KEY_MAP.indexOf(e.key.toLowerCase());

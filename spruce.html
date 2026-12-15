@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b0704">
 <title>INSIDE THE SPRUCE — 3D Binaural Acoustic Cello Studio | PRIOVEX LABS</title>
 <meta name="description" content="Step inside the resonant amber soundbox of a concert cello with real-time physical modeling, 4 procedural stereo convolver rooms, 120Hz mono-sub mastering, touch string strumming, and universal HD recording." />
-  <link rel="preload" href="./priovex-core.js?v=0.22" as="script" />
+  <link rel="preload" href="./priovex-core.js?v=0.23" as="script" />
   <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
   <link rel="icon" type="image/png" href="./favicon.png" />
 <style>
@@ -177,33 +177,17 @@
  <div class="brand-group">
   <a href="./index.html" target="_top" class="brand-home-a" title="PRIOVEX | LABS Home"><img data-pvx-logo="wide" src="./priovex-logo-wide.webp" alt="PRIOVEX | LABS" /></a>
   <div class="brand-dot" id="beat-dot"></div>
-  <span class="brand-title">INSIDE THE SPRUCE</span>
+  <span class="brand-title">SPRUCE</span>
  </div>
  <div class="transport-controls">
   <button id="btn-play" class="pill-btn">&#9654; Play</button>
-  <button id="recStudioDrawerBtn" type="button" class="pill-btn" style="border-color:rgba(251,113,133,0.55);color:#fecdd3;">&#9679; Rec Studio</button>
-  <button id="exportPngBtn" type="button" class="pill-btn">PNG</button>
-  <button id="lxMutateStudioBtn" type="button" class="pill-btn" title="Roll Fresh Audio + Visual Seed">&#127922; Shuffle</button>
-  <select id="kit-select" class="select-styled" aria-label="Groove Kit">
-   <option value="0">Deep Organic House (120)</option>
-   <option value="1">Warm Afro-House (122)</option>
-   <option value="2">Dusty Downtempo Dub (96)</option>
-   <option value="3">Cinematic Progressive (126)</option>
-  </select>
-  <div class="hud-metric">
-   <span>BPM</span>
-   <input type="range" id="bpm-slider" min="75" max="142" value="120">
-   <span id="bpm-val">120</span>
-  </div>
-  <div class="hud-metric">
-   <span>VOL</span>
-   <input type="range" id="master-vol" min="0" max="100" value="84">
-  </div>
+  <button id="lxMutateStudioBtn" type="button" class="pill-btn" style="border-color:rgba(245,166,66,0.55);color:#fde68a;" title="Roll Fresh Audio + Visual Seed">&#127922; Shuffle</button>
+  <button id="recStudioDrawerBtn" type="button" class="pill-btn" style="border-color:rgba(251,113,133,0.55);color:#fecdd3;">&#9679; Rec</button>
   <div id="priovexCoreSlot"></div>
  </div>
 </header>
 
-<section class="studio-drawer" id="studio-drawer">
+<section class="studio-drawer collapsed" id="studio-drawer">
  <div class="drawer-header">
   <div class="tab-bar">
    <button class="tab-btn active" data-tab="mixer">Mixer (10 Stems)</button>
@@ -211,11 +195,22 @@
    <button class="tab-btn" data-tab="rooms">Rooms &amp; Master</button>
    <button class="tab-btn" data-tab="vault">Sample Vault</button>
   </div>
-  <button id="btn-collapse" class="pill-btn" style="padding:5px 10px;font-size:11px;">Hide Dock</button>
+  <button id="btn-collapse" class="pill-btn" style="padding:5px 10px;font-size:11px;">Open Dock</button>
  </div>
 
  <div class="drawer-body">
-  <div class="tab-panel active" id="tab-mixer"><div class="mixer-grid" id="mixer-grid"></div></div>
+  <div class="tab-panel active" id="tab-mixer">
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,0.10);">
+   <select id="kit-select" class="select-styled" aria-label="Groove Kit">
+    <option value="0">Deep Organic House (120)</option>
+    <option value="1">Warm Afro-House (122)</option>
+    <option value="2">Dusty Downtempo Dub (96)</option>
+    <option value="3">Cinematic Progressive (126)</option>
+   </select>
+   <div class="hud-metric"><span>BPM</span><input type="range" id="bpm-slider" min="75" max="142" value="120"><span id="bpm-val">120</span></div>
+   <div class="hud-metric"><span>VOL</span><input type="range" id="master-vol" min="0" max="100" value="84"></div>
+   <button id="exportPngBtn" type="button" class="pill-btn">HD PNG</button>
+  </div><div class="mixer-grid" id="mixer-grid"></div></div>
 
   <div class="tab-panel" id="tab-fx">
    <div class="fx-layout">
@@ -315,7 +310,7 @@
  </div>
 </section>
 
-<script src="./priovex-core.js?v=0.22" data-pvx-app="inside-the-spruce"></script>
+<script src="./priovex-core.js?v=0.23" data-pvx-app="inside-the-spruce"></script>
 <script>
 (() => {
   'use strict';

@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>ORPHEON HALL — PRIOVEX | LABS 3D Binaural Philharmonic Studio v0.22</title>
+<title>ORPHEON HALL — PRIOVEX | LABS 3D Binaural Philharmonic Studio v0.23</title>
 <meta name="description" content="ORPHEON HALL by PRIOVEX | LABS — Interactive 3D HRTF binaural philharmonic &amp; symphonic EDM concert hall interactive 3D concert hall." />
   <meta name="theme-color" content="#070910" />
   <link rel="canonical" href="https://labs.priovex.app/orpheon-hall.html" />
-  <link rel="preload" href="./priovex-core.js?v=0.22" as="script" />
+  <link rel="preload" href="./priovex-core.js?v=0.23" as="script" />
   <link rel="preload" href="./priovex-logo-wide.webp" as="image" type="image/webp" />
   <link rel="icon" type="image/png" href="./favicon.png" />
 <style>
@@ -880,7 +880,7 @@ select.pvx-select {
   </div>
 
   <footer class="dock-footer">
-    <span>PRIOVEX | LABS &bull; ORPHEON HALL <b>v0.22</b> &bull; Drag 3D orbs to spatialize &bull; Tap open stage to conduct</span>
+    <span>PRIOVEX | LABS &bull; ORPHEON HALL <b>v0.23</b> &bull; Drag 3D orbs to spatialize &bull; Tap open stage to conduct</span>
     <span style="display:inline-flex;align-items:center;gap:12px">
       <a href="https://labs.priovex.app" target="_blank" rel="noopener noreferrer">labs.priovex.app</a>
       <a href="https://x.com/priovexofficial" target="_blank" rel="noopener noreferrer" aria-label="PRIOVEX Official on X">
@@ -891,7 +891,7 @@ select.pvx-select {
   </footer>
 </section>
 
-<script src="./priovex-core.js?v=0.22" data-pvx-app="orpheon-hall"></script>
+<script src="./priovex-core.js?v=0.23" data-pvx-app="orpheon-hall"></script>
 <script>
 (function () {
   "use strict";
@@ -1018,10 +1018,10 @@ select.pvx-select {
     chordIdx: 0,
     motifShift: 0,
     hidden: false,
-    dockCollapsed: false
+    dockCollapsed: window.innerWidth < 760
   };
 
-  /* ================= 4. VEXORA™ v0.22 ZERO-DISTORTION MASTERING ENGINE ================= */
+  /* ================= 4. VEXORA™ v0.23 ZERO-DISTORTION MASTERING ENGINE ================= */
   var actx = null;
   var sumBus = null;
   var reverbSend = null;
@@ -2413,7 +2413,7 @@ select.pvx-select {
       var o = projectedOrbs[i];
       var dx = px - o.pt.sx;
       var dy = py - o.pt.sy;
-      if (dx * dx + dy * dy <= 34 * 34) return o.idx;
+      if (dx * dx + dy * dy <= 54 * 54) return o.idx;
     }
     return -1;
   }
@@ -2427,7 +2427,7 @@ select.pvx-select {
 
   function conductGestureAt(px, py) {
     var nowMs = performance.now();
-    if (nowMs - conductorPointer.lastNoteT < 95) return;
+    if (nowMs - conductorPointer.lastNoteT < 40) return;
     conductorPointer.lastNoteT = nowMs;
     var ctx = initAudio();
     if (!ctx) return;
@@ -2457,7 +2457,7 @@ select.pvx-select {
     }
   });
 
-  dom.canvas.addEventListener("pointermove", function (e) {
+  dom.canvas.addEventListener("onpointerrawupdate" in window ? "pointerrawupdate" : "pointermove", function (e) {
     var last = window.PRIOVEX_TOUCH ? window.PRIOVEX_TOUCH.getPoint(e) : e;
     if (draggingStemIdx >= 0) {
       var pos = screenToStageXZ(last.clientX, last.clientY);
@@ -2502,7 +2502,7 @@ select.pvx-select {
     initAudio();
     updateXYFromPointer(e);
   });
-  dom.xyPad.addEventListener("pointermove", function (e) {
+  dom.xyPad.addEventListener("onpointerrawupdate" in window ? "pointerrawupdate" : "pointermove", function (e) {
     if (!xyDragging) return;
     updateXYFromPointer(window.PRIOVEX_TOUCH ? window.PRIOVEX_TOUCH.getPoint(e) : e);
   });
@@ -2764,6 +2764,7 @@ select.pvx-select {
   window.addEventListener("resize", resizeCanvas);
 
   /* ================= 14. BOOT ================= */
+  if (state.dockCollapsed && dom.dockEl) { dom.dockEl.classList.add("collapsed"); if (dom.dockToggleBtn) dom.dockToggleBtn.textContent = "▲ Stage"; }
   resizeCanvas();
   rollFreshSeed(false);
   setGenreBlend(state.genreBlend);
