@@ -1,5 +1,5 @@
 {
-  "hubVersion": "0.21",
+  "hubVersion": "0.22",
   "brand": {
     "name": "PRIOVEX | LABS",
     "url": "./index.html",
@@ -10,14 +10,14 @@
   },
   "engine": {
     "name": "VEXORA™",
-    "version": "0.121",
-    "fullName": "PRIOVEX VEXORA™ Studio Binaural Audio Engine v0.121",
+    "version": "0.131",
+    "fullName": "PRIOVEX VEXORA™ Studio Binaural Audio Engine v0.131",
     "tagline": "Velvet-Noise Binaural Reverb · Crisp Transient Perc · 3D HRTF · Zero Hiss"
   },
   "visualEngine": {
     "name": "LUMAVEX™",
-    "version": "0.121",
-    "fullName": "PRIOVEX LUMAVEX™ Visual & Video Engine v0.121",
+    "version": "0.131",
+    "fullName": "PRIOVEX LUMAVEX™ Visual & Video Engine v0.131",
     "tagline": "60fps 3D Volumetric Canvas · 12 Worlds · 10 Geometries · Full-Screen Touch"
   },
   "ecosystem": [
